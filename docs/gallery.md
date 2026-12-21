@@ -1,6 +1,6 @@
 # Five programs on two walking rings
 
-[Overview](../README.md) · [Run the programs](reproduction.md) · [Compiler](../php/walk_lake_gallery.py) · [Instruction format](walking-lake-program.md)
+[Open the walking processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) · [Overview](../README.md) · [Run the programs](reproduction.md) · [Compiler](../php/walk_lake_gallery.py) · [Instruction format](walking-lake-program.md)
 
 Run `python3 -m php.walk_lake_view` from the repository root and open `build/walking-lake.html`, or open `walking-lake.html` in the demo archive. Every experiment here uses the same viewer and distance-seven processor. The recording menu changes the experiment. The link beside it saves the exact serial job. The compiler also writes all five files to `build/programs/`.
 

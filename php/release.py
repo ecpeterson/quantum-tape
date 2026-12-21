@@ -79,7 +79,7 @@ def guide():
     text = (ROOT / "docs/gallery.md").read_text()
     text = text[text.index("A lap is seven pitches"):]
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    return """# Two offline processor demos
+    return """# Quantum Tape Machine
 
 Open walking-lake.html to follow the two rings, or play direct.mp4 for a
 42-second tour. Choose a recording at the top and download its input there

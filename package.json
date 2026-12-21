@@ -1,7 +1,7 @@
 {
-  "name": "pattison-haah-preskill",
+  "name": "quantum-tape",
   "private": true,
-  "description": "Offline Python runtime and browser tests for the two processor simulations",
+  "description": "Offline Python runtime and browser tests for Quantum Tape Machine",
   "dependencies": {
     "pyodide": "0.27.7"
   },

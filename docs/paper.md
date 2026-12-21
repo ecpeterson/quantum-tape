@@ -1,6 +1,6 @@
 # The Pattison–Haah–Preskill simulator
 
-[Project overview](../README.md) · [Paper, version 1](https://arxiv.org/abs/2611.23919v1) · [Walking processor](gallery.md)
+[Open the simulator](https://ecpeterson.github.io/quantum-tape/) · [Project overview](../README.md) · [Paper, version 1](https://arxiv.org/abs/2611.23919v1) · [Walking processor](gallery.md)
 
 Run the commands from the repository root.
 

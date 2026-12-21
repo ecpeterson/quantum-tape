@@ -83,3 +83,17 @@ The browser checks run a new paper simulation with network access disabled, then
 The [packager](../php/release.py) compares both pages with fresh renders, checks every program, and binds the clip to the viewer, capture script and video digest. It writes `build/processor-demo.zip` with the two offline pages, five input files, clip, guide, license, credits, citation and a manifest. Only the named files enter the ZIP. The manifest identifies the packaging checkout separately from the earlier archived experiments. Original recording commit IDs are unavailable for the pre-Git records. The manifest includes their content hashes, seeds, interventions and solver profiles.
 
 The browser job uploads a workflow artifact named with the commit SHA. It does not publish a site or create a release. To distribute a checked build, use the inner `processor-demo.zip` from the matching successful workflow run.
+
+## GitHub Pages
+
+The [Pages workflow](../.github/workflows/pages.yml) builds the [paper companion](https://ecpeterson.github.io/quantum-tape/) and [walking processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) from the same templates and recordings as the offline exports. It adds relative links between them. Both HTML files are self-contained, including the Python runtime in the paper companion.
+
+Pull requests targeting `main` build and test the site. Pushes to `main` and manual runs on `main` also deploy it. Only the two HTML files in `dist/` are published. The separate processor checks and ZIP build run independently. In a new repository, select **Settings → Pages → GitHub Actions** as the publishing source and update the project URLs.
+
+To preview the site locally after installing the browser dependencies above, run the following commands. Open [the local preview](http://127.0.0.1:8000/) and stop the server with Ctrl+C when finished.
+
+~~~sh
+python3 -S -m php.pages
+node tests/pages.cjs
+python3 -m http.server --bind 127.0.0.1 --directory dist 8000
+~~~

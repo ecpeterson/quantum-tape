@@ -422,7 +422,7 @@ def render(saved):
             f"/* {name} */", (src / f"walk_lake_{name}.js").read_text()
         )
     template = template.replace("__LAKE_JS__", script)
-    template = template.replace("<head>", "<head>\n<!--\n" + (ROOT / "LICENSE").read_text() + "-->")
+    template = template.replace("<!-- LICENSE -->", "<!--\n" + (ROOT / "LICENSE").read_text() + "-->")
     return template.replace("__LAKE_DATA__", serialize(saved).replace("<", "\\u003c"))
 
 

@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the simulator and the underlying papers for the constructions you use."
-title: "A clocked quantum processor and a walking surface-code extension"
+title: "Quantum Tape Machine"
 type: software
+repository-code: "https://github.com/ecpeterson/quantum-tape"
+url: "https://ecpeterson.github.io/quantum-tape/"
 authors:
   - family-names: Peterson
     given-names: Eric
