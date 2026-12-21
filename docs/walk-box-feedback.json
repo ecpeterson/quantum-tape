@@ -1,0 +1,174 @@
+{
+  "seed": 42,
+  "d": 7,
+  "comparisons": 3927,
+  "cycles_per_comparison": 8,
+  "decoder_latency": 10,
+  "runs": {
+    "clean": {
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "corrected_packets": [],
+      "changes": [],
+      "reply": "1101"
+    },
+    "selector": {
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "corrected_packets": [
+        {
+          "lap": 3,
+          "raw": 777,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        }
+      ],
+      "changes": [
+        {
+          "tile": "head",
+          "lap": 3,
+          "comparison": 9,
+          "hits": 6291456,
+          "correction": 1024
+        }
+      ],
+      "reply": "1101"
+    },
+    "combined": {
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "corrected_packets": [
+        {
+          "lap": 2,
+          "raw": 817,
+          "signs": 785,
+          "x": 17,
+          "z": 18
+        },
+        {
+          "lap": 3,
+          "raw": 777,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        },
+        {
+          "lap": 31,
+          "raw": 9869,
+          "signs": 1677,
+          "x": 14,
+          "z": 0
+        },
+        {
+          "lap": 32,
+          "raw": 1119,
+          "signs": 95,
+          "x": 17,
+          "z": 2
+        }
+      ],
+      "changes": [
+        {
+          "tile": "narrow",
+          "lap": 2,
+          "comparison": 29,
+          "hits": 112,
+          "correction": 32
+        },
+        {
+          "tile": "head",
+          "lap": 3,
+          "comparison": 9,
+          "hits": 6291456,
+          "correction": 1024
+        },
+        {
+          "tile": "joint",
+          "lap": 32,
+          "comparison": 1,
+          "hits": 7,
+          "correction": 16785408
+        }
+      ],
+      "reply": "1101"
+    },
+    "top_z": {
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "corrected_packets": [
+        {
+          "lap": 3,
+          "raw": 1289,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        }
+      ],
+      "changes": [
+        {
+          "tile": "head",
+          "lap": 3,
+          "comparison": 9,
+          "hits": 8,
+          "correction": 512
+        }
+      ],
+      "reply": "1101"
+    },
+    "retire_reset": {
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "corrected_packets": [
+        {
+          "lap": 2,
+          "raw": 849,
+          "signs": 913,
+          "x": 17,
+          "z": 22
+        }
+      ],
+      "changes": [
+        {
+          "tile": "narrow",
+          "lap": 2,
+          "comparison": 29,
+          "hits": 1536,
+          "correction": 192
+        }
+      ],
+      "reply": "1101"
+    },
+    "unresolved": {
+      "invalidated_at": [
+        255,
+        1
+      ],
+      "pending": [
+        "narrow"
+      ],
+      "outside_rows": [],
+      "reply": "suppressed"
+    },
+    "outside": {
+      "invalidated_at": [
+        4038,
+        7
+      ],
+      "pending": [],
+      "outside_rows": [
+        [
+          4038,
+          23,
+          6
+        ]
+      ],
+      "reply": "suppressed"
+    }
+  }
+}

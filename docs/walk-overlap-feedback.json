@@ -1,0 +1,98 @@
+[
+  {
+    "d": 7,
+    "slack": 1,
+    "seed": 41271,
+    "p": 0.001,
+    "idle": 0.0001,
+    "raw_p": 0.001,
+    "decoder": "hierarchy",
+    "laps": 50,
+    "templates": {
+      "INIT": 1,
+      "NARROW": 1,
+      "T": 15,
+      "WAIT+Y": 15,
+      "S+NARROW": 8,
+      "DUMP+NARROW": 6,
+      "DUMP": 1,
+      "CHECK": 1,
+      "WAIT_OUT": 1,
+      "REJECT": 1
+    },
+    "din": "1",
+    "reply": "1000",
+    "checks": 8,
+    "corrections": {
+      "x": 120,
+      "z": 123,
+      "other": 7
+    },
+    "detectors": 1353891,
+    "events": 19184,
+    "slices": 5600,
+    "clocks": 5828,
+    "reports_sha256": "f60e3b93938c39396412f2f158a107b589594d8c63c716f9a221bde783e21fb1",
+    "stream": {
+      "rows": 5600,
+      "hits": 19184,
+      "straddling_pairs": 53,
+      "packets": 50,
+      "pending_packets": 31,
+      "live_hits": 302,
+      "live_promotions": 0,
+      "promotions": 13,
+      "entered_0": 13,
+      "entered_1": 9,
+      "entered_2": 2,
+      "chart_transfers": 3,
+      "retagged": 1,
+      "live_at_commit": 2,
+      "right_exits": 3
+    }
+  },
+  {
+    "d": 7,
+    "slack": 1,
+    "seed": 41071,
+    "p": 0.0001,
+    "idle": 1e-05,
+    "raw_p": 0.001,
+    "decoder": "hierarchy",
+    "laps": 50,
+    "templates": {
+      "INIT": 1,
+      "NARROW": 1,
+      "T": 15,
+      "WAIT+Y": 15,
+      "DUMP+NARROW": 8,
+      "S+NARROW": 6,
+      "DUMP": 1,
+      "CHECK": 1,
+      "WAIT_OUT": 1,
+      "ACCEPT": 1
+    },
+    "din": "1",
+    "reply": "1100",
+    "checks": 0,
+    "corrections": {
+      "x": 40,
+      "z": 36,
+      "other": 1
+    },
+    "detectors": 1359147,
+    "events": 2108,
+    "slices": 5607,
+    "clocks": 5828,
+    "reports_sha256": "18bf225e1e889a6d09d648f11d730f7ccd8e410a469cf77d94191b161a0eb44b",
+    "stream": {
+      "hits": 2108,
+      "rows": 5607,
+      "packets": 50,
+      "pending_packets": 5,
+      "live_hits": 54,
+      "live_promotions": 0,
+      "straddling_pairs": 4
+    }
+  }
+]

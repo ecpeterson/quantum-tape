@@ -1,0 +1,111 @@
+[
+  {
+    "id": "retry",
+    "ticks": 449553,
+    "hits": 102598,
+    "blocks": 71,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "residual": 0,
+    "known": 0,
+    "layers": 783,
+    "cycles": 1797715,
+    "peak_row_cycles": 33,
+    "levels": 3,
+    "received": 0,
+    "outframe": 733,
+    "spatial": {
+      "period": 100,
+      "stalled_rows": 0,
+      "stall_clocks": 0,
+      "peak_stall": 0,
+      "peak_fill": 0,
+      "queued_rows": 0,
+      "queue_clocks": 0,
+      "peak_wait": 0,
+      "hops": 28056,
+      "live_hops": 7422,
+      "wraps": 4008,
+      "peak_lanes": 7,
+      "row_cycles": 1793089,
+      "physical_row_cycles": 1792432,
+      "boundary_slack": 64,
+      "meter_slack": 67,
+      "depth": 2
+    },
+    "control": {
+      "isolated": 2,
+      "lost": 0,
+      "upset_tick": 12880
+    },
+    "pins": {
+      "contraction_bits": 49722,
+      "expansion_bits": 52958,
+      "checked_hits": 102598,
+      "seam_hits": 442
+    },
+    "snapshots": [
+      390589,
+      75857,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "busy",
+    "ticks": 248289,
+    "hits": 60618,
+    "blocks": 36,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "residual": 32,
+    "known": 0,
+    "layers": 433,
+    "cycles": 1005178,
+    "peak_row_cycles": 37,
+    "levels": 15,
+    "received": 0,
+    "outframe": 757,
+    "spatial": {
+      "period": 20,
+      "stalled_rows": 596,
+      "stall_clocks": 2732,
+      "peak_stall": 33,
+      "peak_fill": 2,
+      "queued_rows": 22500,
+      "queue_clocks": 113152,
+      "peak_wait": 68,
+      "hops": 15477,
+      "live_hops": 4107,
+      "wraps": 2211,
+      "peak_lanes": 13,
+      "row_cycles": 1002579,
+      "physical_row_cycles": 1001908,
+      "boundary_slack": -33,
+      "meter_slack": -13,
+      "depth": 2
+    },
+    "control": {
+      "isolated": 2,
+      "lost": 0,
+      "upset_tick": 12880
+    },
+    "pins": {
+      "contraction_bits": 29216,
+      "expansion_bits": 31465,
+      "checked_hits": 60618,
+      "seam_hits": 284
+    },
+    "snapshots": [
+      229488,
+      45764,
+      258,
+      549
+    ]
+  }
+]

@@ -1,0 +1,1422 @@
+{
+  "signature": {
+    "branches": [
+      0,
+      32767,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "port_lines": 6052,
+    "raw_directions": 510
+  },
+  "alias_control": {
+    "d": 5,
+    "stride": 2,
+    "name": "NARROW",
+    "generators": 59580,
+    "kinds": {
+      "f": 11580,
+      "u": 24000,
+      "e": 24000
+    },
+    "degree": [
+      500,
+      18352,
+      40728
+    ],
+    "labelled_zero": 0,
+    "head": 1540,
+    "tail": 1240,
+    "interior_assignments": 465520,
+    "boxes": 10415,
+    "raw": 0,
+    "max_raw_radius": 0,
+    "redundant": 0,
+    "violations": 41,
+    "examples": [
+      {
+        "center": [
+          20,
+          44,
+          2
+        ],
+        "mask": 192,
+        "effective": 192
+      },
+      {
+        "center": [
+          20,
+          44,
+          0
+        ],
+        "mask": 192,
+        "effective": 192
+      },
+      {
+        "center": [
+          20,
+          46,
+          4
+        ],
+        "mask": 192,
+        "effective": 192
+      }
+    ]
+  },
+  "audits": [
+    {
+      "d": 5,
+      "stride": 2,
+      "generators": 425936,
+      "boxes": 78871,
+      "violations": 0,
+      "templates": [
+        {
+          "name": "INIT",
+          "generators": 52080,
+          "kinds": {
+            "f": 10080,
+            "u": 21000,
+            "e": 21000
+          },
+          "degree": [
+            125,
+            16810,
+            35145
+          ],
+          "labelled_zero": 0,
+          "head": 1240,
+          "tail": 1240,
+          "interior_assignments": 406720,
+          "boxes": 9143,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "NARROW",
+          "generators": 59580,
+          "kinds": {
+            "f": 11580,
+            "u": 24000,
+            "e": 24000
+          },
+          "degree": [
+            500,
+            18352,
+            40728
+          ],
+          "labelled_zero": 0,
+          "head": 1540,
+          "tail": 1240,
+          "interior_assignments": 465520,
+          "boxes": 10415,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "T+Y",
+          "generators": 53868,
+          "kinds": {
+            "Y_record": 100,
+            "Y_old": 144,
+            "Y_output": 50,
+            "f": 10374,
+            "u": 21600,
+            "e": 21600
+          },
+          "degree": [
+            62,
+            17283,
+            36523
+          ],
+          "labelled_zero": 3,
+          "head": 1488,
+          "tail": 1318,
+          "interior_assignments": 419720,
+          "boxes": 9522,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "S+NARROW",
+          "generators": 60330,
+          "kinds": {
+            "f": 11730,
+            "u": 24300,
+            "e": 24300
+          },
+          "degree": [
+            535,
+            18506,
+            41289
+          ],
+          "labelled_zero": 0,
+          "head": 1840,
+          "tail": 1240,
+          "interior_assignments": 470320,
+          "boxes": 10532,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "DUMP+NARROW",
+          "generators": 60200,
+          "kinds": {
+            "f": 11700,
+            "u": 24250,
+            "e": 24250
+          },
+          "degree": [
+            525,
+            18554,
+            41121
+          ],
+          "labelled_zero": 0,
+          "head": 1788,
+          "tail": 1240,
+          "interior_assignments": 469488,
+          "boxes": 10532,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "S",
+          "generators": 52830,
+          "kinds": {
+            "f": 10230,
+            "u": 21300,
+            "e": 21300
+          },
+          "degree": [
+            35,
+            16954,
+            35841
+          ],
+          "labelled_zero": 0,
+          "head": 1540,
+          "tail": 1240,
+          "interior_assignments": 411520,
+          "boxes": 9260,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "DUMP",
+          "generators": 52700,
+          "kinds": {
+            "f": 10200,
+            "u": 21250,
+            "e": 21250
+          },
+          "degree": [
+            25,
+            17002,
+            35673
+          ],
+          "labelled_zero": 0,
+          "head": 1488,
+          "tail": 1240,
+          "interior_assignments": 410688,
+          "boxes": 9260,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "CHECK",
+          "generators": 12896,
+          "kinds": {
+            "f": 2496,
+            "u": 5200,
+            "e": 5200
+          },
+          "degree": [
+            100,
+            4168,
+            8628
+          ],
+          "labelled_zero": 0,
+          "head": 1240,
+          "tail": 248,
+          "interior_assignments": 97216,
+          "boxes": 2750,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "WAIT_OUT",
+          "generators": 10416,
+          "kinds": {
+            "f": 2016,
+            "u": 4200,
+            "e": 4200
+          },
+          "degree": [
+            0,
+            3360,
+            7056
+          ],
+          "labelled_zero": 0,
+          "head": 248,
+          "tail": 248,
+          "interior_assignments": 81344,
+          "boxes": 2255,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "ACCEPT",
+          "generators": 10416,
+          "kinds": {
+            "f": 2016,
+            "u": 4200,
+            "e": 4200
+          },
+          "degree": [
+            0,
+            3360,
+            7056
+          ],
+          "labelled_zero": 0,
+          "head": 248,
+          "tail": 248,
+          "interior_assignments": 81344,
+          "boxes": 2255,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "PARK",
+          "generators": 620,
+          "kinds": {
+            "f": 120,
+            "u": 250,
+            "e": 250
+          },
+          "degree": [
+            0,
+            200,
+            420
+          ],
+          "labelled_zero": 0,
+          "head": 248,
+          "tail": 0,
+          "interior_assignments": 3968,
+          "boxes": 132,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        }
+      ],
+      "ports": [
+        {
+          "pair": [
+            "INIT",
+            "NARROW"
+          ],
+          "assignments": 11120,
+          "boxes": 264,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 66,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "NARROW",
+            "T+Y"
+          ],
+          "assignments": 10912,
+          "boxes": 267,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "S+NARROW"
+          ],
+          "assignments": 12632,
+          "boxes": 306,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 12,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "DUMP+NARROW"
+          ],
+          "assignments": 12424,
+          "boxes": 306,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "S"
+          ],
+          "assignments": 11432,
+          "boxes": 265,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 12,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "DUMP"
+          ],
+          "assignments": 11224,
+          "boxes": 265,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "S+NARROW",
+            "T+Y"
+          ],
+          "assignments": 10912,
+          "boxes": 267,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "DUMP+NARROW",
+            "T+Y"
+          ],
+          "assignments": 10912,
+          "boxes": 267,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "S",
+            "CHECK"
+          ],
+          "assignments": 9920,
+          "boxes": 223,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "DUMP",
+            "CHECK"
+          ],
+          "assignments": 9920,
+          "boxes": 223,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "CHECK",
+            "WAIT_OUT"
+          ],
+          "assignments": 1984,
+          "boxes": 55,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "WAIT_OUT",
+            "ACCEPT"
+          ],
+          "assignments": 1984,
+          "boxes": 55,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "ACCEPT",
+            "PARK"
+          ],
+          "assignments": 1984,
+          "boxes": 52,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "d": 7,
+      "stride": 2,
+      "generators": 1117780,
+      "boxes": 176807,
+      "violations": 0,
+      "templates": [
+        {
+          "name": "INIT",
+          "generators": 136640,
+          "kinds": {
+            "f": 26880,
+            "u": 54880,
+            "e": 54880
+          },
+          "degree": [
+            245,
+            31410,
+            104985
+          ],
+          "labelled_zero": 0,
+          "head": 2440,
+          "tail": 2440,
+          "interior_assignments": 1073600,
+          "boxes": 20735,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "NARROW",
+          "generators": 156240,
+          "kinds": {
+            "f": 30800,
+            "u": 62720,
+            "e": 62720
+          },
+          "degree": [
+            924,
+            34200,
+            121116
+          ],
+          "labelled_zero": 0,
+          "head": 3000,
+          "tail": 2440,
+          "interior_assignments": 1228160,
+          "boxes": 23662,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "T+Y",
+          "generators": 141280,
+          "kinds": {
+            "Y_record": 246,
+            "Y_old": 384,
+            "Y_output": 98,
+            "f": 27656,
+            "u": 56448,
+            "e": 56448
+          },
+          "degree": [
+            114,
+            32256,
+            108910
+          ],
+          "labelled_zero": 3,
+          "head": 2928,
+          "tail": 2592,
+          "interior_assignments": 1108160,
+          "boxes": 21615,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "S+NARROW",
+          "generators": 158200,
+          "kinds": {
+            "f": 31192,
+            "u": 63504,
+            "e": 63504
+          },
+          "degree": [
+            987,
+            34478,
+            122735
+          ],
+          "labelled_zero": 0,
+          "head": 3560,
+          "tail": 2440,
+          "interior_assignments": 1241600,
+          "boxes": 23939,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "DUMP+NARROW",
+          "generators": 157948,
+          "kinds": {
+            "f": 31136,
+            "u": 63406,
+            "e": 63406
+          },
+          "degree": [
+            973,
+            34602,
+            122373
+          ],
+          "labelled_zero": 0,
+          "head": 3488,
+          "tail": 2440,
+          "interior_assignments": 1239872,
+          "boxes": 23939,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "S",
+          "generators": 138600,
+          "kinds": {
+            "f": 27272,
+            "u": 55664,
+            "e": 55664
+          },
+          "degree": [
+            63,
+            31638,
+            106899
+          ],
+          "labelled_zero": 0,
+          "head": 3000,
+          "tail": 2440,
+          "interior_assignments": 1087040,
+          "boxes": 21012,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "DUMP",
+          "generators": 138348,
+          "kinds": {
+            "f": 27216,
+            "u": 55566,
+            "e": 55566
+          },
+          "degree": [
+            49,
+            31762,
+            106537
+          ],
+          "labelled_zero": 0,
+          "head": 2928,
+          "tail": 2440,
+          "interior_assignments": 1085312,
+          "boxes": 21012,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "CHECK",
+          "generators": 34160,
+          "kinds": {
+            "f": 6720,
+            "u": 13720,
+            "e": 13720
+          },
+          "degree": [
+            196,
+            7880,
+            26084
+          ],
+          "labelled_zero": 0,
+          "head": 2440,
+          "tail": 488,
+          "interior_assignments": 261568,
+          "boxes": 6036,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "WAIT_OUT",
+          "generators": 27328,
+          "kinds": {
+            "f": 5376,
+            "u": 10976,
+            "e": 10976
+          },
+          "degree": [
+            0,
+            6272,
+            21056
+          ],
+          "labelled_zero": 0,
+          "head": 488,
+          "tail": 488,
+          "interior_assignments": 214720,
+          "boxes": 4895,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "ACCEPT",
+          "generators": 27328,
+          "kinds": {
+            "f": 5376,
+            "u": 10976,
+            "e": 10976
+          },
+          "degree": [
+            0,
+            6272,
+            21056
+          ],
+          "labelled_zero": 0,
+          "head": 488,
+          "tail": 488,
+          "interior_assignments": 214720,
+          "boxes": 4895,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "PARK",
+          "generators": 1708,
+          "kinds": {
+            "f": 336,
+            "u": 686,
+            "e": 686
+          },
+          "degree": [
+            0,
+            392,
+            1316
+          ],
+          "labelled_zero": 0,
+          "head": 488,
+          "tail": 0,
+          "interior_assignments": 11712,
+          "boxes": 304,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        }
+      ],
+      "ports": [
+        {
+          "pair": [
+            "INIT",
+            "NARROW"
+          ],
+          "assignments": 21760,
+          "boxes": 448,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 86,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "NARROW",
+            "T+Y"
+          ],
+          "assignments": 21472,
+          "boxes": 453,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "S+NARROW"
+          ],
+          "assignments": 24608,
+          "boxes": 520,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 16,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "DUMP+NARROW"
+          ],
+          "assignments": 24320,
+          "boxes": 520,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "S"
+          ],
+          "assignments": 22368,
+          "boxes": 449,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 16,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "DUMP"
+          ],
+          "assignments": 22080,
+          "boxes": 449,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "S+NARROW",
+            "T+Y"
+          ],
+          "assignments": 21472,
+          "boxes": 453,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "DUMP+NARROW",
+            "T+Y"
+          ],
+          "assignments": 21472,
+          "boxes": 453,
+          "raw": 12,
+          "max_raw_radius": 5,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "S",
+            "CHECK"
+          ],
+          "assignments": 19520,
+          "boxes": 377,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "DUMP",
+            "CHECK"
+          ],
+          "assignments": 19520,
+          "boxes": 377,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "CHECK",
+            "WAIT_OUT"
+          ],
+          "assignments": 3904,
+          "boxes": 89,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "WAIT_OUT",
+            "ACCEPT"
+          ],
+          "assignments": 3904,
+          "boxes": 89,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "ACCEPT",
+            "PARK"
+          ],
+          "assignments": 3904,
+          "boxes": 86,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "d": 11,
+      "stride": 4,
+      "generators": 4151804,
+      "boxes": 83099,
+      "violations": 0,
+      "templates": [
+        {
+          "name": "INIT",
+          "generators": 507360,
+          "kinds": {
+            "f": 100800,
+            "u": 203280,
+            "e": 203280
+          },
+          "degree": [
+            605,
+            74110,
+            432645
+          ],
+          "labelled_zero": 0,
+          "head": 12080,
+          "tail": 12080,
+          "interior_assignments": 3962240,
+          "boxes": 9471,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "NARROW",
+          "generators": 579960,
+          "kinds": {
+            "f": 115320,
+            "u": 232320,
+            "e": 232320
+          },
+          "degree": [
+            2156,
+            80488,
+            497316
+          ],
+          "labelled_zero": 0,
+          "head": 14720,
+          "tail": 12080,
+          "interior_assignments": 4532480,
+          "boxes": 11001,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "T+Y",
+          "generators": 524400,
+          "kinds": {
+            "Y_record": 850,
+            "Y_old": 1440,
+            "Y_output": 242,
+            "f": 103692,
+            "u": 209088,
+            "e": 209088
+          },
+          "degree": [
+            266,
+            76014,
+            448120
+          ],
+          "labelled_zero": 3,
+          "head": 14496,
+          "tail": 13172,
+          "interior_assignments": 4084528,
+          "boxes": 9863,
+          "raw": 12,
+          "max_raw_radius": 11,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "S+NARROW",
+          "generators": 587220,
+          "kinds": {
+            "f": 116772,
+            "u": 235224,
+            "e": 235224
+          },
+          "degree": [
+            2299,
+            81122,
+            503799
+          ],
+          "labelled_zero": 0,
+          "head": 17360,
+          "tail": 12080,
+          "interior_assignments": 4580000,
+          "boxes": 11120,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "DUMP+NARROW",
+          "generators": 586604,
+          "kinds": {
+            "f": 116640,
+            "u": 234982,
+            "e": 234982
+          },
+          "degree": [
+            2277,
+            81494,
+            502833
+          ],
+          "labelled_zero": 0,
+          "head": 17136,
+          "tail": 12080,
+          "interior_assignments": 4575968,
+          "boxes": 11120,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "S",
+          "generators": 514620,
+          "kinds": {
+            "f": 102252,
+            "u": 206184,
+            "e": 206184
+          },
+          "degree": [
+            143,
+            74554,
+            439923
+          ],
+          "labelled_zero": 0,
+          "head": 14720,
+          "tail": 12080,
+          "interior_assignments": 4009760,
+          "boxes": 9590,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "DUMP",
+          "generators": 514004,
+          "kinds": {
+            "f": 102120,
+            "u": 205942,
+            "e": 205942
+          },
+          "degree": [
+            121,
+            74926,
+            438957
+          ],
+          "labelled_zero": 0,
+          "head": 14496,
+          "tail": 12080,
+          "interior_assignments": 4005728,
+          "boxes": 9590,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "CHECK",
+          "generators": 128048,
+          "kinds": {
+            "f": 25440,
+            "u": 51304,
+            "e": 51304
+          },
+          "degree": [
+            484,
+            18808,
+            108756
+          ],
+          "labelled_zero": 0,
+          "head": 12080,
+          "tail": 2416,
+          "interior_assignments": 966400,
+          "boxes": 3080,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "WAIT_OUT",
+          "generators": 101472,
+          "kinds": {
+            "f": 20160,
+            "u": 40656,
+            "e": 40656
+          },
+          "degree": [
+            0,
+            14784,
+            86688
+          ],
+          "labelled_zero": 0,
+          "head": 2416,
+          "tail": 2416,
+          "interior_assignments": 792448,
+          "boxes": 2583,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "ACCEPT",
+          "generators": 101472,
+          "kinds": {
+            "f": 20160,
+            "u": 40656,
+            "e": 40656
+          },
+          "degree": [
+            0,
+            14784,
+            86688
+          ],
+          "labelled_zero": 0,
+          "head": 2416,
+          "tail": 2416,
+          "interior_assignments": 792448,
+          "boxes": 2583,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "name": "PARK",
+          "generators": 6644,
+          "kinds": {
+            "f": 1320,
+            "u": 2662,
+            "e": 2662
+          },
+          "degree": [
+            0,
+            968,
+            5676
+          ],
+          "labelled_zero": 0,
+          "head": 2416,
+          "tail": 0,
+          "interior_assignments": 43488,
+          "boxes": 147,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        }
+      ],
+      "ports": [
+        {
+          "pair": [
+            "INIT",
+            "NARROW"
+          ],
+          "assignments": 107200,
+          "boxes": 279,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 70,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "NARROW",
+            "T+Y"
+          ],
+          "assignments": 106304,
+          "boxes": 280,
+          "raw": 12,
+          "max_raw_radius": 11,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "S+NARROW"
+          ],
+          "assignments": 122128,
+          "boxes": 321,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 14,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "DUMP+NARROW"
+          ],
+          "assignments": 121232,
+          "boxes": 321,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "S"
+          ],
+          "assignments": 111568,
+          "boxes": 273,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 14,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "T+Y",
+            "DUMP"
+          ],
+          "assignments": 110672,
+          "boxes": 273,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "S+NARROW",
+            "T+Y"
+          ],
+          "assignments": 106304,
+          "boxes": 280,
+          "raw": 12,
+          "max_raw_radius": 11,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "DUMP+NARROW",
+            "T+Y"
+          ],
+          "assignments": 106304,
+          "boxes": 280,
+          "raw": 12,
+          "max_raw_radius": 11,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "S",
+            "CHECK"
+          ],
+          "assignments": 96640,
+          "boxes": 231,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "DUMP",
+            "CHECK"
+          ],
+          "assignments": 96640,
+          "boxes": 231,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "CHECK",
+            "WAIT_OUT"
+          ],
+          "assignments": 19328,
+          "boxes": 63,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "WAIT_OUT",
+            "ACCEPT"
+          ],
+          "assignments": 19328,
+          "boxes": 63,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        },
+        {
+          "pair": [
+            "ACCEPT",
+            "PARK"
+          ],
+          "assignments": 19328,
+          "boxes": 56,
+          "raw": 0,
+          "max_raw_radius": 0,
+          "redundant": 0,
+          "violations": 0,
+          "examples": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "distance": 7,
+  "lap": 2,
+  "template": "NARROW",
+  "distinct_single_fault_sets": 570813,
+  "examples": [
+    {
+      "faults": [
+        {
+          "tick": 87,
+          "gate": "DEPOLARIZE2",
+          "wires": [
+            569,
+            513
+          ],
+          "error": "IZ",
+          "hits": [
+            4148,
+            4407
+          ],
+          "mask": 0
+        },
+        {
+          "tick": 96,
+          "gate": "MX",
+          "wires": [
+            681
+          ],
+          "error": "F",
+          "hits": [
+            4407,
+            4696
+          ],
+          "mask": 0
+        }
+      ],
+      "hits": [
+        4148,
+        4696
+      ],
+      "physical": 0,
+      "filter_claim": [
+        4696
+      ],
+      "filter_mask": 0,
+      "remaining": [
+        4148
+      ],
+      "unfiltered": {
+        "winners": [
+          [
+            [
+              15,
+              9,
+              5
+            ]
+          ]
+        ],
+        "box_mask": 0,
+        "packet": 0
+      },
+      "filtered": {
+        "winners": [
+          [
+            [
+              13,
+              9,
+              3
+            ]
+          ]
+        ],
+        "box_mask": 32,
+        "packet": 32
+      }
+    },
+    {
+      "faults": [
+        {
+          "tick": 92,
+          "gate": "DEPOLARIZE2",
+          "wires": [
+            623,
+            568
+          ],
+          "error": "IY",
+          "hits": [
+            4398,
+            4399,
+            4690
+          ],
+          "mask": 1
+        },
+        {
+          "tick": 93,
+          "gate": "DEPOLARIZE2",
+          "wires": [
+            623,
+            680
+          ],
+          "error": "IZ",
+          "hits": [
+            4400,
+            4690
+          ],
+          "mask": 0
+        }
+      ],
+      "hits": [
+        4398,
+        4399,
+        4400
+      ],
+      "physical": 1,
+      "filter_claim": [
+        4399,
+        4400
+      ],
+      "filter_mask": 1,
+      "remaining": [
+        4398
+      ],
+      "unfiltered": {
+        "winners": [
+          [
+            [
+              14,
+              7,
+              5
+            ]
+          ]
+        ],
+        "box_mask": 1,
+        "packet": 1
+      },
+      "filtered": {
+        "winners": [
+          [
+            [
+              14,
+              7,
+              3
+            ]
+          ]
+        ],
+        "box_mask": 32,
+        "packet": 33
+      }
+    },
+    {
+      "faults": [
+        {
+          "tick": 87,
+          "gate": "DEPOLARIZE2",
+          "wires": [
+            569,
+            513
+          ],
+          "error": "IZ",
+          "hits": [
+            4148,
+            4407
+          ],
+          "mask": 0
+        },
+        {
+          "tick": 92,
+          "gate": "DEPOLARIZE2",
+          "wires": [
+            736,
+            681
+          ],
+          "error": "IY",
+          "hits": [
+            4399,
+            4407,
+            4408,
+            4696
+          ],
+          "mask": 0
+        }
+      ],
+      "hits": [
+        4148,
+        4399,
+        4408,
+        4696
+      ],
+      "physical": 0,
+      "filter_claim": [
+        4399,
+        4408,
+        4696
+      ],
+      "filter_mask": 0,
+      "remaining": [
+        4148
+      ],
+      "unfiltered": {
+        "winners": [
+          [
+            [
+              15,
+              9,
+              5
+            ]
+          ]
+        ],
+        "box_mask": 0,
+        "packet": 0
+      },
+      "filtered": {
+        "winners": [
+          [
+            [
+              13,
+              9,
+              3
+            ]
+          ]
+        ],
+        "box_mask": 32,
+        "packet": 32
+      }
+    }
+  ],
+  "common_filtered_discrepancy": {
+    "fixed_continuation": true,
+    "branches": 29464,
+    "differing_laps": [
+      2
+    ],
+    "propagated": {
+      "selector": 0,
+      "z": 1,
+      "x0": 0
+    },
+    "canonical": {
+      "selector": 0,
+      "z": 1,
+      "x0": 0
+    },
+    "canonical_word": 32768,
+    "selector_disagreements": [],
+    "check_probabilities": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "acceptance": "1",
+    "accepted_infidelity_mass": "1",
+    "conditional_infidelity": "1"
+  }
+}

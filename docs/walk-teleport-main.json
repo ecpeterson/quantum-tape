@@ -1,0 +1,794 @@
+{
+  "stim": "1.16.0",
+  "rate": "gate p, readout p, occupied idle p/10",
+  "rows": [
+    {
+      "distance": 3,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 3e-05,
+      "seed": 20261219,
+      "comparisons": 112,
+      "detectors": 2661,
+      "scales": [
+        2,
+        4
+      ],
+      "ready": 66,
+      "deadline": 96,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 245,
+        "physical_winners": 127,
+        "radius_2": 1,
+        "S": 138,
+        "selector_changes": 10,
+        "selector_disagreements": 0,
+        "scored": 256,
+        "wrong": 0,
+        "loss": 0.0,
+        "xx_sum": 181.019335983757,
+        "xy_sum": 181.019335983757,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {
+        "shots": 32,
+        "hits": 22,
+        "physical_winners": 0,
+        "radius_2": 12,
+        "S": 17,
+        "selector_changes": 0,
+        "selector_disagreements": 0,
+        "scored": 32,
+        "wrong": 1,
+        "loss": 1.0,
+        "xx_sum": 22.62741699796951,
+        "xy_sum": 21.21320343559642,
+        "zz_sum": 30,
+        "helped": 1
+      }
+    },
+    {
+      "distance": 3,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 0.0001,
+      "seed": 20261219,
+      "comparisons": 112,
+      "detectors": 2661,
+      "scales": [
+        2,
+        4
+      ],
+      "ready": 66,
+      "deadline": 96,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 768,
+        "physical_winners": 390,
+        "radius_2": 8,
+        "S": 138,
+        "selector_changes": 27,
+        "selector_disagreements": 2,
+        "scored": 256,
+        "wrong": 3,
+        "loss": 2.0,
+        "xx_sum": 178.1909088590108,
+        "xy_sum": 178.1909088590108,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {
+        "shots": 32,
+        "hits": 92,
+        "physical_winners": 0,
+        "radius_2": 43,
+        "S": 17,
+        "selector_changes": 4,
+        "selector_disagreements": 4,
+        "scored": 32,
+        "wrong": 9,
+        "loss": 8.5,
+        "xx_sum": 19.798989873223327,
+        "xy_sum": 15.55634918610405,
+        "zz_sum": 20,
+        "helped": 9
+      }
+    },
+    {
+      "distance": 3,
+      "accept_hits": [
+        441,
+        444,
+        450
+      ],
+      "accept_mask": 1,
+      "draws": [
+        [
+          [
+            2,
+            17
+          ],
+          5
+        ],
+        [
+          [
+            2,
+            17
+          ],
+          13
+        ]
+      ],
+      "branches": [
+        {
+          "raw": 1,
+          "decision": 0,
+          "truth": 0,
+          "mask": 5,
+          "repair": 5,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 1,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 1,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        },
+        {
+          "raw": 0,
+          "decision": 1,
+          "truth": 1,
+          "mask": 13,
+          "repair": 13,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 1,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 1,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        }
+      ],
+      "boxes_only": [
+        {
+          "raw": 1,
+          "decision": 0,
+          "truth": 0,
+          "mask": 5,
+          "repair": 5,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 0,
+            "fidelity": 0.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 0,
+          "stages": [
+            1
+          ],
+          "fidelity": 0.0,
+          "zz": 1,
+          "xx": -0.7071067811865476,
+          "xy": -0.7071067811865476,
+          "yx": -0.7071067811865476,
+          "yy": 0.7071067811865476
+        },
+        {
+          "raw": 0,
+          "decision": 1,
+          "truth": 1,
+          "mask": 13,
+          "repair": 13,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 0,
+            "fidelity": 0.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 0,
+          "stages": [
+            1
+          ],
+          "fidelity": 0.0,
+          "zz": 1,
+          "xx": -0.7071067811865476,
+          "xy": -0.7071067811865476,
+          "yx": -0.7071067811865476,
+          "yy": 0.7071067811865476
+        }
+      ]
+    },
+    {
+      "distance": 5,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 3e-05,
+      "seed": 20261219,
+      "comparisons": 168,
+      "detectors": 12038,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 116,
+      "deadline": 144,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 1324,
+        "physical_winners": 571,
+        "radius_2": 5,
+        "S": 138,
+        "selector_changes": 14,
+        "selector_disagreements": 0,
+        "scored": 256,
+        "wrong": 1,
+        "loss": 1.0,
+        "xx_sum": 179.6051224213839,
+        "xy_sum": 179.6051224213839,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {
+        "shots": 32,
+        "hits": 165,
+        "physical_winners": 0,
+        "radius_2": 72,
+        "S": 17,
+        "selector_changes": 1,
+        "selector_disagreements": 0,
+        "scored": 32,
+        "wrong": 1,
+        "loss": 1.0,
+        "xx_sum": 21.21320343559642,
+        "xy_sum": 21.21320343559642,
+        "zz_sum": 32,
+        "helped": 1
+      }
+    },
+    {
+      "distance": 5,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 0.0001,
+      "seed": 20261219,
+      "comparisons": 168,
+      "detectors": 12038,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 116,
+      "deadline": 144,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 4207,
+        "physical_winners": 1844,
+        "radius_2": 27,
+        "S": 138,
+        "selector_changes": 55,
+        "selector_disagreements": 0,
+        "scored": 256,
+        "wrong": 5,
+        "loss": 5.0,
+        "xx_sum": 175.36248173426458,
+        "xy_sum": 173.94826817189147,
+        "zz_sum": 254
+      },
+      "paired_unfiltered": {
+        "shots": 32,
+        "hits": 587,
+        "physical_winners": 0,
+        "radius_2": 252,
+        "S": 16,
+        "selector_changes": 4,
+        "selector_disagreements": 1,
+        "scored": 32,
+        "wrong": 6,
+        "loss": 6.0,
+        "xx_sum": 15.55634918610405,
+        "xy_sum": 16.970562748477143,
+        "zz_sum": 28,
+        "helped": 6,
+        "radius_4": 5,
+        "hurt": 1
+      }
+    },
+    {
+      "distance": 5,
+      "accept_hits": [
+        1995,
+        2005,
+        2021
+      ],
+      "accept_mask": 1,
+      "draws": [
+        [
+          [
+            5,
+            52
+          ],
+          5
+        ],
+        [
+          [
+            5,
+            52
+          ],
+          13
+        ]
+      ],
+      "branches": [
+        {
+          "raw": 1,
+          "decision": 0,
+          "truth": 0,
+          "mask": 5,
+          "repair": 5,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 1,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 1,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        },
+        {
+          "raw": 0,
+          "decision": 1,
+          "truth": 1,
+          "mask": 13,
+          "repair": 13,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 1,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 1,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        }
+      ],
+      "boxes_only": [
+        {
+          "raw": 1,
+          "decision": 0,
+          "truth": 0,
+          "mask": 5,
+          "repair": 5,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 0,
+            "fidelity": 0.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 0,
+          "stages": [
+            1
+          ],
+          "fidelity": 0.0,
+          "zz": 1,
+          "xx": -0.7071067811865476,
+          "xy": -0.7071067811865476,
+          "yx": -0.7071067811865476,
+          "yy": 0.7071067811865476
+        },
+        {
+          "raw": 0,
+          "decision": 1,
+          "truth": 1,
+          "mask": 13,
+          "repair": 13,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 0,
+            "fidelity": 0.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 0,
+          "stages": [
+            1
+          ],
+          "fidelity": 0.0,
+          "zz": 1,
+          "xx": -0.7071067811865476,
+          "xy": -0.7071067811865476,
+          "yx": -0.7071067811865476,
+          "yy": 0.7071067811865476
+        }
+      ]
+    },
+    {
+      "distance": 7,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 3e-05,
+      "seed": 20261219,
+      "comparisons": 224,
+      "detectors": 32187,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 136,
+      "deadline": 192,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 3686,
+        "physical_winners": 1584,
+        "radius_2": 9,
+        "S": 137,
+        "selector_changes": 49,
+        "selector_disagreements": 1,
+        "scored": 256,
+        "wrong": 0,
+        "loss": 0.0,
+        "xx_sum": 181.019335983757,
+        "xy_sum": 181.019335983757,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {
+        "shots": 32,
+        "hits": 496,
+        "physical_winners": 0,
+        "radius_2": 211,
+        "S": 17,
+        "selector_changes": 8,
+        "selector_disagreements": 0,
+        "scored": 32,
+        "wrong": 0,
+        "loss": 0.0,
+        "xx_sum": 22.62741699796951,
+        "xy_sum": 22.62741699796951,
+        "zz_sum": 32,
+        "radius_4": 2
+      }
+    },
+    {
+      "distance": 7,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 0.0001,
+      "seed": 20261219,
+      "comparisons": 224,
+      "detectors": 32187,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 136,
+      "deadline": 192,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 11829,
+        "physical_winners": 4921,
+        "radius_2": 73,
+        "S": 138,
+        "selector_changes": 79,
+        "selector_disagreements": 0,
+        "scored": 256,
+        "wrong": 0,
+        "loss": 0.0,
+        "xx_sum": 181.019335983757,
+        "xy_sum": 181.019335983757,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {
+        "shots": 32,
+        "hits": 1425,
+        "physical_winners": 0,
+        "radius_2": 565,
+        "S": 17,
+        "selector_changes": 10,
+        "selector_disagreements": 0,
+        "scored": 32,
+        "wrong": 4,
+        "loss": 4.0,
+        "xx_sum": 18.384776310850235,
+        "xy_sum": 18.384776310850235,
+        "zz_sum": 28,
+        "radius_4": 19,
+        "helped": 4
+      }
+    },
+    {
+      "distance": 7,
+      "accept_hits": [
+        5333,
+        5354,
+        5384
+      ],
+      "accept_mask": 1,
+      "draws": [
+        [
+          [
+            8,
+            103
+          ],
+          5
+        ],
+        [
+          [
+            8,
+            103
+          ],
+          13
+        ]
+      ],
+      "branches": [
+        {
+          "raw": 1,
+          "decision": 0,
+          "truth": 0,
+          "mask": 5,
+          "repair": 5,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 1,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 1,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        },
+        {
+          "raw": 0,
+          "decision": 1,
+          "truth": 1,
+          "mask": 13,
+          "repair": 13,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 1,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 1,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        }
+      ],
+      "boxes_only": [
+        {
+          "raw": 1,
+          "decision": 0,
+          "truth": 0,
+          "mask": 5,
+          "repair": 5,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 0,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 0,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        },
+        {
+          "raw": 0,
+          "decision": 1,
+          "truth": 1,
+          "mask": 13,
+          "repair": 13,
+          "pending": 0,
+          "hit_count": 3,
+          "factory": {
+            "laps": 35,
+            "hits": 2,
+            "filter_winners": 0,
+            "fidelity": 1.0,
+            "accepted": true,
+            "probability": 1.0,
+            "installed": 1715,
+            "checks": 0
+          },
+          "filtered": 0,
+          "stages": [
+            1
+          ],
+          "fidelity": 1.0,
+          "zz": 1,
+          "xx": 0.7071067811865476,
+          "xy": 0.7071067811865476,
+          "yx": 0.7071067811865476,
+          "yy": -0.7071067811865476
+        }
+      ]
+    },
+    {
+      "distance": 7,
+      "links": 2,
+      "reference": "tape",
+      "identity": false,
+      "factory": true,
+      "factory_filter": false,
+      "batched": false,
+      "p": 1e-05,
+      "seed": 120,
+      "comparisons": 224,
+      "detectors": 32187,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 132,
+      "deadline": 192,
+      "decoder": "boxes",
+      "results": {
+        "shots": 6,
+        "hits": 877,
+        "physical_winners": 0,
+        "radius_2": 355,
+        "radius_4": 3,
+        "S": 5,
+        "selector_changes": 1,
+        "selector_disagreements": 0,
+        "scored": 6,
+        "wrong": 1,
+        "loss": 1.0,
+        "xx_sum": 2.8284271247461903,
+        "xy_sum": 2.8284271247461903,
+        "zz_sum": 6,
+        "accepted_bad_resource": 1,
+        "lost_after_good_resource": 0
+      },
+      "paired_unfiltered": {}
+    }
+  ]
+}

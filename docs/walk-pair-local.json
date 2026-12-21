@@ -1,0 +1,1317 @@
+{
+  "stim": "1.16.0",
+  "cases": [
+    {
+      "d": 3,
+      "gate": "CX",
+      "install": 0,
+      "detectors": 11421,
+      "physical": 159890,
+      "elementary": 27078,
+      "clean_side": 1,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 581
+        },
+        {
+          "side": 2,
+          "systems": 10
+        }
+      ],
+      "obstruction": {
+        "side": 2,
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ]
+            },
+            "mask": 1024
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ],
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "gate": "CX",
+      "install": 1,
+      "detectors": 11429,
+      "physical": 160116,
+      "elementary": 27106,
+      "clean_side": 1,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 581
+        },
+        {
+          "side": 2,
+          "systems": 10
+        }
+      ],
+      "obstruction": {
+        "side": 2,
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ]
+            },
+            "mask": 1024
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ],
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "gate": "WAIT",
+      "install": 0,
+      "detectors": 10813,
+      "physical": 151231,
+      "elementary": 25628,
+      "clean_side": 1,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 545
+        },
+        {
+          "side": 2,
+          "systems": 10
+        }
+      ],
+      "obstruction": {
+        "side": 2,
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ]
+            },
+            "mask": 1024
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ],
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "gate": "WAIT",
+      "install": 1,
+      "detectors": 10821,
+      "physical": 151457,
+      "elementary": 25656,
+      "clean_side": 1,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 545
+        },
+        {
+          "side": 2,
+          "systems": 10
+        }
+      ],
+      "obstruction": {
+        "side": 2,
+        "origin": [
+          -1,
+          1,
+          0
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ]
+            },
+            "mask": 1024
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "1": [
+                0,
+                1,
+                1
+              ],
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "physical",
+            "hits": {
+              "4": [
+                0,
+                2,
+                0
+              ]
+            },
+            "mask": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "gate": "CX",
+      "install": 0,
+      "detectors": 51374,
+      "physical": 873363,
+      "elementary": 130610,
+      "clean_side": 2,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 620
+        },
+        {
+          "side": 2,
+          "systems": 15466
+        },
+        {
+          "side": 3,
+          "systems": 12
+        }
+      ],
+      "obstruction": {
+        "side": 3,
+        "origin": [
+          0,
+          2,
+          -1
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "42": [
+                1,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "42": [
+                1,
+                3,
+                1
+              ],
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "gate": "CX",
+      "install": 1,
+      "detectors": 51398,
+      "physical": 874140,
+      "elementary": 130701,
+      "clean_side": 2,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 620
+        },
+        {
+          "side": 2,
+          "systems": 15493
+        },
+        {
+          "side": 3,
+          "systems": 12
+        }
+      ],
+      "obstruction": {
+        "side": 3,
+        "origin": [
+          0,
+          2,
+          -1
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "42": [
+                1,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "42": [
+                1,
+                3,
+                1
+              ],
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "gate": "WAIT",
+      "install": 0,
+      "detectors": 48638,
+      "physical": 826214,
+      "elementary": 123521,
+      "clean_side": 2,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 576
+        },
+        {
+          "side": 2,
+          "systems": 15011
+        },
+        {
+          "side": 3,
+          "systems": 12
+        }
+      ],
+      "obstruction": {
+        "side": 3,
+        "origin": [
+          0,
+          2,
+          -1
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "42": [
+                1,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "42": [
+                1,
+                3,
+                1
+              ],
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "gate": "WAIT",
+      "install": 1,
+      "detectors": 48662,
+      "physical": 826991,
+      "elementary": 123612,
+      "clean_side": 2,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 576
+        },
+        {
+          "side": 2,
+          "systems": 15038
+        },
+        {
+          "side": 3,
+          "systems": 12
+        }
+      ],
+      "obstruction": {
+        "side": 3,
+        "origin": [
+          0,
+          2,
+          -1
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "42": [
+                1,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "39": [
+                1,
+                2,
+                0
+              ],
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "42": [
+                1,
+                3,
+                1
+              ],
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "45": [
+                1,
+                4,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "60": [
+                2,
+                2,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "gate": "CX",
+      "install": 0,
+      "detectors": 136971,
+      "physical": 2533916,
+      "elementary": 362570,
+      "clean_side": 3,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 4103
+        },
+        {
+          "side": 2,
+          "systems": 7547
+        },
+        {
+          "side": 3,
+          "systems": 19207
+        },
+        {
+          "side": 4,
+          "systems": 47
+        }
+      ],
+      "obstruction": {
+        "side": 4,
+        "origin": [
+          1,
+          3,
+          -2
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "88": [
+                1,
+                5,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "88": [
+                1,
+                5,
+                1
+              ],
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "172": [
+                3,
+                3,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "172": [
+                3,
+                3,
+                0
+              ],
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "gate": "CX",
+      "install": 1,
+      "detectors": 137019,
+      "physical": 2535572,
+      "elementary": 362760,
+      "clean_side": 3,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 4103
+        },
+        {
+          "side": 2,
+          "systems": 7545
+        },
+        {
+          "side": 3,
+          "systems": 19185
+        },
+        {
+          "side": 4,
+          "systems": 47
+        }
+      ],
+      "obstruction": {
+        "side": 4,
+        "origin": [
+          1,
+          3,
+          -2
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "88": [
+                1,
+                5,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "88": [
+                1,
+                5,
+                1
+              ],
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "172": [
+                3,
+                3,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "172": [
+                3,
+                3,
+                0
+              ],
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "gate": "WAIT",
+      "install": 0,
+      "detectors": 129675,
+      "physical": 2397525,
+      "elementary": 342918,
+      "clean_side": 3,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 3853
+        },
+        {
+          "side": 2,
+          "systems": 7293
+        },
+        {
+          "side": 3,
+          "systems": 18978
+        },
+        {
+          "side": 4,
+          "systems": 47
+        }
+      ],
+      "obstruction": {
+        "side": 4,
+        "origin": [
+          1,
+          3,
+          -2
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "88": [
+                1,
+                5,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "88": [
+                1,
+                5,
+                1
+              ],
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "172": [
+                3,
+                3,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "172": [
+                3,
+                3,
+                0
+              ],
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "gate": "WAIT",
+      "install": 1,
+      "detectors": 129723,
+      "physical": 2399181,
+      "elementary": 343108,
+      "clean_side": 3,
+      "tests": [
+        {
+          "side": 1,
+          "systems": 3853
+        },
+        {
+          "side": 2,
+          "systems": 7291
+        },
+        {
+          "side": 3,
+          "systems": 18956
+        },
+        {
+          "side": 4,
+          "systems": 47
+        }
+      ],
+      "obstruction": {
+        "side": 4,
+        "origin": [
+          1,
+          3,
+          -2
+        ],
+        "mask": 1024,
+        "columns": [
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "88": [
+                1,
+                5,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "84": [
+                1,
+                4,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "88": [
+                1,
+                5,
+                1
+              ],
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "92": [
+                1,
+                6,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "128": [
+                2,
+                4,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "124": [
+                2,
+                3,
+                0
+              ],
+              "172": [
+                3,
+                3,
+                0
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "172": [
+                3,
+                3,
+                0
+              ],
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 0
+          },
+          {
+            "family": "edge",
+            "hits": {
+              "216": [
+                4,
+                3,
+                1
+              ]
+            },
+            "mask": 1024
+          }
+        ]
+      }
+    }
+  ]
+}

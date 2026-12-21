@@ -1,0 +1,274 @@
+{
+  "d": 7,
+  "p": 0.003,
+  "K": 5,
+  "slices": 8,
+  "cleanout": 240,
+  "kind_coordinates": "x = d - i, y = floor(j/2) before control remapping",
+  "narrow": {
+    "locations": {
+      "boundary": 64,
+      "horizontal": 160,
+      "vertical": 144,
+      "report": 168
+    },
+    "singles": {
+      "total": 536,
+      "wrong": 0,
+      "residual": 0,
+      "failed": 0,
+      "matching": 0
+    },
+    "pairs": {
+      "total": 143380,
+      "wrong": 0,
+      "residual": 4,
+      "failed": 4,
+      "matching": 0,
+      "wrong_by_kind": {},
+      "residual_by_kind": {
+        "horizontal+horizontal": 4
+      },
+      "unconditional_mass": 7.2363079279002615e-06
+    }
+  },
+  "rotated": {
+    "locations": {
+      "boundary": 112,
+      "horizontal": 160,
+      "diagonal": 120,
+      "report": 168
+    },
+    "singles": {
+      "total": 560,
+      "wrong": 0,
+      "residual": 0,
+      "failed": 0,
+      "matching": 0
+    },
+    "pairs": {
+      "total": 156520,
+      "wrong": 48,
+      "residual": 157,
+      "failed": 205,
+      "matching": 0,
+      "wrong_by_kind": {
+        "diagonal+report": 6,
+        "boundary+diagonal": 30,
+        "diagonal+diagonal": 12
+      },
+      "residual_by_kind": {
+        "diagonal+diagonal": 8,
+        "diagonal+horizontal": 9,
+        "horizontal+horizontal": 4,
+        "boundary+diagonal": 129,
+        "diagonal+report": 7
+      },
+      "unconditional_mass": 0.0003450600718395056
+    }
+  },
+  "rotated_controls": {
+    "reflect_y": {
+      "locations": {
+        "boundary": 112,
+        "horizontal": 160,
+        "diagonal": 120,
+        "report": 168
+      },
+      "singles": {
+        "total": 560,
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0
+      },
+      "pairs": {
+        "total": 156520,
+        "wrong": 78,
+        "residual": 103,
+        "failed": 181,
+        "wrong_by_kind": {
+          "diagonal+report": 11,
+          "boundary+diagonal": 39,
+          "diagonal+diagonal": 28
+        },
+        "residual_by_kind": {
+          "diagonal+diagonal": 12,
+          "boundary+diagonal": 71,
+          "diagonal+horizontal": 9,
+          "horizontal+horizontal": 4,
+          "diagonal+report": 7
+        },
+        "unconditional_mass": 0.00030466279513634395
+      }
+    },
+    "ceil": {
+      "locations": {
+        "boundary": 112,
+        "horizontal": 160,
+        "diagonal": 120,
+        "report": 168
+      },
+      "singles": {
+        "total": 560,
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0
+      },
+      "pairs": {
+        "total": 156520,
+        "wrong": 102,
+        "residual": 124,
+        "failed": 226,
+        "wrong_by_kind": {
+          "horizontal+horizontal": 42,
+          "horizontal+report": 14,
+          "boundary+horizontal": 46
+        },
+        "residual_by_kind": {
+          "horizontal+horizontal": 18,
+          "boundary+horizontal": 87,
+          "diagonal+horizontal": 9,
+          "diagonal+diagonal": 3,
+          "horizontal+report": 7
+        },
+        "unconditional_mass": 0.000380407688954772
+      }
+    },
+    "single_boundary_edges": {
+      "locations": {
+        "boundary": 64,
+        "horizontal": 160,
+        "diagonal": 120,
+        "report": 168
+      },
+      "singles": {
+        "total": 512,
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0
+      },
+      "pairs": {
+        "total": 130816,
+        "wrong": 33,
+        "residual": 100,
+        "failed": 133,
+        "wrong_by_kind": {
+          "diagonal+report": 6,
+          "boundary+diagonal": 15,
+          "diagonal+diagonal": 12
+        },
+        "residual_by_kind": {
+          "diagonal+diagonal": 8,
+          "diagonal+horizontal": 9,
+          "horizontal+horizontal": 4,
+          "boundary+diagonal": 72,
+          "diagonal+report": 7
+        },
+        "unconditional_mass": 0.00025859783782026944
+      }
+    }
+  },
+  "witness": {
+    "t": 0,
+    "doubled_data_sites": [
+      [
+        9,
+        3
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "detector_xy": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "truth": 0,
+    "changes": [
+      {
+        "t": 0,
+        "layer_x_y": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            5,
+            2
+          ]
+        ],
+        "cut": 0
+      },
+      {
+        "t": 1,
+        "layer_x_y": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            2
+          ]
+        ],
+        "cut": 0
+      },
+      {
+        "t": 2,
+        "layer_x_y": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            6,
+            2
+          ]
+        ],
+        "cut": 0
+      },
+      {
+        "t": 6,
+        "layer_x_y": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            6,
+            2
+          ]
+        ],
+        "cut": 0
+      },
+      {
+        "t": 11,
+        "layer_x_y": [],
+        "cut": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "witness": {
+    "d": 9,
+    "step": 4,
+    "sites": [
+      [
+        7,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        13,
+        1
+      ]
+    ],
+    "ids": [
+      73,
+      74,
+      75,
+      76
+    ],
+    "hits": [
+      1640,
+      1660
+    ],
+    "cells": [
+      [
+        8,
+        0,
+        4
+      ],
+      [
+        4,
+        0,
+        4
+      ]
+    ],
+    "streaming": {
+      "bare_2": {
+        "logical_flips": [],
+        "residual": false
+      },
+      "filtered_2": {
+        "logical_flips": [
+          0
+        ],
+        "residual": false
+      },
+      "defer_singles_2": {
+        "logical_flips": [],
+        "residual": false
+      },
+      "bare_5": {
+        "logical_flips": [],
+        "residual": false
+      },
+      "filtered_5": {
+        "logical_flips": [
+          0
+        ],
+        "residual": false
+      },
+      "defer_singles_5": {
+        "logical_flips": [],
+        "residual": false
+      },
+      "numerical_bare_5": {
+        "logical_flips": [],
+        "residual": false
+      },
+      "numerical_filtered_5": {
+        "logical_flips": [
+          0
+        ],
+        "residual": false
+      },
+      "numerical_defer_singles_5": {
+        "logical_flips": [],
+        "residual": false
+      }
+    },
+    "true_signs": [],
+    "matching_flips": [],
+    "local": {
+      "3": {
+        "chosen": [
+          [
+            1640,
+            null
+          ],
+          [
+            1660,
+            null
+          ]
+        ],
+        "logical_flips": [
+          0
+        ]
+      },
+      "4": {
+        "chosen": [
+          [
+            1640,
+            1660
+          ],
+          [
+            1660,
+            1640
+          ]
+        ],
+        "logical_flips": []
+      }
+    }
+  },
+  "memory": [
+    {
+      "d": 7,
+      "p": 0.001,
+      "shots": 10000,
+      "seed": 502,
+      "order": [
+        "matching",
+        "radius3",
+        "radius4",
+        "radius5"
+      ],
+      "histogram": [
+        9929,
+        9,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        30,
+        25
+      ],
+      "wrong": {
+        "matching": 34,
+        "radius3": 59,
+        "radius4": 57,
+        "radius5": 58
+      },
+      "directed_links": [
+        1903910,
+        2389150,
+        2552980
+      ]
+    },
+    {
+      "d": 5,
+      "p": 0.001,
+      "shots": 10000,
+      "seed": 502,
+      "order": [
+        "matching",
+        "radius3",
+        "radius4",
+        "radius5"
+      ],
+      "histogram": [
+        9667,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        23,
+        306
+      ],
+      "wrong": {
+        "matching": 310,
+        "radius3": 329,
+        "radius4": 329,
+        "radius5": 329
+      },
+      "directed_links": [
+        337310,
+        337840,
+        337840
+      ]
+    }
+  ]
+}

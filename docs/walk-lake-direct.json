@@ -1,0 +1,1472 @@
+{
+  "raw_direct": [
+    {
+      "seed": 29,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3c470eec33042f2d0da013f4469784b",
+      "bytes": 16,
+      "checks": [],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 1344,
+          "kind": "MR",
+          "wire": 4,
+          "basis": "Z",
+          "reset": "T",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 2352,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 3664,
+          "kind": "BASIS",
+          "meters": [
+            1,
+            1
+          ],
+          "raw": 0,
+          "correction": 1,
+          "inverse": false,
+          "value": 1
+        },
+        {
+          "t": 4368,
+          "kind": "PARITY",
+          "meters": [
+            0,
+            1
+          ],
+          "raw": 2,
+          "correction": 0,
+          "value": 3,
+          "before": 0,
+          "after": 3
+        },
+        {
+          "t": 4368,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 3,
+          "value": 1
+        }
+      ],
+      "ticks": 5025,
+      "terminal_tick": 4368,
+      "hits": 28,
+      "faults": 12,
+      "blocks": 4,
+      "sources": 1,
+      "requests": [
+        {
+          "listing": [
+            "MZ D4 -> m2, reset raw T"
+          ],
+          "start": 0,
+          "stop": 1344,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 1344,
+          "stop": 2352,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 2352,
+          "stop": 4368,
+          "status": "done",
+          "mid": 3
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 4368,
+          "stop": 5025,
+          "status": "done",
+          "mid": 3
+        }
+      ],
+      "rtl": {
+        "layers": 7,
+        "cycles": 7610,
+        "peak_row_cycles": 22,
+        "levels": 3,
+        "received": 0,
+        "outframe": 0,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 1,
+          "queued_rows": 9,
+          "queue_clocks": 9,
+          "peak_wait": 1,
+          "hops": 273,
+          "live_hops": 4,
+          "wraps": 39,
+          "peak_lanes": 2,
+          "row_cycles": 5716,
+          "physical_row_cycles": 5059,
+          "boundary_slack": 83,
+          "meter_slack": 94,
+          "depth": 2,
+          "reader_clocks": 1600,
+          "upstream_rows": 16,
+          "reader_lag": 1600
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 11,
+          "expansion_bits": 17,
+          "checked_hits": 28,
+          "seam_hits": 0
+        },
+        "snapshots": [
+          129,
+          20,
+          0,
+          0
+        ]
+      },
+      "mid": 3,
+      "branch_probability": 0.06249999999999998,
+      "score": {
+        "max_entry_error": 7.465474612560172e-17,
+        "min_probability": 0.06249999999999997,
+        "max_probability": 0.06249999999999997
+      },
+      "residual": 0,
+      "known": 128,
+      "circuit": "parity",
+      "raw": true,
+      "inverse": false,
+      "laps": 39,
+      "tail_laps": 27,
+      "direct": true
+    },
+    {
+      "seed": 2,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3c470eec33042f2d0da013f4469784b",
+      "bytes": 16,
+      "checks": [],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 1344,
+          "kind": "MR",
+          "wire": 4,
+          "basis": "Z",
+          "reset": "T",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 2352,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 1,
+          "correction": 1,
+          "value": 0
+        },
+        {
+          "t": 3664,
+          "kind": "BASIS",
+          "meters": [
+            1,
+            1
+          ],
+          "raw": 0,
+          "correction": 0,
+          "inverse": false,
+          "value": 0
+        },
+        {
+          "t": 4368,
+          "kind": "PARITY",
+          "meters": [
+            1,
+            1
+          ],
+          "raw": 3,
+          "correction": 0,
+          "value": 0,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "t": 4368,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 0,
+          "value": 0
+        }
+      ],
+      "ticks": 5025,
+      "terminal_tick": 4368,
+      "hits": 31,
+      "faults": 14,
+      "blocks": 4,
+      "sources": 1,
+      "requests": [
+        {
+          "listing": [
+            "MZ D4 -> m2, reset raw T"
+          ],
+          "start": 0,
+          "stop": 1344,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 1344,
+          "stop": 2352,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 2352,
+          "stop": 4368,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 4368,
+          "stop": 5025,
+          "status": "done",
+          "mid": 0
+        }
+      ],
+      "rtl": {
+        "layers": 7,
+        "cycles": 5953,
+        "peak_row_cycles": 23,
+        "levels": 3,
+        "received": 0,
+        "outframe": 33,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 0,
+          "queued_rows": 0,
+          "queue_clocks": 0,
+          "peak_wait": 0,
+          "hops": 273,
+          "live_hops": 2,
+          "wraps": 39,
+          "peak_lanes": 2,
+          "row_cycles": 5758,
+          "physical_row_cycles": 5101,
+          "boundary_slack": 91,
+          "meter_slack": 94,
+          "depth": 2
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 11,
+          "expansion_bits": 20,
+          "checked_hits": 31,
+          "seam_hits": 0
+        },
+        "snapshots": [
+          159,
+          47,
+          0,
+          0
+        ]
+      },
+      "mid": 0,
+      "branch_probability": 0.06249999999999997,
+      "score": {
+        "max_entry_error": 5.551115123125783e-17,
+        "min_probability": 0.06249999999999997,
+        "max_probability": 0.06249999999999997
+      },
+      "residual": 0,
+      "known": 0,
+      "circuit": "parity",
+      "raw": true,
+      "inverse": false,
+      "laps": 39,
+      "tail_laps": 27,
+      "direct": true
+    },
+    {
+      "seed": 4,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3c470eec33042f2d0da013f4469784b",
+      "bytes": 16,
+      "checks": [],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 1344,
+          "kind": "MR",
+          "wire": 4,
+          "basis": "Z",
+          "reset": "T",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 2352,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 3664,
+          "kind": "BASIS",
+          "meters": [
+            0,
+            0
+          ],
+          "raw": 0,
+          "correction": 0,
+          "inverse": false,
+          "value": 0
+        },
+        {
+          "t": 4368,
+          "kind": "PARITY",
+          "meters": [
+            0,
+            1
+          ],
+          "raw": 2,
+          "correction": 0,
+          "value": 2,
+          "before": 0,
+          "after": 2
+        },
+        {
+          "t": 4368,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 2,
+          "value": 1
+        }
+      ],
+      "ticks": 5025,
+      "terminal_tick": 4368,
+      "hits": 32,
+      "faults": 15,
+      "blocks": 4,
+      "sources": 1,
+      "requests": [
+        {
+          "listing": [
+            "MZ D4 -> m2, reset raw T"
+          ],
+          "start": 0,
+          "stop": 1344,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 1344,
+          "stop": 2352,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 2352,
+          "stop": 4368,
+          "status": "done",
+          "mid": 2
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 4368,
+          "stop": 5025,
+          "status": "done",
+          "mid": 2
+        }
+      ],
+      "rtl": {
+        "layers": 7,
+        "cycles": 6008,
+        "peak_row_cycles": 22,
+        "levels": 3,
+        "received": 0,
+        "outframe": 0,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 0,
+          "queued_rows": 0,
+          "queue_clocks": 0,
+          "peak_wait": 0,
+          "hops": 273,
+          "live_hops": 3,
+          "wraps": 39,
+          "peak_lanes": 2,
+          "row_cycles": 5813,
+          "physical_row_cycles": 5156,
+          "boundary_slack": 91,
+          "meter_slack": 94,
+          "depth": 2
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 19,
+          "expansion_bits": 13,
+          "checked_hits": 32,
+          "seam_hits": 0
+        },
+        "snapshots": [
+          180,
+          36,
+          0,
+          0
+        ]
+      },
+      "mid": 2,
+      "branch_probability": 0.06249999999999997,
+      "score": {
+        "max_entry_error": 5.551115123125783e-17,
+        "min_probability": 0.06249999999999997,
+        "max_probability": 0.06249999999999997
+      },
+      "residual": 0,
+      "known": 128,
+      "circuit": "parity",
+      "raw": true,
+      "inverse": false,
+      "laps": 39,
+      "tail_laps": 27,
+      "direct": true
+    },
+    {
+      "seed": 16,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3c470eec33042f2d0da013f4469784b",
+      "bytes": 16,
+      "checks": [],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 1344,
+          "kind": "MR",
+          "wire": 4,
+          "basis": "Z",
+          "reset": "T",
+          "dest": 2,
+          "before": 0,
+          "raw": 1,
+          "correction": 1,
+          "value": 0
+        },
+        {
+          "t": 2352,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 3664,
+          "kind": "BASIS",
+          "meters": [
+            0,
+            1
+          ],
+          "raw": 1,
+          "correction": 0,
+          "inverse": false,
+          "value": 1
+        },
+        {
+          "t": 4368,
+          "kind": "PARITY",
+          "meters": [
+            0,
+            0
+          ],
+          "raw": 0,
+          "correction": 0,
+          "value": 1,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "t": 4368,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 1,
+          "value": 0
+        }
+      ],
+      "ticks": 5025,
+      "terminal_tick": 4368,
+      "hits": 35,
+      "faults": 13,
+      "blocks": 4,
+      "sources": 1,
+      "requests": [
+        {
+          "listing": [
+            "MZ D4 -> m2, reset raw T"
+          ],
+          "start": 0,
+          "stop": 1344,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 1344,
+          "stop": 2352,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 2352,
+          "stop": 4368,
+          "status": "done",
+          "mid": 1
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 4368,
+          "stop": 5025,
+          "status": "done",
+          "mid": 1
+        }
+      ],
+      "rtl": {
+        "layers": 7,
+        "cycles": 7611,
+        "peak_row_cycles": 22,
+        "levels": 3,
+        "received": 0,
+        "outframe": 0,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 1,
+          "queued_rows": 9,
+          "queue_clocks": 9,
+          "peak_wait": 1,
+          "hops": 273,
+          "live_hops": 1,
+          "wraps": 39,
+          "peak_lanes": 2,
+          "row_cycles": 5717,
+          "physical_row_cycles": 5060,
+          "boundary_slack": 83,
+          "meter_slack": 94,
+          "depth": 2,
+          "reader_clocks": 1600,
+          "upstream_rows": 16,
+          "reader_lag": 1600
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 20,
+          "expansion_bits": 15,
+          "checked_hits": 35,
+          "seam_hits": 0
+        },
+        "snapshots": [
+          87,
+          13,
+          0,
+          0
+        ]
+      },
+      "mid": 1,
+      "branch_probability": 0.06249999999999998,
+      "score": {
+        "max_entry_error": 7.465474612560172e-17,
+        "min_probability": 0.06249999999999997,
+        "max_probability": 0.06249999999999997
+      },
+      "residual": 0,
+      "known": 0,
+      "circuit": "parity",
+      "raw": true,
+      "inverse": false,
+      "laps": 39,
+      "tail_laps": 27,
+      "direct": true
+    }
+  ],
+  "distilled_direct": [
+    {
+      "seed": 1,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [
+        0
+      ],
+      "wire": "a3e2a0c33042f2d0da013ff1b26ada",
+      "bytes": 15,
+      "checks": [
+        3,
+        0
+      ],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 200256,
+          "kind": "CHECK",
+          "raw": 11,
+          "correction": 8,
+          "value": 3
+        },
+        {
+          "t": 401184,
+          "kind": "CHECK",
+          "raw": 13,
+          "correction": 13,
+          "value": 0
+        },
+        {
+          "t": 416080,
+          "kind": "TAKE",
+          "raw": [
+            0,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "t": 417088,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 418400,
+          "kind": "BASIS",
+          "meters": [
+            0,
+            0
+          ],
+          "raw": 0,
+          "correction": 1,
+          "inverse": false,
+          "value": 1
+        },
+        {
+          "t": 419104,
+          "kind": "PARITY",
+          "meters": [
+            0,
+            1
+          ],
+          "raw": 2,
+          "correction": 0,
+          "value": 3,
+          "before": 0,
+          "after": 3
+        },
+        {
+          "t": 419104,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 3,
+          "value": 1
+        }
+      ],
+      "ticks": 419761,
+      "terminal_tick": 419104,
+      "hits": 6443,
+      "faults": 2792,
+      "blocks": 74,
+      "sources": 60,
+      "requests": [
+        {
+          "listing": [
+            "TAKE T D4, limit 3"
+          ],
+          "start": 0,
+          "stop": 416080,
+          "status": "done",
+          "mid": null
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 416080,
+          "stop": 417088,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 417088,
+          "stop": 419104,
+          "status": "done",
+          "mid": 3
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 419104,
+          "stop": 419761,
+          "status": "done",
+          "mid": 3
+        }
+      ],
+      "rtl": {
+        "layers": 729,
+        "cycles": 543941,
+        "peak_row_cycles": 29,
+        "levels": 3,
+        "received": 0,
+        "outframe": 102,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 1,
+          "queued_rows": 9,
+          "queue_clocks": 9,
+          "peak_wait": 1,
+          "hops": 26194,
+          "live_hops": 529,
+          "wraps": 3742,
+          "peak_lanes": 4,
+          "row_cycles": 537892,
+          "physical_row_cycles": 537235,
+          "boundary_slack": 72,
+          "meter_slack": 85,
+          "depth": 2,
+          "reader_clocks": 1600,
+          "upstream_rows": 16,
+          "reader_lag": 1600
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 3103,
+          "expansion_bits": 3340,
+          "checked_hits": 6443,
+          "seam_hits": 30
+        },
+        "snapshots": [
+          24649,
+          5070,
+          0,
+          0
+        ]
+      },
+      "mid": 3,
+      "branch_probability": 0.0625,
+      "score": {
+        "max_entry_error": 2.7755575615628914e-17,
+        "min_probability": 0.0625,
+        "max_probability": 0.0625
+      },
+      "residual": 0,
+      "known": 0,
+      "circuit": "parity",
+      "raw": false,
+      "inverse": false,
+      "laps": 3742,
+      "tail_laps": 27,
+      "direct": true
+    },
+    {
+      "seed": 3,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3e2a0c33042f2d0da013ff1b26ada",
+      "bytes": 15,
+      "checks": [
+        0
+      ],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 199584,
+          "kind": "CHECK",
+          "raw": 5,
+          "correction": 5,
+          "value": 0
+        },
+        {
+          "t": 214480,
+          "kind": "TAKE",
+          "raw": [
+            1,
+            1,
+            0
+          ],
+          "value": 1
+        },
+        {
+          "t": 215488,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 1,
+          "correction": 1,
+          "value": 0
+        },
+        {
+          "t": 216800,
+          "kind": "BASIS",
+          "meters": [
+            0,
+            0
+          ],
+          "raw": 0,
+          "correction": 0,
+          "inverse": false,
+          "value": 0
+        },
+        {
+          "t": 217504,
+          "kind": "PARITY",
+          "meters": [
+            1,
+            0
+          ],
+          "raw": 1,
+          "correction": 0,
+          "value": 2,
+          "before": 0,
+          "after": 2
+        },
+        {
+          "t": 217504,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 2,
+          "value": 1
+        }
+      ],
+      "ticks": 218161,
+      "terminal_tick": 217504,
+      "hits": 3462,
+      "faults": 1507,
+      "blocks": 39,
+      "sources": 30,
+      "requests": [
+        {
+          "listing": [
+            "TAKE T D4, limit 3"
+          ],
+          "start": 0,
+          "stop": 214480,
+          "status": "done",
+          "mid": null
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 214480,
+          "stop": 215488,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 215488,
+          "stop": 217504,
+          "status": "done",
+          "mid": 2
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 217504,
+          "stop": 218161,
+          "status": "done",
+          "mid": 2
+        }
+      ],
+      "rtl": {
+        "layers": 379,
+        "cycles": 283022,
+        "peak_row_cycles": 29,
+        "levels": 3,
+        "received": 0,
+        "outframe": 68,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 0,
+          "queued_rows": 0,
+          "queue_clocks": 0,
+          "peak_wait": 0,
+          "hops": 13594,
+          "live_hops": 282,
+          "wraps": 1942,
+          "peak_lanes": 3,
+          "row_cycles": 280699,
+          "physical_row_cycles": 280042,
+          "boundary_slack": 84,
+          "meter_slack": 94,
+          "depth": 2
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 1728,
+          "expansion_bits": 1740,
+          "checked_hits": 3462,
+          "seam_hits": 16
+        },
+        "snapshots": [
+          13548,
+          2765,
+          0,
+          0
+        ]
+      },
+      "mid": 2,
+      "branch_probability": 0.062499999999999986,
+      "score": {
+        "max_entry_error": 3.925231146709438e-17,
+        "min_probability": 0.0625,
+        "max_probability": 0.0625
+      },
+      "residual": 0,
+      "known": 128,
+      "circuit": "parity",
+      "raw": false,
+      "inverse": false,
+      "laps": 1942,
+      "tail_laps": 27,
+      "direct": true
+    },
+    {
+      "seed": 4,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3e2a0c33042f2d0da013ff1b26ada",
+      "bytes": 15,
+      "checks": [
+        0
+      ],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 200256,
+          "kind": "CHECK",
+          "raw": 1,
+          "correction": 1,
+          "value": 0
+        },
+        {
+          "t": 215152,
+          "kind": "TAKE",
+          "raw": [
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "t": 216160,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 1,
+          "correction": 1,
+          "value": 0
+        },
+        {
+          "t": 217472,
+          "kind": "BASIS",
+          "meters": [
+            1,
+            0
+          ],
+          "raw": 1,
+          "correction": 0,
+          "inverse": false,
+          "value": 1
+        },
+        {
+          "t": 218176,
+          "kind": "PARITY",
+          "meters": [
+            0,
+            0
+          ],
+          "raw": 0,
+          "correction": 0,
+          "value": 1,
+          "before": 0,
+          "after": 1
+        },
+        {
+          "t": 218176,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 1,
+          "value": 0
+        }
+      ],
+      "ticks": 218833,
+      "terminal_tick": 218176,
+      "hits": 3414,
+      "faults": 1502,
+      "blocks": 39,
+      "sources": 30,
+      "requests": [
+        {
+          "listing": [
+            "TAKE T D4, limit 3"
+          ],
+          "start": 0,
+          "stop": 215152,
+          "status": "done",
+          "mid": null
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 215152,
+          "stop": 216160,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 216160,
+          "stop": 218176,
+          "status": "done",
+          "mid": 1
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 218176,
+          "stop": 218833,
+          "status": "done",
+          "mid": 1
+        }
+      ],
+      "rtl": {
+        "layers": 380,
+        "cycles": 284255,
+        "peak_row_cycles": 29,
+        "levels": 3,
+        "received": 0,
+        "outframe": 69,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 1,
+          "queued_rows": 9,
+          "queue_clocks": 9,
+          "peak_wait": 1,
+          "hops": 13636,
+          "live_hops": 269,
+          "wraps": 1948,
+          "peak_lanes": 3,
+          "row_cycles": 280228,
+          "physical_row_cycles": 279571,
+          "boundary_slack": 66,
+          "meter_slack": 94,
+          "depth": 2,
+          "reader_clocks": 1600,
+          "upstream_rows": 16,
+          "reader_lag": 1600
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 1596,
+          "expansion_bits": 1818,
+          "checked_hits": 3414,
+          "seam_hits": 11
+        },
+        "snapshots": [
+          13287,
+          2565,
+          0,
+          0
+        ]
+      },
+      "mid": 1,
+      "branch_probability": 0.0625,
+      "score": {
+        "max_entry_error": 2.7755575615628914e-17,
+        "min_probability": 0.0625,
+        "max_probability": 0.0625
+      },
+      "residual": 0,
+      "known": 0,
+      "circuit": "parity",
+      "raw": false,
+      "inverse": false,
+      "laps": 1948,
+      "tail_laps": 27,
+      "direct": true
+    },
+    {
+      "seed": 9,
+      "p": 2e-06,
+      "d": 7,
+      "input_label": 0,
+      "seed_strikes": [],
+      "wire": "a3e2a0c33042f2d0da013ff1b26ada",
+      "bytes": 15,
+      "checks": [
+        0
+      ],
+      "released": true,
+      "rejected": false,
+      "exhausted": false,
+      "decisions": [
+        {
+          "t": 199584,
+          "kind": "CHECK",
+          "raw": 11,
+          "correction": 11,
+          "value": 0
+        },
+        {
+          "t": 214480,
+          "kind": "TAKE",
+          "raw": [
+            0,
+            0,
+            0
+          ],
+          "value": 0
+        },
+        {
+          "t": 215488,
+          "kind": "MR",
+          "wire": 3,
+          "basis": "Z",
+          "reset": "X",
+          "dest": 2,
+          "before": 0,
+          "raw": 0,
+          "correction": 0,
+          "value": 0
+        },
+        {
+          "t": 216800,
+          "kind": "BASIS",
+          "meters": [
+            1,
+            0
+          ],
+          "raw": 1,
+          "correction": 1,
+          "inverse": false,
+          "value": 0
+        },
+        {
+          "t": 217504,
+          "kind": "PARITY",
+          "meters": [
+            1,
+            1
+          ],
+          "raw": 3,
+          "correction": 0,
+          "value": 0,
+          "before": 0,
+          "after": 0
+        },
+        {
+          "t": 217504,
+          "kind": "WHEN",
+          "wire": 2,
+          "axis": "Z",
+          "source": 1,
+          "invert": false,
+          "before": 0,
+          "value": 0
+        }
+      ],
+      "ticks": 218161,
+      "terminal_tick": 217504,
+      "hits": 3442,
+      "faults": 1485,
+      "blocks": 39,
+      "sources": 30,
+      "requests": [
+        {
+          "listing": [
+            "TAKE T D4, limit 3"
+          ],
+          "start": 0,
+          "stop": 214480,
+          "status": "done",
+          "mid": null
+        },
+        {
+          "listing": [
+            "MZ D3 -> m2, reset X"
+          ],
+          "start": 214480,
+          "stop": 215488,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+          ],
+          "start": 215488,
+          "stop": 217504,
+          "status": "done",
+          "mid": 0
+        },
+        {
+          "listing": [
+            "Z D2 if m1"
+          ],
+          "start": 217504,
+          "stop": 218161,
+          "status": "done",
+          "mid": 0
+        }
+      ],
+      "rtl": {
+        "layers": 379,
+        "cycles": 281651,
+        "peak_row_cycles": 29,
+        "levels": 3,
+        "received": 0,
+        "outframe": 34,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 0,
+          "queued_rows": 0,
+          "queue_clocks": 0,
+          "peak_wait": 0,
+          "hops": 13594,
+          "live_hops": 270,
+          "wraps": 1942,
+          "peak_lanes": 4,
+          "row_cycles": 279328,
+          "physical_row_cycles": 278671,
+          "boundary_slack": 66,
+          "meter_slack": 94,
+          "depth": 2
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 1655,
+          "expansion_bits": 1789,
+          "checked_hits": 3442,
+          "seam_hits": 6
+        },
+        "snapshots": [
+          12795,
+          2341,
+          0,
+          0
+        ]
+      },
+      "mid": 0,
+      "branch_probability": 0.062499999999999986,
+      "score": {
+        "max_entry_error": 3.925231146709438e-17,
+        "min_probability": 0.0625,
+        "max_probability": 0.0625
+      },
+      "residual": 0,
+      "known": 0,
+      "circuit": "parity",
+      "raw": false,
+      "inverse": false,
+      "laps": 1942,
+      "tail_laps": 27,
+      "direct": true
+    }
+  ]
+}

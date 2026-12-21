@@ -1,0 +1,234 @@
+[
+  {
+    "d": 5,
+    "pairs": [
+      0,
+      1,
+      0
+    ],
+    "gap": 7,
+    "seed": 111,
+    "lags": [
+      4,
+      9,
+      17,
+      33
+    ],
+    "sign_slots": 7,
+    "enabled_clocks": 13,
+    "sha256": "f5e264db8e838164edd96650ab9eb58f46ee772f645bfedeaa72708496b7f6cb",
+    "stress": {
+      "shots": 4,
+      "ticks_per_shot": 239,
+      "promotions": 2350,
+      "ticks_with_flips": 20,
+      "ticks_with_charges": 582,
+      "ticks_with_upper_state": [
+        206,
+        84,
+        65,
+        374
+      ],
+      "remaining_charges": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "physical_p": 0.01,
+    "from_front": {
+      "shots": 2,
+      "ticks_per_shot": 239,
+      "promotions": 0,
+      "ticks_with_flips": 0,
+      "ticks_with_charges": 0,
+      "ticks_with_upper_state": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "remaining_charges": [
+        0,
+        0
+      ]
+    },
+    "synthesis": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 20500,
+      "flip_flops": 4416,
+      "longest_lut_path": 35,
+      "mapped_ticks": 478,
+      "mapped_promotions": 1508
+    }
+  },
+  {
+    "d": 5,
+    "pairs": [
+      0,
+      1,
+      0
+    ],
+    "gap": 0,
+    "seed": 111,
+    "lags": [
+      4,
+      9,
+      17,
+      33
+    ],
+    "sign_slots": 11,
+    "enabled_clocks": 13,
+    "sha256": "308815c0d6e3c92d6776119c6ba289a1775f39e33c61c85a2c74b603d2d5b87e",
+    "stress": {
+      "shots": 4,
+      "ticks_per_shot": 225,
+      "promotions": 1762,
+      "ticks_with_flips": 21,
+      "ticks_with_charges": 355,
+      "ticks_with_upper_state": [
+        156,
+        64,
+        41,
+        162
+      ],
+      "remaining_charges": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "physical_p": 0.01,
+    "from_front": {
+      "shots": 2,
+      "ticks_per_shot": 225,
+      "promotions": 0,
+      "ticks_with_flips": 0,
+      "ticks_with_charges": 0,
+      "ticks_with_upper_state": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "remaining_charges": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "pairs": [
+      0,
+      1,
+      0
+    ],
+    "gap": 9,
+    "seed": 111,
+    "lags": [
+      4,
+      10,
+      18,
+      34
+    ],
+    "sign_slots": 6,
+    "enabled_clocks": 13,
+    "sha256": "18a340f56c96a6f1644a4386cdaee104e5a41b27d0598e1bd1441cfc6cd668be",
+    "stress": {
+      "shots": 4,
+      "ticks_per_shot": 318,
+      "promotions": 6197,
+      "ticks_with_flips": 28,
+      "ticks_with_charges": 545,
+      "ticks_with_upper_state": [
+        295,
+        132,
+        77,
+        232
+      ],
+      "remaining_charges": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "physical_p": 0.01,
+    "from_front": {
+      "shots": 2,
+      "ticks_per_shot": 318,
+      "promotions": 10,
+      "ticks_with_flips": 3,
+      "ticks_with_charges": 103,
+      "ticks_with_upper_state": [
+        34,
+        50,
+        66,
+        36
+      ],
+      "remaining_charges": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "pairs": [
+      0,
+      1,
+      0
+    ],
+    "gap": 0,
+    "seed": 111,
+    "lags": [
+      4,
+      10,
+      18,
+      34
+    ],
+    "sign_slots": 9,
+    "enabled_clocks": 13,
+    "sha256": "b8f763cc199601f8073dc5deb9bcf5c928600c2e1df6088a3683f56c59535ecf",
+    "stress": {
+      "shots": 4,
+      "ticks_per_shot": 300,
+      "promotions": 4684,
+      "ticks_with_flips": 23,
+      "ticks_with_charges": 480,
+      "ticks_with_upper_state": [
+        221,
+        140,
+        97,
+        256
+      ],
+      "remaining_charges": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "physical_p": 0.01,
+    "from_front": {
+      "shots": 2,
+      "ticks_per_shot": 300,
+      "promotions": 8,
+      "ticks_with_flips": 4,
+      "ticks_with_charges": 574,
+      "ticks_with_upper_state": [
+        23,
+        34,
+        61,
+        516
+      ],
+      "remaining_charges": [
+        1,
+        1
+      ]
+    }
+  }
+]

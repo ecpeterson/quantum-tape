@@ -1,0 +1,323 @@
+{
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "schedule": {
+    "timers": [
+      2,
+      4
+    ],
+    "delay": 2,
+    "split_period": 10,
+    "extra_moves": 2,
+    "radius": 4
+  },
+  "pairs": {
+    "d": 5,
+    "count": 1969120,
+    "wrong": 0,
+    "flagged": 0
+  },
+  "s_test": {
+    "shots": 100000,
+    "p": 0.001,
+    "seed": 420,
+    "before": 2,
+    "after": 2,
+    "distance": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "shortest_graphlike": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "wrong": [
+      790,
+      127,
+      6,
+      4
+    ]
+  },
+  "zz": [
+    {
+      "d": 5,
+      "hold": 5,
+      "before": 12,
+      "p": 0.001,
+      "shots": 100000,
+      "seed": 420,
+      "signatures": 1985,
+      "isolated": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 0
+        },
+        "ca": {
+          "wrong": 12,
+          "flagged": 113
+        },
+        "hybrid": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "sample": {
+        "filtered": {
+          "wrong": 197,
+          "flagged": 1246
+        },
+        "ca": {
+          "wrong": 4588,
+          "flagged": 26145
+        },
+        "hybrid": {
+          "wrong": 254,
+          "flagged": 401
+        },
+        "mwpm": {
+          "wrong": 93,
+          "flagged": 0
+        }
+      },
+      "wrong_with_matching_on_flags": {
+        "filtered": 236,
+        "ca": 4648,
+        "hybrid": 281
+      }
+    },
+    {
+      "d": 5,
+      "hold": 12,
+      "before": 12,
+      "p": 0.001,
+      "shots": 100000,
+      "seed": 420,
+      "signatures": 3007,
+      "isolated": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 0
+        },
+        "ca": {
+          "wrong": 0,
+          "flagged": 103
+        },
+        "hybrid": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "sample": {
+        "filtered": {
+          "wrong": 163,
+          "flagged": 2418
+        },
+        "ca": {
+          "wrong": 1023,
+          "flagged": 22946
+        },
+        "hybrid": {
+          "wrong": 210,
+          "flagged": 404
+        },
+        "mwpm": {
+          "wrong": 69,
+          "flagged": 0
+        }
+      },
+      "wrong_with_matching_on_flags": {
+        "filtered": 193,
+        "ca": 1060,
+        "hybrid": 225
+      }
+    },
+    {
+      "d": 7,
+      "hold": 7,
+      "before": 16,
+      "p": 0.001,
+      "shots": 100000,
+      "seed": 420,
+      "signatures": 5689,
+      "isolated": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 0
+        },
+        "ca": {
+          "wrong": 0,
+          "flagged": 195
+        },
+        "hybrid": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "sample": {
+        "filtered": {
+          "wrong": 18,
+          "flagged": 6113
+        },
+        "ca": {
+          "wrong": 1140,
+          "flagged": 39315
+        },
+        "hybrid": {
+          "wrong": 76,
+          "flagged": 1841
+        },
+        "mwpm": {
+          "wrong": 15,
+          "flagged": 0
+        }
+      },
+      "wrong_with_matching_on_flags": {
+        "filtered": 32,
+        "ca": 1149,
+        "hybrid": 87
+      }
+    },
+    {
+      "d": 7,
+      "hold": 12,
+      "before": 16,
+      "p": 0.001,
+      "shots": 100000,
+      "seed": 420,
+      "signatures": 7129,
+      "isolated": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 0
+        },
+        "ca": {
+          "wrong": 0,
+          "flagged": 195
+        },
+        "hybrid": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "sample": {
+        "filtered": {
+          "wrong": 11,
+          "flagged": 7994
+        },
+        "ca": {
+          "wrong": 1158,
+          "flagged": 38670
+        },
+        "hybrid": {
+          "wrong": 46,
+          "flagged": 1774
+        },
+        "mwpm": {
+          "wrong": 9,
+          "flagged": 0
+        }
+      },
+      "wrong_with_matching_on_flags": {
+        "filtered": 18,
+        "ca": 1164,
+        "hybrid": 51
+      }
+    },
+    {
+      "d": 9,
+      "hold": 9,
+      "before": 20,
+      "p": 0.001,
+      "shots": 100000,
+      "seed": 420,
+      "signatures": 12353,
+      "isolated": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 0
+        },
+        "ca": {
+          "wrong": 0,
+          "flagged": 161
+        },
+        "hybrid": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "sample": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 14930
+        },
+        "ca": {
+          "wrong": 952,
+          "flagged": 39203
+        },
+        "hybrid": {
+          "wrong": 38,
+          "flagged": 2988
+        },
+        "mwpm": {
+          "wrong": 2,
+          "flagged": 0
+        }
+      },
+      "wrong_with_matching_on_flags": {
+        "filtered": 2,
+        "ca": 954,
+        "hybrid": 40
+      }
+    },
+    {
+      "d": 9,
+      "hold": 12,
+      "before": 20,
+      "p": 0.001,
+      "shots": 100000,
+      "seed": 420,
+      "signatures": 13787,
+      "isolated": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 0
+        },
+        "ca": {
+          "wrong": 0,
+          "flagged": 161
+        },
+        "hybrid": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "sample": {
+        "filtered": {
+          "wrong": 0,
+          "flagged": 16955
+        },
+        "ca": {
+          "wrong": 969,
+          "flagged": 39204
+        },
+        "hybrid": {
+          "wrong": 36,
+          "flagged": 3003
+        },
+        "mwpm": {
+          "wrong": 0,
+          "flagged": 0
+        }
+      },
+      "wrong_with_matching_on_flags": {
+        "filtered": 0,
+        "ca": 969,
+        "hybrid": 36
+      }
+    }
+  ]
+}

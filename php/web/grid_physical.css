@@ -1,0 +1,44 @@
+/* §6. The local station clock belongs to the selected row only. */
+#gridPhysical{min-width:0;background:white}
+.instrument:has(#gridPhysical:not([hidden])) aside{max-height:clamp(700px,87vh,1020px);overflow:auto}
+.gp-tools{padding:9px 13px;background:#f7f8fe;border-block:1px solid var(--hair)}
+.gp-tools>div{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.gp-tools>div+div{margin-top:8px}
+.gp-tools button,.gp-tools select{height:30px;font-size:12px;padding:5px 8px}
+.gp-tools button[aria-pressed=true]{background:#ebe6ff;color:#4e35c7;border-color:#d5cdf7}
+.gp-tools select{min-width:0;flex:1 1 190px}
+.gp-tools label{color:#424d6c;font:12px var(--mono);margin:0 5px}
+#gpStation{height:29px;width:80px;border:1px solid #cfd3e3;border-radius:6px;padding:4px;cursor:text}
+#gpClock{margin:7px 0}
+#gpSwap:not(:disabled),#gpFault:not(:disabled){color:#a84208;border-color:#f2cfb9;background:#fff4ed}
+#gpBell:not(:disabled),#gpBroadcast:not(:disabled),#gpRepair:not(:disabled){color:#00725f;border-color:#b2e0d5;background:#edfbf7}
+#gpCanvas{display:block;width:100%;height:clamp(385px,49vh,660px);cursor:crosshair;touch-action:none}
+#gpCanvas:active{cursor:grabbing}
+.gp-notes{display:flex;align-items:center;gap:6px;padding:5px 13px;min-height:39px;
+  background:#f6f8fc;border-block:1px solid var(--hair)}
+#gpHint{flex:1;color:#4a556e;font:12px/1.45 var(--mono);overflow-wrap:anywhere}
+#gpExchange{font-size:12px;color:#5138b4;padding:5px 8px}
+#gridPhysical[data-layout=fixed] #gpCanvas{height:clamp(525px,58vh,720px)}
+@media(max-width:820px){
+  .gp-tools{padding:8px}
+  .gp-tools button,.gp-tools select{font-size:11px}
+  .instrument:has(#gridPhysical:not([hidden])) aside{max-height:none}
+}
+
+
+/* Follow the shared wires while retaining the selected physical gate. */
+#gpFeedback{background:#f8faff;border-block:1px solid var(--hair)}
+#gpPath{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  padding:8px 13px;color:#454664;border-bottom:1px solid var(--hair)}
+#gpProgress{color:#686c86;font:11px var(--mono)}
+#gpOperation{flex:1 1 280px;font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+#gpPath button,#gpPath select{font-size:12px;height:30px;padding:4px 8px}
+#gpPath #gpForward{background:#5541bc;color:#fff;border-color:#5541bc}
+#gpPath #gpForward:hover{background:#432fa1}
+#gpDiagram{overflow-x:auto;overscroll-behavior-x:contain}
+#gpDiagram svg{display:block;min-width:830px;max-height:370px;user-select:none}
+#gpDiagram [role=button]{cursor:pointer}
+#gpDiagram [role=button]:hover,#gpDiagram [role=button]:focus-visible{
+  outline:2px solid #7057da;outline-offset:1px;border-radius:5px}
+#gpCaption{padding:6px 14px 8px;font-size:12px;line-height:1.4;color:#565e78}
+

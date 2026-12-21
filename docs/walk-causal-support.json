@@ -1,0 +1,866 @@
+{
+  "p": 0.001,
+  "idle": 0.0001,
+  "scans": [
+    {
+      "d": 3,
+      "template": "T+Y",
+      "width": 56,
+      "flows": {
+        "0": {
+          "inputs": [
+            "Z0"
+          ],
+          "outputs": [
+            "Z0"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "5": {
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "X0"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "1": {
+          "inputs": [
+            "Z1"
+          ],
+          "outputs": [
+            "Z1"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "6": {
+          "inputs": [
+            "X1"
+          ],
+          "outputs": [
+            "X1"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "2": {
+          "inputs": [
+            "Z2"
+          ],
+          "outputs": [
+            "Z2"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "7": {
+          "inputs": [
+            "X2"
+          ],
+          "outputs": [
+            "X2"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "3": {
+          "inputs": [
+            "Z3"
+          ],
+          "outputs": [
+            "Z3"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "8": {
+          "inputs": [
+            "X3"
+          ],
+          "outputs": [
+            "X3"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "4": {
+          "inputs": [
+            "Z4"
+          ],
+          "outputs": [
+            "Z4"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "9": {
+          "inputs": [
+            "X4",
+            "X5"
+          ],
+          "outputs": [
+            "X4"
+          ],
+          "taps": 94,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "10": {
+          "inputs": [
+            "Z4",
+            "Z5"
+          ],
+          "outputs": [],
+          "taps": 14,
+          "raw_rows": [
+            0,
+            4
+          ]
+        },
+        "13": {
+          "inputs": [],
+          "outputs": [
+            "Y5"
+          ],
+          "taps": 5,
+          "raw_rows": [
+            55,
+            55
+          ]
+        }
+      },
+      "decision_bits": [
+        10
+      ],
+      "signatures": 246,
+      "physical_alternatives": 996,
+      "ticks": [
+        1,
+        30
+      ],
+      "fault_rows": [
+        0,
+        4
+      ],
+      "incident_detector_rows": [
+        0,
+        5
+      ]
+    },
+    {
+      "d": 3,
+      "template": "CHECK",
+      "width": 56,
+      "flows": {
+        "0": {
+          "inputs": [
+            "Z0"
+          ],
+          "outputs": [
+            "Z0"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "5": {
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "X0"
+          ],
+          "taps": 84,
+          "raw_rows": [
+            0,
+            55
+          ]
+        },
+        "10": {
+          "inputs": [
+            "X1"
+          ],
+          "outputs": [],
+          "taps": 7,
+          "raw_rows": [
+            0,
+            2
+          ]
+        },
+        "11": {
+          "inputs": [
+            "X2"
+          ],
+          "outputs": [],
+          "taps": 7,
+          "raw_rows": [
+            0,
+            2
+          ]
+        },
+        "12": {
+          "inputs": [
+            "X3"
+          ],
+          "outputs": [],
+          "taps": 7,
+          "raw_rows": [
+            0,
+            2
+          ]
+        },
+        "13": {
+          "inputs": [
+            "X4"
+          ],
+          "outputs": [],
+          "taps": 7,
+          "raw_rows": [
+            0,
+            2
+          ]
+        }
+      },
+      "decision_bits": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "signatures": 188,
+      "physical_alternatives": 1092,
+      "ticks": [
+        1,
+        18
+      ],
+      "fault_rows": [
+        0,
+        2
+      ],
+      "incident_detector_rows": [
+        0,
+        2
+      ]
+    },
+    {
+      "d": 5,
+      "template": "T+Y",
+      "width": 84,
+      "flows": {
+        "0": {
+          "inputs": [
+            "Z0"
+          ],
+          "outputs": [
+            "Z0"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "5": {
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "X0"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "1": {
+          "inputs": [
+            "Z1"
+          ],
+          "outputs": [
+            "Z1"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "6": {
+          "inputs": [
+            "X1"
+          ],
+          "outputs": [
+            "X1"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "2": {
+          "inputs": [
+            "Z2"
+          ],
+          "outputs": [
+            "Z2"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "7": {
+          "inputs": [
+            "X2"
+          ],
+          "outputs": [
+            "X2"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "3": {
+          "inputs": [
+            "Z3"
+          ],
+          "outputs": [
+            "Z3"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "8": {
+          "inputs": [
+            "X3"
+          ],
+          "outputs": [
+            "X3"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "4": {
+          "inputs": [
+            "Z4"
+          ],
+          "outputs": [
+            "Z4"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "9": {
+          "inputs": [
+            "X4",
+            "X5"
+          ],
+          "outputs": [
+            "X4"
+          ],
+          "taps": 231,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "10": {
+          "inputs": [
+            "Z4",
+            "Z5"
+          ],
+          "outputs": [],
+          "taps": 33,
+          "raw_rows": [
+            0,
+            6
+          ]
+        },
+        "13": {
+          "inputs": [],
+          "outputs": [
+            "Y5"
+          ],
+          "taps": 14,
+          "raw_rows": [
+            83,
+            83
+          ]
+        }
+      },
+      "decision_bits": [
+        10
+      ],
+      "signatures": 702,
+      "physical_alternatives": 2538,
+      "ticks": [
+        1,
+        42
+      ],
+      "fault_rows": [
+        0,
+        6
+      ],
+      "incident_detector_rows": [
+        0,
+        7
+      ]
+    },
+    {
+      "d": 5,
+      "template": "CHECK",
+      "width": 84,
+      "flows": {
+        "0": {
+          "inputs": [
+            "Z0"
+          ],
+          "outputs": [
+            "Z0"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "5": {
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "X0"
+          ],
+          "taps": 210,
+          "raw_rows": [
+            0,
+            83
+          ]
+        },
+        "10": {
+          "inputs": [
+            "X1"
+          ],
+          "outputs": [],
+          "taps": 17,
+          "raw_rows": [
+            0,
+            4
+          ]
+        },
+        "11": {
+          "inputs": [
+            "X2"
+          ],
+          "outputs": [],
+          "taps": 17,
+          "raw_rows": [
+            0,
+            4
+          ]
+        },
+        "12": {
+          "inputs": [
+            "X3"
+          ],
+          "outputs": [],
+          "taps": 17,
+          "raw_rows": [
+            0,
+            4
+          ]
+        },
+        "13": {
+          "inputs": [
+            "X4"
+          ],
+          "outputs": [],
+          "taps": 17,
+          "raw_rows": [
+            0,
+            4
+          ]
+        }
+      },
+      "decision_bits": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "signatures": 636,
+      "physical_alternatives": 3088,
+      "ticks": [
+        1,
+        30
+      ],
+      "fault_rows": [
+        0,
+        4
+      ],
+      "incident_detector_rows": [
+        0,
+        4
+      ]
+    },
+    {
+      "d": 7,
+      "template": "T+Y",
+      "width": 112,
+      "flows": {
+        "0": {
+          "inputs": [
+            "Z0"
+          ],
+          "outputs": [
+            "Z0"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "5": {
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "X0"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "1": {
+          "inputs": [
+            "Z1"
+          ],
+          "outputs": [
+            "Z1"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "6": {
+          "inputs": [
+            "X1"
+          ],
+          "outputs": [
+            "X1"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "2": {
+          "inputs": [
+            "Z2"
+          ],
+          "outputs": [
+            "Z2"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "7": {
+          "inputs": [
+            "X2"
+          ],
+          "outputs": [
+            "X2"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "3": {
+          "inputs": [
+            "Z3"
+          ],
+          "outputs": [
+            "Z3"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "8": {
+          "inputs": [
+            "X3"
+          ],
+          "outputs": [
+            "X3"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "4": {
+          "inputs": [
+            "Z4"
+          ],
+          "outputs": [
+            "Z4"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "9": {
+          "inputs": [
+            "X4",
+            "X5"
+          ],
+          "outputs": [
+            "X4"
+          ],
+          "taps": 428,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "10": {
+          "inputs": [
+            "Z4",
+            "Z5"
+          ],
+          "outputs": [],
+          "taps": 60,
+          "raw_rows": [
+            0,
+            8
+          ]
+        },
+        "13": {
+          "inputs": [],
+          "outputs": [
+            "Y5"
+          ],
+          "taps": 27,
+          "raw_rows": [
+            111,
+            111
+          ]
+        }
+      },
+      "decision_bits": [
+        10
+      ],
+      "signatures": 1382,
+      "physical_alternatives": 4764,
+      "ticks": [
+        1,
+        54
+      ],
+      "fault_rows": [
+        0,
+        8
+      ],
+      "incident_detector_rows": [
+        0,
+        9
+      ]
+    },
+    {
+      "d": 7,
+      "template": "CHECK",
+      "width": 112,
+      "flows": {
+        "0": {
+          "inputs": [
+            "Z0"
+          ],
+          "outputs": [
+            "Z0"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "5": {
+          "inputs": [
+            "X0"
+          ],
+          "outputs": [
+            "X0"
+          ],
+          "taps": 392,
+          "raw_rows": [
+            0,
+            111
+          ]
+        },
+        "10": {
+          "inputs": [
+            "X1"
+          ],
+          "outputs": [],
+          "taps": 31,
+          "raw_rows": [
+            0,
+            6
+          ]
+        },
+        "11": {
+          "inputs": [
+            "X2"
+          ],
+          "outputs": [],
+          "taps": 31,
+          "raw_rows": [
+            0,
+            6
+          ]
+        },
+        "12": {
+          "inputs": [
+            "X3"
+          ],
+          "outputs": [],
+          "taps": 31,
+          "raw_rows": [
+            0,
+            6
+          ]
+        },
+        "13": {
+          "inputs": [
+            "X4"
+          ],
+          "outputs": [],
+          "taps": 31,
+          "raw_rows": [
+            0,
+            6
+          ]
+        }
+      },
+      "decision_bits": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "signatures": 1340,
+      "physical_alternatives": 6108,
+      "ticks": [
+        1,
+        42
+      ],
+      "fault_rows": [
+        0,
+        6
+      ],
+      "incident_detector_rows": [
+        0,
+        6
+      ]
+    }
+  ],
+  "resident_d7": {
+    "T+Y": {
+      "laps": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "capture": 93,
+      "available_through": 92,
+      "future_from_fault": 84,
+      "future_from_detector": 83
+    },
+    "CHECK": {
+      "laps": [
+        33
+      ],
+      "capture": 161,
+      "available_through": 160,
+      "future_from_fault": 154,
+      "future_from_detector": 154
+    }
+  },
+  "resident_laps": 35
+}

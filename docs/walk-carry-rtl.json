@@ -1,0 +1,399 @@
+{
+  "base5": {
+    "d": 5,
+    "starts": [
+      12,
+      24,
+      36
+    ],
+    "results": [
+      {
+        "retirements": 69,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            68,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 5
+      },
+      {
+        "retirements": 69,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            0
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 3
+      },
+      {
+        "retirements": 69,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 7
+      },
+      {
+        "retirements": 69,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            0
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 4
+      }
+    ],
+    "mapped": false,
+    "seed": 1041,
+    "reports": 96,
+    "slots": 4,
+    "enabled_clocks_per_round": 81,
+    "enabled_clocks_per_extra_drain": 14
+  },
+  "trace7": {
+    "d": 7,
+    "starts": [
+      16,
+      32,
+      48
+    ],
+    "results": [
+      {
+        "retirements": 90,
+        "promoting_rounds": 1,
+        "occupied_rounds": 30,
+        "emitted": [
+          [
+            49,
+            1
+          ],
+          [
+            65,
+            1
+          ],
+          [
+            81,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 2
+      },
+      {
+        "retirements": 90,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            49,
+            1
+          ],
+          [
+            65,
+            1
+          ],
+          [
+            81,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 5
+      },
+      {
+        "retirements": 90,
+        "promoting_rounds": 2,
+        "occupied_rounds": 26,
+        "emitted": [
+          [
+            49,
+            1
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            81,
+            0
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 4
+      },
+      {
+        "retirements": 122,
+        "promoting_rounds": 1,
+        "occupied_rounds": 32,
+        "emitted": [
+          [
+            49,
+            0
+          ],
+          [
+            65,
+            1
+          ],
+          [
+            81,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 4
+      }
+    ],
+    "mapped": false,
+    "seed": 1041,
+    "reports": 177,
+    "slots": 3,
+    "enabled_clocks_per_round": 81,
+    "enabled_clocks_per_extra_drain": 14
+  },
+  "fixed6": {
+    "d": 5,
+    "starts": [
+      12,
+      48,
+      60,
+      96,
+      108,
+      144
+    ],
+    "results": [
+      {
+        "retirements": 188,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            1
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            92,
+            1
+          ],
+          [
+            128,
+            1
+          ],
+          [
+            140,
+            1
+          ],
+          [
+            176,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 5
+      },
+      {
+        "retirements": 188,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            0
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            128,
+            1
+          ],
+          [
+            140,
+            0
+          ],
+          [
+            176,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 3
+      },
+      {
+        "retirements": 188,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            44,
+            1
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            92,
+            0
+          ],
+          [
+            128,
+            0
+          ],
+          [
+            140,
+            0
+          ],
+          [
+            176,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 0
+      }
+    ],
+    "mapped": false,
+    "seed": 1041,
+    "reports": 96,
+    "slots": 4,
+    "enabled_clocks_per_round": 81,
+    "enabled_clocks_per_extra_drain": 14
+  },
+  "tight": {
+    "d": 7,
+    "starts": [
+      16,
+      23,
+      30
+    ],
+    "results": [
+      {
+        "retirements": 64,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            49,
+            1
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            63,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 6
+      },
+      {
+        "retirements": 64,
+        "promoting_rounds": 0,
+        "occupied_rounds": 0,
+        "emitted": [
+          [
+            49,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            63,
+            1
+          ]
+        ],
+        "pending": 0,
+        "terminal_z_bit_mask": 5
+      },
+      {
+        "retirements": 300,
+        "promoting_rounds": 1,
+        "occupied_rounds": 245,
+        "emitted": [
+          [
+            49,
+            1
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            63,
+            1
+          ]
+        ],
+        "pending": 1,
+        "terminal_z_bit_mask": 5
+      }
+    ],
+    "mapped": false,
+    "seed": 1041,
+    "reports": 177,
+    "slots": 6,
+    "enabled_clocks_per_round": 81,
+    "enabled_clocks_per_extra_drain": 14
+  }
+}

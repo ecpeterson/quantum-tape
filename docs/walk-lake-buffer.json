@@ -1,0 +1,131 @@
+[
+  {
+    "id": "busy",
+    "ticks": 248289,
+    "hits": 60618,
+    "blocks": 36,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "residual": 32,
+    "known": 0,
+    "layers": 433,
+    "cycles": 1005178,
+    "peak_row_cycles": 37,
+    "levels": 15,
+    "received": 0,
+    "outframe": 757,
+    "spatial": {
+      "period": 40,
+      "stalled_rows": 0,
+      "stall_clocks": 0,
+      "peak_stall": 0,
+      "peak_fill": 0,
+      "queued_rows": 0,
+      "queue_clocks": 0,
+      "peak_wait": 0,
+      "hops": 15477,
+      "live_hops": 4107,
+      "wraps": 2211,
+      "peak_lanes": 13,
+      "row_cycles": 1002579,
+      "physical_row_cycles": 1001908,
+      "boundary_slack": 4,
+      "meter_slack": 7,
+      "depth": 2
+    },
+    "snapshots": [
+      229488,
+      45764,
+      258,
+      549
+    ]
+  },
+  {
+    "id": "busy",
+    "ticks": 248289,
+    "hits": 60618,
+    "blocks": 36,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "residual": 32,
+    "known": 0,
+    "layers": 433,
+    "cycles": 1005178,
+    "peak_row_cycles": 37,
+    "levels": 15,
+    "received": 0,
+    "outframe": 757,
+    "spatial": {
+      "period": 20,
+      "stalled_rows": 596,
+      "stall_clocks": 2732,
+      "peak_stall": 33,
+      "peak_fill": 2,
+      "queued_rows": 22500,
+      "queue_clocks": 113152,
+      "peak_wait": 68,
+      "hops": 15477,
+      "live_hops": 4107,
+      "wraps": 2211,
+      "peak_lanes": 13,
+      "row_cycles": 1002579,
+      "physical_row_cycles": 1001908,
+      "boundary_slack": -33,
+      "meter_slack": -13,
+      "depth": 2
+    },
+    "snapshots": [
+      229488,
+      45764,
+      258,
+      549
+    ]
+  },
+  {
+    "id": "busy",
+    "ticks": 248289,
+    "hits": 60618,
+    "blocks": 36,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "residual": 32,
+    "known": 0,
+    "layers": 433,
+    "cycles": 1005178,
+    "peak_row_cycles": 37,
+    "levels": 15,
+    "received": 0,
+    "outframe": 757,
+    "spatial": {
+      "period": 20,
+      "stalled_rows": 520,
+      "stall_clocks": 2579,
+      "peak_stall": 165,
+      "peak_fill": 8,
+      "queued_rows": 22513,
+      "queue_clocks": 226466,
+      "peak_wait": 247,
+      "hops": 15477,
+      "live_hops": 4107,
+      "wraps": 2211,
+      "peak_lanes": 13,
+      "row_cycles": 1002579,
+      "physical_row_cycles": 1001908,
+      "boundary_slack": -165,
+      "meter_slack": -13,
+      "depth": 8
+    },
+    "snapshots": [
+      229488,
+      45764,
+      258,
+      549
+    ]
+  }
+]

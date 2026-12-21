@@ -1,0 +1,82 @@
+name: Processor checks
+
+"on": [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -S -m tests.check_public
+      - run: python -S -m php view --seed 7
+      - run: python -S -m php.walk_lake_view
+      - run: python -S -m unittest discover -v
+
+  circuit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-walk.txt
+      - run: python -m tests.check_walk_lake_proof
+      - run: python -m unittest -v tests.test_walk_lake_reader_comparison
+
+  rtl:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-walk.txt
+      - run: |
+          command -v iverilog || brew install icarus-verilog
+          iverilog -V
+          vvp -V
+      - run: python -m tests.check_walk_lake_rtl
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -S -m php view --seed 7
+      - run: python -S -m php.walk_lake_view
+      - run: python -S -m unittest -v tests.test_browser_engine
+      - run: npm run test:browser
+      - run: npm run movie
+      - run: python -S -m php.release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: processor-demo-${{ github.sha }}
+          path: build/processor-demo.zip
+          if-no-files-found: error
+          compression-level: 0

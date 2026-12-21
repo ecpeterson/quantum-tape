@@ -1,0 +1,57 @@
+{
+  "tool": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "luts": 27373,
+  "flip_flops": 14152,
+  "lanes": 3,
+  "meter_luts_per_lane": 4259,
+  "blocks": {
+    "walk_early": {
+      "luts": 660,
+      "flip_flops": 163
+    },
+    "walk_dock_tree": {
+      "luts": 2583,
+      "flip_flops": 2048
+    },
+    "walk_early_control": {
+      "luts": 597,
+      "flip_flops": 1
+    },
+    "walk_early_lane": {
+      "luts": 4596,
+      "flip_flops": 1128
+    },
+    "walk_meter": {
+      "luts": 12777,
+      "flip_flops": 5412
+    },
+    "walk_report_ring": {
+      "luts": 5490,
+      "flip_flops": 5388
+    },
+    "walk_event_link": {
+      "luts": 79,
+      "flip_flops": 0
+    },
+    "walk_event_sender": {
+      "luts": 591,
+      "flip_flops": 12
+    }
+  },
+  "replays": [
+    {
+      "seed": 41071,
+      "stress": false,
+      "reply": "1111",
+      "commits": 35,
+      "reports_sha256": "3bda4cdece957a94b8b15bc6bb4679dc0258aa6bd2028ee93bf587e75e7f433a"
+    },
+    {
+      "seed": 41271,
+      "stress": true,
+      "reply": "1000",
+      "commits": 35,
+      "reports_sha256": "21e0f5c3f8ecd5397d2a5f95d4725bda75ea1e5bf7363449c07ed255a07312aa"
+    }
+  ]
+}

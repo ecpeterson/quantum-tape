@@ -1,0 +1,133 @@
+{
+  "d": 7,
+  "scope": "Decoder and walk_six only. Three combinational graph ROMs are black boxes. Memory ports are logical ports before physical mapping. No placement or frequency inference.",
+  "excluded_graph_rom_bits": 190044940,
+  "tool": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "script": "read_verilog -sv walk_six.sv decoder.sv; hierarchy -check -top walk_reconsider; proc -norom; opt; check -assert; memory -nomap; opt; check -assert; stat; write_json net.json; write_verilog -noattr coarse.v",
+  "warnings": [
+    "Warning: Replacing memory \\part with list of registers. See walk_six.sv:77",
+    "Warning: Replacing memory \\group_id with list of registers. See decoder.sv:431, decoder.sv:394"
+  ],
+  "standalone_ff_bits": 11720,
+  "memory_bits": 75327,
+  "read_ports": 198,
+  "write_ports": 55,
+  "memories": {
+    "back": {
+      "width": 3,
+      "size": 512,
+      "rd_ports": 8,
+      "wr_ports": 8
+    },
+    "best": {
+      "width": 49,
+      "size": 65,
+      "rd_ports": 6,
+      "wr_ports": 4
+    },
+    "boundary": {
+      "width": 28,
+      "size": 64,
+      "rd_ports": 1,
+      "wr_ports": 1
+    },
+    "choice": {
+      "width": 7,
+      "size": 65,
+      "rd_ports": 2,
+      "wr_ports": 1
+    },
+    "degree": {
+      "width": 4,
+      "size": 64,
+      "rd_ports": 10,
+      "wr_ports": 1
+    },
+    "first": {
+      "width": 7,
+      "size": 64,
+      "rd_ports": 1,
+      "wr_ports": 4
+    },
+    "gain": {
+      "width": 12,
+      "size": 512,
+      "rd_ports": 17,
+      "wr_ports": 1
+    },
+    "label_bits": {
+      "width": 28,
+      "size": 512,
+      "rd_ports": 1,
+      "wr_ports": 1
+    },
+    "mate": {
+      "width": 7,
+      "size": 65,
+      "rd_ports": 12,
+      "wr_ports": 6
+    },
+    "msg0": {
+      "width": 12,
+      "size": 512,
+      "rd_ports": 16,
+      "wr_ports": 8
+    },
+    "msg1": {
+      "width": 12,
+      "size": 512,
+      "rd_ports": 16,
+      "wr_ports": 8
+    },
+    "mutual": {
+      "width": 8,
+      "size": 64,
+      "rd_ports": 4,
+      "wr_ports": 1
+    },
+    "owner": {
+      "width": 7,
+      "size": 4096,
+      "rd_ports": 1,
+      "wr_ports": 1
+    },
+    "peer": {
+      "width": 7,
+      "size": 512,
+      "rd_ports": 98,
+      "wr_ports": 1
+    },
+    "replace_by": {
+      "width": 7,
+      "size": 64,
+      "rd_ports": 1,
+      "wr_ports": 4
+    },
+    "second": {
+      "width": 7,
+      "size": 64,
+      "rd_ports": 1,
+      "wr_ports": 4
+    },
+    "slot": {
+      "width": 12,
+      "size": 64,
+      "rd_ports": 3,
+      "wr_ports": 1
+    }
+  },
+  "replay": {
+    "scope": "Synthetic INIT, CX0, XC1 and SWAP1 prefix. RTL and coarse netlist read the same ROM arrays using their own addresses. Compare outputs each clock including reset, packet banks and live occupancy each row. Finite simulation only.",
+    "rows": 343,
+    "clocks": 11738,
+    "packets": 3
+  },
+  "sha256": {
+    "decoder.sv": "37ab638f6cf4d6440b2d233ff08409bfb7da189a05eacbe0c264bf173b95607e",
+    "walk_six.sv": "6a5f8315e4a2ac23d47502fe2df027890acfda427a42997dd5810965d60f2004",
+    "walk_reconsider_equiv.sv": "1e305192dc70b67caf25729bab65e8fd45adf10b8250e54f36ed4a461e069fbd",
+    "rows.hex": "59b13c5a140bfbc5d4496873ce0e1ee03a7045657e631d75f7917524c07a272e",
+    "sites.hex": "a2d589540b9f04a61aa3ea17f425351eebb5216a8f3f81299f8f54c4f867926d",
+    "routes.hex": "c7ee509a7e7a7359af0a6337b57786d2a7439392bb9f3c179a42d161f1fcc2ec"
+  }
+}

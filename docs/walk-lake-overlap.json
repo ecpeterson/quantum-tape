@@ -1,0 +1,1861 @@
+{
+  "distance": 7,
+  "stim": "1.16.0",
+  "rounds": 336,
+  "switches": [
+    51,
+    69,
+    87,
+    105,
+    123,
+    141,
+    159,
+    177,
+    195,
+    213,
+    231,
+    249,
+    267,
+    285
+  ],
+  "timers": [
+    3,
+    6,
+    12
+  ],
+  "commit": 42,
+  "detectors": 92608,
+  "arcs": 465626,
+  "components": 6,
+  "columns": {
+    "a": 576,
+    "b": 16,
+    "c": 32,
+    "d": 64,
+    "e": 18,
+    "g": 16,
+    "f": 64,
+    "h": 512,
+    "i": 4,
+    "k": 16,
+    "j": 128,
+    "l": 512,
+    "m": 8,
+    "o": 16,
+    "n": 256,
+    "p": 512,
+    "q": 512,
+    "r": 16
+  },
+  "top_windows": {
+    "commit": [
+      0,
+      41
+    ],
+    "split": [
+      0,
+      27
+    ],
+    "arrival": [
+      9,
+      27
+    ]
+  },
+  "gates": {
+    "intact": 1723193,
+    "projections": {
+      "1Z 2X": 146721,
+      "1Z 1X": 21346,
+      "0Z 2X": 217188,
+      "0Z 1X": 14989,
+      "2Z 2X": 936959,
+      "2Z 0X": 218818,
+      "2Z 1X": 152541,
+      "1Z 0X": 14631
+    },
+    "witness_terms": [
+      [
+        [
+          50829,
+          50838
+        ],
+        0
+      ],
+      [
+        [
+          50856
+        ],
+        0
+      ]
+    ]
+  },
+  "noise": [
+    {
+      "p": 0.0001,
+      "idle": 1e-05,
+      "seed": 1001,
+      "detectors": 136929,
+      "copy_top": {
+        "trials": 1024,
+        "failed": 37,
+        "wrong_finished": 18,
+        "rejected": 6,
+        "charges": 13,
+        "messages": 13,
+        "level1": 1024,
+        "level2": 935,
+        "seam": 2,
+        "preparation": 1
+      },
+      "commit": {
+        "trials": 1024,
+        "failed": 20,
+        "wrong_finished": 17,
+        "rejected": 3,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1024,
+        "level2": 935,
+        "seam": 2,
+        "preparation": 1
+      },
+      "split": {
+        "trials": 1024,
+        "failed": 20,
+        "wrong_finished": 17,
+        "rejected": 3,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1024,
+        "level2": 935,
+        "seam": 2,
+        "preparation": 0
+      },
+      "arrival": {
+        "trials": 1024,
+        "failed": 19,
+        "wrong_finished": 17,
+        "rejected": 2,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1024,
+        "level2": 935,
+        "seam": 3,
+        "preparation": 0
+      }
+    },
+    {
+      "p": 0.001,
+      "idle": 0.0001,
+      "seed": 1001,
+      "detectors": 1354513,
+      "copy_top": {
+        "trials": 1024,
+        "failed": 995,
+        "wrong_finished": 224,
+        "rejected": 486,
+        "charges": 552,
+        "messages": 552,
+        "level1": 1024,
+        "level2": 1024,
+        "seam": 37,
+        "preparation": 73
+      },
+      "commit": {
+        "trials": 1024,
+        "failed": 936,
+        "wrong_finished": 602,
+        "rejected": 334,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1024,
+        "level2": 1024,
+        "seam": 36,
+        "preparation": 74
+      },
+      "split": {
+        "trials": 1024,
+        "failed": 932,
+        "wrong_finished": 615,
+        "rejected": 317,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1024,
+        "level2": 1024,
+        "seam": 36,
+        "preparation": 0
+      },
+      "arrival": {
+        "trials": 1024,
+        "failed": 920,
+        "wrong_finished": 717,
+        "rejected": 203,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1024,
+        "level2": 1024,
+        "seam": 56,
+        "preparation": 0
+      }
+    }
+  ],
+  "singles": {
+    "commit": {
+      "by_sector": {
+        "X": 232177,
+        "Z": 233449
+      },
+      "phases": [
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32418,
+          "level2": 12775,
+          "seam": 12,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33796,
+          "level2": 13554,
+          "seam": 11,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32144,
+          "level2": 12465,
+          "seam": 20,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33670,
+          "level2": 13579,
+          "seam": 11,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32058,
+          "level2": 12577,
+          "seam": 16,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33944,
+          "level2": 13983,
+          "seam": 10,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32275,
+          "level2": 12889,
+          "seam": 13,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33960,
+          "level2": 13964,
+          "seam": 7,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32365,
+          "level2": 12852,
+          "seam": 10,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 34076,
+          "level2": 13934,
+          "seam": 3,
+          "preparation": 0
+        }
+      ]
+    },
+    "split": {
+      "by_sector": {
+        "X": 232177,
+        "Z": 233449
+      },
+      "phases": [
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32418,
+          "level2": 12775,
+          "seam": 12,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33796,
+          "level2": 13554,
+          "seam": 11,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32144,
+          "level2": 12465,
+          "seam": 20,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33670,
+          "level2": 13579,
+          "seam": 11,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32058,
+          "level2": 12577,
+          "seam": 16,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33944,
+          "level2": 13983,
+          "seam": 10,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32275,
+          "level2": 12889,
+          "seam": 13,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33960,
+          "level2": 13964,
+          "seam": 7,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32365,
+          "level2": 12852,
+          "seam": 10,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 34076,
+          "level2": 13934,
+          "seam": 3,
+          "preparation": 0
+        }
+      ]
+    },
+    "arrival": {
+      "by_sector": {
+        "X": 232177,
+        "Z": 233449
+      },
+      "phases": [
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32418,
+          "level2": 12775,
+          "seam": 12,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33796,
+          "level2": 13554,
+          "seam": 11,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32144,
+          "level2": 12465,
+          "seam": 20,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33670,
+          "level2": 13579,
+          "seam": 11,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32058,
+          "level2": 12577,
+          "seam": 16,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33944,
+          "level2": 13983,
+          "seam": 10,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32275,
+          "level2": 12889,
+          "seam": 13,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 33960,
+          "level2": 13964,
+          "seam": 7,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 32365,
+          "level2": 12852,
+          "seam": 10,
+          "preparation": 0
+        },
+        {
+          "trials": 465626,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 34076,
+          "level2": 13934,
+          "seam": 3,
+          "preparation": 0
+        }
+      ]
+    }
+  },
+  "consecutive": {
+    "totals": {
+      "live_0": 0,
+      "live_1": 0,
+      "live_2": 20,
+      "live_charges": 0,
+      "pairs": 298830110,
+      "replayed": 36532,
+      "failed": 0,
+      "independent": 298793578
+    },
+    "rows": [
+      {
+        "first": 51,
+        "second": 69,
+        "first_count": 774,
+        "second_count": 1370,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 2,
+        "live_charges": 0,
+        "pairs": 10603800,
+        "replayed": 2740,
+        "failed": 0,
+        "independent": 10601060
+      },
+      {
+        "first": 69,
+        "second": 87,
+        "first_count": 1370,
+        "second_count": 1291,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 17686700,
+        "independent": 17686700
+      },
+      {
+        "first": 87,
+        "second": 105,
+        "first_count": 1291,
+        "second_count": 1109,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 2,
+        "live_charges": 0,
+        "pairs": 14317190,
+        "replayed": 2218,
+        "failed": 0,
+        "independent": 14314972
+      },
+      {
+        "first": 105,
+        "second": 123,
+        "first_count": 1109,
+        "second_count": 773,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 8572570,
+        "independent": 8572570
+      },
+      {
+        "first": 123,
+        "second": 141,
+        "first_count": 773,
+        "second_count": 1370,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 2,
+        "live_charges": 0,
+        "pairs": 10590100,
+        "replayed": 2740,
+        "failed": 0,
+        "independent": 10587360
+      },
+      {
+        "first": 141,
+        "second": 159,
+        "first_count": 1370,
+        "second_count": 2065,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 28290500,
+        "independent": 28290500
+      },
+      {
+        "first": 159,
+        "second": 177,
+        "first_count": 2065,
+        "second_count": 2218,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 4,
+        "live_charges": 0,
+        "pairs": 45801700,
+        "replayed": 8872,
+        "failed": 0,
+        "independent": 45792828
+      },
+      {
+        "first": 177,
+        "second": 195,
+        "first_count": 2218,
+        "second_count": 1547,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 34312460,
+        "independent": 34312460
+      },
+      {
+        "first": 195,
+        "second": 213,
+        "first_count": 1547,
+        "second_count": 2218,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 4,
+        "live_charges": 0,
+        "pairs": 34312460,
+        "replayed": 8872,
+        "failed": 0,
+        "independent": 34303588
+      },
+      {
+        "first": 213,
+        "second": 231,
+        "first_count": 2218,
+        "second_count": 1547,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 34312460,
+        "independent": 34312460
+      },
+      {
+        "first": 231,
+        "second": 249,
+        "first_count": 1547,
+        "second_count": 2218,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 4,
+        "live_charges": 0,
+        "pairs": 34312460,
+        "replayed": 8872,
+        "failed": 0,
+        "independent": 34303588
+      },
+      {
+        "first": 249,
+        "second": 267,
+        "first_count": 2218,
+        "second_count": 773,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 17145140,
+        "independent": 17145140
+      },
+      {
+        "first": 267,
+        "second": 285,
+        "first_count": 773,
+        "second_count": 1109,
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 2,
+        "live_charges": 0,
+        "pairs": 8572570,
+        "replayed": 2218,
+        "failed": 0,
+        "independent": 8570352
+      }
+    ]
+  },
+  "reference": {
+    "rounds": 672,
+    "switches": [
+      63,
+      105,
+      147,
+      189,
+      231,
+      273,
+      315,
+      357,
+      399,
+      441,
+      483,
+      525,
+      567,
+      609
+    ]
+  },
+  "strings": {
+    "commit": {
+      "short": {
+        "trials": 746470,
+        "failed": 5994,
+        "wrong_finished": 1518,
+        "rejected": 4476,
+        "charges": 0,
+        "messages": 0,
+        "level1": 181711,
+        "level2": 63535,
+        "seam": 1077,
+        "preparation": 2134
+      },
+      "long": {
+        "trials": 746470,
+        "failed": 3307,
+        "wrong_finished": 554,
+        "rejected": 2753,
+        "charges": 0,
+        "messages": 0,
+        "level1": 181711,
+        "level2": 63535,
+        "seam": 1077,
+        "preparation": 0
+      },
+      "difference": {
+        "short_only": 2711,
+        "long_only": 24,
+        "both": 3283,
+        "different_status": 2771
+      },
+      "examples": {
+        "both": {
+          "short": 51,
+          "long": 63,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                1
+              ],
+              [
+                0,
+                8,
+                3
+              ]
+            ],
+            576
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "short_only": {
+          "short": 69,
+          "long": 105,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                3
+              ],
+              [
+                -1,
+                8,
+                1
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "long_only": {
+          "short": 69,
+          "long": 105,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                13
+              ],
+              [
+                0,
+                8,
+                11
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "different_status": {
+          "short": 69,
+          "long": 105,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                3
+              ],
+              [
+                -1,
+                8,
+                1
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "switches": [
+        {
+          "short": 51,
+          "long": 63,
+          "short_candidates": 2942,
+          "long_candidates": 2942,
+          "common": 2942,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 232,
+          "different_status": 0
+        },
+        {
+          "short": 69,
+          "long": 105,
+          "short_candidates": 5492,
+          "long_candidates": 5492,
+          "common": 5492,
+          "short_only": 525,
+          "long_only": 12,
+          "both": 36,
+          "different_status": 555
+        },
+        {
+          "short": 87,
+          "long": 147,
+          "short_candidates": 5159,
+          "long_candidates": 5159,
+          "common": 5159,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 495,
+          "different_status": 0
+        },
+        {
+          "short": 105,
+          "long": 189,
+          "short_candidates": 3754,
+          "long_candidates": 3754,
+          "common": 3754,
+          "short_only": 258,
+          "long_only": 0,
+          "both": 31,
+          "different_status": 258
+        },
+        {
+          "short": 123,
+          "long": 231,
+          "short_candidates": 2937,
+          "long_candidates": 2937,
+          "common": 2937,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 274,
+          "different_status": 0
+        },
+        {
+          "short": 141,
+          "long": 273,
+          "short_candidates": 5492,
+          "long_candidates": 5492,
+          "common": 5492,
+          "short_only": 742,
+          "long_only": 6,
+          "both": 42,
+          "different_status": 766
+        },
+        {
+          "short": 159,
+          "long": 315,
+          "short_candidates": 8091,
+          "long_candidates": 8091,
+          "common": 8091,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 726,
+          "different_status": 0
+        },
+        {
+          "short": 177,
+          "long": 357,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 354,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 354
+        },
+        {
+          "short": 195,
+          "long": 399,
+          "short_candidates": 5901,
+          "long_candidates": 5901,
+          "common": 5901,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 495,
+          "different_status": 0
+        },
+        {
+          "short": 213,
+          "long": 441,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 252,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 252
+        },
+        {
+          "short": 231,
+          "long": 483,
+          "short_candidates": 5901,
+          "long_candidates": 5901,
+          "common": 5901,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 495,
+          "different_status": 0
+        },
+        {
+          "short": 249,
+          "long": 525,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 418,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 418
+        },
+        {
+          "short": 267,
+          "long": 567,
+          "short_candidates": 2937,
+          "long_candidates": 2937,
+          "common": 2937,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 274,
+          "different_status": 0
+        },
+        {
+          "short": 285,
+          "long": 609,
+          "short_candidates": 3703,
+          "long_candidates": 3703,
+          "common": 3703,
+          "short_only": 162,
+          "long_only": 6,
+          "both": 18,
+          "different_status": 168
+        }
+      ]
+    },
+    "split": {
+      "short": {
+        "trials": 746470,
+        "failed": 4241,
+        "wrong_finished": 554,
+        "rejected": 3687,
+        "charges": 0,
+        "messages": 0,
+        "level1": 181711,
+        "level2": 63535,
+        "seam": 1077,
+        "preparation": 0
+      },
+      "long": {
+        "trials": 746470,
+        "failed": 3307,
+        "wrong_finished": 554,
+        "rejected": 2753,
+        "charges": 0,
+        "messages": 0,
+        "level1": 181711,
+        "level2": 63535,
+        "seam": 1077,
+        "preparation": 0
+      },
+      "difference": {
+        "short_only": 934,
+        "long_only": 0,
+        "both": 3307,
+        "different_status": 934
+      },
+      "examples": {
+        "both": {
+          "short": 51,
+          "long": 63,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                1
+              ],
+              [
+                0,
+                8,
+                3
+              ]
+            ],
+            576
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "short_only": {
+          "short": 69,
+          "long": 105,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                14,
+                0
+              ],
+              [
+                0,
+                12,
+                0
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "different_status": {
+          "short": 69,
+          "long": 105,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                14,
+                0
+              ],
+              [
+                0,
+                12,
+                0
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "switches": [
+        {
+          "short": 51,
+          "long": 63,
+          "short_candidates": 2942,
+          "long_candidates": 2942,
+          "common": 2942,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 232,
+          "different_status": 0
+        },
+        {
+          "short": 69,
+          "long": 105,
+          "short_candidates": 5492,
+          "long_candidates": 5492,
+          "common": 5492,
+          "short_only": 160,
+          "long_only": 0,
+          "both": 48,
+          "different_status": 160
+        },
+        {
+          "short": 87,
+          "long": 147,
+          "short_candidates": 5159,
+          "long_candidates": 5159,
+          "common": 5159,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 495,
+          "different_status": 0
+        },
+        {
+          "short": 105,
+          "long": 189,
+          "short_candidates": 3754,
+          "long_candidates": 3754,
+          "common": 3754,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 31,
+          "different_status": 0
+        },
+        {
+          "short": 123,
+          "long": 231,
+          "short_candidates": 2937,
+          "long_candidates": 2937,
+          "common": 2937,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 274,
+          "different_status": 0
+        },
+        {
+          "short": 141,
+          "long": 273,
+          "short_candidates": 5492,
+          "long_candidates": 5492,
+          "common": 5492,
+          "short_only": 314,
+          "long_only": 0,
+          "both": 48,
+          "different_status": 314
+        },
+        {
+          "short": 159,
+          "long": 315,
+          "short_candidates": 8091,
+          "long_candidates": 8091,
+          "common": 8091,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 726,
+          "different_status": 0
+        },
+        {
+          "short": 177,
+          "long": 357,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 147,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 147
+        },
+        {
+          "short": 195,
+          "long": 399,
+          "short_candidates": 5901,
+          "long_candidates": 5901,
+          "common": 5901,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 495,
+          "different_status": 0
+        },
+        {
+          "short": 213,
+          "long": 441,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 147,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 147
+        },
+        {
+          "short": 231,
+          "long": 483,
+          "short_candidates": 5901,
+          "long_candidates": 5901,
+          "common": 5901,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 495,
+          "different_status": 0
+        },
+        {
+          "short": 249,
+          "long": 525,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 166,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 166
+        },
+        {
+          "short": 267,
+          "long": 567,
+          "short_candidates": 2937,
+          "long_candidates": 2937,
+          "common": 2937,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 274,
+          "different_status": 0
+        },
+        {
+          "short": 285,
+          "long": 609,
+          "short_candidates": 3703,
+          "long_candidates": 3703,
+          "common": 3703,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 24,
+          "different_status": 0
+        }
+      ]
+    },
+    "arrival": {
+      "short": {
+        "trials": 746470,
+        "failed": 3253,
+        "wrong_finished": 554,
+        "rejected": 2699,
+        "charges": 0,
+        "messages": 0,
+        "level1": 181711,
+        "level2": 63535,
+        "seam": 1095,
+        "preparation": 0
+      },
+      "long": {
+        "trials": 746470,
+        "failed": 3307,
+        "wrong_finished": 554,
+        "rejected": 2753,
+        "charges": 0,
+        "messages": 0,
+        "level1": 181711,
+        "level2": 63535,
+        "seam": 1077,
+        "preparation": 0
+      },
+      "difference": {
+        "short_only": 0,
+        "long_only": 54,
+        "both": 3253,
+        "different_status": 54
+      },
+      "examples": {
+        "long_only": {
+          "short": 51,
+          "long": 63,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                3
+              ],
+              [
+                -1,
+                8,
+                1
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "both": {
+          "short": 51,
+          "long": 63,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                1
+              ],
+              [
+                0,
+                8,
+                3
+              ]
+            ],
+            576
+          ],
+          "bit_flags": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "different_status": {
+          "short": 51,
+          "long": 63,
+          "phase": 0,
+          "signature": [
+            [
+              [
+                -2,
+                10,
+                3
+              ],
+              [
+                -1,
+                8,
+                1
+              ]
+            ],
+            0
+          ],
+          "bit_flags": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "switches": [
+        {
+          "short": 51,
+          "long": 63,
+          "short_candidates": 2942,
+          "long_candidates": 2942,
+          "common": 2942,
+          "short_only": 0,
+          "long_only": 6,
+          "both": 226,
+          "different_status": 6
+        },
+        {
+          "short": 69,
+          "long": 105,
+          "short_candidates": 5492,
+          "long_candidates": 5492,
+          "common": 5492,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 48,
+          "different_status": 0
+        },
+        {
+          "short": 87,
+          "long": 147,
+          "short_candidates": 5159,
+          "long_candidates": 5159,
+          "common": 5159,
+          "short_only": 0,
+          "long_only": 9,
+          "both": 486,
+          "different_status": 9
+        },
+        {
+          "short": 105,
+          "long": 189,
+          "short_candidates": 3754,
+          "long_candidates": 3754,
+          "common": 3754,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 31,
+          "different_status": 0
+        },
+        {
+          "short": 123,
+          "long": 231,
+          "short_candidates": 2937,
+          "long_candidates": 2937,
+          "common": 2937,
+          "short_only": 0,
+          "long_only": 3,
+          "both": 271,
+          "different_status": 3
+        },
+        {
+          "short": 141,
+          "long": 273,
+          "short_candidates": 5492,
+          "long_candidates": 5492,
+          "common": 5492,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 48,
+          "different_status": 0
+        },
+        {
+          "short": 159,
+          "long": 315,
+          "short_candidates": 8091,
+          "long_candidates": 8091,
+          "common": 8091,
+          "short_only": 0,
+          "long_only": 15,
+          "both": 711,
+          "different_status": 15
+        },
+        {
+          "short": 177,
+          "long": 357,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 0
+        },
+        {
+          "short": 195,
+          "long": 399,
+          "short_candidates": 5901,
+          "long_candidates": 5901,
+          "common": 5901,
+          "short_only": 0,
+          "long_only": 9,
+          "both": 486,
+          "different_status": 9
+        },
+        {
+          "short": 213,
+          "long": 441,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 0
+        },
+        {
+          "short": 231,
+          "long": 483,
+          "short_candidates": 5901,
+          "long_candidates": 5901,
+          "common": 5901,
+          "short_only": 0,
+          "long_only": 9,
+          "both": 486,
+          "different_status": 9
+        },
+        {
+          "short": 249,
+          "long": 525,
+          "short_candidates": 7446,
+          "long_candidates": 7446,
+          "common": 7446,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 55,
+          "different_status": 0
+        },
+        {
+          "short": 267,
+          "long": 567,
+          "short_candidates": 2937,
+          "long_candidates": 2937,
+          "common": 2937,
+          "short_only": 0,
+          "long_only": 3,
+          "both": 271,
+          "different_status": 3
+        },
+        {
+          "short": 285,
+          "long": 609,
+          "short_candidates": 3703,
+          "long_candidates": 3703,
+          "common": 3703,
+          "short_only": 0,
+          "long_only": 0,
+          "both": 24,
+          "different_status": 0
+        }
+      ]
+    }
+  },
+  "same_clock": {
+    "short": {
+      "trials": 746470,
+      "failed": 3253,
+      "wrong_finished": 554,
+      "rejected": 2699,
+      "charges": 0,
+      "messages": 0,
+      "level1": 181711,
+      "level2": 63535,
+      "seam": 1095,
+      "preparation": 0
+    },
+    "long": {
+      "trials": 746470,
+      "failed": 3253,
+      "wrong_finished": 554,
+      "rejected": 2699,
+      "charges": 0,
+      "messages": 0,
+      "level1": 181711,
+      "level2": 63535,
+      "seam": 1095,
+      "preparation": 0
+    },
+    "difference": {
+      "short_only": 0,
+      "long_only": 0,
+      "both": 3253,
+      "different_status": 0
+    },
+    "examples": {
+      "both": {
+        "short": 51,
+        "long": 63,
+        "phase": 0,
+        "signature": [
+          [
+            [
+              -2,
+              10,
+              1
+            ],
+            [
+              0,
+              8,
+              3
+            ]
+          ],
+          576
+        ],
+        "bit_flags": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "switches": [
+      {
+        "short": 51,
+        "long": 63,
+        "short_candidates": 2942,
+        "long_candidates": 2942,
+        "common": 2942,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 226,
+        "different_status": 0
+      },
+      {
+        "short": 69,
+        "long": 105,
+        "short_candidates": 5492,
+        "long_candidates": 5492,
+        "common": 5492,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 48,
+        "different_status": 0
+      },
+      {
+        "short": 87,
+        "long": 147,
+        "short_candidates": 5159,
+        "long_candidates": 5159,
+        "common": 5159,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 486,
+        "different_status": 0
+      },
+      {
+        "short": 105,
+        "long": 189,
+        "short_candidates": 3754,
+        "long_candidates": 3754,
+        "common": 3754,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 31,
+        "different_status": 0
+      },
+      {
+        "short": 123,
+        "long": 231,
+        "short_candidates": 2937,
+        "long_candidates": 2937,
+        "common": 2937,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 271,
+        "different_status": 0
+      },
+      {
+        "short": 141,
+        "long": 273,
+        "short_candidates": 5492,
+        "long_candidates": 5492,
+        "common": 5492,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 48,
+        "different_status": 0
+      },
+      {
+        "short": 159,
+        "long": 315,
+        "short_candidates": 8091,
+        "long_candidates": 8091,
+        "common": 8091,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 711,
+        "different_status": 0
+      },
+      {
+        "short": 177,
+        "long": 357,
+        "short_candidates": 7446,
+        "long_candidates": 7446,
+        "common": 7446,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 55,
+        "different_status": 0
+      },
+      {
+        "short": 195,
+        "long": 399,
+        "short_candidates": 5901,
+        "long_candidates": 5901,
+        "common": 5901,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 486,
+        "different_status": 0
+      },
+      {
+        "short": 213,
+        "long": 441,
+        "short_candidates": 7446,
+        "long_candidates": 7446,
+        "common": 7446,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 55,
+        "different_status": 0
+      },
+      {
+        "short": 231,
+        "long": 483,
+        "short_candidates": 5901,
+        "long_candidates": 5901,
+        "common": 5901,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 486,
+        "different_status": 0
+      },
+      {
+        "short": 249,
+        "long": 525,
+        "short_candidates": 7446,
+        "long_candidates": 7446,
+        "common": 7446,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 55,
+        "different_status": 0
+      },
+      {
+        "short": 267,
+        "long": 567,
+        "short_candidates": 2937,
+        "long_candidates": 2937,
+        "common": 2937,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 271,
+        "different_status": 0
+      },
+      {
+        "short": 285,
+        "long": 609,
+        "short_candidates": 3703,
+        "long_candidates": 3703,
+        "common": 3703,
+        "short_only": 0,
+        "long_only": 0,
+        "both": 24,
+        "different_status": 0
+      }
+    ]
+  }
+}

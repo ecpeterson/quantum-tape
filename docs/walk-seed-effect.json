@@ -1,0 +1,221 @@
+{
+  "d": 5,
+  "site": [
+    67,
+    1
+  ],
+  "qubit": 75,
+  "observable": 10,
+  "cases": [
+    {
+      "position": 1,
+      "request_s": 0,
+      "nonzero_syndrome": 3,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 1,
+      "request_s": 1,
+      "nonzero_syndrome": 3,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 2,
+      "request_s": 0,
+      "nonzero_syndrome": 6,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 2,
+      "request_s": 1,
+      "nonzero_syndrome": 6,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 3,
+      "request_s": 0,
+      "nonzero_syndrome": 12,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 3,
+      "request_s": 1,
+      "nonzero_syndrome": 12,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 4,
+      "request_s": 0,
+      "nonzero_syndrome": 11,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 4,
+      "request_s": 1,
+      "nonzero_syndrome": 11,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 5,
+      "request_s": 0,
+      "nonzero_syndrome": 5,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 5,
+      "request_s": 1,
+      "nonzero_syndrome": 5,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 6,
+      "request_s": 0,
+      "nonzero_syndrome": 10,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 6,
+      "request_s": 1,
+      "nonzero_syndrome": 10,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 7,
+      "request_s": 0,
+      "nonzero_syndrome": 7,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 7,
+      "request_s": 1,
+      "nonzero_syndrome": 7,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 8,
+      "request_s": 0,
+      "nonzero_syndrome": 14,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 8,
+      "request_s": 1,
+      "nonzero_syndrome": 14,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 9,
+      "request_s": 0,
+      "nonzero_syndrome": 15,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 9,
+      "request_s": 1,
+      "nonzero_syndrome": 15,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 10,
+      "request_s": 0,
+      "nonzero_syndrome": 13,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 10,
+      "request_s": 1,
+      "nonzero_syndrome": 13,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 11,
+      "request_s": 0,
+      "nonzero_syndrome": 9,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 11,
+      "request_s": 1,
+      "nonzero_syndrome": 9,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 12,
+      "request_s": 0,
+      "nonzero_syndrome": 1,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 12,
+      "request_s": 1,
+      "nonzero_syndrome": 1,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 13,
+      "request_s": 0,
+      "nonzero_syndrome": 2,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 13,
+      "request_s": 1,
+      "nonzero_syndrome": 2,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 14,
+      "request_s": 0,
+      "nonzero_syndrome": 4,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 14,
+      "request_s": 1,
+      "nonzero_syndrome": 4,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 15,
+      "request_s": 0,
+      "nonzero_syndrome": 8,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    },
+    {
+      "position": 15,
+      "request_s": 1,
+      "nonzero_syndrome": 8,
+      "acceptance": 0.5,
+      "fidelity": 1.0
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+[
+  {
+    "d": 3,
+    "pitch": 8,
+    "slots": 7,
+    "width": 56,
+    "sites": 448,
+    "seed": 42,
+    "faults": 0,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 28,
+    "rounds": 7000,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 195221,
+      "R": 196185,
+      "CX": 958545,
+      "MX": 195669,
+      "M": 195743,
+      "RT": 15,
+      "H": 1545,
+      "CZ": 1095,
+      "C_ZYX": 75,
+      "SQRT_X": 60,
+      "C_XYZ": 30
+    },
+    "measurements": 391412,
+    "peak": 152,
+    "corrections": 8,
+    "accepted": true,
+    "syndrome": 0,
+    "frame": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "audit": {
+      "laps": 124,
+      "measurements": 391412,
+      "detectors": 282845,
+      "interfaces": 4976,
+      "kinds": {
+        "memory": 257248,
+        "init": 20,
+        "surgery": 20242,
+        "interface": 4976,
+        "source": 315,
+        "retire": 44
+      },
+      "peak_bits": 190,
+      "final_checks": 8,
+      "events": []
+    }
+  },
+  {
+    "d": 3,
+    "pitch": 8,
+    "slots": 7,
+    "width": 56,
+    "sites": 448,
+    "seed": 42,
+    "faults": 1,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 28,
+    "rounds": 7000,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 194930,
+      "R": 195893,
+      "CX": 957114,
+      "MX": 195386,
+      "M": 195452,
+      "RT": 15,
+      "H": 1545,
+      "CZ": 1095,
+      "C_ZYX": 75,
+      "SQRT_X": 60,
+      "C_XYZ": 30
+    },
+    "measurements": 390838,
+    "peak": 152,
+    "corrections": 8,
+    "accepted": false,
+    "syndrome": 3,
+    "frame": [
+      0,
+      0
+    ],
+    "phase": null,
+    "audit": {
+      "laps": 124,
+      "measurements": 390838,
+      "detectors": 282425,
+      "interfaces": 4976,
+      "kinds": {
+        "memory": 256824,
+        "init": 20,
+        "surgery": 20242,
+        "interface": 4976,
+        "source": 315,
+        "retire": 48
+      },
+      "peak_bits": 190,
+      "final_checks": 0,
+      "events": []
+    }
+  },
+  {
+    "d": 3,
+    "pitch": 8,
+    "slots": 7,
+    "width": 56,
+    "sites": 448,
+    "seed": 42,
+    "faults": 608,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 28,
+    "rounds": 7000,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 195221,
+      "R": 196185,
+      "CX": 958545,
+      "MX": 195669,
+      "M": 195743,
+      "RT": 15,
+      "H": 1545,
+      "CZ": 1095,
+      "C_ZYX": 75,
+      "SQRT_X": 60,
+      "C_XYZ": 30
+    },
+    "measurements": 391412,
+    "peak": 152,
+    "corrections": 8,
+    "accepted": true,
+    "syndrome": 0,
+    "frame": [
+      0,
+      0
+    ],
+    "phase": 5,
+    "audit": {
+      "laps": 124,
+      "measurements": 391412,
+      "detectors": 282845,
+      "interfaces": 4976,
+      "kinds": {
+        "memory": 257248,
+        "init": 20,
+        "surgery": 20242,
+        "interface": 4976,
+        "source": 315,
+        "retire": 44
+      },
+      "peak_bits": 190,
+      "final_checks": 8,
+      "events": []
+    }
+  },
+  {
+    "d": 5,
+    "pitch": 12,
+    "slots": 7,
+    "width": 84,
+    "sites": 1008,
+    "seed": 42,
+    "faults": 0,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 42,
+    "rounds": 10500,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 769899,
+      "R": 773139,
+      "CX": 4515740,
+      "MX": 771214,
+      "M": 771814,
+      "RT": 15,
+      "H": 6990,
+      "CZ": 4860,
+      "C_ZYX": 135,
+      "SQRT_X": 120,
+      "C_XYZ": 60
+    },
+    "measurements": 1543028,
+    "peak": 396,
+    "corrections": 9,
+    "accepted": true,
+    "syndrome": 0,
+    "frame": [
+      1,
+      0
+    ],
+    "phase": 1,
+    "audit": {
+      "laps": 124,
+      "measurements": 1543028,
+      "detectors": 1272822,
+      "interfaces": 14928,
+      "kinds": {
+        "memory": 1157232,
+        "init": 60,
+        "surgery": 99192,
+        "interface": 14928,
+        "source": 1290,
+        "retire": 120
+      },
+      "peak_bits": 487,
+      "final_checks": 24,
+      "events": []
+    }
+  },
+  {
+    "d": 5,
+    "pitch": 12,
+    "slots": 7,
+    "width": 84,
+    "sites": 1008,
+    "seed": 42,
+    "faults": 1,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 42,
+    "rounds": 10500,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 768754,
+      "R": 771993,
+      "CX": 4509025,
+      "MX": 770093,
+      "M": 770669,
+      "RT": 15,
+      "H": 6990,
+      "CZ": 4860,
+      "C_ZYX": 135,
+      "SQRT_X": 120,
+      "C_XYZ": 60
+    },
+    "measurements": 1540762,
+    "peak": 396,
+    "corrections": 9,
+    "accepted": false,
+    "syndrome": 3,
+    "frame": [
+      0,
+      0
+    ],
+    "phase": null,
+    "audit": {
+      "laps": 124,
+      "measurements": 1540762,
+      "detectors": 1270938,
+      "interfaces": 14928,
+      "kinds": {
+        "memory": 1155336,
+        "init": 60,
+        "surgery": 99192,
+        "interface": 14928,
+        "source": 1290,
+        "retire": 132
+      },
+      "peak_bits": 487,
+      "final_checks": 0,
+      "events": []
+    }
+  },
+  {
+    "d": 5,
+    "pitch": 12,
+    "slots": 7,
+    "width": 84,
+    "sites": 1008,
+    "seed": 42,
+    "faults": 608,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 42,
+    "rounds": 10500,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 769899,
+      "R": 773139,
+      "CX": 4515740,
+      "MX": 771214,
+      "M": 771814,
+      "RT": 15,
+      "H": 6990,
+      "CZ": 4860,
+      "C_ZYX": 135,
+      "SQRT_X": 120,
+      "C_XYZ": 60
+    },
+    "measurements": 1543028,
+    "peak": 396,
+    "corrections": 9,
+    "accepted": true,
+    "syndrome": 0,
+    "frame": [
+      1,
+      0
+    ],
+    "phase": 5,
+    "audit": {
+      "laps": 124,
+      "measurements": 1543028,
+      "detectors": 1272822,
+      "interfaces": 14928,
+      "kinds": {
+        "memory": 1157232,
+        "init": 60,
+        "surgery": 99192,
+        "interface": 14928,
+        "source": 1290,
+        "retire": 120
+      },
+      "peak_bits": 487,
+      "final_checks": 24,
+      "events": []
+    }
+  },
+  {
+    "d": 7,
+    "pitch": 16,
+    "slots": 7,
+    "width": 112,
+    "sites": 1792,
+    "seed": 42,
+    "faults": 0,
+    "slack": 1,
+    "pin": "1",
+    "samples": {
+      "0": 1
+    },
+    "max_hops": 56,
+    "rounds": 14000,
+    "masks": [
+      7,
+      13,
+      25,
+      22,
+      11,
+      21,
+      14,
+      28,
+      31,
+      26,
+      19,
+      2,
+      4,
+      8,
+      16
+    ],
+    "counts": {
+      "RX": 1945231,
+      "R": 1952263,
+      "CX": 12384988,
+      "MX": 1947796,
+      "M": 1949664,
+      "RT": 15,
+      "H": 17685,
+      "CZ": 12705,
+      "C_ZYX": 195,
+      "SQRT_X": 180,
+      "C_XYZ": 90
+    },
+    "measurements": 3897460,
+    "peak": 752,
+    "corrections": 7,
+    "accepted": true,
+    "syndrome": 0,
+    "frame": [
+      0,
+      1
+    ],
+    "phase": 1,
+    "audit": {
+      "laps": 124,
+      "measurements": 3897460,
+      "detectors": 3394059,
+      "interfaces": 29856,
+      "kinds": {
+        "memory": 3086784,
+        "init": 120,
+        "surgery": 273726,
+        "interface": 29856,
+        "source": 3285,
+        "retire": 288
+      },
+      "peak_bits": 927,
+      "final_checks": 48,
+      "events": []
+    }
+  }
+]

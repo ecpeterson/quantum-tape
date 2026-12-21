@@ -1,0 +1,930 @@
+[
+  {
+    "d": 7,
+    "phase": 0,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 48,
+          "residual": 157,
+          "failed": 205,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 192,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 205,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 205,
+          "introduced": 0
+        }
+      },
+      "spacetime": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 205,
+          "introduced": 0
+        }
+      },
+      "clear": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 127,
+          "residual": 162,
+          "failed": 289,
+          "repaired": 43,
+          "introduced": 127
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 1,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 8,
+          "residual": 146,
+          "failed": 154,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 154,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 154,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 154,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 2,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 14,
+          "residual": 133,
+          "failed": 147,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 147,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 147,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 147,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 3,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 22,
+          "residual": 165,
+          "failed": 187,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 174,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 187,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 187,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 4,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 40,
+          "residual": 154,
+          "failed": 194,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 181,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 194,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 194,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 5,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 46,
+          "residual": 177,
+          "failed": 223,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 210,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 223,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 223,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 6,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 52,
+          "residual": 188,
+          "failed": 240,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 227,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 240,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 240,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 7,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 56,
+          "residual": 204,
+          "failed": 260,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 247,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 260,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 260,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 8,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 52,
+          "residual": 185,
+          "failed": 237,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 224,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 237,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 237,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "phase": 9,
+    "singles": 560,
+    "pairs": 156520,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 52,
+          "residual": 190,
+          "failed": 242,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 13,
+          "failed": 13,
+          "repaired": 229,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 242,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 242,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 5,
+    "phase": 0,
+    "singles": 210,
+    "pairs": 21945,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 2,
+          "failed": 2,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 595,
+          "residual": 714,
+          "failed": 1309,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 2,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 380,
+          "residual": 519,
+          "failed": 899,
+          "repaired": 637,
+          "introduced": 227
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 2,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 370,
+          "residual": 478,
+          "failed": 848,
+          "repaired": 662,
+          "introduced": 201
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 2,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 1309,
+          "introduced": 0
+        }
+      },
+      "spacetime": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 2,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 1309,
+          "introduced": 0
+        }
+      }
+    }
+  },
+  {
+    "d": 9,
+    "phase": 0,
+    "singles": 1170,
+    "pairs": 683865,
+    "rules": {
+      "lake": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 6,
+          "residual": 27,
+          "failed": 33,
+          "repaired": 0,
+          "introduced": 0
+        }
+      },
+      "axes": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 33,
+          "introduced": 0
+        }
+      },
+      "rotated": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 33,
+          "introduced": 0
+        }
+      },
+      "reports": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 33,
+          "introduced": 0
+        }
+      },
+      "spacetime": {
+        "singles": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 0,
+          "introduced": 0
+        },
+        "pairs": {
+          "wrong": 0,
+          "residual": 0,
+          "failed": 0,
+          "repaired": 33,
+          "introduced": 0
+        }
+      }
+    }
+  }
+]

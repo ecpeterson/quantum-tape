@@ -1,0 +1,166 @@
+[
+  {
+    "d": 7,
+    "p": 0.001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 240,
+    "matching": 34,
+    "counts": {
+      "bare_2": {
+        "wrong": 6671,
+        "residual": 1483,
+        "failed": 8154
+      },
+      "filtered_2": {
+        "wrong": 730,
+        "residual": 1325,
+        "failed": 2055
+      },
+      "defer_singles_2": {
+        "wrong": 4091,
+        "residual": 290,
+        "failed": 4381
+      },
+      "bare_5": {
+        "wrong": 2741,
+        "residual": 2417,
+        "failed": 5158
+      },
+      "filtered_5": {
+        "wrong": 897,
+        "residual": 930,
+        "failed": 1827
+      },
+      "defer_singles_5": {
+        "wrong": 634,
+        "residual": 440,
+        "failed": 1074
+      }
+    },
+    "numerical": false
+  },
+  {
+    "d": 5,
+    "p": 0.001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 180,
+    "matching": 310,
+    "counts": {
+      "bare_2": {
+        "wrong": 4204,
+        "residual": 3627,
+        "failed": 7831
+      },
+      "filtered_2": {
+        "wrong": 729,
+        "residual": 389,
+        "failed": 1118
+      },
+      "defer_singles_2": {
+        "wrong": 3412,
+        "residual": 446,
+        "failed": 3858
+      },
+      "bare_5": {
+        "wrong": 2401,
+        "residual": 4333,
+        "failed": 6734
+      },
+      "filtered_5": {
+        "wrong": 787,
+        "residual": 260,
+        "failed": 1047
+      },
+      "defer_singles_5": {
+        "wrong": 1543,
+        "residual": 706,
+        "failed": 2249
+      }
+    },
+    "numerical": false
+  },
+  {
+    "d": 7,
+    "p": 0.0001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 240,
+    "matching": 0,
+    "counts": {
+      "bare_2": {
+        "wrong": 149,
+        "residual": 50,
+        "failed": 199
+      },
+      "filtered_2": {
+        "wrong": 2,
+        "residual": 3,
+        "failed": 5
+      },
+      "defer_singles_2": {
+        "wrong": 72,
+        "residual": 3,
+        "failed": 75
+      },
+      "bare_5": {
+        "wrong": 22,
+        "residual": 29,
+        "failed": 51
+      },
+      "filtered_5": {
+        "wrong": 2,
+        "residual": 2,
+        "failed": 4
+      },
+      "defer_singles_5": {
+        "wrong": 1,
+        "residual": 2,
+        "failed": 3
+      }
+    },
+    "numerical": false
+  },
+  {
+    "d": 5,
+    "p": 0.0001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 180,
+    "matching": 0,
+    "counts": {
+      "bare_2": {
+        "wrong": 115,
+        "residual": 493,
+        "failed": 608
+      },
+      "filtered_2": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1
+      },
+      "defer_singles_2": {
+        "wrong": 45,
+        "residual": 4,
+        "failed": 49
+      },
+      "bare_5": {
+        "wrong": 60,
+        "residual": 327,
+        "failed": 387
+      },
+      "filtered_5": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1
+      },
+      "defer_singles_5": {
+        "wrong": 19,
+        "residual": 2,
+        "failed": 21
+      }
+    },
+    "numerical": false
+  }
+]

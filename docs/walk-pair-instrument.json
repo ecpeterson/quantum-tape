@@ -1,0 +1,52 @@
+{
+  "raw_bits": 30,
+  "quotient_bits": 25,
+  "operators_by_mark_count": [
+    2,
+    180,
+    7560
+  ],
+  "zero_mass_by_mark_count": [
+    0,
+    60,
+    4200
+  ],
+  "quotient_trials": 2048,
+  "changed_selector_labels": 1024,
+  "max_entry_error": 1.5700924586837752e-16,
+  "prefix": [
+    {
+      "d": 3,
+      "common_detectors": 2297,
+      "common_elementary_edges": 5355,
+      "common_physical_signatures": 31619,
+      "selector_physical_signatures": 112,
+      "last_physical_endpoint": 1,
+      "last_elementary_endpoint": 1,
+      "pairs_through": 34,
+      "deadline": 56
+    },
+    {
+      "d": 5,
+      "common_detectors": 10322,
+      "common_elementary_edges": 25900,
+      "common_physical_signatures": 173450,
+      "selector_physical_signatures": 312,
+      "last_physical_endpoint": 1,
+      "last_elementary_endpoint": 1,
+      "pairs_through": 64,
+      "deadline": 84
+    },
+    {
+      "d": 7,
+      "common_detectors": 27507,
+      "common_elementary_edges": 72073,
+      "common_physical_signatures": 504449,
+      "selector_physical_signatures": 608,
+      "last_physical_endpoint": 1,
+      "last_elementary_endpoint": 1,
+      "pairs_through": 64,
+      "deadline": 112
+    }
+  ]
+}

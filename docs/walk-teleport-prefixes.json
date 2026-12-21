@@ -1,0 +1,102 @@
+{
+  "stim": "1.16.0",
+  "rate": "gate p, readout p, occupied idle p/10",
+  "rows": [
+    {
+      "p": 0.0001,
+      "result": {
+        "raw": 1,
+        "decision": 0,
+        "truth": 0,
+        "mask": 5,
+        "repair": 5,
+        "pending": 0,
+        "hit_count": 1496,
+        "factory": {
+          "laps": 35,
+          "hits": 1459,
+          "filter_winners": 612,
+          "fidelity": 1.0,
+          "accepted": true,
+          "probability": 1.0,
+          "installed": 292,
+          "checks": 16
+        },
+        "filtered": 626,
+        "stages": [
+          5
+        ],
+        "fidelity": 1.0,
+        "zz": 1,
+        "xx": 0.7071067811865476,
+        "xy": 0.7071067811865476,
+        "yx": 0.7071067811865476,
+        "yy": -0.7071067811865476
+      }
+    },
+    {
+      "p": 3e-05,
+      "result": {
+        "raw": 0,
+        "decision": 0,
+        "truth": 0,
+        "mask": 0,
+        "repair": 0,
+        "pending": 0,
+        "hit_count": 397,
+        "factory": {
+          "laps": 35,
+          "hits": 390,
+          "filter_winners": 168,
+          "fidelity": 1.0,
+          "accepted": true,
+          "probability": 1.0,
+          "installed": 292,
+          "checks": 16
+        },
+        "filtered": 172,
+        "stages": [
+          0
+        ],
+        "fidelity": 1.0,
+        "zz": 1,
+        "xx": 0.7071067811865476,
+        "xy": 0.7071067811865476,
+        "yx": 0.7071067811865476,
+        "yy": -0.7071067811865476
+      }
+    },
+    {
+      "p": 1e-05,
+      "result": {
+        "raw": 0,
+        "decision": 0,
+        "truth": 0,
+        "mask": 0,
+        "repair": 0,
+        "pending": 0,
+        "hit_count": 159,
+        "factory": {
+          "laps": 35,
+          "hits": 157,
+          "filter_winners": 59,
+          "fidelity": 1.0,
+          "accepted": true,
+          "probability": 1.0,
+          "installed": 292,
+          "checks": 16
+        },
+        "filtered": 60,
+        "stages": [
+          0
+        ],
+        "fidelity": 1.0,
+        "zz": 1,
+        "xx": 0.7071067811865476,
+        "xy": 0.7071067811865476,
+        "yx": 0.7071067811865476,
+        "yy": -0.7071067811865476
+      }
+    }
+  ]
+}

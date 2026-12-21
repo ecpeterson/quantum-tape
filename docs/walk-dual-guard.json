@@ -1,0 +1,186 @@
+{
+  "scope": "Memory rows each use a closed WAIT lap. Five slots, both logical signs, ideal initial and final probes. Any wrong logical sign fails the shot. Recovered and introduced refer to rolling on the same shot. Factory uses independent adaptive paths after branch changes.",
+  "trials": [
+    {
+      "d": 5,
+      "shots": 4096,
+      "p": 0.001,
+      "idle": 0.0001,
+      "seed": 22437,
+      "matching_wrong": 102,
+      "rows": {
+        "rolling": {
+          "wrong": 252,
+          "recovered": 0,
+          "introduced": 0,
+          "also_wrong_matching": 70,
+          "hits": 559230
+        },
+        "guard": {
+          "wrong": 220,
+          "recovered": 48,
+          "introduced": 16,
+          "also_wrong_matching": 71,
+          "hits": 559230
+        },
+        "guard_delay": {
+          "wrong": 212,
+          "recovered": 65,
+          "introduced": 25,
+          "also_wrong_matching": 70,
+          "hits": 559230
+        },
+        "guard_delay_promote": {
+          "wrong": 211,
+          "recovered": 66,
+          "introduced": 25,
+          "also_wrong_matching": 70,
+          "hits": 559230,
+          "promotions": 470,
+          "wave_exits": 466,
+          "wave_pairs": 2
+        }
+      }
+    },
+    {
+      "d": 7,
+      "shots": 4096,
+      "p": 0.001,
+      "idle": 0.0001,
+      "seed": 22437,
+      "matching_wrong": 13,
+      "rows": {
+        "rolling": {
+          "wrong": 440,
+          "recovered": 0,
+          "introduced": 0,
+          "also_wrong_matching": 6,
+          "hits": 1564543,
+          "promotions": 573,
+          "wave_exits": 515,
+          "wave_pairs": 29
+        },
+        "guard": {
+          "wrong": 313,
+          "recovered": 166,
+          "introduced": 39,
+          "also_wrong_matching": 6,
+          "hits": 1564543,
+          "promotions": 563,
+          "wave_pairs": 51,
+          "wave_exits": 461
+        },
+        "guard_delay": {
+          "wrong": 282,
+          "recovered": 202,
+          "introduced": 44,
+          "also_wrong_matching": 6,
+          "hits": 1564543,
+          "promotions": 546,
+          "wave_pairs": 61,
+          "wave_exits": 424
+        },
+        "guard_delay_promote": {
+          "wrong": 236,
+          "recovered": 230,
+          "introduced": 26,
+          "also_wrong_matching": 6,
+          "hits": 1564543,
+          "promotions": 1555,
+          "wave_exits": 1209,
+          "wave_pairs": 173
+        }
+      }
+    }
+  ],
+  "factory": {
+    "d": 7,
+    "decoder": "dual-guard",
+    "p": 0.001,
+    "idle": 0.0001,
+    "raw_p": 0.001,
+    "shots": 500,
+    "seed": 15701,
+    "slack": 1,
+    "raw_records": false,
+    "raw_faults": 4,
+    "events": 24120202,
+    "used_s": 3761,
+    "wrong_s": 3015,
+    "shots_wrong_s": 489,
+    "accepted_after_wrong_s": 34,
+    "accepted": 34,
+    "perfect": 15,
+    "orthogonal": 13,
+    "infidelity": 0.47058823529411764,
+    "acceptance": 0.068,
+    "resources": {
+      "rows": 6944272,
+      "hits": 24120202,
+      "promotions": 25914,
+      "wave_exits": 18876,
+      "wave_pairs": 3519,
+      "straddling_pairs": 65504,
+      "straddling_wave_pairs": 68,
+      "packets": 62034,
+      "pending_packets": 32381,
+      "live_hits": 679411,
+      "live_promotions": 1077
+    }
+  },
+  "triple": {
+    "d": 7,
+    "faults": [
+      {
+        "tick": 33,
+        "gate": "CX",
+        "sites": [
+          731,
+          788
+        ],
+        "channel": "Z on target",
+        "hits": [
+          1445
+        ],
+        "truth": 0
+      },
+      {
+        "tick": 42,
+        "gate": "MX",
+        "sites": [
+          619
+        ],
+        "channel": "readout flip",
+        "hits": [
+          1445,
+          1682
+        ],
+        "truth": 0
+      },
+      {
+        "tick": 47,
+        "gate": "CX",
+        "sites": [
+          340,
+          284
+        ],
+        "channel": "Z on target",
+        "hits": [
+          1921,
+          1923
+        ],
+        "truth": 0
+      }
+    ],
+    "hits": [
+      1682,
+      1921,
+      1923
+    ],
+    "truth": 0,
+    "matching": 0,
+    "rolling": 32,
+    "guard": 0,
+    "guard_delay_promote": 0
+  }
+}

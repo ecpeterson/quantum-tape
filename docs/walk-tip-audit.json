@@ -1,0 +1,575 @@
+[
+  {
+    "d": 5,
+    "template": "T+Y",
+    "preparation": "row",
+    "detectors": 10594,
+    "intact_syndromes": 178017,
+    "silent_pauli_counts": {
+      "512": 35,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 51,
+    "silent_phase_top_resets": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 9,
+      "2": 13,
+      "3": 7
+    },
+    "ambiguous_syndromes": 29,
+    "distinct_location_pairs_by_xor": {
+      "512": 1341,
+      "1024": 417,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        8,
+        5
+      ],
+      "ambiguous": [
+        9,
+        11
+      ]
+    }
+  },
+  {
+    "d": 5,
+    "template": "T+Y",
+    "preparation": "strict",
+    "detectors": 10592,
+    "intact_syndromes": 177997,
+    "silent_pauli_counts": {
+      "512": 20,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 36,
+    "silent_phase_top_resets": [
+      3,
+      5
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "ambiguous_syndromes": 18,
+    "distinct_location_pairs_by_xor": {
+      "512": 1120,
+      "1024": 779,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        4,
+        5
+      ],
+      "ambiguous": [
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "d": 5,
+    "template": "T+Y",
+    "preparation": "inclusive",
+    "detectors": 10596,
+    "intact_syndromes": 178062,
+    "silent_pauli_counts": {
+      "512": 3,
+      "1024": 12,
+      "1536": 3
+    },
+    "silent_paulis": 18,
+    "silent_phase_top_resets": [],
+    "ambiguous_by_hit_count": {
+      "1": 4,
+      "2": 5,
+      "3": 2
+    },
+    "ambiguous_syndromes": 11,
+    "distinct_location_pairs_by_xor": {
+      "512": 359,
+      "1024": 576,
+      "1536": 186
+    },
+    "max_radius_tick": {
+      "silent": [
+        2,
+        5
+      ],
+      "ambiguous": [
+        6,
+        11
+      ]
+    }
+  },
+  {
+    "d": 5,
+    "template": "T",
+    "preparation": "row",
+    "detectors": 10484,
+    "intact_syndromes": 176587,
+    "silent_pauli_counts": {
+      "512": 35,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 51,
+    "silent_phase_top_resets": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 9,
+      "2": 13,
+      "3": 7
+    },
+    "ambiguous_syndromes": 29,
+    "distinct_location_pairs_by_xor": {
+      "512": 1341,
+      "1024": 417,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        8,
+        5
+      ],
+      "ambiguous": [
+        9,
+        11
+      ]
+    }
+  },
+  {
+    "d": 5,
+    "template": "T",
+    "preparation": "strict",
+    "detectors": 10482,
+    "intact_syndromes": 176567,
+    "silent_pauli_counts": {
+      "512": 20,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 36,
+    "silent_phase_top_resets": [
+      3,
+      5
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "ambiguous_syndromes": 18,
+    "distinct_location_pairs_by_xor": {
+      "512": 1120,
+      "1024": 779,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        4,
+        5
+      ],
+      "ambiguous": [
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "d": 5,
+    "template": "T",
+    "preparation": "inclusive",
+    "detectors": 10486,
+    "intact_syndromes": 176632,
+    "silent_pauli_counts": {
+      "512": 3,
+      "1024": 12,
+      "1536": 3
+    },
+    "silent_paulis": 18,
+    "silent_phase_top_resets": [],
+    "ambiguous_by_hit_count": {
+      "1": 4,
+      "2": 5,
+      "3": 2
+    },
+    "ambiguous_syndromes": 11,
+    "distinct_location_pairs_by_xor": {
+      "512": 359,
+      "1024": 576,
+      "1536": 186
+    },
+    "max_radius_tick": {
+      "silent": [
+        2,
+        5
+      ],
+      "ambiguous": [
+        6,
+        11
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "template": "T+Y",
+    "preparation": "row",
+    "detectors": 28149,
+    "intact_syndromes": 516204,
+    "silent_pauli_counts": {
+      "512": 51,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 67,
+    "silent_phase_top_resets": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 13,
+      "2": 19,
+      "3": 11
+    },
+    "ambiguous_syndromes": 43,
+    "distinct_location_pairs_by_xor": {
+      "512": 1894,
+      "1024": 417,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        12,
+        5
+      ],
+      "ambiguous": [
+        13,
+        11
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "template": "T+Y",
+    "preparation": "strict",
+    "detectors": 28146,
+    "intact_syndromes": 516182,
+    "silent_pauli_counts": {
+      "512": 20,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 36,
+    "silent_phase_top_resets": [
+      3,
+      5
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "ambiguous_syndromes": 18,
+    "distinct_location_pairs_by_xor": {
+      "512": 1120,
+      "1024": 779,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        4,
+        5
+      ],
+      "ambiguous": [
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "template": "T+Y",
+    "preparation": "inclusive",
+    "detectors": 28152,
+    "intact_syndromes": 516279,
+    "silent_pauli_counts": {
+      "512": 3,
+      "1024": 12,
+      "1536": 3
+    },
+    "silent_paulis": 18,
+    "silent_phase_top_resets": [],
+    "ambiguous_by_hit_count": {
+      "1": 4,
+      "2": 5,
+      "3": 2
+    },
+    "ambiguous_syndromes": 11,
+    "distinct_location_pairs_by_xor": {
+      "512": 359,
+      "1024": 576,
+      "1536": 186
+    },
+    "max_radius_tick": {
+      "silent": [
+        2,
+        5
+      ],
+      "ambiguous": [
+        6,
+        11
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "template": "T",
+    "preparation": "row",
+    "detectors": 27882,
+    "intact_syndromes": 512172,
+    "silent_pauli_counts": {
+      "512": 51,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 67,
+    "silent_phase_top_resets": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 13,
+      "2": 19,
+      "3": 11
+    },
+    "ambiguous_syndromes": 43,
+    "distinct_location_pairs_by_xor": {
+      "512": 1894,
+      "1024": 417,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        12,
+        5
+      ],
+      "ambiguous": [
+        13,
+        11
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "template": "T",
+    "preparation": "strict",
+    "detectors": 27879,
+    "intact_syndromes": 512150,
+    "silent_pauli_counts": {
+      "512": 20,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 36,
+    "silent_phase_top_resets": [
+      3,
+      5
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "ambiguous_syndromes": 18,
+    "distinct_location_pairs_by_xor": {
+      "512": 1120,
+      "1024": 779,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        4,
+        5
+      ],
+      "ambiguous": [
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "d": 7,
+    "template": "T",
+    "preparation": "inclusive",
+    "detectors": 27885,
+    "intact_syndromes": 512247,
+    "silent_pauli_counts": {
+      "512": 3,
+      "1024": 12,
+      "1536": 3
+    },
+    "silent_paulis": 18,
+    "silent_phase_top_resets": [],
+    "ambiguous_by_hit_count": {
+      "1": 4,
+      "2": 5,
+      "3": 2
+    },
+    "ambiguous_syndromes": 11,
+    "distinct_location_pairs_by_xor": {
+      "512": 359,
+      "1024": 576,
+      "1536": 186
+    },
+    "max_radius_tick": {
+      "silent": [
+        2,
+        5
+      ],
+      "ambiguous": [
+        6,
+        11
+      ]
+    }
+  },
+  {
+    "d": 9,
+    "template": "T",
+    "preparation": "row",
+    "detectors": 57992,
+    "intact_syndromes": 1118605,
+    "silent_pauli_counts": {
+      "512": 67,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 83,
+    "silent_phase_top_resets": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 17,
+      "2": 25,
+      "3": 15
+    },
+    "ambiguous_syndromes": 57,
+    "distinct_location_pairs_by_xor": {
+      "512": 2447,
+      "1024": 417,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        16,
+        5
+      ],
+      "ambiguous": [
+        17,
+        11
+      ]
+    }
+  },
+  {
+    "d": 9,
+    "template": "T",
+    "preparation": "strict",
+    "detectors": 57988,
+    "intact_syndromes": 1118581,
+    "silent_pauli_counts": {
+      "512": 20,
+      "1024": 13,
+      "1536": 3
+    },
+    "silent_paulis": 36,
+    "silent_phase_top_resets": [
+      3,
+      5
+    ],
+    "ambiguous_by_hit_count": {
+      "1": 6,
+      "2": 8,
+      "3": 4
+    },
+    "ambiguous_syndromes": 18,
+    "distinct_location_pairs_by_xor": {
+      "512": 1120,
+      "1024": 779,
+      "1536": 227
+    },
+    "max_radius_tick": {
+      "silent": [
+        4,
+        5
+      ],
+      "ambiguous": [
+        8,
+        11
+      ]
+    }
+  },
+  {
+    "d": 9,
+    "template": "T",
+    "preparation": "inclusive",
+    "detectors": 57996,
+    "intact_syndromes": 1118710,
+    "silent_pauli_counts": {
+      "512": 3,
+      "1024": 12,
+      "1536": 3
+    },
+    "silent_paulis": 18,
+    "silent_phase_top_resets": [],
+    "ambiguous_by_hit_count": {
+      "1": 4,
+      "2": 5,
+      "3": 2
+    },
+    "ambiguous_syndromes": 11,
+    "distinct_location_pairs_by_xor": {
+      "512": 359,
+      "1024": 576,
+      "1536": 186
+    },
+    "max_radius_tick": {
+      "silent": [
+        2,
+        5
+      ],
+      "ambiguous": [
+        6,
+        11
+      ]
+    }
+  }
+]

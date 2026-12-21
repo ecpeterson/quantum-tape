@@ -1,0 +1,508 @@
+[
+  {
+    "d": 5,
+    "schedule": "pitch",
+    "steps": 53,
+    "starts": [
+      12,
+      24,
+      36
+    ],
+    "bridge_x": [
+      23,
+      47,
+      47
+    ],
+    "commit_after": [
+      44,
+      56,
+      68
+    ],
+    "registers": 4,
+    "tests": [
+      {
+        "p": 0.001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 500,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 136,
+          "completed_wrong_by_sign": [
+            31,
+            43,
+            65,
+            39,
+            48,
+            42
+          ],
+          "matching_failed": 60,
+          "wrong_commits": [
+            31,
+            43,
+            65
+          ],
+          "any_wrong_commit": 86,
+          "ab_disagree": 42,
+          "oracle_mismatches": 0
+        },
+        "XX": {
+          "seed": 501,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 130,
+          "completed_wrong_by_sign": [
+            130
+          ],
+          "matching_failed": 36
+        },
+        "XZ": {
+          "seed": 502,
+          "promoted": 2,
+          "pending": 0,
+          "failed": 104,
+          "completed_wrong_by_sign": [
+            69,
+            47,
+            35
+          ],
+          "matching_failed": 33
+        }
+      },
+      {
+        "p": 0.0001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 503,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 0,
+          "completed_wrong_by_sign": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matching_failed": 0,
+          "wrong_commits": [
+            0,
+            0,
+            0
+          ],
+          "any_wrong_commit": 0,
+          "ab_disagree": 0,
+          "oracle_mismatches": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 5,
+    "schedule": "immediate",
+    "steps": 39,
+    "starts": [
+      12,
+      17,
+      22
+    ],
+    "bridge_x": [
+      23,
+      40,
+      33
+    ],
+    "commit_after": [
+      44,
+      49,
+      54
+    ],
+    "registers": 8,
+    "tests": [
+      {
+        "p": 0.001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 510,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 109,
+          "completed_wrong_by_sign": [
+            38,
+            35,
+            57,
+            43,
+            31,
+            27
+          ],
+          "matching_failed": 31,
+          "wrong_commits": [
+            38,
+            35,
+            57
+          ],
+          "any_wrong_commit": 75,
+          "ab_disagree": 29,
+          "oracle_mismatches": 0
+        }
+      },
+      {
+        "p": 0.0001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 513,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 0,
+          "completed_wrong_by_sign": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matching_failed": 0,
+          "wrong_commits": [
+            0,
+            0,
+            0
+          ],
+          "any_wrong_commit": 0,
+          "ab_disagree": 0,
+          "oracle_mismatches": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 5,
+    "schedule": "fixed",
+    "steps": 77,
+    "starts": [
+      12,
+      48,
+      60
+    ],
+    "bridge_x": [
+      23,
+      23,
+      23
+    ],
+    "commit_after": [
+      44,
+      80,
+      92
+    ],
+    "registers": 4,
+    "tests": [
+      {
+        "p": 0.001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 520,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 219,
+          "completed_wrong_by_sign": [
+            29,
+            95,
+            105,
+            68,
+            67,
+            78
+          ],
+          "matching_failed": 86,
+          "wrong_commits": [
+            29,
+            95,
+            105
+          ],
+          "any_wrong_commit": 162,
+          "ab_disagree": 80,
+          "oracle_mismatches": 0
+        }
+      },
+      {
+        "p": 0.0001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 523,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 0,
+          "completed_wrong_by_sign": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matching_failed": 0,
+          "wrong_commits": [
+            0,
+            0,
+            0
+          ],
+          "any_wrong_commit": 0,
+          "ab_disagree": 0,
+          "oracle_mismatches": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "schedule": "pitch",
+    "steps": 71,
+    "starts": [
+      16,
+      32,
+      48
+    ],
+    "bridge_x": [
+      31,
+      63,
+      63
+    ],
+    "commit_after": [
+      49,
+      65,
+      81
+    ],
+    "registers": 3,
+    "tests": [
+      {
+        "p": 0.001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 700,
+          "promoted": 242,
+          "pending": 73,
+          "failed": 255,
+          "completed_wrong_by_sign": [
+            36,
+            70,
+            76,
+            43,
+            52,
+            60
+          ],
+          "matching_failed": 6,
+          "wrong_commits": [
+            44,
+            79,
+            91
+          ],
+          "any_wrong_commit": 147,
+          "ab_disagree": 63,
+          "oracle_mismatches": 0
+        },
+        "XX": {
+          "seed": 701,
+          "promoted": 268,
+          "pending": 89,
+          "failed": 243,
+          "completed_wrong_by_sign": [
+            154
+          ],
+          "matching_failed": 10
+        },
+        "XZ": {
+          "seed": 702,
+          "promoted": 271,
+          "pending": 93,
+          "failed": 240,
+          "completed_wrong_by_sign": [
+            108,
+            64,
+            51
+          ],
+          "matching_failed": 7
+        }
+      },
+      {
+        "p": 0.0001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 703,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 0,
+          "completed_wrong_by_sign": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matching_failed": 0,
+          "wrong_commits": [
+            0,
+            0,
+            0
+          ],
+          "any_wrong_commit": 0,
+          "ab_disagree": 0,
+          "oracle_mismatches": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "schedule": "immediate",
+    "steps": 53,
+    "starts": [
+      16,
+      23,
+      30
+    ],
+    "bridge_x": [
+      31,
+      54,
+      45
+    ],
+    "commit_after": [
+      49,
+      56,
+      63
+    ],
+    "registers": 6,
+    "tests": [
+      {
+        "p": 0.001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 710,
+          "promoted": 180,
+          "pending": 43,
+          "failed": 204,
+          "completed_wrong_by_sign": [
+            39,
+            48,
+            56,
+            43,
+            36,
+            48
+          ],
+          "matching_failed": 8,
+          "wrong_commits": [
+            43,
+            58,
+            64
+          ],
+          "any_wrong_commit": 124,
+          "ab_disagree": 51,
+          "oracle_mismatches": 0
+        }
+      },
+      {
+        "p": 0.0001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 713,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 0,
+          "completed_wrong_by_sign": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matching_failed": 0,
+          "wrong_commits": [
+            0,
+            0,
+            0
+          ],
+          "any_wrong_commit": 0,
+          "ab_disagree": 0,
+          "oracle_mismatches": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "schedule": "fixed",
+    "steps": 103,
+    "starts": [
+      16,
+      64,
+      80
+    ],
+    "bridge_x": [
+      31,
+      31,
+      31
+    ],
+    "commit_after": [
+      49,
+      97,
+      113
+    ],
+    "registers": 3,
+    "tests": [
+      {
+        "p": 0.001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 720,
+          "promoted": 381,
+          "pending": 116,
+          "failed": 383,
+          "completed_wrong_by_sign": [
+            37,
+            107,
+            149,
+            98,
+            79,
+            72
+          ],
+          "matching_failed": 10,
+          "wrong_commits": [
+            44,
+            130,
+            184
+          ],
+          "any_wrong_commit": 267,
+          "ab_disagree": 164,
+          "oracle_mismatches": 0
+        }
+      },
+      {
+        "p": 0.0001,
+        "shots": 10000,
+        "ZZ": {
+          "seed": 723,
+          "promoted": 0,
+          "pending": 0,
+          "failed": 0,
+          "completed_wrong_by_sign": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matching_failed": 0,
+          "wrong_commits": [
+            0,
+            0,
+            0
+          ],
+          "any_wrong_commit": 0,
+          "ab_disagree": 0,
+          "oracle_mismatches": 0
+        }
+      }
+    ]
+  }
+]

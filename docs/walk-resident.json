@@ -1,0 +1,1343 @@
+{
+  "d": 7,
+  "seed": 42,
+  "memory": {
+    "physical": {
+      "d": 7,
+      "pins": 220752,
+      "pages": 9442,
+      "slots": 173497,
+      "words": 36081,
+      "records": 4094067,
+      "max_page": 48,
+      "max_back": 692,
+      "bits": {
+        "pin": 3090528,
+        "directory": 226608,
+        "slot": 2775952,
+        "word": 1623645
+      },
+      "stored_bits": 7716733,
+      "latency": 4,
+      "interior": {
+        "INIT": 0,
+        "NARROW": 26760,
+        "T+Y": 57240,
+        "S+NARROW": 84864,
+        "DUMP+NARROW": 115704,
+        "S": 146496,
+        "DUMP": 173496,
+        "CHECK": 200448,
+        "WAIT_OUT": 207024,
+        "ACCEPT": 212352,
+        "PARK": 217680
+      },
+      "joins": {
+        "INIT -> NARROW": 218016,
+        "NARROW -> T+Y": 218256,
+        "T+Y -> S+NARROW": 218496,
+        "T+Y -> DUMP+NARROW": 218784,
+        "T+Y -> S": 219072,
+        "T+Y -> DUMP": 219360,
+        "S+NARROW -> T+Y": 219648,
+        "DUMP+NARROW -> T+Y": 219888,
+        "S -> CHECK": 220128,
+        "DUMP -> CHECK": 220368,
+        "CHECK -> WAIT_OUT": 220608,
+        "WAIT_OUT -> ACCEPT": 220656,
+        "ACCEPT -> PARK": 220704
+      }
+    },
+    "boxes": {
+      "margin": 8,
+      "pins": 232827,
+      "spans": {
+        "INIT": {
+          "base": 0,
+          "size": 24840
+        },
+        "NARROW": {
+          "base": 24840,
+          "size": 26472
+        },
+        "T+Y": {
+          "base": 51312,
+          "size": 23448
+        },
+        "S+NARROW": {
+          "base": 74760,
+          "size": 26472
+        },
+        "DUMP+NARROW": {
+          "base": 101232,
+          "size": 26472
+        },
+        "S": {
+          "base": 127704,
+          "size": 23040
+        },
+        "DUMP": {
+          "base": 150744,
+          "size": 23040
+        },
+        "CHECK": {
+          "base": 173784,
+          "size": 4608
+        },
+        "WAIT_OUT": {
+          "base": 178392,
+          "size": 4608
+        },
+        "ACCEPT": {
+          "base": 183000,
+          "size": 4608
+        },
+        "INIT -> NARROW": {
+          "base": 187608,
+          "size": 4248
+        },
+        "NARROW -> T+Y": {
+          "base": 191856,
+          "size": 4197
+        },
+        "T+Y -> S+NARROW": {
+          "base": 196053,
+          "size": 4875
+        },
+        "T+Y -> DUMP+NARROW": {
+          "base": 200928,
+          "size": 4827
+        },
+        "T+Y -> S": {
+          "base": 205755,
+          "size": 4467
+        },
+        "T+Y -> DUMP": {
+          "base": 210222,
+          "size": 4419
+        },
+        "S+NARROW -> T+Y": {
+          "base": 214641,
+          "size": 4197
+        },
+        "DUMP+NARROW -> T+Y": {
+          "base": 218838,
+          "size": 4197
+        },
+        "S -> CHECK": {
+          "base": 223035,
+          "size": 3744
+        },
+        "DUMP -> CHECK": {
+          "base": 226779,
+          "size": 3744
+        },
+        "CHECK -> WAIT_OUT": {
+          "base": 230523,
+          "size": 768
+        },
+        "WAIT_OUT -> ACCEPT": {
+          "base": 231291,
+          "size": 768
+        },
+        "ACCEPT -> PARK": {
+          "base": 232059,
+          "size": 768
+        }
+      },
+      "levels": [
+        {
+          "pins": 232827,
+          "pages": 6398,
+          "quartets": 2662,
+          "width": 42,
+          "page_bits": 13,
+          "quartet_bits": 12,
+          "stored_bits": 4872751,
+          "dense_bits": 864253824,
+          "verified_words": 14900928
+        },
+        {
+          "pins": 232827,
+          "pages": 3815,
+          "quartets": 1851,
+          "width": 42,
+          "page_bits": 12,
+          "quartet_bits": 11,
+          "stored_bits": 3894796,
+          "dense_bits": 864253824,
+          "verified_words": 14900928
+        }
+      ],
+      "stored_bits": 8767547,
+      "dense_bits": 1728507648,
+      "latency": 3
+    },
+    "banks": {
+      "levels": [
+        [
+          {
+            "shift": 6,
+            "logical": 220752,
+            "reachable": 85562,
+            "pins": 86976,
+            "pages": 4575,
+            "page_bits": 13,
+            "slots": 85393,
+            "words": 21052,
+            "bits": {
+              "translation": 37950,
+              "pin": 1130688,
+              "directory": 105225,
+              "slot": 1280895,
+              "word": 947340
+            },
+            "stored_bits": 3502098,
+            "translation_width": 11
+          },
+          {
+            "shift": 6,
+            "logical": 220752,
+            "reachable": 86842,
+            "pins": 88192,
+            "pages": 5081,
+            "page_bits": 13,
+            "slots": 94090,
+            "words": 20827,
+            "bits": {
+              "translation": 37950,
+              "pin": 1146496,
+              "directory": 116863,
+              "slot": 1411350,
+              "word": 937215
+            },
+            "stored_bits": 3649874,
+            "translation_width": 11
+          },
+          {
+            "shift": 6,
+            "logical": 220752,
+            "reachable": 86889,
+            "pins": 88320,
+            "pages": 4596,
+            "page_bits": 13,
+            "slots": 84292,
+            "words": 20417,
+            "bits": {
+              "translation": 37950,
+              "pin": 1148160,
+              "directory": 105708,
+              "slot": 1264380,
+              "word": 918765
+            },
+            "stored_bits": 3474963,
+            "translation_width": 11
+          },
+          {
+            "shift": 6,
+            "logical": 220752,
+            "reachable": 87753,
+            "pins": 89088,
+            "pages": 4016,
+            "page_bits": 12,
+            "slots": 74518,
+            "words": 18797,
+            "bits": {
+              "translation": 37950,
+              "pin": 1069056,
+              "directory": 92368,
+              "slot": 1117770,
+              "word": 845865
+            },
+            "stored_bits": 3163009,
+            "translation_width": 11
+          }
+        ],
+        [
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 107143,
+            "pins": 108736,
+            "pages": 2815,
+            "page_bits": 12,
+            "quartets": 1432,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 40018,
+              "pin": 1304832,
+              "page": 495440,
+              "quartet": 332224
+            },
+            "stored_bits": 2172514,
+            "translation_width": 11
+          },
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 109120,
+            "pins": 111744,
+            "pages": 2992,
+            "page_bits": 12,
+            "quartets": 1624,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 40018,
+              "pin": 1340928,
+              "page": 526592,
+              "quartet": 376768
+            },
+            "stored_bits": 2284306,
+            "translation_width": 11
+          },
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 108886,
+            "pins": 110784,
+            "pages": 3868,
+            "page_bits": 12,
+            "quartets": 1815,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 40018,
+              "pin": 1329408,
+              "page": 680768,
+              "quartet": 421080
+            },
+            "stored_bits": 2471274,
+            "translation_width": 11
+          },
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 107267,
+            "pins": 109696,
+            "pages": 3629,
+            "page_bits": 12,
+            "quartets": 1680,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 40018,
+              "pin": 1316352,
+              "page": 638704,
+              "quartet": 389760
+            },
+            "stored_bits": 2384834,
+            "translation_width": 11
+          }
+        ],
+        [
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 158230,
+            "pins": 164160,
+            "pages": 2461,
+            "page_bits": 12,
+            "quartets": 1170,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 43656,
+              "pin": 1969920,
+              "page": 433136,
+              "quartet": 271440
+            },
+            "stored_bits": 2718152,
+            "translation_width": 12
+          },
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 158495,
+            "pins": 165632,
+            "pages": 2741,
+            "page_bits": 12,
+            "quartets": 1150,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 43656,
+              "pin": 1987584,
+              "page": 482416,
+              "quartet": 266800
+            },
+            "stored_bits": 2780456,
+            "translation_width": 12
+          },
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 158579,
+            "pins": 164672,
+            "pages": 3012,
+            "page_bits": 12,
+            "quartets": 1543,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 43656,
+              "pin": 1976064,
+              "page": 530112,
+              "quartet": 357976
+            },
+            "stored_bits": 2907808,
+            "translation_width": 12
+          },
+          {
+            "shift": 6,
+            "logical": 232827,
+            "reachable": 156656,
+            "pins": 163328,
+            "pages": 2700,
+            "page_bits": 12,
+            "quartets": 1503,
+            "quartet_bits": 11,
+            "bits": {
+              "translation": 43656,
+              "pin": 1959936,
+              "page": 475200,
+              "quartet": 348696
+            },
+            "stored_bits": 2827488,
+            "translation_width": 12
+          }
+        ]
+      ],
+      "stored_bits": 34336776,
+      "translation_bits": 486496,
+      "unbanked_bits": 16484280,
+      "replicated_bits": 65937120,
+      "halos": [
+        4,
+        6,
+        12
+      ]
+    },
+    "xy": 2428272,
+    "all_payload_bits": 36765048,
+    "synchronous_payload_bits": 36278552
+  },
+  "audits": {
+    "physical": {
+      "pins": 220752,
+      "records": 4094067,
+      "verified_rtl_words": 10596096,
+      "padding": 6502029,
+      "stored_bits": 7716733
+    },
+    "boxes": {
+      "joins": 13,
+      "pins": 232827,
+      "rtl_words": 124800
+    },
+    "shards": {
+      "distinct_bank_pins": 1411422,
+      "rtl_requests": 1411422
+    },
+    "halo": {
+      "physical_records": 4094067,
+      "max_span": 2,
+      "halo": 4
+    }
+  },
+  "traces": {
+    "low": {
+      "hits": 1418,
+      "period": 64,
+      "last": 251410,
+      "stalls": 0,
+      "levels": [
+        {
+          "slots": 16,
+          "halo": 4,
+          "reads": [
+            14343,
+            13448,
+            13160,
+            15477
+          ],
+          "copies": [
+            568,
+            542,
+            531,
+            598
+          ],
+          "peak": [
+            12,
+            9,
+            11,
+            10
+          ],
+          "winners": 593,
+          "survivors": 8
+        },
+        {
+          "slots": 6,
+          "halo": 6,
+          "reads": [
+            384,
+            512,
+            128,
+            0
+          ],
+          "copies": [
+            6,
+            8,
+            2,
+            0
+          ],
+          "peak": [
+            2,
+            2,
+            2,
+            0
+          ],
+          "winners": 4,
+          "survivors": 0
+        },
+        {
+          "slots": 4,
+          "halo": 12,
+          "reads": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "copies": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "winners": 0,
+          "survivors": 0
+        }
+      ],
+      "deadlines": {
+        "selector": {
+          "count": 15,
+          "min_spare_clocks": 3316
+        },
+        "packet": {
+          "count": 35,
+          "min_spare_clocks": 991
+        }
+      },
+      "modeled_stalls": {
+        "32": 106,
+        "48": 0,
+        "64": 0,
+        "80": 0,
+        "96": 0,
+        "128": 0
+      },
+      "signature": {
+        "fixed_continuation": true,
+        "branches": 29464,
+        "differing_laps": [],
+        "propagated": {
+          "selector": 0,
+          "z": 0,
+          "x0": 0
+        },
+        "canonical": {
+          "selector": 0,
+          "z": 0,
+          "x0": 0
+        },
+        "canonical_word": 0,
+        "selector_disagreements": [],
+        "check_probabilities": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "acceptance": "1",
+        "accepted_infidelity_mass": "0",
+        "conditional_infidelity": "0"
+      }
+    },
+    "pair": {
+      "hits": 2,
+      "period": 2,
+      "last": 19840,
+      "stalls": 11861,
+      "levels": [
+        {
+          "slots": 16,
+          "halo": 4,
+          "reads": [
+            40,
+            21,
+            0,
+            0
+          ],
+          "copies": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "peak": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "winners": 1,
+          "survivors": 1
+        },
+        {
+          "slots": 6,
+          "halo": 6,
+          "reads": [
+            64,
+            64,
+            0,
+            0
+          ],
+          "copies": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "peak": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "winners": 1,
+          "survivors": 0
+        },
+        {
+          "slots": 4,
+          "halo": 12,
+          "reads": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "copies": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "winners": 0,
+          "survivors": 0
+        }
+      ],
+      "signature": {
+        "fixed_continuation": true,
+        "branches": 29464,
+        "differing_laps": [
+          2
+        ],
+        "propagated": {
+          "selector": 0,
+          "z": 1,
+          "x0": 0
+        },
+        "canonical": {
+          "selector": 0,
+          "z": 1,
+          "x0": 0
+        },
+        "canonical_word": 32768,
+        "selector_disagreements": [],
+        "check_probabilities": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "acceptance": "1",
+        "accepted_infidelity_mass": "1",
+        "conditional_infidelity": "1"
+      }
+    },
+    "guard_pair": {
+      "hits": 2,
+      "period": 2,
+      "last": 19923,
+      "stalls": 11944,
+      "levels": [
+        {
+          "slots": 16,
+          "halo": 4,
+          "reads": [
+            40,
+            21,
+            0,
+            0
+          ],
+          "copies": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "peak": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "winners": 0,
+          "survivors": 2
+        },
+        {
+          "slots": 6,
+          "halo": 6,
+          "reads": [
+            128,
+            128,
+            0,
+            0
+          ],
+          "copies": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "peak": [
+            2,
+            2,
+            0,
+            0
+          ],
+          "winners": 1,
+          "survivors": 0
+        },
+        {
+          "slots": 4,
+          "halo": 12,
+          "reads": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "copies": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "winners": 0,
+          "survivors": 0
+        }
+      ],
+      "signature": {
+        "fixed_continuation": true,
+        "branches": 29464,
+        "differing_laps": [],
+        "propagated": {
+          "selector": 0,
+          "z": 0,
+          "x0": 0
+        },
+        "canonical": {
+          "selector": 0,
+          "z": 0,
+          "x0": 0
+        },
+        "canonical_word": 0,
+        "selector_disagreements": [],
+        "check_probabilities": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "acceptance": "1",
+        "accepted_infidelity_mass": "0",
+        "conditional_infidelity": "0"
+      }
+    },
+    "guard": {
+      "hits": 1418,
+      "period": 64,
+      "last": 251410,
+      "stalls": 0,
+      "levels": [
+        {
+          "slots": 16,
+          "halo": 4,
+          "reads": [
+            14343,
+            13448,
+            13160,
+            15477
+          ],
+          "copies": [
+            568,
+            542,
+            531,
+            598
+          ],
+          "peak": [
+            12,
+            9,
+            11,
+            10
+          ],
+          "winners": 586,
+          "survivors": 15
+        },
+        {
+          "slots": 6,
+          "halo": 6,
+          "reads": [
+            640,
+            768,
+            320,
+            192
+          ],
+          "copies": [
+            10,
+            12,
+            5,
+            3
+          ],
+          "peak": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "winners": 10,
+          "survivors": 0
+        },
+        {
+          "slots": 4,
+          "halo": 12,
+          "reads": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "copies": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "peak": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "winners": 0,
+          "survivors": 0
+        }
+      ],
+      "deadlines": {
+        "selector": {
+          "count": 15,
+          "min_spare_clocks": 3316
+        },
+        "packet": {
+          "count": 35,
+          "min_spare_clocks": 991
+        }
+      },
+      "modeled_stalls": {
+        "32": 106,
+        "48": 0,
+        "64": 0,
+        "80": 0,
+        "96": 0,
+        "128": 0
+      },
+      "signature": {
+        "fixed_continuation": true,
+        "branches": 29464,
+        "differing_laps": [],
+        "propagated": {
+          "selector": 0,
+          "z": 0,
+          "x0": 0
+        },
+        "canonical": {
+          "selector": 0,
+          "z": 0,
+          "x0": 0
+        },
+        "canonical_word": 0,
+        "selector_disagreements": [],
+        "check_probabilities": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "acceptance": "1",
+        "accepted_infidelity_mass": "0",
+        "conditional_infidelity": "0"
+      }
+    },
+    "high": {
+      "hits": 13596,
+      "period": 128,
+      "last": 502738,
+      "stalls": 0,
+      "levels": [
+        {
+          "slots": 40,
+          "halo": 4,
+          "reads": [
+            128196,
+            134039,
+            134538,
+            136831
+          ],
+          "copies": [
+            5183,
+            5404,
+            5396,
+            5472
+          ],
+          "peak": [
+            26,
+            33,
+            30,
+            38
+          ],
+          "winners": 5388,
+          "survivors": 774
+        },
+        {
+          "slots": 12,
+          "halo": 6,
+          "reads": [
+            22016,
+            23040,
+            24256,
+            23168
+          ],
+          "copies": [
+            344,
+            360,
+            379,
+            362
+          ],
+          "peak": [
+            8,
+            9,
+            8,
+            11
+          ],
+          "winners": 351,
+          "survivors": 19
+        },
+        {
+          "slots": 6,
+          "halo": 12,
+          "reads": [
+            896,
+            448,
+            960,
+            960
+          ],
+          "copies": [
+            14,
+            7,
+            15,
+            15
+          ],
+          "peak": [
+            3,
+            2,
+            3,
+            3
+          ],
+          "winners": 12,
+          "survivors": 0
+        }
+      ],
+      "deadlines": {
+        "selector": {
+          "count": 15,
+          "min_spare_clocks": 6420
+        },
+        "packet": {
+          "count": 35,
+          "min_spare_clocks": 1631
+        }
+      },
+      "modeled_stalls": {
+        "32": 209666,
+        "48": 151321,
+        "64": 93613,
+        "80": 39247,
+        "96": 5582,
+        "128": 0
+      },
+      "signature": {
+        "fixed_continuation": true,
+        "branches": 29464,
+        "differing_laps": [
+          2,
+          4,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          24,
+          25,
+          26,
+          27,
+          32,
+          33
+        ],
+        "propagated": {
+          "selector": 6912,
+          "z": 6,
+          "x0": 1
+        },
+        "canonical": {
+          "selector": 9043,
+          "z": 1,
+          "x0": 0
+        },
+        "canonical_word": 41811,
+        "selector_disagreements": [
+          9,
+          10,
+          12,
+          13
+        ],
+        "check_probabilities": [
+          "1/8",
+          "1/8",
+          "1/8",
+          "1/8",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/8",
+          "1/8",
+          "1/8",
+          "1/8"
+        ],
+        "acceptance": "1/8",
+        "accepted_infidelity_mass": "0",
+        "conditional_infidelity": "0"
+      }
+    }
+  },
+  "live": {
+    "combined": {
+      "comparisons": 3927,
+      "period": 64,
+      "hits": 8,
+      "reads": [
+        278,
+        128,
+        0
+      ],
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "reply": "1101",
+      "corrected_packets": [
+        {
+          "lap": 2,
+          "raw": 817,
+          "signs": 785,
+          "x": 17,
+          "z": 18
+        },
+        {
+          "lap": 3,
+          "raw": 777,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        },
+        {
+          "lap": 31,
+          "raw": 9869,
+          "signs": 1677,
+          "x": 14,
+          "z": 0
+        },
+        {
+          "lap": 32,
+          "raw": 1119,
+          "signs": 95,
+          "x": 17,
+          "z": 2
+        }
+      ]
+    },
+    "readout": {
+      "comparisons": 3927,
+      "period": 64,
+      "hits": 217,
+      "reads": [
+        8485,
+        0,
+        0
+      ],
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "reply": "1101",
+      "corrected_packets": [
+        {
+          "lap": 2,
+          "raw": 784,
+          "signs": 785,
+          "x": 17,
+          "z": 18
+        },
+        {
+          "lap": 3,
+          "raw": 1545,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        },
+        {
+          "lap": 5,
+          "raw": 10006,
+          "signs": 9494,
+          "x": 3,
+          "z": 18
+        },
+        {
+          "lap": 6,
+          "raw": 130,
+          "signs": 194,
+          "x": 3,
+          "z": 29
+        },
+        {
+          "lap": 7,
+          "raw": 8210,
+          "signs": 8722,
+          "x": 17,
+          "z": 13
+        },
+        {
+          "lap": 8,
+          "raw": 399,
+          "signs": 903,
+          "x": 30,
+          "z": 27
+        },
+        {
+          "lap": 11,
+          "raw": 348,
+          "signs": 284,
+          "x": 14,
+          "z": 25
+        },
+        {
+          "lap": 12,
+          "raw": 1753,
+          "signs": 1745,
+          "x": 23,
+          "z": 19
+        },
+        {
+          "lap": 14,
+          "raw": 85,
+          "signs": 53,
+          "x": 31,
+          "z": 16
+        },
+        {
+          "lap": 16,
+          "raw": 450,
+          "signs": 386,
+          "x": 2,
+          "z": 3
+        },
+        {
+          "lap": 17,
+          "raw": 443,
+          "signs": 427,
+          "x": 9,
+          "z": 14
+        },
+        {
+          "lap": 20,
+          "raw": 1013,
+          "signs": 1012,
+          "x": 2,
+          "z": 28
+        },
+        {
+          "lap": 24,
+          "raw": 287,
+          "signs": 317,
+          "x": 3,
+          "z": 31
+        },
+        {
+          "lap": 25,
+          "raw": 103,
+          "signs": 102,
+          "x": 5,
+          "z": 28
+        },
+        {
+          "lap": 28,
+          "raw": 1838,
+          "signs": 1934,
+          "x": 25,
+          "z": 30
+        },
+        {
+          "lap": 29,
+          "raw": 8981,
+          "signs": 8980,
+          "x": 13,
+          "z": 6
+        },
+        {
+          "lap": 30,
+          "raw": 1444,
+          "signs": 1188,
+          "x": 3,
+          "z": 20
+        },
+        {
+          "lap": 31,
+          "raw": 1677,
+          "signs": 1165,
+          "x": 14,
+          "z": 16
+        },
+        {
+          "lap": 32,
+          "raw": 543,
+          "signs": 607,
+          "x": 17,
+          "z": 2
+        }
+      ],
+      "differing_laps": [
+        31,
+        32
+      ],
+      "propagated": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "flips": 127,
+      "p": 0.0001,
+      "laps_with_hits": 32
+    }
+  },
+  "maps": {
+    "low": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 38122,
+      "flip_flops": 19623,
+      "longest_lut_path": 22
+    },
+    "high": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 91531,
+      "flip_flops": 41383,
+      "longest_lut_path": 22
+    },
+    "directory": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 4280,
+      "flip_flops": 423,
+      "longest_lut_path": 21
+    },
+    "translation": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 16735,
+      "longest_lut_path": 5
+    }
+  }
+}

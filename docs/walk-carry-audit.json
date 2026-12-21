@@ -1,0 +1,654 @@
+{
+  "banks": [
+    {
+      "d": 5,
+      "pairs": [
+        0,
+        1,
+        0
+      ],
+      "starts": [
+        12,
+        24,
+        36
+      ],
+      "slots": 4,
+      "lag": 33,
+      "mask_checks": 8450,
+      "tie_checks": 372
+    },
+    {
+      "d": 5,
+      "pairs": [
+        0,
+        1,
+        0
+      ],
+      "starts": [
+        12,
+        17,
+        22
+      ],
+      "slots": 8,
+      "lag": 33,
+      "mask_checks": 7078,
+      "tie_checks": 288
+    },
+    {
+      "d": 5,
+      "pairs": [
+        0,
+        1,
+        0
+      ],
+      "starts": [
+        12,
+        48,
+        60
+      ],
+      "slots": 4,
+      "lag": 33,
+      "mask_checks": 10802,
+      "tie_checks": 516
+    },
+    {
+      "d": 5,
+      "pairs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "starts": [
+        12,
+        17,
+        22,
+        27,
+        32,
+        37,
+        42,
+        47,
+        52,
+        57
+      ],
+      "slots": 8,
+      "lag": 33,
+      "mask_checks": 10970,
+      "tie_checks": 610
+    },
+    {
+      "d": 5,
+      "pairs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "starts": [
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48,
+        54,
+        60,
+        66
+      ],
+      "slots": 7,
+      "lag": 33,
+      "mask_checks": 11852,
+      "tie_checks": 664
+    },
+    {
+      "d": 5,
+      "pairs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "starts": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
+        96,
+        108,
+        120
+      ],
+      "slots": 4,
+      "lag": 33,
+      "mask_checks": 17144,
+      "tie_checks": 988
+    },
+    {
+      "d": 7,
+      "pairs": [
+        0,
+        1,
+        0
+      ],
+      "starts": [
+        16,
+        32,
+        48
+      ],
+      "slots": 3,
+      "lag": 34,
+      "mask_checks": 14619,
+      "tie_checks": 459
+    },
+    {
+      "d": 7,
+      "pairs": [
+        0,
+        1,
+        0
+      ],
+      "starts": [
+        16,
+        23,
+        30
+      ],
+      "slots": 6,
+      "lag": 34,
+      "mask_checks": 11989,
+      "tie_checks": 349
+    },
+    {
+      "d": 7,
+      "pairs": [
+        0,
+        1,
+        0
+      ],
+      "starts": [
+        16,
+        64,
+        80
+      ],
+      "slots": 3,
+      "lag": 34,
+      "mask_checks": 19291,
+      "tie_checks": 651
+    },
+    {
+      "d": 7,
+      "pairs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "starts": [
+        16,
+        23,
+        30,
+        37,
+        44,
+        51,
+        58,
+        65,
+        72,
+        79
+      ],
+      "slots": 6,
+      "lag": 34,
+      "mask_checks": 19479,
+      "tie_checks": 655
+    },
+    {
+      "d": 7,
+      "pairs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "starts": [
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88
+      ],
+      "slots": 5,
+      "lag": 34,
+      "mask_checks": 20793,
+      "tie_checks": 709
+    },
+    {
+      "d": 7,
+      "pairs": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "starts": [
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112,
+        128,
+        144,
+        160
+      ],
+      "slots": 3,
+      "lag": 34,
+      "mask_checks": 31370,
+      "tie_checks": 1194
+    }
+  ],
+  "pairs": [
+    {
+      "d": 5,
+      "trial": "ZZ",
+      "gap": 7,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 9396,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 4069632,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 44147106
+    },
+    {
+      "d": 5,
+      "trial": "XX",
+      "gap": 7,
+      "unit_colors": 8,
+      "double_colors": 28,
+      "max_degree": 12,
+      "singles": {
+        "trials": 9126,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 3819327,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 41646501
+    },
+    {
+      "d": 5,
+      "trial": "XZ",
+      "gap": 7,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 9246,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 4008231,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 42748881
+    },
+    {
+      "d": 5,
+      "trial": "ZZ",
+      "gap": 0,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 7044,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 3083456,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 24812490
+    },
+    {
+      "d": 5,
+      "trial": "XX",
+      "gap": 0,
+      "unit_colors": 8,
+      "double_colors": 28,
+      "max_degree": 12,
+      "singles": {
+        "trials": 6774,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 2831091,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 22946925
+    },
+    {
+      "d": 5,
+      "trial": "XZ",
+      "gap": 0,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 6894,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 3022055,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 23767065
+    },
+    {
+      "d": 5,
+      "trial": "ZZ",
+      "gap": [
+        31,
+        7
+      ],
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 13428,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 5765088,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 90162306
+    },
+    {
+      "d": 5,
+      "trial": "XX",
+      "gap": [
+        31,
+        7
+      ],
+      "unit_colors": 8,
+      "double_colors": 28,
+      "max_degree": 12,
+      "singles": {
+        "trials": 13158,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 5514783,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 86573061
+    },
+    {
+      "d": 5,
+      "trial": "XZ",
+      "gap": [
+        31,
+        7
+      ],
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 13278,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 5703687,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 88159281
+    },
+    {
+      "d": 7,
+      "trial": "ZZ",
+      "gap": 9,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 26580,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 24420294,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 353261490
+    },
+    {
+      "d": 7,
+      "trial": "XX",
+      "gap": 9,
+      "unit_colors": 8,
+      "double_colors": 28,
+      "max_degree": 12,
+      "singles": {
+        "trials": 26040,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 23372874,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 339053820
+    },
+    {
+      "d": 7,
+      "trial": "XZ",
+      "gap": 9,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 26268,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 24149130,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 345017046
+    },
+    {
+      "d": 7,
+      "trial": "ZZ",
+      "gap": 0,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 20100,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 18590626,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 202015050
+    },
+    {
+      "d": 7,
+      "trial": "XX",
+      "gap": 0,
+      "unit_colors": 8,
+      "double_colors": 28,
+      "max_degree": 12,
+      "singles": {
+        "trials": 19560,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 17539650,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 191306580
+    },
+    {
+      "d": 7,
+      "trial": "XZ",
+      "gap": 0,
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 19788,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 18319462,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 195792366
+    },
+    {
+      "d": 7,
+      "trial": "ZZ",
+      "gap": [
+        41,
+        9
+      ],
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 38100,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 34794054,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 725824050
+    },
+    {
+      "d": 7,
+      "trial": "XX",
+      "gap": [
+        41,
+        9
+      ],
+      "unit_colors": 8,
+      "double_colors": 28,
+      "max_degree": 12,
+      "singles": {
+        "trials": 37560,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 33746634,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 705395580
+    },
+    {
+      "d": 7,
+      "trial": "XZ",
+      "gap": [
+        41,
+        9
+      ],
+      "unit_colors": 11,
+      "double_colors": 31,
+      "max_degree": 12,
+      "singles": {
+        "trials": 37788,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "near_pairs": {
+        "trials": 34522890,
+        "wrong": 0,
+        "promoted": 0
+      },
+      "all_pairs_with_repetition": 713985366
+    }
+  ]
+}

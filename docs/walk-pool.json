@@ -1,0 +1,2445 @@
+{
+  "distance": 11,
+  "clocks_per_row": 64,
+  "slots": [
+    28,
+    12,
+    8,
+    4
+  ],
+  "depth": 12,
+  "fixed_continuation": true,
+  "holdout_seed": 77531,
+  "stim": "1.16.0",
+  "buffered": {
+    "slots": [
+      28,
+      12,
+      12,
+      4
+    ],
+    "depth": 24
+  },
+  "wide_shared": {
+    "slots": [
+      28,
+      20,
+      12,
+      4
+    ],
+    "depth": 34
+  },
+  "noise": {
+    "seed": 42,
+    "p": 0.0001
+  },
+  "spread": [
+    {
+      "anchor": 17490,
+      "index": 5,
+      "hits": [
+        16756,
+        16757,
+        16768,
+        17490
+      ],
+      "mask": 0,
+      "tick": 141,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        265,
+        350
+      ],
+      "error": "YZ"
+    },
+    {
+      "anchor": 17512,
+      "index": 12,
+      "hits": [
+        16779,
+        17489,
+        17499,
+        17512
+      ],
+      "mask": 0,
+      "tick": 142,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        351,
+        266
+      ],
+      "error": "YZ"
+    },
+    {
+      "anchor": 17880,
+      "index": 4,
+      "hits": [
+        17147,
+        17160,
+        17170,
+        17880
+      ],
+      "mask": 0,
+      "tick": 141,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        1719,
+        1803
+      ],
+      "error": "XY"
+    },
+    {
+      "anchor": 17879,
+      "index": 2,
+      "hits": [
+        17136,
+        17146,
+        17869,
+        17879
+      ],
+      "mask": 0,
+      "tick": 141,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        1550,
+        1634
+      ],
+      "error": "YI"
+    },
+    {
+      "anchor": 18135,
+      "index": 4,
+      "hits": [
+        17392,
+        18112,
+        18125,
+        18135
+      ],
+      "mask": 0,
+      "tick": 142,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        568,
+        483
+      ],
+      "error": "XY"
+    },
+    {
+      "anchor": 18149,
+      "index": 7,
+      "hits": [
+        17416,
+        18136,
+        18148,
+        18149
+      ],
+      "mask": 0,
+      "tick": 142,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        906,
+        821
+      ],
+      "error": "IY"
+    },
+    {
+      "anchor": 17542,
+      "index": 15,
+      "hits": [
+        16809,
+        17528,
+        17529,
+        17542
+      ],
+      "mask": 0,
+      "tick": 142,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        1613,
+        1529
+      ],
+      "error": "YZ"
+    },
+    {
+      "anchor": 17540,
+      "index": 13,
+      "hits": [
+        16807,
+        16817,
+        17539,
+        17540
+      ],
+      "mask": 0,
+      "tick": 141,
+      "gate": "DEPOLARIZE2",
+      "wires": [
+        1277,
+        1362
+      ],
+      "error": "ZX"
+    }
+  ],
+  "layouts": {
+    "uniform": {
+      "banks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "halos": [
+        4,
+        6,
+        12,
+        26
+      ],
+      "engines": 24,
+      "bits_by_level": [
+        37793778,
+        31142556,
+        39735796,
+        49928200
+      ],
+      "coordinate_bits": 9925920,
+      "translation_bits_in_levels": 4307400,
+      "total_bits": 168526250,
+      "audit": {
+        "distinct_bank_pins": 9660818,
+        "rtl_requests": 9660818
+      }
+    },
+    "paired": {
+      "banks": [
+        6,
+        3,
+        3,
+        1
+      ],
+      "halos": [
+        4,
+        6,
+        12,
+        0
+      ],
+      "engines": 13,
+      "bits_by_level": [
+        37793778,
+        23515082,
+        27701668,
+        11125844
+      ],
+      "coordinate_bits": 9925920,
+      "translation_bits_in_levels": 2070270,
+      "total_bits": 110062292,
+      "audit": {
+        "distinct_bank_pins": 5155698,
+        "rtl_requests": 5155698
+      }
+    },
+    "tapered": {
+      "banks": [
+        6,
+        3,
+        1,
+        1
+      ],
+      "halos": [
+        4,
+        6,
+        0,
+        0
+      ],
+      "engines": 11,
+      "bits_by_level": [
+        37793778,
+        23515082,
+        15343070,
+        11125844
+      ],
+      "coordinate_bits": 9925920,
+      "translation_bits_in_levels": 1479330,
+      "total_bits": 97703694,
+      "audit": {
+        "distinct_bank_pins": 4385008,
+        "rtl_requests": 4385008
+      }
+    },
+    "shared": {
+      "banks": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "halos": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "engines": 9,
+      "bits_by_level": [
+        37793778,
+        15858478,
+        15343070,
+        11125844
+      ],
+      "coordinate_bits": 9925920,
+      "translation_bits_in_levels": 930600,
+      "total_bits": 90047090,
+      "audit": {
+        "distinct_bank_pins": 4001013,
+        "rtl_requests": 4001013
+      }
+    }
+  },
+  "holdout": [
+    {
+      "p": 3e-05,
+      "jobs": 2048,
+      "placements": {
+        "uniform": {
+          "required_depth_histogram": {
+            "1": 1,
+            "2": 1180,
+            "3": 792,
+            "4": 66,
+            "5": 8,
+            "10": 1
+          },
+          "stalls_at_12": {},
+          "max_depth": 10,
+          "depth_differs_from_uniform": 0,
+          "uninterrupted_min_selector": 3846,
+          "uninterrupted_min_packet": 948
+        },
+        "paired": {
+          "required_depth_histogram": {
+            "1": 1,
+            "2": 1180,
+            "3": 792,
+            "4": 66,
+            "5": 8,
+            "10": 1
+          },
+          "stalls_at_12": {},
+          "max_depth": 10,
+          "depth_differs_from_uniform": 0,
+          "uninterrupted_min_selector": 3846,
+          "uninterrupted_min_packet": 948
+        },
+        "tapered": {
+          "required_depth_histogram": {
+            "1": 1,
+            "2": 1180,
+            "3": 792,
+            "4": 66,
+            "5": 8,
+            "10": 1
+          },
+          "stalls_at_12": {},
+          "max_depth": 10,
+          "depth_differs_from_uniform": 0,
+          "uninterrupted_min_selector": 3846,
+          "uninterrupted_min_packet": 948
+        },
+        "shared": {
+          "required_depth_histogram": {
+            "1": 1,
+            "2": 1180,
+            "3": 792,
+            "4": 66,
+            "5": 8,
+            "10": 1
+          },
+          "stalls_at_12": {},
+          "max_depth": 10,
+          "depth_differs_from_uniform": 0,
+          "uninterrupted_min_selector": 3846,
+          "uninterrupted_min_packet": 948
+        }
+      }
+    },
+    {
+      "p": 0.0001,
+      "jobs": 2048,
+      "placements": {
+        "uniform": {
+          "required_depth_histogram": {
+            "3": 9,
+            "4": 435,
+            "5": 845,
+            "6": 462,
+            "7": 181,
+            "8": 61,
+            "9": 31,
+            "10": 13,
+            "11": 4,
+            "12": 4,
+            "13": 2,
+            "14": 1
+          },
+          "stalls_at_12": {
+            "546": 58,
+            "1780": 38,
+            "1908": 91
+          },
+          "max_depth": 14,
+          "depth_differs_from_uniform": 0,
+          "uninterrupted_min_selector": 3527,
+          "uninterrupted_min_packet": 416
+        },
+        "paired": {
+          "required_depth_histogram": {
+            "3": 9,
+            "4": 434,
+            "5": 843,
+            "6": 461,
+            "7": 183,
+            "8": 62,
+            "9": 32,
+            "10": 13,
+            "11": 4,
+            "12": 4,
+            "13": 2,
+            "14": 1
+          },
+          "stalls_at_12": {
+            "546": 58,
+            "1780": 38,
+            "1908": 91
+          },
+          "max_depth": 14,
+          "depth_differs_from_uniform": 7,
+          "uninterrupted_min_selector": 3527,
+          "uninterrupted_min_packet": 416
+        },
+        "tapered": {
+          "required_depth_histogram": {
+            "3": 9,
+            "4": 434,
+            "5": 843,
+            "6": 461,
+            "7": 183,
+            "8": 62,
+            "9": 32,
+            "10": 13,
+            "11": 4,
+            "12": 4,
+            "13": 2,
+            "14": 1
+          },
+          "stalls_at_12": {
+            "546": 58,
+            "1780": 38,
+            "1908": 91
+          },
+          "max_depth": 14,
+          "depth_differs_from_uniform": 7,
+          "uninterrupted_min_selector": 3527,
+          "uninterrupted_min_packet": 416
+        },
+        "shared": {
+          "required_depth_histogram": {
+            "3": 9,
+            "4": 431,
+            "5": 842,
+            "6": 460,
+            "7": 186,
+            "8": 61,
+            "9": 33,
+            "10": 12,
+            "11": 7,
+            "12": 4,
+            "13": 2,
+            "14": 1
+          },
+          "stalls_at_12": {
+            "546": 58,
+            "1780": 38,
+            "1908": 91
+          },
+          "max_depth": 14,
+          "depth_differs_from_uniform": 24,
+          "uninterrupted_min_selector": 3527,
+          "uninterrupted_min_packet": 416
+        }
+      }
+    }
+  ],
+  "rtl": {
+    "noise": {
+      "uniform": {
+        "hits": 5352,
+        "survivors": [
+          23,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2144,
+          13,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            12,
+            13,
+            13,
+            12,
+            16
+          ],
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "reads": [
+          214506,
+          2752,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 4,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3981,
+        "packet_spare": 1053
+      },
+      "paired": {
+        "hits": 5352,
+        "survivors": [
+          23,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2144,
+          13,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            12,
+            13,
+            13,
+            12,
+            16
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          214506,
+          2368,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 4,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3981,
+        "packet_spare": 1053
+      },
+      "tapered": {
+        "hits": 5352,
+        "survivors": [
+          23,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2144,
+          13,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            12,
+            13,
+            13,
+            12,
+            16
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          214506,
+          2368,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 4,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3981,
+        "packet_spare": 1053
+      },
+      "shared": {
+        "hits": 5352,
+        "survivors": [
+          23,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2144,
+          13,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            12,
+            13,
+            13,
+            12,
+            16
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          214506,
+          1472,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 4,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3981,
+        "packet_spare": 1053
+      }
+    },
+    "burst": {
+      "uniform": {
+        "hits": 19,
+        "survivors": [
+          11,
+          6,
+          2,
+          0
+        ],
+        "winners": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            0,
+            0,
+            13,
+            13
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            11,
+            11
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            6,
+            6
+          ],
+          [
+            2,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        ],
+        "reads": [
+          976,
+          1408,
+          960,
+          512
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 12,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 858
+      },
+      "paired": {
+        "hits": 19,
+        "survivors": [
+          11,
+          6,
+          2,
+          0
+        ],
+        "winners": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            0,
+            0,
+            13,
+            13
+          ],
+          [
+            0,
+            0,
+            11
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          976,
+          704,
+          576,
+          128
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 12,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 858
+      },
+      "tapered": {
+        "hits": 19,
+        "survivors": [
+          11,
+          6,
+          2,
+          0
+        ],
+        "winners": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            0,
+            0,
+            13,
+            13
+          ],
+          [
+            0,
+            0,
+            11
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          976,
+          704,
+          384,
+          128
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 12,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 858
+      },
+      "shared": {
+        "hits": 19,
+        "survivors": [
+          11,
+          6,
+          2,
+          0
+        ],
+        "winners": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            0,
+            0,
+            13,
+            13
+          ],
+          [
+            11
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          976,
+          704,
+          384,
+          128
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 12,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 858
+      }
+    },
+    "spread": {
+      "uniform": {
+        "hits": 24,
+        "survivors": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            8,
+            8,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "reads": [
+          1069,
+          1536,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 3,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      },
+      "paired": {
+        "hits": 24,
+        "survivors": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            8,
+            8,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1069,
+          768,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 3,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      },
+      "tapered": {
+        "hits": 24,
+        "survivors": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            8,
+            8,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1069,
+          768,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 3,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      },
+      "shared": {
+        "hits": 24,
+        "survivors": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            8,
+            8,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            12
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1069,
+          768,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 114,
+        "last": 377250,
+        "model_required_depth": 14,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        }
+      }
+    },
+    "overload": {
+      "uniform": {
+        "hits": 32,
+        "survivors": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            16,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            8,
+            8,
+            4,
+            4,
+            4,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "reads": [
+          1412,
+          2048,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 11,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      },
+      "paired": {
+        "hits": 32,
+        "survivors": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            16,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            8,
+            4,
+            4
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1412,
+          1024,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 11,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      },
+      "tapered": {
+        "hits": 32,
+        "survivors": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            16,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            8,
+            4,
+            4
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1412,
+          1024,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 11,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      },
+      "shared": {
+        "overflow_level": 1,
+        "rows_accepted": 201,
+        "cycle": 12841
+      }
+    },
+    "combo": {
+      "uniform": {
+        "hits": 31,
+        "survivors": [
+          19,
+          9,
+          2,
+          0
+        ],
+        "winners": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            12,
+            12,
+            13,
+            13
+          ],
+          [
+            0,
+            0,
+            8,
+            8,
+            11,
+            11
+          ],
+          [
+            3,
+            0,
+            3,
+            3,
+            6,
+            6
+          ],
+          [
+            2,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        ],
+        "reads": [
+          1642,
+          2432,
+          1344,
+          512
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 400,
+        "last": 377536,
+        "model_required_depth": 19,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        }
+      },
+      "paired": {
+        "hits": 31,
+        "survivors": [
+          19,
+          9,
+          2,
+          0
+        ],
+        "winners": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            12,
+            12,
+            13,
+            13
+          ],
+          [
+            0,
+            8,
+            11
+          ],
+          [
+            3,
+            3,
+            6
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          1642,
+          1216,
+          768,
+          128
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 400,
+        "last": 377536,
+        "model_required_depth": 19,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        }
+      },
+      "tapered": {
+        "overflow_level": 2,
+        "rows_accepted": 254,
+        "cycle": 16559
+      },
+      "shared": {
+        "overflow_level": 1,
+        "rows_accepted": 242,
+        "cycle": 15427
+      }
+    },
+    "buffered": {
+      "tapered": {
+        "hits": 31,
+        "survivors": [
+          19,
+          9,
+          2,
+          0
+        ],
+        "winners": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            12,
+            12,
+            13,
+            13
+          ],
+          [
+            0,
+            8,
+            11
+          ],
+          [
+            9
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          1642,
+          1216,
+          576,
+          128
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 23,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 624
+      }
+    },
+    "wide_shared": {
+      "shared": {
+        "hits": 31,
+        "survivors": [
+          19,
+          9,
+          2,
+          0
+        ],
+        "winners": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            12,
+            12,
+            13,
+            13
+          ],
+          [
+            19
+          ],
+          [
+            9
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          1642,
+          1216,
+          576,
+          128
+        ],
+        "slots": [
+          28,
+          20,
+          12,
+          4
+        ],
+        "depth": 34,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 33,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 624
+      }
+    },
+    "job1908_12": {
+      "tapered": {
+        "hits": 5607,
+        "survivors": [
+          51,
+          2,
+          0,
+          0
+        ],
+        "winners": [
+          2226,
+          21,
+          1,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            13,
+            16,
+            15,
+            14,
+            12
+          ],
+          [
+            4,
+            6,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          228967,
+          4224,
+          128,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 12,
+        "stalls": 91,
+        "last": 377227,
+        "model_required_depth": 14,
+        "oracle_packets": 36,
+        "packet_differences": [
+          {
+            "lap": 31,
+            "mask": 1024
+          }
+        ],
+        "logical": {
+          "canonical_word": 16384,
+          "selector_disagreements": [
+            15
+          ],
+          "acceptance": "1/2",
+          "accepted_infidelity_mass": "0"
+        }
+      }
+    },
+    "job1908_14": {
+      "tapered": {
+        "hits": 5607,
+        "survivors": [
+          51,
+          2,
+          0,
+          0
+        ],
+        "winners": [
+          2226,
+          21,
+          1,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            13,
+            16,
+            15,
+            14,
+            12
+          ],
+          [
+            4,
+            6,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          228967,
+          4224,
+          128,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 14,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 14,
+        "oracle_packets": 36,
+        "packet_differences": [
+          {
+            "lap": 31,
+            "mask": 1024
+          }
+        ],
+        "logical": {
+          "canonical_word": 16384,
+          "selector_disagreements": [
+            15
+          ],
+          "acceptance": "1/2",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4016,
+        "packet_spare": 545
+      }
+    },
+    "job869_14": {
+      "tapered": {
+        "hits": 5684,
+        "survivors": [
+          28,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2302,
+          14,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            25,
+            14,
+            18,
+            17,
+            16,
+            19
+          ],
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          228332,
+          2880,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          8,
+          4
+        ],
+        "depth": 14,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 7,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3937,
+        "packet_spare": 879
+      }
+    },
+    "buffered_noise": {
+      "tapered": {
+        "hits": 5352,
+        "survivors": [
+          23,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2144,
+          13,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            12,
+            13,
+            13,
+            12,
+            16
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          214506,
+          2368,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 4,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3981,
+        "packet_spare": 1053
+      }
+    },
+    "buffered_burst": {
+      "tapered": {
+        "hits": 19,
+        "survivors": [
+          11,
+          6,
+          2,
+          0
+        ],
+        "winners": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "peak": [
+          [
+            0,
+            0,
+            0,
+            0,
+            13,
+            13
+          ],
+          [
+            0,
+            0,
+            11
+          ],
+          [
+            6
+          ],
+          [
+            2
+          ]
+        ],
+        "reads": [
+          976,
+          704,
+          384,
+          128
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 12,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 858
+      }
+    },
+    "buffered_spread": {
+      "tapered": {
+        "hits": 24,
+        "survivors": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            8,
+            8,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1069,
+          768,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 3,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      }
+    },
+    "buffered_overload": {
+      "tapered": {
+        "hits": 32,
+        "survivors": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            16,
+            8,
+            7,
+            8,
+            2
+          ],
+          [
+            8,
+            4,
+            4
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          1412,
+          1024,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 11,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4081,
+        "packet_spare": 1201
+      }
+    },
+    "buffered_job1908": {
+      "tapered": {
+        "hits": 5607,
+        "survivors": [
+          51,
+          2,
+          0,
+          0
+        ],
+        "winners": [
+          2226,
+          21,
+          1,
+          0
+        ],
+        "peak": [
+          [
+            12,
+            13,
+            16,
+            15,
+            14,
+            12
+          ],
+          [
+            4,
+            6,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          228967,
+          4224,
+          128,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 14,
+        "oracle_packets": 36,
+        "packet_differences": [
+          {
+            "lap": 31,
+            "mask": 1024
+          }
+        ],
+        "logical": {
+          "canonical_word": 16384,
+          "selector_disagreements": [
+            15
+          ],
+          "acceptance": "1/2",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 4016,
+        "packet_spare": 545
+      }
+    },
+    "buffered_job869": {
+      "tapered": {
+        "hits": 5684,
+        "survivors": [
+          28,
+          0,
+          0,
+          0
+        ],
+        "winners": [
+          2302,
+          14,
+          0,
+          0
+        ],
+        "peak": [
+          [
+            25,
+            14,
+            18,
+            17,
+            16,
+            19
+          ],
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "reads": [
+          228332,
+          2880,
+          0,
+          0
+        ],
+        "slots": [
+          28,
+          12,
+          12,
+          4
+        ],
+        "depth": 24,
+        "stalls": 0,
+        "last": 377136,
+        "model_required_depth": 7,
+        "oracle_packets": 36,
+        "packet_differences": [],
+        "logical": {
+          "canonical_word": 0,
+          "selector_disagreements": [],
+          "acceptance": "1",
+          "accepted_infidelity_mass": "0"
+        },
+        "selector_spare": 3937,
+        "packet_spare": 879
+      }
+    }
+  },
+  "logic": {
+    "tapered": {
+      "ring": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 91103,
+        "flip_flops": 46754,
+        "longest_lut_path": 32
+      },
+      "buffered_map": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 96519,
+        "flip_flops": 59478,
+        "longest_lut_path": 32
+      },
+      "directory": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 4214,
+        "flip_flops": 495,
+        "longest_lut_path": 22
+      },
+      "translation": {
+        "luts": 29742,
+        "by_level": [
+          18455,
+          11287,
+          0,
+          0
+        ],
+        "longest_lut_path": 5
+      }
+    },
+    "paired": {
+      "ring": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 96933,
+        "flip_flops": 49562,
+        "longest_lut_path": 32
+      },
+      "directory": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 4854,
+        "flip_flops": 495,
+        "longest_lut_path": 22
+      },
+      "translation": {
+        "luts": 41540,
+        "by_level": [
+          18455,
+          11287,
+          11798,
+          0
+        ],
+        "longest_lut_path": 5
+      }
+    },
+    "uniform": {
+      "ring": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 126510,
+        "flip_flops": 63939,
+        "longest_lut_path": 32
+      },
+      "directory": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 8649,
+        "flip_flops": 495,
+        "longest_lut_path": 22
+      },
+      "translation": {
+        "luts": 85622,
+        "by_level": [
+          18455,
+          22206,
+          22403,
+          22558
+        ],
+        "longest_lut_path": 5
+      }
+    },
+    "shared": {
+      "ring": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 82140,
+        "flip_flops": 42622,
+        "longest_lut_path": 32
+      },
+      "buffered_map": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 94251,
+        "flip_flops": 66824,
+        "longest_lut_path": 32
+      },
+      "directory": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 3530,
+        "flip_flops": 495,
+        "longest_lut_path": 21
+      },
+      "translation": {
+        "luts": 18455,
+        "by_level": [
+          18455,
+          0,
+          0,
+          0
+        ],
+        "longest_lut_path": 5
+      }
+    }
+  }
+}

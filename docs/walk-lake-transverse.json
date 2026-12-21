@@ -1,0 +1,461 @@
+{
+  "timers": [
+    6,
+    18,
+    54,
+    162
+  ],
+  "period": 3,
+  "cases": [
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 0,
+      "case": "at_join",
+      "contact": [
+        2,
+        243
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 0,
+      "case": "at_split",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 0,
+      "case": "no_grace",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        65536,
+        65536,
+        65536
+      ],
+      "overflow": 65536,
+      "charge_ticks": 242,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 1,
+      "case": "at_join",
+      "contact": [
+        2,
+        243
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        6,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 9,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 1,
+      "case": "at_split",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        230,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 9,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 1,
+      "case": "no_grace",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        65536,
+        65536,
+        65536
+      ],
+      "overflow": 65536,
+      "charge_ticks": 242,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 2,
+      "case": "at_join",
+      "contact": [
+        2,
+        243
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 2,
+      "case": "at_split",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": null
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "phase": 2,
+      "case": "no_grace",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 65536,
+      "reached": [
+        131071,
+        65536,
+        65536,
+        65536
+      ],
+      "overflow": 65536,
+      "charge_ticks": 242,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 0,
+      "case": "at_join",
+      "contact": [
+        3,
+        244
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        263,
+        86,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 73,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 0,
+      "case": "at_split",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        412,
+        93,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 73,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 0,
+      "case": "no_grace",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        1117,
+        1033,
+        987
+      ],
+      "overflow": 987,
+      "charge_ticks": 243,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 1,
+      "case": "at_join",
+      "contact": [
+        3,
+        244
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        210,
+        69,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 72,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 1,
+      "case": "at_split",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        263,
+        82,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 72,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 1,
+      "case": "no_grace",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        1080,
+        1015,
+        987
+      ],
+      "overflow": 987,
+      "charge_ticks": 243,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 2,
+      "case": "at_join",
+      "contact": [
+        3,
+        244
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        225,
+        68,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 71,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 2,
+      "case": "at_split",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        286,
+        75,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 64,
+      "drained_by": null
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "phase": 2,
+      "case": "no_grace",
+      "contact": [
+        -241,
+        0
+      ],
+      "odd_on_each": 987,
+      "reached": [
+        1960,
+        1088,
+        1013,
+        987
+      ],
+      "overflow": 987,
+      "charge_ticks": 243,
+      "drained_by": null
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+/* The moving hardware and the original logical instruction stream. */
+#program{
+  display:grid;grid-template-columns:minmax(275px,1fr) minmax(280px,1.5fr) minmax(215px,.75fr);
+  background:white;border:1px solid var(--hair);border-radius:13px;overflow:hidden;
+  margin:0 0 12px;color:var(--dim)
+}
+#program>div{min-width:0;padding:10px 14px}
+#program>div+div{border-left:1px solid var(--hair)}
+#program h3{font-size:11px;line-height:17px}
+#program .programMap svg{display:block;width:100%;height:110px;max-width:400px;margin:auto}
+#program g[role=button]{cursor:pointer}
+#program g[role=button]:hover,#program g[role=button]:focus-visible{
+  outline:1.5px solid var(--purple);outline-offset:1px
+}
+.programHead,.programNow>div{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.programHead>span{font-size:11.5px}
+.programHead button{padding:1px 5px;font-size:11px}
+.programScore{height:110px;display:grid;overflow:auto;overscroll-behavior:contain}
+.programScore svg{display:block;align-self:safe center;justify-self:safe center}
+.programNow{background:#f9f9fd}
+.programNow>div{margin-top:9px;font-size:12.5px;line-height:1.4}
+.programNow span{flex-shrink:0}
+.programNow strong{color:var(--ink);font-weight:590;text-align:right}
+.programNow>div:nth-child(3) strong{color:var(--purple)}
+@media(max-width:880px){
+  #program{grid-template-columns:1fr 1.2fr}
+  #program>.programNow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
+    border-top:1px solid var(--hair);padding:8px 12px}
+  .programNow>div{margin:0;gap:5px}
+}
+@media(max-width:610px){
+  #program{grid-template-columns:minmax(0,1fr)}
+  #program>div+div{border-left:0;border-top:1px solid var(--hair)}
+  #program .programMap svg{height:98px}
+}
+
+/* Compilation A. Each button covers one compiler move. Its bottom
+   stroke shows progress within the move, with exact tick counts above. */
+.journey{grid-column:1/-1;border-top:1px solid var(--hair);padding:9px 14px 11px;min-width:0;
+  font-size:12px;line-height:1.45;background:#fdfdff}
+.journey>div,.journeyDetail>div{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.journey b,.journey strong{color:var(--ink);font-weight:650}
+.journeyHead b{font-size:13px}
+.journeyHead small{margin-left:auto;font-size:11.5px}
+.journey button{padding:4px 8px;font-size:11.5px}
+.journey button[aria-current=true]{color:#5131b9;background:#f2efff;border-color:#a393e8}
+.journey .journeySteps{margin:7px 0;gap:5px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain}
+.journeySteps button{--tone:#7085ab;flex:1 0 auto;display:grid;gap:2px;justify-items:start;font-weight:510;
+  font-size:11px;color:#5e667d;padding:6px 10px 7px;position:relative;border-radius:6px}
+.journeySteps button::after{content:"";position:absolute;height:3px;bottom:0;left:0;
+  background:var(--tone);width:var(--progress);border-radius:2px}
+.journeySteps button.teleport{--tone:#168570}
+.journeySteps button.apply{--tone:#6746d7}
+.journeySteps b{font-size:12px;color:var(--tone)}
+.journeySteps .route b{color:#405880}
+.journeySteps [aria-current=true] b{color:#5131b9}
+.journeyDetail{justify-content:space-between;min-height:27px}
+.journeyDetail>span{color:#3b4560;flex:1 1 445px}
+.journeyDetail>div{gap:5px}
+@media(max-width:700px){.journey{padding:8px}.journeyHead small{display:none}}
+.bellHelp{border-top:1px solid var(--hair);margin-top:9px;padding-top:9px}
+.bellHelp>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bellHelp p{margin:7px 0 0;color:#3b4560;line-height:1.5}
+.bellChains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.bellChains>div{text-align:center;border:1px solid var(--hair);background:#fff;border-radius:7px;padding:6px 0 2px}
+.chainScroll{overflow-x:auto}
+.chainScroll svg{display:block;margin:auto}
+@media(max-width:800px){.bellChains{grid-template-columns:minmax(0,1fr)}}

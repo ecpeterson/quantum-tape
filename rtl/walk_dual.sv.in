@@ -1,0 +1,142 @@
+// Serialized distance-five reference. The only run-time data inputs are
+// the measured template, comparison clock and detector row. One fast
+// clock loads the row. Wait for busy to drop before starting another.
+// An empty op=63 tail after REJECT supplies the five drain clocks.
+// There are no shot-dependent entries in the instruction ROM.
+module walk_dual(
+    input wire fast, rst, start,
+    input wire [5:0] op,
+    input wire [7:0] row,
+    input wire [287:0] hits,
+    output logic busy, valid, failed,
+    output logic [13:0] correction
+);
+    localparam integer K=288, F=3*K, U=6*K;
+    localparam [3:0] DEG=0, UNIT=1, HINT=2, AGAIN=3, PAIR=4, DEFER=5,
+                     EXIT=6, UP=7, WAVE=8, ABSORB=9, FINISH=10;
+    logic [5:0] previous;
+    logic [23:0] entry,wave,pc;
+    logic [53:0] rom [0:@WORDS@-1];
+    initial $readmemh("dual.memh",rom);
+    wire tail = (row<5 && op!=14);
+    wire [5:0] from_op = tail ? previous : 6'd63;
+    always @* begin
+        entry = 24'hffffff;
+        wave = 24'hffffff;
+        case ({from_op,op,row})
+@CASES@
+            default: begin end
+        endcase
+    end
+
+    logic [F-1:0] q, hinted;
+    logic [U-1:0] raised;
+    logic [27:0] masks [0:F-1];
+    logic [F-1:0] once,twice,thrice;
+    logic [27:0] packet;
+    logic [1:0] pass;
+    logic take, retire;
+    logic [10:0] head;
+    wire [3:0] cmd;
+    wire [10:0] a,b;
+    wire [27:0] m;
+    assign {cmd,a,b,m} = rom[pc];
+    wire allow_pair = pass==2 || (pass==0 ? !(twice[a] && twice[b]) :
+                                             !(thrice[a] && thrice[b]));
+    // q shifts one row at a time. Keep the wide hint storage stationary.
+    wire [10:0] base = cmd==DEFER ? b : a;
+    wire [10:0] index = head+base>=F ? head+base-F : head+base;
+    wire [27:0] old_mask = masks[index];
+
+    always_ff @(posedge fast) begin
+        if(rst) begin
+            q <= 0;
+            hinted <= 0;
+            raised <= 0;
+            packet <= 0;
+            previous <= 63;
+            head <= 0;
+            pc <= 0;
+            busy <= 0;
+            valid <= 0;
+            failed <= 0;
+            correction <= 0;
+        end else if(start) begin
+            if(busy || entry==24'hffffff) failed <= 1;
+            busy <= 1;
+            valid <= 0;
+            if(row==83) previous <= op;
+            retire <= tail && row==4;
+            q <= {q[F-K-1:0], hits};
+            hinted <= {hinted[F-K-1:0], {K{1'b0}}};
+            raised <= {raised[U-K-1:0], {K{1'b0}}};
+            head <= head==0 ? 2*K : head-K;
+            once <= 0;
+            twice <= 0;
+            thrice <= 0;
+            pass <= 0;
+            take <= 0;
+            pc <= |q[2*K-1:K] ? entry : wave;
+        end else if(busy) begin
+            pc <= pc+1'b1;
+            case(cmd)
+                DEG: if(q[a] && q[b]) begin
+                    once[a] <= 1;
+                    once[b] <= 1;
+                    twice[a] <= once[a];
+                    twice[b] <= once[b];
+                    thrice[a] <= twice[a];
+                    thrice[b] <= twice[b];
+                end
+                UNIT,PAIR: begin
+                    take <= 0;
+                    if(q[a] && q[b] && (cmd==PAIR || allow_pair)) begin
+                        q[a] <= 0;
+                        q[b] <= 0;
+                        take <= 1;
+                        packet <= packet ^ m;
+                    end
+                end
+                HINT,DEFER: begin
+                    if((cmd==DEFER ? q[a] && q[b] : take && q[a]) &&
+                       (!hinted[base] || old_mask>m)) begin
+                        hinted[base] <= 1;
+                        masks[index] <= m;
+                    end
+                end
+                AGAIN: if(pass!=2) begin
+                    pass <= pass+1'b1;
+                    pc <= pc-m[23:0];
+                end
+                EXIT,UP: if(q[a]) begin
+                    q[a] <= 0;
+                    if(hinted[a])
+                        packet <= packet ^ old_mask;
+                    else if(cmd==UP)
+                        raised[a] <= 1;
+                    else
+                        packet <= packet ^ m;
+                end
+                WAVE: if(raised[a] && raised[b]) begin
+                    raised[a] <= 0;
+                    raised[b] <= 0;
+                    packet <= packet ^ m;
+                end
+                ABSORB: if(raised[a]) begin
+                    raised[a] <= 0;
+                    packet <= packet ^ m;
+                end
+                FINISH: begin
+                    busy <= 0;
+                    if(|q[F-1:2*K] || |raised[U-1:5*K]) failed <= 1;
+                    if(retire) begin
+                        valid <= 1;
+                        correction <= packet[13:0];
+                        packet <= {14'b0,packet[27:14]};
+                    end
+                end
+                default: begin failed <= 1; busy <= 0; end
+            endcase
+        end
+    end
+endmodule

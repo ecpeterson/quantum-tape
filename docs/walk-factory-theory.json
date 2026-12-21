@@ -1,0 +1,534 @@
+{
+  "masks": [
+    7,
+    13,
+    25,
+    22,
+    11,
+    21,
+    14,
+    28,
+    31,
+    26,
+    19,
+    2,
+    4,
+    8,
+    16
+  ],
+  "odd_circuits": {
+    "3": 35,
+    "5": 168
+  },
+  "row_only_p001": [
+    {
+      "d": 7,
+      "q": 0.005970079880095968,
+      "acceptance": 0.914103148058425,
+      "conditional_infidelity": 7.583713931543248e-06
+    },
+    {
+      "d": 31,
+      "q": 0.029146023021224744,
+      "acceptance": 0.6423306724605803,
+      "conditional_infidelity": 0.0009501088416967909
+    },
+    {
+      "d": 101,
+      "q": 0.09071659765578609,
+      "acceptance": 0.25147497923691414,
+      "conditional_infidelity": 0.03481823715524394
+    },
+    {
+      "d": 501,
+      "q": 0.3162443725714206,
+      "acceptance": 0.06281198694816638,
+      "conditional_infidelity": 0.49324223804040596
+    },
+    {
+      "d": 1001,
+      "q": 0.4324677387766582,
+      "acceptance": 0.06250010382491288,
+      "conditional_infidelity": 0.49999385036192817
+    }
+  ],
+  "single_bad_count": 0,
+  "singles": [
+    {
+      "routes": [
+        1
+      ],
+      "laps": [
+        2
+      ],
+      "inverted": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "amplitudes_over_16": [
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "acceptance": "1",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        2
+      ],
+      "laps": [
+        4
+      ],
+      "inverted": [
+        2,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "amplitudes_over_16": [
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "acceptance": "1",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        3
+      ],
+      "laps": [
+        6
+      ],
+      "inverted": [
+        3,
+        6,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14
+      ],
+      "amplitudes_over_16": [
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "acceptance": "1",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        4
+      ],
+      "laps": [
+        8
+      ],
+      "inverted": [
+        4,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "acceptance": "1",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        5
+      ],
+      "laps": [
+        10
+      ],
+      "inverted": [
+        5,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "acceptance": "1/2",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        6
+      ],
+      "laps": [
+        12
+      ],
+      "inverted": [
+        6,
+        9,
+        10,
+        12,
+        14,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "acceptance": "1/4",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        7
+      ],
+      "laps": [
+        14
+      ],
+      "inverted": [
+        7,
+        10,
+        11,
+        13,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ],
+      "acceptance": "1/8",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        8
+      ],
+      "laps": [
+        16
+      ],
+      "inverted": [
+        8,
+        11,
+        12,
+        14
+      ],
+      "amplitudes_over_16": [
+        [
+          -4,
+          0
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      "acceptance": "1/16",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        9
+      ],
+      "laps": [
+        18
+      ],
+      "inverted": [
+        9,
+        12,
+        13,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          -4,
+          0
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      "acceptance": "1/16",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        10
+      ],
+      "laps": [
+        20
+      ],
+      "inverted": [
+        10,
+        13,
+        14
+      ],
+      "amplitudes_over_16": [
+        [
+          -4,
+          -4
+        ],
+        [
+          -4,
+          -4
+        ]
+      ],
+      "acceptance": "1/8",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        11
+      ],
+      "laps": [
+        22
+      ],
+      "inverted": [
+        11,
+        14,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          -4,
+          -4
+        ],
+        [
+          -4,
+          -4
+        ]
+      ],
+      "acceptance": "1/8",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        12
+      ],
+      "laps": [
+        24
+      ],
+      "inverted": [
+        12,
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          0,
+          -8
+        ],
+        [
+          0,
+          -8
+        ]
+      ],
+      "acceptance": "1/4",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        13
+      ],
+      "laps": [
+        26
+      ],
+      "inverted": [
+        13
+      ],
+      "amplitudes_over_16": [
+        [
+          8,
+          -8
+        ],
+        [
+          8,
+          -8
+        ]
+      ],
+      "acceptance": "1/2",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        14
+      ],
+      "laps": [
+        28
+      ],
+      "inverted": [
+        14
+      ],
+      "amplitudes_over_16": [
+        [
+          8,
+          -8
+        ],
+        [
+          8,
+          -8
+        ]
+      ],
+      "acceptance": "1/2",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    },
+    {
+      "routes": [
+        15
+      ],
+      "laps": [
+        30
+      ],
+      "inverted": [
+        15
+      ],
+      "amplitudes_over_16": [
+        [
+          8,
+          -8
+        ],
+        [
+          8,
+          -8
+        ]
+      ],
+      "acceptance": "1/2",
+      "accepted_infidelity": "0",
+      "conditional_infidelity": "0"
+    }
+  ],
+  "pair_count": 105,
+  "pair_bad_count": 7,
+  "first_bad_pair": {
+    "routes": [
+      5,
+      9
+    ],
+    "laps": [
+      10,
+      18
+    ],
+    "inverted": [
+      5,
+      8,
+      11,
+      12,
+      14
+    ],
+    "amplitudes_over_16": [
+      [
+        0,
+        4
+      ],
+      [
+        -4,
+        0
+      ]
+    ],
+    "acceptance": "1/16",
+    "accepted_infidelity": "1/32",
+    "conditional_infidelity": "1/2"
+  },
+  "worst_pair": {
+    "routes": [
+      5,
+      9
+    ],
+    "laps": [
+      10,
+      18
+    ],
+    "inverted": [
+      5,
+      8,
+      11,
+      12,
+      14
+    ],
+    "amplitudes_over_16": [
+      [
+        0,
+        4
+      ],
+      [
+        -4,
+        0
+      ]
+    ],
+    "acceptance": "1/16",
+    "accepted_infidelity": "1/32",
+    "conditional_infidelity": "1/2"
+  }
+}

@@ -1,0 +1,11 @@
+# Same interference experiment as interference.phpq, with the second
+# operand in slot 1 of cell (1,0) on a 2 x 2 grid of four-slot tapes.
+QUBITS 16
+H 0
+H 5
+T 0
+CS 0 5
+H 0
+H 5
+M 0
+M 5

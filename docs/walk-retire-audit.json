@@ -1,0 +1,422 @@
+{
+  "physical": [
+    {
+      "d": 5,
+      "template": "NARROW",
+      "matched_sites": 5,
+      "distinct_checks": 3,
+      "first_pair": [
+        [
+          45,
+          1
+        ],
+        [
+          19,
+          44,
+          2
+        ],
+        [
+          20,
+          44,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          53,
+          1
+        ],
+        [
+          19,
+          52,
+          2
+        ],
+        [
+          20,
+          52,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 5,
+      "template": "S+NARROW",
+      "matched_sites": 5,
+      "distinct_checks": 3,
+      "first_pair": [
+        [
+          45,
+          1
+        ],
+        [
+          19,
+          44,
+          2
+        ],
+        [
+          20,
+          44,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          53,
+          1
+        ],
+        [
+          19,
+          52,
+          2
+        ],
+        [
+          20,
+          52,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 5,
+      "template": "DUMP+NARROW",
+      "matched_sites": 5,
+      "distinct_checks": 3,
+      "first_pair": [
+        [
+          45,
+          1
+        ],
+        [
+          19,
+          44,
+          2
+        ],
+        [
+          20,
+          44,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          53,
+          1
+        ],
+        [
+          19,
+          52,
+          2
+        ],
+        [
+          20,
+          52,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 7,
+      "template": "NARROW",
+      "matched_sites": 7,
+      "distinct_checks": 4,
+      "first_pair": [
+        [
+          61,
+          1
+        ],
+        [
+          27,
+          60,
+          2
+        ],
+        [
+          28,
+          60,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          73,
+          1
+        ],
+        [
+          27,
+          72,
+          2
+        ],
+        [
+          28,
+          72,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 7,
+      "template": "S+NARROW",
+      "matched_sites": 7,
+      "distinct_checks": 4,
+      "first_pair": [
+        [
+          61,
+          1
+        ],
+        [
+          27,
+          60,
+          2
+        ],
+        [
+          28,
+          60,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          73,
+          1
+        ],
+        [
+          27,
+          72,
+          2
+        ],
+        [
+          28,
+          72,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 7,
+      "template": "DUMP+NARROW",
+      "matched_sites": 7,
+      "distinct_checks": 4,
+      "first_pair": [
+        [
+          61,
+          1
+        ],
+        [
+          27,
+          60,
+          2
+        ],
+        [
+          28,
+          60,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          73,
+          1
+        ],
+        [
+          27,
+          72,
+          2
+        ],
+        [
+          28,
+          72,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 9,
+      "template": "NARROW",
+      "matched_sites": 9,
+      "distinct_checks": 5,
+      "first_pair": [
+        [
+          77,
+          1
+        ],
+        [
+          35,
+          76,
+          2
+        ],
+        [
+          36,
+          76,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          93,
+          1
+        ],
+        [
+          35,
+          92,
+          2
+        ],
+        [
+          36,
+          92,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 9,
+      "template": "S+NARROW",
+      "matched_sites": 9,
+      "distinct_checks": 5,
+      "first_pair": [
+        [
+          77,
+          1
+        ],
+        [
+          35,
+          76,
+          2
+        ],
+        [
+          36,
+          76,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          93,
+          1
+        ],
+        [
+          35,
+          92,
+          2
+        ],
+        [
+          36,
+          92,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    },
+    {
+      "d": 9,
+      "template": "DUMP+NARROW",
+      "matched_sites": 9,
+      "distinct_checks": 5,
+      "first_pair": [
+        [
+          77,
+          1
+        ],
+        [
+          35,
+          76,
+          2
+        ],
+        [
+          36,
+          76,
+          2
+        ]
+      ],
+      "last_pair": [
+        [
+          93,
+          1
+        ],
+        [
+          35,
+          92,
+          2
+        ],
+        [
+          36,
+          92,
+          2
+        ]
+      ],
+      "changed_packet": 192
+    }
+  ],
+  "phases": [
+    12,
+    24,
+    23,
+    10,
+    20,
+    15,
+    29,
+    30,
+    27,
+    18,
+    3,
+    5,
+    9,
+    17,
+    6
+  ],
+  "alias_only": [
+    {
+      "d": 7,
+      "p": 0.001,
+      "eta": 0.001,
+      "accept": 0.9988951177686323,
+      "joint_bad": 6.9996150138596315e-09,
+      "conditional_bad": 7.007357318449631e-09
+    },
+    {
+      "d": 101,
+      "p": 0.001,
+      "eta": 0.001,
+      "accept": 0.9974878366449064,
+      "joint_bad": 1.009185367788056e-07,
+      "conditional_bad": 1.0117269912608606e-07
+    },
+    {
+      "d": 1001,
+      "p": 0.001,
+      "eta": 0.001,
+      "accept": 0.9841204744252862,
+      "joint_bad": 9.930276010887503e-07,
+      "conditional_bad": 1.0090508498653743e-06
+    },
+    {
+      "d": 10001,
+      "p": 0.001,
+      "eta": 0.001,
+      "accept": 0.86051976225036,
+      "joint_bad": 9.241873848748002e-06,
+      "conditional_bad": 1.0739874032154032e-05
+    },
+    {
+      "d": 100001,
+      "p": 0.001,
+      "eta": 0.001,
+      "accept": 0.251572761388682,
+      "joint_bad": 4.9881689709778296e-05,
+      "conditional_bad": 0.0001982793742630613
+    },
+    {
+      "d": 1000001,
+      "p": 0.001,
+      "eta": 0.001,
+      "accept": 0.06250010538581872,
+      "joint_bad": 6.249999296677665e-05,
+      "conditional_bad": 0.0009999982012983597
+    }
+  ]
+}

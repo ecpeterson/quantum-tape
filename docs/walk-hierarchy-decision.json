@@ -1,0 +1,1071 @@
+{
+  "injection": {
+    "row": 110,
+    "sites": [
+      [
+        63,
+        1
+      ],
+      [
+        65,
+        1
+      ]
+    ],
+    "wires": [
+      87,
+      88
+    ],
+    "vertex": 28156,
+    "truth": 16
+  },
+  "cases": [
+    {
+      "lap": 7,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 30,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 15,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 14,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 23,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 18,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 31,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 22,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 39,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 26,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 47,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 30,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 55,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 14,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 63,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 18,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 71,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 22,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 79,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 26,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 87,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 30,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 95,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 14,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 103,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 18,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 111,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 22,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    },
+    {
+      "lap": 119,
+      "packets": [
+        0,
+        1040
+      ],
+      "correction": 1040,
+      "needed": 1040,
+      "events": [
+        {
+          "t": 0,
+          "kind": "input",
+          "op": "SWAP3",
+          "row": 110,
+          "vertex": 28156,
+          "base": 0,
+          "mask": 16,
+          "site": [
+            5,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "kind": "transfer",
+          "old": 16,
+          "new": 1040,
+          "op": "T"
+        },
+        {
+          "t": 7,
+          "kind": "commit",
+          "op": "SWAP3",
+          "word": 0,
+          "pending": [
+            1040
+          ]
+        },
+        {
+          "t": 12,
+          "kind": "parent",
+          "mask": 1040,
+          "level": 1
+        },
+        {
+          "t": 26,
+          "kind": "exit",
+          "mask": 1040,
+          "bank": 0,
+          "op": "T"
+        },
+        {
+          "t": 119,
+          "kind": "commit",
+          "op": "T",
+          "word": 1040,
+          "pending": []
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "d": 7,
+    "width": 112,
+    "support": {
+      "T": {
+        "ambiguity": 14,
+        "base": 11,
+        "edge": 9,
+        "direct": 13
+      },
+      "CHECK": {
+        "ambiguity": 6,
+        "base": -1,
+        "edge": 6,
+        "direct": 10
+      }
+    },
+    "decisions": [
+      {
+        "lap": 7,
+        "op": "T",
+        "last": 92,
+        "capture": 160,
+        "spare": 67,
+        "one_lap_spare": -45
+      },
+      {
+        "lap": 15,
+        "op": "T",
+        "last": 76,
+        "capture": 160,
+        "spare": 83,
+        "one_lap_spare": -29
+      },
+      {
+        "lap": 23,
+        "op": "T",
+        "last": 60,
+        "capture": 160,
+        "spare": 99,
+        "one_lap_spare": -13
+      },
+      {
+        "lap": 31,
+        "op": "T",
+        "last": 84,
+        "capture": 160,
+        "spare": 75,
+        "one_lap_spare": -37
+      },
+      {
+        "lap": 39,
+        "op": "T",
+        "last": 68,
+        "capture": 160,
+        "spare": 91,
+        "one_lap_spare": -21
+      },
+      {
+        "lap": 47,
+        "op": "T",
+        "last": 92,
+        "capture": 160,
+        "spare": 67,
+        "one_lap_spare": -45
+      },
+      {
+        "lap": 55,
+        "op": "T",
+        "last": 76,
+        "capture": 160,
+        "spare": 83,
+        "one_lap_spare": -29
+      },
+      {
+        "lap": 63,
+        "op": "T",
+        "last": 60,
+        "capture": 160,
+        "spare": 99,
+        "one_lap_spare": -13
+      },
+      {
+        "lap": 71,
+        "op": "T",
+        "last": 84,
+        "capture": 160,
+        "spare": 75,
+        "one_lap_spare": -37
+      },
+      {
+        "lap": 79,
+        "op": "T",
+        "last": 68,
+        "capture": 160,
+        "spare": 91,
+        "one_lap_spare": -21
+      },
+      {
+        "lap": 87,
+        "op": "T",
+        "last": 92,
+        "capture": 160,
+        "spare": 67,
+        "one_lap_spare": -45
+      },
+      {
+        "lap": 95,
+        "op": "T",
+        "last": 76,
+        "capture": 160,
+        "spare": 83,
+        "one_lap_spare": -29
+      },
+      {
+        "lap": 103,
+        "op": "T",
+        "last": 60,
+        "capture": 160,
+        "spare": 99,
+        "one_lap_spare": -13
+      },
+      {
+        "lap": 111,
+        "op": "T",
+        "last": 84,
+        "capture": 160,
+        "spare": 75,
+        "one_lap_spare": -37
+      },
+      {
+        "lap": 119,
+        "op": "T",
+        "last": 68,
+        "capture": 160,
+        "spare": 91,
+        "one_lap_spare": -21
+      },
+      {
+        "lap": 122,
+        "op": "CHECK",
+        "last": 52,
+        "capture": 160,
+        "spare": 107,
+        "one_lap_spare": -5
+      }
+    ]
+  }
+}

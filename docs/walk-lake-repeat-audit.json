@@ -1,0 +1,20 @@
+[
+  {
+    "d": 3,
+    "rounds": 280,
+    "measurements": 18638,
+    "detectors": 13568,
+    "intact_terms": 191535,
+    "output_signs": 10,
+    "differences": 0
+  },
+  {
+    "d": 5,
+    "rounds": 336,
+    "measurements": 56954,
+    "detectors": 47004,
+    "intact_terms": 800359,
+    "output_signs": 10,
+    "differences": 0
+  }
+]

@@ -1,0 +1,2329 @@
+{
+  "stim": "1.16.0",
+  "core_side": 4,
+  "distances": {
+    "3": {
+      "signatures": 477360,
+      "uncovered": 0,
+      "templates": [
+        {
+          "template": "CHECK",
+          "period": 28,
+          "signatures": 7459,
+          "arity": [
+            568,
+            2430,
+            2648,
+            1813
+          ],
+          "diameter": [
+            584,
+            4971,
+            1904,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "CX",
+          "period": 28,
+          "signatures": 40134,
+          "arity": [
+            2868,
+            12832,
+            14046,
+            10388
+          ],
+          "diameter": [
+            2931,
+            26543,
+            10660,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "DUMP",
+          "period": 28,
+          "signatures": 31766,
+          "arity": [
+            2308,
+            10231,
+            11321,
+            7906
+          ],
+          "diameter": [
+            2312,
+            21264,
+            8190,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "DUMP+NARROW",
+          "period": 28,
+          "signatures": 36486,
+          "arity": [
+            2617,
+            11691,
+            12851,
+            9327
+          ],
+          "diameter": [
+            2647,
+            24277,
+            9562,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "FIX0",
+          "period": 28,
+          "signatures": 72547,
+          "arity": [
+            5187,
+            23258,
+            25613,
+            18489
+          ],
+          "diameter": [
+            5258,
+            48144,
+            19145,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "FIX1",
+          "period": 28,
+          "signatures": 72773,
+          "arity": [
+            5193,
+            23311,
+            25684,
+            18585
+          ],
+          "diameter": [
+            5264,
+            48272,
+            19237,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "INIT",
+          "period": 28,
+          "signatures": 31135,
+          "arity": [
+            2260,
+            10045,
+            11105,
+            7725
+          ],
+          "diameter": [
+            2260,
+            20855,
+            8020,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "NARROW",
+          "period": 28,
+          "signatures": 36195,
+          "arity": [
+            2589,
+            11590,
+            12750,
+            9266
+          ],
+          "diameter": [
+            2615,
+            24088,
+            9492,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "PORT",
+          "period": 28,
+          "signatures": 9439,
+          "arity": [
+            676,
+            3022,
+            3312,
+            2429
+          ],
+          "diameter": [
+            688,
+            6241,
+            2510,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "REJECT",
+          "period": 28,
+          "signatures": 291,
+          "arity": [
+            28,
+            101,
+            101,
+            61
+          ],
+          "diameter": [
+            32,
+            189,
+            70,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 73
+        },
+        {
+          "template": "S",
+          "period": 28,
+          "signatures": 31992,
+          "arity": [
+            2314,
+            10284,
+            11392,
+            8002
+          ],
+          "diameter": [
+            2318,
+            21392,
+            8282,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "S+NARROW",
+          "period": 28,
+          "signatures": 36712,
+          "arity": [
+            2623,
+            11744,
+            12922,
+            9423
+          ],
+          "diameter": [
+            2653,
+            24405,
+            9654,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "T+Y",
+          "period": 28,
+          "signatures": 32661,
+          "arity": [
+            2373,
+            10520,
+            11632,
+            8136
+          ],
+          "diameter": [
+            2377,
+            21749,
+            8535,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "WAIT",
+          "period": 28,
+          "signatures": 31475,
+          "arity": [
+            2280,
+            10130,
+            11220,
+            7845
+          ],
+          "diameter": [
+            2280,
+            21075,
+            8120,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "WAIT_OUT",
+          "period": 28,
+          "signatures": 6295,
+          "arity": [
+            456,
+            2026,
+            2244,
+            1569
+          ],
+          "diameter": [
+            456,
+            4215,
+            1624,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        }
+      ]
+    },
+    "5": {
+      "signatures": 2606409,
+      "uncovered": 176,
+      "templates": [
+        {
+          "template": "CHECK",
+          "period": 44,
+          "signatures": 41919,
+          "arity": [
+            1308,
+            11642,
+            10404,
+            18565
+          ],
+          "diameter": [
+            1356,
+            25328,
+            14557,
+            678
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              196
+            ],
+            [
+              81,
+              85,
+              90,
+              210
+            ],
+            [
+              81,
+              90,
+              196,
+              210
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              197
+            ],
+            [
+              83,
+              87,
+              92,
+              211
+            ],
+            [
+              83,
+              92,
+              197,
+              211
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              198
+            ],
+            [
+              86,
+              92,
+              94,
+              214
+            ],
+            [
+              86,
+              94,
+              198,
+              214
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              199
+            ],
+            [
+              88,
+              95,
+              199,
+              215
+            ],
+            [
+              88,
+              95,
+              215
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "CX",
+          "period": 44,
+          "signatures": 218844,
+          "arity": [
+            6436,
+            60242,
+            52428,
+            99738
+          ],
+          "diameter": [
+            6589,
+            130979,
+            77440,
+            3836
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              242
+            ],
+            [
+              81,
+              85,
+              90,
+              246
+            ],
+            [
+              81,
+              90,
+              242,
+              246
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              244
+            ],
+            [
+              83,
+              87,
+              92,
+              248
+            ],
+            [
+              83,
+              92,
+              244,
+              248
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              247
+            ],
+            [
+              86,
+              92,
+              94,
+              253
+            ],
+            [
+              86,
+              94,
+              247,
+              253
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              249
+            ],
+            [
+              88,
+              95,
+              249,
+              255
+            ],
+            [
+              88,
+              95,
+              255
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "DUMP",
+          "period": 44,
+          "signatures": 173590,
+          "arity": [
+            5172,
+            47760,
+            42558,
+            78100
+          ],
+          "diameter": [
+            5184,
+            105125,
+            60601,
+            2680
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              220
+            ],
+            [
+              81,
+              85,
+              90,
+              234
+            ],
+            [
+              81,
+              90,
+              220,
+              234
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              221
+            ],
+            [
+              83,
+              87,
+              92,
+              235
+            ],
+            [
+              83,
+              92,
+              221,
+              235
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              222
+            ],
+            [
+              86,
+              92,
+              94,
+              238
+            ],
+            [
+              86,
+              94,
+              222,
+              238
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              223
+            ],
+            [
+              88,
+              95,
+              223,
+              239
+            ],
+            [
+              88,
+              95,
+              239
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "DUMP+NARROW",
+          "period": 44,
+          "signatures": 198923,
+          "arity": [
+            5857,
+            54704,
+            47997,
+            90365
+          ],
+          "diameter": [
+            5929,
+            119775,
+            70001,
+            3218
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              266
+            ],
+            [
+              81,
+              85,
+              90,
+              270
+            ],
+            [
+              81,
+              90,
+              266,
+              270
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              268
+            ],
+            [
+              83,
+              87,
+              92,
+              272
+            ],
+            [
+              83,
+              92,
+              268,
+              272
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              271
+            ],
+            [
+              86,
+              92,
+              94,
+              277
+            ],
+            [
+              86,
+              94,
+              271,
+              277
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              273
+            ],
+            [
+              88,
+              95,
+              273,
+              279
+            ],
+            [
+              88,
+              95,
+              279
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "FIX0",
+          "period": 44,
+          "signatures": 396134,
+          "arity": [
+            11662,
+            108969,
+            95874,
+            179629
+          ],
+          "diameter": [
+            11839,
+            237992,
+            139787,
+            6516
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              224
+            ],
+            [
+              81,
+              85,
+              90,
+              228
+            ],
+            [
+              81,
+              90,
+              224,
+              228
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              226
+            ],
+            [
+              83,
+              87,
+              92,
+              230
+            ],
+            [
+              83,
+              92,
+              226,
+              230
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              229
+            ],
+            [
+              86,
+              92,
+              94,
+              235
+            ],
+            [
+              86,
+              94,
+              229,
+              235
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              231
+            ],
+            [
+              88,
+              95,
+              231,
+              237
+            ],
+            [
+              88,
+              95,
+              237
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "FIX1",
+          "period": 44,
+          "signatures": 396911,
+          "arity": [
+            11660,
+            109143,
+            95930,
+            180178
+          ],
+          "diameter": [
+            11837,
+            238395,
+            140163,
+            6516
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              224
+            ],
+            [
+              81,
+              85,
+              90,
+              228
+            ],
+            [
+              81,
+              90,
+              224,
+              228
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              226
+            ],
+            [
+              83,
+              87,
+              92,
+              230
+            ],
+            [
+              83,
+              92,
+              226,
+              230
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              229
+            ],
+            [
+              86,
+              92,
+              94,
+              235
+            ],
+            [
+              86,
+              94,
+              229,
+              235
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              231
+            ],
+            [
+              88,
+              95,
+              231,
+              237
+            ],
+            [
+              88,
+              95,
+              237
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "INIT",
+          "period": 44,
+          "signatures": 170635,
+          "arity": [
+            5100,
+            46990,
+            41990,
+            76555
+          ],
+          "diameter": [
+            5100,
+            103311,
+            59560,
+            2664
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "NARROW",
+          "period": 44,
+          "signatures": 197028,
+          "arity": [
+            5785,
+            54154,
+            47499,
+            89590
+          ],
+          "diameter": [
+            5845,
+            118582,
+            69383,
+            3218
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              242
+            ],
+            [
+              81,
+              85,
+              90,
+              246
+            ],
+            [
+              81,
+              90,
+              242,
+              246
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              244
+            ],
+            [
+              83,
+              87,
+              92,
+              248
+            ],
+            [
+              83,
+              92,
+              244,
+              248
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              247
+            ],
+            [
+              86,
+              92,
+              94,
+              253
+            ],
+            [
+              86,
+              94,
+              247,
+              253
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              249
+            ],
+            [
+              88,
+              95,
+              249,
+              255
+            ],
+            [
+              88,
+              95,
+              255
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "PORT",
+          "period": 44,
+          "signatures": 52351,
+          "arity": [
+            1544,
+            14414,
+            12596,
+            23797
+          ],
+          "diameter": [
+            1564,
+            31506,
+            18451,
+            830
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "REJECT",
+          "period": 44,
+          "signatures": 1895,
+          "arity": [
+            72,
+            550,
+            498,
+            775
+          ],
+          "diameter": [
+            84,
+            1193,
+            618,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 66
+        },
+        {
+          "template": "S",
+          "period": 44,
+          "signatures": 174367,
+          "arity": [
+            5170,
+            47934,
+            42614,
+            78649
+          ],
+          "diameter": [
+            5182,
+            105528,
+            60977,
+            2680
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              274
+            ],
+            [
+              81,
+              85,
+              90,
+              288
+            ],
+            [
+              81,
+              90,
+              274,
+              288
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              275
+            ],
+            [
+              83,
+              87,
+              92,
+              289
+            ],
+            [
+              83,
+              92,
+              275,
+              289
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              276
+            ],
+            [
+              86,
+              92,
+              94,
+              292
+            ],
+            [
+              86,
+              94,
+              276,
+              292
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              277
+            ],
+            [
+              88,
+              95,
+              277,
+              293
+            ],
+            [
+              88,
+              95,
+              293
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "S+NARROW",
+          "period": 44,
+          "signatures": 199700,
+          "arity": [
+            5855,
+            54878,
+            48053,
+            90914
+          ],
+          "diameter": [
+            5927,
+            120178,
+            70377,
+            3218
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              320
+            ],
+            [
+              81,
+              85,
+              90,
+              324
+            ],
+            [
+              81,
+              90,
+              320,
+              324
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              322
+            ],
+            [
+              83,
+              87,
+              92,
+              326
+            ],
+            [
+              83,
+              92,
+              322,
+              326
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              325
+            ],
+            [
+              86,
+              92,
+              94,
+              331
+            ],
+            [
+              86,
+              94,
+              325,
+              331
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              327
+            ],
+            [
+              88,
+              95,
+              327,
+              333
+            ],
+            [
+              88,
+              95,
+              333
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "T+Y",
+          "period": 44,
+          "signatures": 178078,
+          "arity": [
+            5309,
+            49024,
+            43619,
+            80126
+          ],
+          "diameter": [
+            5321,
+            107521,
+            62556,
+            2680
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              254
+            ],
+            [
+              81,
+              85,
+              90,
+              268
+            ],
+            [
+              81,
+              90,
+              254,
+              268
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              255
+            ],
+            [
+              83,
+              87,
+              92,
+              269
+            ],
+            [
+              83,
+              92,
+              255,
+              269
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              256
+            ],
+            [
+              86,
+              92,
+              94,
+              272
+            ],
+            [
+              86,
+              94,
+              256,
+              272
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              257
+            ],
+            [
+              88,
+              95,
+              257,
+              273
+            ],
+            [
+              88,
+              95,
+              273
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "WAIT",
+          "period": 44,
+          "signatures": 171695,
+          "arity": [
+            5100,
+            47210,
+            42060,
+            77325
+          ],
+          "diameter": [
+            5100,
+            103932,
+            59983,
+            2680
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "uncovered_at_entry": 16,
+          "uncovered": [
+            [
+              81,
+              84,
+              85,
+              90
+            ],
+            [
+              81,
+              84,
+              90,
+              196
+            ],
+            [
+              81,
+              85,
+              90,
+              210
+            ],
+            [
+              81,
+              90,
+              196,
+              210
+            ],
+            [
+              83,
+              86,
+              87,
+              92
+            ],
+            [
+              83,
+              86,
+              92,
+              197
+            ],
+            [
+              83,
+              87,
+              92,
+              211
+            ],
+            [
+              83,
+              92,
+              197,
+              211
+            ],
+            [
+              86,
+              91,
+              92,
+              94
+            ],
+            [
+              86,
+              91,
+              94,
+              198
+            ],
+            [
+              86,
+              92,
+              94,
+              214
+            ],
+            [
+              86,
+              94,
+              198,
+              214
+            ],
+            [
+              88,
+              93,
+              95
+            ],
+            [
+              88,
+              93,
+              95,
+              199
+            ],
+            [
+              88,
+              95,
+              199,
+              215
+            ],
+            [
+              88,
+              95,
+              215
+            ]
+          ],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "WAIT_OUT",
+          "period": 44,
+          "signatures": 34339,
+          "arity": [
+            1020,
+            9442,
+            8412,
+            15465
+          ],
+          "diameter": [
+            1020,
+            20789,
+            11994,
+            536
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        }
+      ]
+    },
+    "7": {
+      "signatures": 7561138,
+      "uncovered": 0,
+      "templates": [
+        {
+          "template": "CHECK",
+          "period": 56,
+          "signatures": 123251,
+          "arity": [
+            2352,
+            33030,
+            22688,
+            65181
+          ],
+          "diameter": [
+            2448,
+            75451,
+            45352,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "CX",
+          "period": 56,
+          "signatures": 634346,
+          "arity": [
+            11420,
+            169148,
+            111762,
+            342016
+          ],
+          "diameter": [
+            11699,
+            386105,
+            236542,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "DUMP",
+          "period": 56,
+          "signatures": 503870,
+          "arity": [
+            9176,
+            134161,
+            90887,
+            269646
+          ],
+          "diameter": [
+            9200,
+            308304,
+            186366,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "DUMP+NARROW",
+          "period": 56,
+          "signatures": 576728,
+          "arity": [
+            10381,
+            153613,
+            102267,
+            310467
+          ],
+          "diameter": [
+            10511,
+            351875,
+            214342,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "FIX0",
+          "period": 56,
+          "signatures": 1149009,
+          "arity": [
+            20721,
+            306052,
+            204535,
+            617701
+          ],
+          "diameter": [
+            21048,
+            699606,
+            428355,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "FIX1",
+          "period": 56,
+          "signatures": 1150665,
+          "arity": [
+            20703,
+            306435,
+            204456,
+            619071
+          ],
+          "diameter": [
+            21030,
+            700432,
+            429203,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "INIT",
+          "period": 56,
+          "signatures": 495775,
+          "arity": [
+            9080,
+            132055,
+            89935,
+            264705
+          ],
+          "diameter": [
+            9080,
+            303375,
+            183320,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "NARROW",
+          "period": 56,
+          "signatures": 570813,
+          "arity": [
+            10245,
+            151982,
+            101080,
+            307506
+          ],
+          "diameter": [
+            10351,
+            348246,
+            212216,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "PORT",
+          "period": 56,
+          "signatures": 153015,
+          "arity": [
+            2764,
+            40798,
+            27096,
+            82357
+          ],
+          "diameter": [
+            2792,
+            93167,
+            57056,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "REJECT",
+          "period": 56,
+          "signatures": 5915,
+          "arity": [
+            136,
+            1631,
+            1187,
+            2961
+          ],
+          "diameter": [
+            160,
+            3629,
+            2126,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "S",
+          "period": 56,
+          "signatures": 505526,
+          "arity": [
+            9158,
+            134544,
+            90808,
+            271016
+          ],
+          "diameter": [
+            9182,
+            309130,
+            187214,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "S+NARROW",
+          "period": 56,
+          "signatures": 578384,
+          "arity": [
+            10363,
+            153996,
+            102188,
+            311837
+          ],
+          "diameter": [
+            10493,
+            352701,
+            215190,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "T+Y",
+          "period": 56,
+          "signatures": 516295,
+          "arity": [
+            9413,
+            137532,
+            93054,
+            276296
+          ],
+          "diameter": [
+            9437,
+            314615,
+            192243,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 2,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "WAIT",
+          "period": 56,
+          "signatures": 497955,
+          "arity": [
+            9040,
+            132530,
+            89700,
+            266685
+          ],
+          "diameter": [
+            9040,
+            304675,
+            184240,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        },
+        {
+          "template": "WAIT_OUT",
+          "period": 56,
+          "signatures": 99591,
+          "arity": [
+            1808,
+            26506,
+            17940,
+            53337
+          ],
+          "diameter": [
+            1808,
+            60935,
+            36848,
+            0
+          ],
+          "max_raw_diameter": 2,
+          "max_time_span": 1,
+          "uncovered_diameter": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "uncovered_at_entry": 0,
+          "uncovered": [],
+          "verified_witnesses": 65
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,153 @@
+"""Verify and package the offline demos. See docs/reproduction.md."""
+
+import hashlib
+import json
+import platform
+import re
+from pathlib import Path
+import subprocess
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from . import browser_runtime, experiments, viewer, walk_lake_view
+from .walk_lake_gallery import compile_examples, gallery
+from .walk_lake_physical import _identity
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "build"
+VIDEO = "direct.mp4"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def source():
+    """Identify a checkout without assuming a Git repository or a clean HEAD."""
+    state = dict(head=None, modified=None)
+    if (ROOT / ".git").exists():
+        def git(*args):
+            return subprocess.run(
+                ["git", *args], cwd=ROOT, capture_output=True, text=True, check=False
+            ).stdout.strip()
+
+        state.update(head=git("rev-parse", "--verify", "HEAD") or None,
+                     modified=bool(git("status", "--porcelain")))
+    # Hash the implementation and replay records even before a first commit.
+    files = set()
+    for pattern in ("php/**/*", "rtl/**/*", "examples/*", "docs/walk-lake*.json",
+                    "requirements-walk*.txt", "package*.json"):
+        files.update(p for p in ROOT.glob(pattern)
+                     if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store")
+    hashes = {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in sorted(files)}
+    state["implementation_sha256"] = digest(json.dumps(hashes, sort_keys=True).encode())
+    state["replay_archives"] = {k: v for k, v in hashes.items() if k.startswith("docs/")}
+    return state
+
+
+def describe(r):
+    """Record the experiment controls separately from the serial program."""
+    info = {k: r[k] for k in (
+        "id", "title", "seed", "d", "p", "phase", "burst", "stress", "input_label",
+        "seed_strikes", "faults", "hits", "terminal", "ticks", "released", "residual",
+        "expected", "fidelity", "mid", "known",
+    ) if k in r}
+    info.update(
+        program=f'programs/{r["example"]}.lake',
+        checks=r.get("checks", r["station"]["summary"].get("checks", [])),
+        struck_source_ticks=[s["t"] for s in r["sources"] if s.get("strike")],
+        controller_trial=r["station"].get("upset"),
+        stimulus_sha256=_identity(r),
+        replay_solver=r.get("replaySolver", "weighted"),
+        gate_solver=r.get("gateSolver"),
+        gate_evidence={
+            "dirRaw": "full co-simulation bus, separate integrated device regression",
+            "dirRetry": "co-simulation with reuse of identical gate inputs",
+        }.get(r["id"]),
+    )
+    return info
+
+
+def check_video(meta, video, html, script):
+    for key, data in (("viewer", html), ("script", script), ("video", video)):
+        if meta[key] != digest(data):
+            raise ValueError(f"stale {key} for {VIDEO}, rerun npm run movie")
+    if (meta["recording"], meta["frames"], meta["fps"]) != ("dirRaw", 504, 12):
+        raise ValueError("unexpected capture or duration")
+
+
+def guide():
+    text = (ROOT / "docs/gallery.md").read_text()
+    text = text[text.index("A lap is seven pitches"):]
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    return """# Two offline processor demos
+
+Open walking-lake.html to follow the two rings, or play direct.mp4 for a
+42-second tour. Choose a recording at the top and download its input there
+or find the same file under programs/. No server or network is required.
+Open index.html for the separate Pattison–Haah–Preskill paper simulator.
+
+These are research simulations. The illustrative runs assume a raw T
+source and an ideal terminal probe. The bounded station solver can miss a
+logical Z on D2 even with a clean seed and just three Y-reader faults.
+The full source contains the reproducer in tests/test_walk_lake_reader_witness.py.
+See manifest.json for seeds, selected faults, solver profiles and checksums.
+See NOTICE.md for attribution and the sources of third-party software.
+
+""" + text
+
+
+def bundle():
+    if not browser_runtime.PYODIDE.is_dir():
+        raise ValueError("install the pinned Python runtime with npm ci first")
+    files = {name: (ROOT / name).read_bytes() for name in ("LICENSE", "CITATION.cff", "NOTICE.md")}
+    files["START-HERE.md"] = guide().encode()
+    paper = files["index.html"] = (BUILD / "index.html").read_bytes()
+    if paper != viewer.render(experiments.gallery(seed=7)).encode():
+        raise ValueError("rebuild the offline paper viewer with python -S -m php view --seed 7")
+    saved = gallery(walk_lake_view.recordings())
+    tape = files["walking-lake.html"] = walk_lake_view.OUT.read_bytes()
+    if tape != walk_lake_view.render(saved).encode():
+        raise ValueError("rebuild the gallery with python -S -m php.walk_lake_view")
+    for name, expected in compile_examples().items():
+        key = f"programs/{name}.lake"
+        files[key] = (BUILD / key).read_bytes()
+        if files[key] != expected:
+            raise ValueError(f"stale program {key}")
+    meta = json.loads((BUILD / (VIDEO + ".json")).read_text())
+    files[VIDEO] = (BUILD / VIDEO).read_bytes()
+    check_video(meta, files[VIDEO], tape, (ROOT / "examples/walk_lake_auto_movie.cjs").read_bytes())
+    manifest = dict(
+        schema=1, source=source(), capture=meta, paper_seed=7,
+        packaging=dict(python=platform.python_version(), pyodide=browser_runtime.VERSION,
+                       playwright=json.loads((ROOT / "node_modules/playwright/package.json")
+                                             .read_text())["version"]),
+        circuit_requirements=(ROOT / "requirements-walk.txt").read_text().splitlines(),
+        randomness="Recorded simulation. Python and circuit samplers are seeded. "
+                   "Use the archived stimuli for exact playback across platforms.",
+        boundary="RTL control, moving decoder and frame feedback. Python stations and "
+                 "quantum noise. Ideal terminal probe. No placed hardware timing.",
+        recordings=[describe(r) for r in saved["runs"]],
+        sha256={k: digest(v) for k, v in files.items()},
+    )
+    files["manifest.json"] = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode()
+    return files
+
+
+def write(files, path):
+    # Explicit entries only. Keep other experiments and local build products out.
+    with ZipFile(path, "w") as archive:
+        for name, data in sorted(files.items()):
+            entry = ZipInfo(name)
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=6)
+    with ZipFile(path) as archive:
+        expected = json.loads(archive.read("manifest.json"))["sha256"]
+        actual = {k: digest(archive.read(k)) for k in archive.namelist() if k != "manifest.json"}
+        if expected != actual:
+            raise ValueError("demo checksum mismatch")
+
+
+if __name__ == "__main__":
+    output = BUILD / "processor-demo.zip"
+    write(bundle(), output)
+    print(f"{digest(output.read_bytes())}  {output}")

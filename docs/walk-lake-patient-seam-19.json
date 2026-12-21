@@ -1,0 +1,132 @@
+{
+  "offsets": [
+    1,
+    486,
+    487,
+    651,
+    652,
+    975
+  ],
+  "d": 19,
+  "timers": [
+    7,
+    12,
+    36,
+    108,
+    324
+  ],
+  "duration": 976,
+  "old_from": 1,
+  "reject_from": 487,
+  "new_from": 652,
+  "cases": [
+    {
+      "join": 2220,
+      "sector": "X",
+      "phase": 0,
+      "old_mask": 576,
+      "new_mask": 0,
+      "tested": 6,
+      "levels": [
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "receiver_seam": 1,
+      "reject": 2,
+      "last_activity": 1139
+    },
+    {
+      "join": 2220,
+      "sector": "X",
+      "phase": 1,
+      "old_mask": 576,
+      "new_mask": 0,
+      "tested": 6,
+      "levels": [
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "receiver_seam": 1,
+      "reject": 2,
+      "last_activity": 1139
+    },
+    {
+      "join": 2220,
+      "sector": "X",
+      "phase": 2,
+      "old_mask": 576,
+      "new_mask": 0,
+      "tested": 6,
+      "levels": [
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "receiver_seam": 1,
+      "reject": 2,
+      "last_activity": 1139
+    },
+    {
+      "join": 6124,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 0,
+      "new_mask": 16,
+      "tested": 6,
+      "levels": [
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "receiver_seam": 1,
+      "reject": 2,
+      "last_activity": 1139
+    },
+    {
+      "join": 6124,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 0,
+      "new_mask": 16,
+      "tested": 6,
+      "levels": [
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "receiver_seam": 1,
+      "reject": 2,
+      "last_activity": 1139
+    },
+    {
+      "join": 6124,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 0,
+      "new_mask": 16,
+      "tested": 6,
+      "levels": [
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "receiver_seam": 1,
+      "reject": 2,
+      "last_activity": 1139
+    }
+  ]
+}

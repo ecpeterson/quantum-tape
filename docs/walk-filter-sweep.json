@@ -1,0 +1,1925 @@
+{
+  "distance": 7,
+  "prescribed_branches": 29464,
+  "templates": [
+    "INIT",
+    "NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "S+NARROW",
+    "T+Y",
+    "S+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "S+NARROW",
+    "T+Y",
+    "S+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "DUMP+NARROW",
+    "T+Y",
+    "S+NARROW",
+    "T+Y",
+    "S+NARROW",
+    "T+Y",
+    "S",
+    "CHECK",
+    "WAIT_OUT",
+    "ACCEPT",
+    "PARK"
+  ],
+  "modes": [
+    "bypass",
+    "intact",
+    "unambiguous",
+    "no_singletons",
+    "isolated_singletons",
+    "isolated_groups",
+    "no_orphan_neighbor"
+  ],
+  "sweep": {
+    "seed": 9001,
+    "stim": "1.16.0",
+    "shots_per_rate": 256,
+    "rows": [
+      {
+        "p": 1e-05,
+        "arms": {
+          "bypass": {
+            "hits": 34930,
+            "after_physical": 34930,
+            "after_first_box": 127,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 25,
+            "selector": 16,
+            "accept": 234.875,
+            "accepted_loss": 1.5,
+            "positive_loss": 3,
+            "complete": 256,
+            "loss_given_accept": 0.006386375731772219
+          },
+          "intact": {
+            "hits": 34930,
+            "after_physical": 29,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 256.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          },
+          "unambiguous": {
+            "hits": 34930,
+            "after_physical": 103,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 256.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          },
+          "no_singletons": {
+            "hits": 34930,
+            "after_physical": 1723,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 3,
+            "selector": 4,
+            "accept": 254.25,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          },
+          "isolated_singletons": {
+            "hits": 34930,
+            "after_physical": 39,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 256.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          },
+          "isolated_groups": {
+            "hits": 34930,
+            "after_physical": 416,
+            "after_first_box": 36,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 10,
+            "selector": 6,
+            "accept": 247.875,
+            "accepted_loss": 1.25,
+            "positive_loss": 2,
+            "complete": 256,
+            "loss_given_accept": 0.005042864346949067
+          },
+          "no_orphan_neighbor": {
+            "hits": 34930,
+            "after_physical": 74,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 256.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 25,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 16,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 3,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 3,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 4,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 10,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 6,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 2,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          }
+        }
+      },
+      {
+        "p": 3e-05,
+        "arms": {
+          "bypass": {
+            "hits": 106113,
+            "after_physical": 106113,
+            "after_first_box": 1042,
+            "left": 1,
+            "unresolved": 1,
+            "nonzero": 109,
+            "selector": 64,
+            "accept": 166.875,
+            "accepted_loss": 12.46875,
+            "positive_loss": 19,
+            "complete": 255,
+            "loss_given_accept": 0.0747191011235955
+          },
+          "intact": {
+            "hits": 106113,
+            "after_physical": 199,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 1,
+            "selector": 0,
+            "accept": 255.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          },
+          "unambiguous": {
+            "hits": 106113,
+            "after_physical": 715,
+            "after_first_box": 6,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 3,
+            "selector": 0,
+            "accept": 253.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 256,
+            "loss_given_accept": 0.0
+          },
+          "no_singletons": {
+            "hits": 106113,
+            "after_physical": 5415,
+            "after_first_box": 1,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 7,
+            "selector": 6,
+            "accept": 251.125,
+            "accepted_loss": 1.0,
+            "positive_loss": 1,
+            "complete": 256,
+            "loss_given_accept": 0.003982080637132902
+          },
+          "isolated_singletons": {
+            "hits": 106113,
+            "after_physical": 290,
+            "after_first_box": 1,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 1,
+            "selector": 0,
+            "accept": 256.0,
+            "accepted_loss": 1.0,
+            "positive_loss": 1,
+            "complete": 256,
+            "loss_given_accept": 0.00390625
+          },
+          "isolated_groups": {
+            "hits": 106113,
+            "after_physical": 3340,
+            "after_first_box": 261,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 54,
+            "selector": 30,
+            "accept": 213.4375,
+            "accepted_loss": 5.125,
+            "positive_loss": 7,
+            "complete": 256,
+            "loss_given_accept": 0.024011713030746704
+          },
+          "no_orphan_neighbor": {
+            "hits": 106113,
+            "after_physical": 506,
+            "after_first_box": 9,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 3,
+            "selector": 0,
+            "accept": 254.0,
+            "accepted_loss": 1.0,
+            "positive_loss": 1,
+            "complete": 256,
+            "loss_given_accept": 0.003937007874015748
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 255,
+            "first_only": 0,
+            "second_only": 1,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 1,
+              "rescued": 109,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 64,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 19,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 2,
+              "rescued": 0,
+              "both": 1
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 7,
+              "rescued": 1,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 6,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 1,
+              "rescued": 1,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 54,
+              "rescued": 1,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 30,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 7,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 3,
+              "rescued": 1,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 0
+            }
+          }
+        }
+      },
+      {
+        "p": 0.0001,
+        "arms": {
+          "bypass": {
+            "hits": 353516,
+            "after_physical": 353516,
+            "after_first_box": 11363,
+            "left": 61,
+            "unresolved": 44,
+            "nonzero": 211,
+            "selector": 196,
+            "accept": 16.0,
+            "accepted_loss": 7.03125,
+            "positive_loss": 55,
+            "complete": 212,
+            "loss_given_accept": 0.439453125
+          },
+          "intact": {
+            "hits": 353516,
+            "after_physical": 2194,
+            "after_first_box": 3,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 18,
+            "selector": 9,
+            "accept": 242.75,
+            "accepted_loss": 1.5,
+            "positive_loss": 2,
+            "complete": 256,
+            "loss_given_accept": 0.006179196704428424
+          },
+          "unambiguous": {
+            "hits": 353516,
+            "after_physical": 7726,
+            "after_first_box": 63,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 25,
+            "selector": 14,
+            "accept": 239.625,
+            "accepted_loss": 3.5,
+            "positive_loss": 4,
+            "complete": 256,
+            "loss_given_accept": 0.014606155451225874
+          },
+          "no_singletons": {
+            "hits": 353516,
+            "after_physical": 19647,
+            "after_first_box": 4,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 52,
+            "selector": 43,
+            "accept": 220.5,
+            "accepted_loss": 3.875,
+            "positive_loss": 10,
+            "complete": 256,
+            "loss_given_accept": 0.017573696145124718
+          },
+          "isolated_singletons": {
+            "hits": 353516,
+            "after_physical": 3114,
+            "after_first_box": 3,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 14,
+            "selector": 7,
+            "accept": 244.75,
+            "accepted_loss": 0.625,
+            "positive_loss": 2,
+            "complete": 256,
+            "loss_given_accept": 0.002553626149131767
+          },
+          "isolated_groups": {
+            "hits": 353516,
+            "after_physical": 33097,
+            "after_first_box": 2947,
+            "left": 13,
+            "unresolved": 10,
+            "nonzero": 229,
+            "selector": 177,
+            "accept": 37.875,
+            "accepted_loss": 8.0,
+            "positive_loss": 34,
+            "complete": 246,
+            "loss_given_accept": 0.21122112211221122
+          },
+          "no_orphan_neighbor": {
+            "hits": 353516,
+            "after_physical": 5757,
+            "after_first_box": 110,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 22,
+            "selector": 11,
+            "accept": 238.75,
+            "accepted_loss": 2.125,
+            "positive_loss": 3,
+            "complete": 256,
+            "loss_given_accept": 0.008900523560209424
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 212,
+            "first_only": 0,
+            "second_only": 44,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 193,
+              "both": 18
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 188,
+              "both": 8
+            },
+            "positive_loss": {
+              "introduced": 2,
+              "rescued": 55,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 14,
+              "rescued": 7,
+              "both": 11
+            },
+            "selector": {
+              "introduced": 6,
+              "rescued": 1,
+              "both": 8
+            },
+            "positive_loss": {
+              "introduced": 2,
+              "rescued": 0,
+              "both": 2
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 39,
+              "rescued": 5,
+              "both": 13
+            },
+            "selector": {
+              "introduced": 39,
+              "rescued": 5,
+              "both": 4
+            },
+            "positive_loss": {
+              "introduced": 9,
+              "rescued": 1,
+              "both": 1
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 2,
+              "rescued": 6,
+              "both": 12
+            },
+            "selector": {
+              "introduced": 3,
+              "rescued": 5,
+              "both": 4
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 1,
+              "both": 1
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 246,
+            "first_only": 10,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 212,
+              "rescued": 1,
+              "both": 17
+            },
+            "selector": {
+              "introduced": 171,
+              "rescued": 2,
+              "both": 6
+            },
+            "positive_loss": {
+              "introduced": 34,
+              "rescued": 2,
+              "both": 0
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 17,
+              "rescued": 13,
+              "both": 5
+            },
+            "selector": {
+              "introduced": 8,
+              "rescued": 6,
+              "both": 3
+            },
+            "positive_loss": {
+              "introduced": 3,
+              "rescued": 2,
+              "both": 0
+            }
+          }
+        }
+      },
+      {
+        "p": 0.0003,
+        "arms": {
+          "bypass": {
+            "hits": 1059451,
+            "after_physical": 1059451,
+            "after_first_box": 101431,
+            "left": 5244,
+            "unresolved": 256,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 0,
+            "accepted_loss": 0,
+            "positive_loss": 0,
+            "complete": 0,
+            "loss_given_accept": null
+          },
+          "intact": {
+            "hits": 1059451,
+            "after_physical": 19221,
+            "after_first_box": 52,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 81,
+            "selector": 44,
+            "accept": 193.8125,
+            "accepted_loss": 9.09375,
+            "positive_loss": 15,
+            "complete": 256,
+            "loss_given_accept": 0.04692034827475008
+          },
+          "unambiguous": {
+            "hits": 1059451,
+            "after_physical": 66427,
+            "after_first_box": 1041,
+            "left": 1,
+            "unresolved": 1,
+            "nonzero": 158,
+            "selector": 104,
+            "accept": 127.9375,
+            "accepted_loss": 14.4375,
+            "positive_loss": 25,
+            "complete": 255,
+            "loss_given_accept": 0.11284807034684904
+          },
+          "no_singletons": {
+            "hits": 1059451,
+            "after_physical": 70495,
+            "after_first_box": 294,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 153,
+            "selector": 135,
+            "accept": 136.75,
+            "accepted_loss": 9.5625,
+            "positive_loss": 25,
+            "complete": 256,
+            "loss_given_accept": 0.06992687385740402
+          },
+          "isolated_singletons": {
+            "hits": 1059451,
+            "after_physical": 27035,
+            "after_first_box": 136,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 80,
+            "selector": 56,
+            "accept": 196.75,
+            "accepted_loss": 7.125,
+            "positive_loss": 10,
+            "complete": 256,
+            "loss_given_accept": 0.03621346886912325
+          },
+          "isolated_groups": {
+            "hits": 1059451,
+            "after_physical": 268673,
+            "after_first_box": 33601,
+            "left": 663,
+            "unresolved": 219,
+            "nonzero": 37,
+            "selector": 37,
+            "accept": 2.5,
+            "accepted_loss": 1.1875,
+            "positive_loss": 21,
+            "complete": 37,
+            "loss_given_accept": 0.475
+          },
+          "no_orphan_neighbor": {
+            "hits": 1059451,
+            "after_physical": 52896,
+            "after_first_box": 2796,
+            "left": 5,
+            "unresolved": 5,
+            "nonzero": 197,
+            "selector": 128,
+            "accept": 87.6875,
+            "accepted_loss": 13.34375,
+            "positive_loss": 30,
+            "complete": 251,
+            "loss_given_accept": 0.15217391304347827
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 0,
+            "first_only": 0,
+            "second_only": 256,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 255,
+            "first_only": 1,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 93,
+              "rescued": 15,
+              "both": 65
+            },
+            "selector": {
+              "introduced": 74,
+              "rescued": 13,
+              "both": 30
+            },
+            "positive_loss": {
+              "introduced": 21,
+              "rescued": 10,
+              "both": 4
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 82,
+              "rescued": 10,
+              "both": 71
+            },
+            "selector": {
+              "introduced": 95,
+              "rescued": 4,
+              "both": 40
+            },
+            "positive_loss": {
+              "introduced": 19,
+              "rescued": 9,
+              "both": 6
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 256,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 21,
+              "rescued": 22,
+              "both": 59
+            },
+            "selector": {
+              "introduced": 21,
+              "rescued": 9,
+              "both": 35
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 5,
+              "both": 10
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 37,
+            "first_only": 219,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 25,
+              "rescued": 0,
+              "both": 12
+            },
+            "selector": {
+              "introduced": 30,
+              "rescued": 0,
+              "both": 7
+            },
+            "positive_loss": {
+              "introduced": 19,
+              "rescued": 0,
+              "both": 2
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 251,
+            "first_only": 5,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 136,
+              "rescued": 19,
+              "both": 61
+            },
+            "selector": {
+              "introduced": 104,
+              "rescued": 19,
+              "both": 24
+            },
+            "positive_loss": {
+              "introduced": 27,
+              "rescued": 11,
+              "both": 3
+            }
+          }
+        }
+      },
+      {
+        "p": 0.001,
+        "arms": {
+          "bypass": {
+            "hits": 3487845,
+            "after_physical": 3487845,
+            "after_first_box": 959527,
+            "left": 309616,
+            "unresolved": 256,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 0,
+            "accepted_loss": 0,
+            "positive_loss": 0,
+            "complete": 0,
+            "loss_given_accept": null
+          },
+          "intact": {
+            "hits": 3487845,
+            "after_physical": 201048,
+            "after_first_box": 5648,
+            "left": 30,
+            "unresolved": 24,
+            "nonzero": 232,
+            "selector": 225,
+            "accept": 16.25,
+            "accepted_loss": 7.21875,
+            "positive_loss": 79,
+            "complete": 232,
+            "loss_given_accept": 0.4442307692307692
+          },
+          "unambiguous": {
+            "hits": 3487845,
+            "after_physical": 655872,
+            "after_first_box": 41646,
+            "left": 963,
+            "unresolved": 226,
+            "nonzero": 30,
+            "selector": 30,
+            "accept": 2.125,
+            "accepted_loss": 1.03125,
+            "positive_loss": 14,
+            "complete": 30,
+            "loss_given_accept": 0.4852941176470588
+          },
+          "no_singletons": {
+            "hits": 3487845,
+            "after_physical": 363210,
+            "after_first_box": 13870,
+            "left": 133,
+            "unresolved": 97,
+            "nonzero": 159,
+            "selector": 159,
+            "accept": 9.4375,
+            "accepted_loss": 4.5625,
+            "positive_loss": 70,
+            "complete": 159,
+            "loss_given_accept": 0.48344370860927155
+          },
+          "isolated_singletons": {
+            "hits": 3487845,
+            "after_physical": 268409,
+            "after_first_box": 10192,
+            "left": 80,
+            "unresolved": 65,
+            "nonzero": 191,
+            "selector": 189,
+            "accept": 11.0625,
+            "accepted_loss": 6.28125,
+            "positive_loss": 89,
+            "complete": 191,
+            "loss_given_accept": 0.5677966101694916
+          },
+          "isolated_groups": {
+            "hits": 3487845,
+            "after_physical": 2142098,
+            "after_first_box": 550261,
+            "left": 113781,
+            "unresolved": 256,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 0,
+            "accepted_loss": 0,
+            "positive_loss": 0,
+            "complete": 0,
+            "loss_given_accept": null
+          },
+          "no_orphan_neighbor": {
+            "hits": 3487845,
+            "after_physical": 637140,
+            "after_first_box": 101477,
+            "left": 5238,
+            "unresolved": 256,
+            "nonzero": 0,
+            "selector": 0,
+            "accept": 0,
+            "accepted_loss": 0,
+            "positive_loss": 0,
+            "complete": 0,
+            "loss_given_accept": null
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 0,
+            "first_only": 0,
+            "second_only": 232,
+            "neither": 24,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 28,
+            "first_only": 204,
+            "second_only": 2,
+            "neither": 22,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 28
+            },
+            "selector": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 27
+            },
+            "positive_loss": {
+              "introduced": 9,
+              "rescued": 7,
+              "both": 4
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 158,
+            "first_only": 74,
+            "second_only": 1,
+            "neither": 23,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 158
+            },
+            "selector": {
+              "introduced": 4,
+              "rescued": 0,
+              "both": 154
+            },
+            "positive_loss": {
+              "introduced": 40,
+              "rescued": 25,
+              "both": 29
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 190,
+            "first_only": 42,
+            "second_only": 1,
+            "neither": 23,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 190
+            },
+            "selector": {
+              "introduced": 4,
+              "rescued": 1,
+              "both": 184
+            },
+            "positive_loss": {
+              "introduced": 53,
+              "rescued": 30,
+              "both": 36
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 0,
+            "first_only": 232,
+            "second_only": 0,
+            "neither": 24,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 0,
+            "first_only": 232,
+            "second_only": 0,
+            "neither": 24,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "replication": {
+    "seed": 77531,
+    "stim": "1.16.0",
+    "shots_per_rate": 2048,
+    "rows": [
+      {
+        "p": 3e-05,
+        "arms": {
+          "bypass": {
+            "hits": 851423,
+            "after_physical": 851423,
+            "after_first_box": 8620,
+            "left": 11,
+            "unresolved": 9,
+            "nonzero": 931,
+            "selector": 513,
+            "accept": 1300.25,
+            "accepted_loss": 98.03125,
+            "positive_loss": 157,
+            "complete": 2039,
+            "loss_given_accept": 0.07539415497019804
+          },
+          "intact": {
+            "hits": 851423,
+            "after_physical": 1564,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 19,
+            "selector": 12,
+            "accept": 2035.25,
+            "accepted_loss": 2.0,
+            "positive_loss": 2,
+            "complete": 2048,
+            "loss_given_accept": 0.000982680260410269
+          },
+          "unambiguous": {
+            "hits": 851423,
+            "after_physical": 5998,
+            "after_first_box": 44,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 33,
+            "selector": 19,
+            "accept": 2023.25,
+            "accepted_loss": 1.75,
+            "positive_loss": 3,
+            "complete": 2048,
+            "loss_given_accept": 0.000864945014209811
+          },
+          "no_singletons": {
+            "hits": 851423,
+            "after_physical": 43804,
+            "after_first_box": 2,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 83,
+            "selector": 83,
+            "accept": 1993.6875,
+            "accepted_loss": 5.3125,
+            "positive_loss": 10,
+            "complete": 2048,
+            "loss_given_accept": 0.0026646603341797547
+          },
+          "isolated_singletons": {
+            "hits": 851423,
+            "after_physical": 2275,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 16,
+            "selector": 12,
+            "accept": 2038.25,
+            "accepted_loss": 2.0,
+            "positive_loss": 2,
+            "complete": 2048,
+            "loss_given_accept": 0.0009812339016313013
+          },
+          "isolated_groups": {
+            "hits": 851423,
+            "after_physical": 25347,
+            "after_first_box": 2054,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 450,
+            "selector": 223,
+            "accept": 1699.625,
+            "accepted_loss": 49.9375,
+            "positive_loss": 68,
+            "complete": 2048,
+            "loss_given_accept": 0.02938148120909024
+          },
+          "no_orphan_neighbor": {
+            "hits": 851423,
+            "after_physical": 4019,
+            "after_first_box": 35,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 21,
+            "selector": 15,
+            "accept": 2032.875,
+            "accepted_loss": 0.5,
+            "positive_loss": 1,
+            "complete": 2048,
+            "loss_given_accept": 0.0002459570804894546
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 2039,
+            "first_only": 0,
+            "second_only": 9,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 4,
+              "rescued": 916,
+              "both": 15
+            },
+            "selector": {
+              "introduced": 1,
+              "rescued": 502,
+              "both": 11
+            },
+            "positive_loss": {
+              "introduced": 2,
+              "rescued": 157,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 18,
+              "rescued": 4,
+              "both": 15
+            },
+            "selector": {
+              "introduced": 9,
+              "rescued": 2,
+              "both": 10
+            },
+            "positive_loss": {
+              "introduced": 3,
+              "rescued": 2,
+              "both": 0
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 67,
+              "rescued": 3,
+              "both": 16
+            },
+            "selector": {
+              "introduced": 71,
+              "rescued": 0,
+              "both": 12
+            },
+            "positive_loss": {
+              "introduced": 8,
+              "rescued": 0,
+              "both": 2
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 3,
+              "both": 16
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 12
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 2
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 436,
+              "rescued": 5,
+              "both": 14
+            },
+            "selector": {
+              "introduced": 213,
+              "rescued": 2,
+              "both": 10
+            },
+            "positive_loss": {
+              "introduced": 68,
+              "rescued": 2,
+              "both": 0
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 10,
+              "rescued": 8,
+              "both": 11
+            },
+            "selector": {
+              "introduced": 5,
+              "rescued": 2,
+              "both": 10
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 2,
+              "both": 0
+            }
+          }
+        }
+      },
+      {
+        "p": 0.0001,
+        "arms": {
+          "bypass": {
+            "hits": 2831550,
+            "after_physical": 2831550,
+            "after_first_box": 93193,
+            "left": 678,
+            "unresolved": 504,
+            "nonzero": 1534,
+            "selector": 1446,
+            "accept": 110.25,
+            "accepted_loss": 52.03125,
+            "positive_loss": 487,
+            "complete": 1544,
+            "loss_given_accept": 0.4719387755102041
+          },
+          "intact": {
+            "hits": 2831550,
+            "after_physical": 17339,
+            "after_first_box": 14,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 99,
+            "selector": 55,
+            "accept": 1976.125,
+            "accepted_loss": 11.1875,
+            "positive_loss": 18,
+            "complete": 2048,
+            "loss_given_accept": 0.00566133215257132
+          },
+          "unambiguous": {
+            "hits": 2831550,
+            "after_physical": 60965,
+            "after_first_box": 566,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 185,
+            "selector": 104,
+            "accept": 1915.4375,
+            "accepted_loss": 24.625,
+            "positive_loss": 33,
+            "complete": 2048,
+            "loss_given_accept": 0.012856070741018697
+          },
+          "no_singletons": {
+            "hits": 2831550,
+            "after_physical": 156442,
+            "after_first_box": 74,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 352,
+            "selector": 336,
+            "accept": 1790.9375,
+            "accepted_loss": 11.8125,
+            "positive_loss": 41,
+            "complete": 2048,
+            "loss_given_accept": 0.006595707555400454
+          },
+          "isolated_singletons": {
+            "hits": 2831550,
+            "after_physical": 24838,
+            "after_first_box": 32,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 77,
+            "selector": 61,
+            "accept": 1990.4375,
+            "accepted_loss": 4.25,
+            "positive_loss": 11,
+            "complete": 2048,
+            "loss_given_accept": 0.002135208967877665
+          },
+          "isolated_groups": {
+            "hits": 2831550,
+            "after_physical": 265094,
+            "after_first_box": 24232,
+            "left": 66,
+            "unresolved": 58,
+            "nonzero": 1838,
+            "selector": 1414,
+            "accept": 345.6875,
+            "accepted_loss": 98.375,
+            "positive_loss": 401,
+            "complete": 1990,
+            "loss_given_accept": 0.2845778340263967
+          },
+          "no_orphan_neighbor": {
+            "hits": 2831550,
+            "after_physical": 44893,
+            "after_first_box": 907,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 168,
+            "selector": 99,
+            "accept": 1921.5,
+            "accepted_loss": 15.5,
+            "positive_loss": 23,
+            "complete": 2048,
+            "loss_given_accept": 0.008066614623991674
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 1544,
+            "first_only": 0,
+            "second_only": 504,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 1457,
+              "both": 77
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 1404,
+              "both": 42
+            },
+            "positive_loss": {
+              "introduced": 7,
+              "rescued": 482,
+              "both": 5
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 116,
+              "rescued": 30,
+              "both": 69
+            },
+            "selector": {
+              "introduced": 60,
+              "rescued": 11,
+              "both": 44
+            },
+            "positive_loss": {
+              "introduced": 23,
+              "rescued": 8,
+              "both": 10
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 285,
+              "rescued": 32,
+              "both": 67
+            },
+            "selector": {
+              "introduced": 293,
+              "rescued": 12,
+              "both": 43
+            },
+            "positive_loss": {
+              "introduced": 31,
+              "rescued": 8,
+              "both": 10
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 15,
+              "rescued": 37,
+              "both": 62
+            },
+            "selector": {
+              "introduced": 19,
+              "rescued": 13,
+              "both": 42
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 8,
+              "both": 10
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 1990,
+            "first_only": 58,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 1749,
+              "rescued": 5,
+              "both": 89
+            },
+            "selector": {
+              "introduced": 1369,
+              "rescued": 8,
+              "both": 45
+            },
+            "positive_loss": {
+              "introduced": 398,
+              "rescued": 15,
+              "both": 3
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 131,
+              "rescued": 62,
+              "both": 37
+            },
+            "selector": {
+              "introduced": 71,
+              "rescued": 27,
+              "both": 28
+            },
+            "positive_loss": {
+              "introduced": 22,
+              "rescued": 17,
+              "both": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "quiet": {
+    "seed": 119701,
+    "stim": "1.16.0",
+    "shots_per_rate": 2048,
+    "rows": [
+      {
+        "p": 1e-05,
+        "arms": {
+          "bypass": {
+            "hits": 282554,
+            "after_physical": 282554,
+            "after_first_box": 876,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 158,
+            "selector": 85,
+            "accept": 1931.125,
+            "accepted_loss": 18.25,
+            "positive_loss": 23,
+            "complete": 2048,
+            "loss_given_accept": 0.009450449867305328
+          },
+          "intact": {
+            "hits": 282554,
+            "after_physical": 139,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 6,
+            "selector": 2,
+            "accept": 2043.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 2048,
+            "loss_given_accept": 0.0
+          },
+          "unambiguous": {
+            "hits": 282554,
+            "after_physical": 633,
+            "after_first_box": 8,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 9,
+            "selector": 4,
+            "accept": 2040.625,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 2048,
+            "loss_given_accept": 0.0
+          },
+          "no_singletons": {
+            "hits": 282554,
+            "after_physical": 14237,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 27,
+            "selector": 22,
+            "accept": 2029.0625,
+            "accepted_loss": 0.5,
+            "positive_loss": 1,
+            "complete": 2048,
+            "loss_given_accept": 0.00024641922069921455
+          },
+          "isolated_singletons": {
+            "hits": 282554,
+            "after_physical": 207,
+            "after_first_box": 0,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 7,
+            "selector": 3,
+            "accept": 2042.5,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 2048,
+            "loss_given_accept": 0.0
+          },
+          "isolated_groups": {
+            "hits": 282554,
+            "after_physical": 2586,
+            "after_first_box": 181,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 48,
+            "selector": 19,
+            "accept": 2012.25,
+            "accepted_loss": 7.5625,
+            "positive_loss": 9,
+            "complete": 2048,
+            "loss_given_accept": 0.003758230836128712
+          },
+          "no_orphan_neighbor": {
+            "hits": 282554,
+            "after_physical": 340,
+            "after_first_box": 1,
+            "left": 0,
+            "unresolved": 0,
+            "nonzero": 5,
+            "selector": 2,
+            "accept": 2044.0,
+            "accepted_loss": 0.0,
+            "positive_loss": 0,
+            "complete": 2048,
+            "loss_given_accept": 0.0
+          }
+        },
+        "paired": {
+          "bypass -> intact": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 1,
+              "rescued": 153,
+              "both": 5
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 83,
+              "both": 2
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 23,
+              "both": 0
+            }
+          },
+          "intact -> unambiguous": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 3,
+              "rescued": 0,
+              "both": 6
+            },
+            "selector": {
+              "introduced": 2,
+              "rescued": 0,
+              "both": 2
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_singletons": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 21,
+              "rescued": 0,
+              "both": 6
+            },
+            "selector": {
+              "introduced": 20,
+              "rescued": 0,
+              "both": 2
+            },
+            "positive_loss": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> isolated_singletons": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 6
+            },
+            "selector": {
+              "introduced": 1,
+              "rescued": 0,
+              "both": 2
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> isolated_groups": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 43,
+              "rescued": 1,
+              "both": 5
+            },
+            "selector": {
+              "introduced": 17,
+              "rescued": 0,
+              "both": 2
+            },
+            "positive_loss": {
+              "introduced": 9,
+              "rescued": 0,
+              "both": 0
+            }
+          },
+          "intact -> no_orphan_neighbor": {
+            "both_complete": 2048,
+            "first_only": 0,
+            "second_only": 0,
+            "neither": 0,
+            "nonzero": {
+              "introduced": 0,
+              "rescued": 1,
+              "both": 5
+            },
+            "selector": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 2
+            },
+            "positive_loss": {
+              "introduced": 0,
+              "rescued": 0,
+              "both": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "verified_traces": [
+    "priority",
+    "trim_low",
+    "trim_high"
+  ]
+}

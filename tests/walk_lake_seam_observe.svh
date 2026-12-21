@@ -1,0 +1,143 @@
+// Protected side of the physical acquisition boundary. There are three
+// copies of the resident layer instruction. No Python commands, gate
+// enables, offsets, or decoded geometry are sent to the seam rings.
+localparam integer SG=$clog2(PITCH), SB=D+1, SH=328;
+reg seam_extra=0;
+wire seam_clk=clk || seam_extra;
+reg [SG:0] seam_span=1;
+wire seam_step=row_valid && accepting && !probe;
+wire [2:0] seam_isolated,seam_bank;
+wire [SG-1:0] seam_phase;
+wire seam_open,seam_split,seam_guard,seam_last,seam_odd;
+wire [27:0] seam_zz,seam_xx;
+wire [28*SB-1:0] bridge_x,bridge_z;
+wire [27:0] live,init_x,init_z,read_x,read_z;
+wire st_valid,gate_issue;
+wire [1:0] st_kind;
+wire [4:0] st_addr;
+wire [SG-1:0] st_phase,st_tick;
+wire [SG:0] max_span;
+wire [5*6*28*2*SB*SB-1:0] gate_words;
+integer gate_log=0;
+string gate_path;
+initial if($value$plusargs("gate_log=%s",gate_path)) begin
+    gate_log=$fopen(gate_path,"w");
+    if(!gate_log) $fatal(1,"gate stream cannot open");
+end
+walk_lake_emitter #(.D(D),.SLOT(SH)) seams(
+    .live(live),.init_x(init_x),.init_z(init_z),.read_x(read_x),.read_z(read_z),
+    .st_valid(st_valid),.st_kind(st_kind),.st_addr(st_addr),.st_phase(st_phase),.st_tick(st_tick),
+    .max_span(max_span),.issue(gate_issue),.gates(gate_words),
+    .clk(seam_clk),.rst(rst),.step(seam_step),.layers(seam_layers),
+`ifdef WALK_LAKE_SEAM_SKIP
+    .span(seam_span),
+`endif
+    .excluded(seam_excluded),.inhibit(seam_inhibit),
+    .isolated(seam_isolated),.ready(seam_ready),.opening(seam_open),
+    .split(seam_split),.guard(seam_guard),.guard_last(seam_last),.fault(seam_fault),
+    .phase(seam_phase),.bank(seam_bank),.zz(seam_zz),.xx(seam_xx)
+);
+walk_lake_seam_sites #(.D(D)) bridges(
+    .phase(seam_phase),.zz(seam_zz),.xx(seam_xx),.opening(seam_open),.split(seam_split),
+    .odd(seam_odd),.x_sites(bridge_x),.z_sites(bridge_z)
+);
+
+// Derive expected coordinates independently from the absolute number
+// of acquired rounds and the original, unshifted logical addresses.
+integer tape_t=0,join_t=-2*SH;
+reg [95:0] join_ops;
+integer join_count;
+task automatic check_seams;
+    integer age,m,a,b,physical,u,j,odd,X,Y,site;
+    reg [27:0] z,x;
+    reg [28*SB-1:0] expected_x,expected_z;
+    begin
+        age=tape_t-join_t;
+        if({seam_fault,gate_issue,seam_open,seam_split,seam_guard,seam_last}!==
+            {1'b0,1'b1,age==0,age==SH-1,age>=SH && age<2*SH,age==2*SH-1} ||
+            (age<2*SH && seam_ready) ||
+            seam_bank!==tape_t/PITCH%7 || seam_phase!==tape_t%PITCH)
+            $fatal(1,"physical surgery calendar mismatch at %0d",tape_t);
+        z=0; x=0;
+        expected_x=0; expected_z=0;
+        if(age<SH) for(m=0;m<join_count;m=m+1) begin
+            a=join_ops[12*m+:5]; b=join_ops[12*m+5+:5];
+            physical=7*(a/7)+(tape_t/PITCH+a%7)%7;
+            if(a/7==b/7) z[physical]=1; else x[physical]=1;
+            if(age==0 || age==SH-1) begin
+                // Incoming origin at reset, translated origin at read.
+                u=tape_t+(age==SH-1);
+                odd=u%2;
+                for(j=0;j<D;j=j+1) begin
+                    X=(PITCH*(a%7)+u+(a/7==b/7 ? 2*D+1 : 2*j+1))%(7*PITCH);
+                    Y=PITCH*(a/7)+odd+(a/7==b/7 ? 2*j+1 : 2*D+1);
+                    site=(Y/PITCH)*7*SB+X/2;
+                    if(a/7==b/7) expected_x[site]=1;
+                    else expected_z[site]=1;
+                end
+            end
+        end
+        if(x!==seam_xx || z!==seam_zz || bridge_x!==expected_x || bridge_z!==expected_z ||
+              ((age==0 || age==SH-1) && seam_odd!==odd[0]))
+            $fatal(1,"wrong enabled bridge at %0d",tape_t);
+        if(service && (seam_open || seam_split || seam_last))
+            $fdisplay(service,"seam %0d %0d %0d %0d %0d %0d %07h %07h",tape_t,
+                seam_open,seam_split,seam_last,seam_bank,seam_phase,seam_zz,seam_xx);
+    end
+endtask
+
+// Never count delivery of a delayed row as new motion. Issue and the
+// final acquisition in a compressed interval use the ordinary clock.
+// Expand earlier steps without changing decoder timing or pins.
+task automatic seam_edge;
+    integer n,age,k;
+    begin
+        #1;
+        if(rst || layer_start) begin
+            if(!rst) begin
+                if(!seam_ready || seam_step || tape_t!==now)
+                    $fatal(1,"physical schedule not ready at layer issue %0d",now);
+                if(kind==1) begin
+                    join_ops=ops; join_count=count; join_t=tape_t;
+                end
+            end
+        end else if(seam_step) begin
+            n=row_count;
+            if(service && tape_t!=now)
+                $fdisplay(service,"ahead %0d %0d",tape_t,now);
+            while(n>0) begin
+                check_seams();
+                k=1;
+`ifdef WALK_LAKE_SEAM_SKIP
+                // A compressed empty row can span many pitch transfers
+                // on the decoder side. Keep every transfer, reset, split
+                // and guard transition explicit on the physical side.
+                k=max_span;
+                if(k>n) k=n;
+`endif
+`ifndef WALK_LAKE_DESCRIPTOR_ONLY
+                k=1;
+`endif
+                if(k<1) $fatal(1,"empty instruction run");
+                seam_span=k;
+                if(gate_log) begin
+                    $fwrite(gate_log,"%0d %0d %h %h %h %h %h %h %h %b %b %0d %0d %0d %0d",
+                        tape_t,k,live,seam_zz,seam_xx,init_x,init_z,read_x,read_z,
+                        seam_open,seam_split,st_valid?st_kind+1:0,st_addr,st_phase,st_tick);
+`ifndef WALK_LAKE_DESCRIPTOR_ONLY
+                    $fwrite(gate_log," %h",gate_words);
+`endif
+                    $fdisplay(gate_log,"");
+                end
+                if(n>k) begin
+                    #1 seam_extra=1;
+                    #1 seam_extra=0;
+                end
+                tape_t=tape_t+k; n=n-k;
+            end
+        end
+        if(!rst && seam_fault) $fatal(1,"seam interlock at %0d",tape_t);
+        if(!rst && (dut.state==dut.CLOSE || probe) && !seam_ready)
+            $fatal(1,"seam guard not complete at %0d",tape_t);
+    end
+endtask

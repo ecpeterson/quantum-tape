@@ -1,0 +1,1163 @@
+{
+  "unit": "Minimum distinct physical faults flipping the selected sign with every detector quiet. Other signs unrestricted.",
+  "channels": "Active gates and occupied idles. CX depolarizing, R/M flips in the preparation/readout basis, idle depolarizing.",
+  "trials": "Ring(d) components over one lap. Moving ZZ after one pitch. Separate Z to Z, X to X, X to Z trials.",
+  "order": [
+    "memory Z",
+    "memory X",
+    "ZZ",
+    "left Z",
+    "right Z",
+    "XX",
+    "ZZ xor left Z xor right Z"
+  ],
+  "exchanged": "Exchange CX layers 2 and 3 every memory round or only during the pair's d merged rounds. Verify identical Clifford.",
+  "exchanged_clean_middle_CX": "Same exchange, suppress only active CX fault channels on the two exchanged layers.",
+  "cuts": "After k merged rounds. Live uses the causal prefix. Split actually separates and finishes the lap, in pair sign order.",
+  "witnesses": "Stim replay checks every upper bound. d=5 examples give [tick, gate, sites, Pauli] and little-endian observable mask per trial.",
+  "runs": [
+    {
+      "d": 3,
+      "circumference": 32,
+      "before": 8,
+      "after": 21,
+      "native": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "exchanged": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "exchanged_clean_middle_CX": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "cuts": [
+        {
+          "k": 1,
+          "live_ZZ": 1,
+          "split": [
+            1,
+            3,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "k": 2,
+          "live_ZZ": 2,
+          "split": [
+            2,
+            3,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "k": 3,
+          "live_ZZ": 3,
+          "split": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "witnesses": {}
+    },
+    {
+      "d": 5,
+      "circumference": 48,
+      "before": 12,
+      "after": 31,
+      "native": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "exchanged": [
+        3,
+        4,
+        3,
+        3,
+        3,
+        4,
+        3
+      ],
+      "exchanged_clean_middle_CX": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "cuts": [
+        {
+          "k": 1,
+          "live_ZZ": 1,
+          "split": [
+            1,
+            5,
+            5,
+            5,
+            1
+          ]
+        },
+        {
+          "k": 2,
+          "live_ZZ": 2,
+          "split": [
+            2,
+            5,
+            5,
+            5,
+            2
+          ]
+        },
+        {
+          "k": 3,
+          "live_ZZ": 3,
+          "split": [
+            3,
+            5,
+            5,
+            5,
+            3
+          ]
+        },
+        {
+          "k": 4,
+          "live_ZZ": 4,
+          "split": [
+            4,
+            5,
+            5,
+            5,
+            4
+          ]
+        },
+        {
+          "k": 5,
+          "live_ZZ": 5,
+          "split": [
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        }
+      ],
+      "witnesses": {
+        "native": {
+          "memory_Z": {
+            "locations": {
+              "M": 721,
+              "idle": 4608,
+              "MX": 696,
+              "CX": 4080,
+              "R": 721,
+              "RX": 696
+            },
+            "projected_signatures": 2709,
+            "signs": [
+              {
+                "distance": 5,
+                "mask": 1,
+                "faults": [
+                  [
+                    284,
+                    "CX",
+                    [
+                      47,
+                      19
+                    ],
+                    "XI"
+                  ],
+                  [
+                    285,
+                    "CX",
+                    [
+                      281,
+                      287
+                    ],
+                    "XI"
+                  ],
+                  [
+                    286,
+                    "CX",
+                    [
+                      37,
+                      9
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      9,
+                      31
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      19,
+                      42
+                    ],
+                    "XI"
+                  ]
+                ]
+              }
+            ]
+          },
+          "memory_X": {
+            "locations": {
+              "MX": 721,
+              "idle": 4608,
+              "M": 696,
+              "CX": 4080,
+              "R": 696,
+              "RX": 721
+            },
+            "projected_signatures": 2709,
+            "signs": [
+              {
+                "distance": 5,
+                "mask": 1,
+                "faults": [
+                  [
+                    283,
+                    "RX",
+                    [
+                      21
+                    ],
+                    "Z"
+                  ],
+                  [
+                    283,
+                    "RX",
+                    [
+                      23
+                    ],
+                    "Z"
+                  ],
+                  [
+                    284,
+                    "CX",
+                    [
+                      16,
+                      44
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      46,
+                      22
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      48,
+                      24
+                    ],
+                    "IZ"
+                  ]
+                ]
+              }
+            ]
+          },
+          "pair_ZZ": {
+            "locations": {
+              "M": 1459,
+              "idle": 9176,
+              "MX": 1400,
+              "CX": 8290,
+              "R": 1475,
+              "RX": 1384
+            },
+            "projected_signatures": 5561,
+            "signs": [
+              {
+                "distance": 5,
+                "mask": 1,
+                "faults": [
+                  [
+                    75,
+                    "CX",
+                    [
+                      141,
+                      147
+                    ],
+                    "XI"
+                  ],
+                  [
+                    81,
+                    "CX",
+                    [
+                      162,
+                      170
+                    ],
+                    "XI"
+                  ],
+                  [
+                    85,
+                    "R",
+                    [
+                      175
+                    ],
+                    "X"
+                  ],
+                  [
+                    92,
+                    "CX",
+                    [
+                      176,
+                      189
+                    ],
+                    "XI"
+                  ],
+                  [
+                    98,
+                    "CX",
+                    [
+                      170,
+                      162
+                    ],
+                    "XI"
+                  ]
+                ]
+              },
+              {
+                "distance": 5,
+                "mask": 2,
+                "faults": [
+                  [
+                    284,
+                    "CX",
+                    [
+                      72,
+                      19
+                    ],
+                    "XI"
+                  ],
+                  [
+                    285,
+                    "CX",
+                    [
+                      281,
+                      287
+                    ],
+                    "XI"
+                  ],
+                  [
+                    286,
+                    "CX",
+                    [
+                      62,
+                      9
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      9,
+                      56
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      19,
+                      67
+                    ],
+                    "XI"
+                  ]
+                ]
+              },
+              {
+                "distance": 5,
+                "mask": 4,
+                "faults": [
+                  [
+                    284,
+                    "CX",
+                    [
+                      101,
+                      44
+                    ],
+                    "XI"
+                  ],
+                  [
+                    285,
+                    "CX",
+                    [
+                      126,
+                      164
+                    ],
+                    "XI"
+                  ],
+                  [
+                    286,
+                    "CX",
+                    [
+                      91,
+                      34
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      34,
+                      85
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      44,
+                      96
+                    ],
+                    "XI"
+                  ]
+                ]
+              }
+            ]
+          },
+          "pair_XX": {
+            "locations": {
+              "MX": 1450,
+              "idle": 9176,
+              "M": 1409,
+              "CX": 8290,
+              "R": 1425,
+              "RX": 1434
+            },
+            "projected_signatures": 5471,
+            "signs": [
+              {
+                "distance": 5,
+                "mask": 1,
+                "faults": [
+                  [
+                    283,
+                    "RX",
+                    [
+                      46
+                    ],
+                    "Z"
+                  ],
+                  [
+                    283,
+                    "RX",
+                    [
+                      48
+                    ],
+                    "Z"
+                  ],
+                  [
+                    284,
+                    "CX",
+                    [
+                      41,
+                      98
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      100,
+                      47
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      102,
+                      49
+                    ],
+                    "IZ"
+                  ]
+                ]
+              }
+            ]
+          },
+          "pair_XZ": {
+            "locations": {
+              "M": 1459,
+              "idle": 9176,
+              "MX": 1400,
+              "CX": 8290,
+              "R": 1425,
+              "RX": 1434
+            },
+            "projected_signatures": 5461,
+            "signs": [
+              {
+                "distance": 5,
+                "mask": 1,
+                "faults": [
+                  [
+                    284,
+                    "CX",
+                    [
+                      101,
+                      44
+                    ],
+                    "XI"
+                  ],
+                  [
+                    285,
+                    "CX",
+                    [
+                      126,
+                      164
+                    ],
+                    "XI"
+                  ],
+                  [
+                    286,
+                    "CX",
+                    [
+                      91,
+                      34
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      34,
+                      85
+                    ],
+                    "XI"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      44,
+                      96
+                    ],
+                    "XI"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "exchanged": {
+          "memory_Z": {
+            "locations": {
+              "M": 721,
+              "idle": 4608,
+              "MX": 696,
+              "CX": 4080,
+              "R": 721,
+              "RX": 696
+            },
+            "projected_signatures": 2709,
+            "signs": [
+              {
+                "distance": 3,
+                "mask": 1,
+                "faults": [
+                  [
+                    279,
+                    "CX",
+                    [
+                      40,
+                      13
+                    ],
+                    "XI"
+                  ],
+                  [
+                    285,
+                    "CX",
+                    [
+                      8,
+                      29
+                    ],
+                    "XI"
+                  ],
+                  [
+                    286,
+                    "CX",
+                    [
+                      26,
+                      3
+                    ],
+                    "XI"
+                  ]
+                ]
+              }
+            ]
+          },
+          "memory_X": {
+            "locations": {
+              "MX": 721,
+              "idle": 4608,
+              "M": 696,
+              "CX": 4080,
+              "R": 696,
+              "RX": 721
+            },
+            "projected_signatures": 2615,
+            "signs": [
+              {
+                "distance": 4,
+                "mask": 1,
+                "faults": [
+                  [
+                    283,
+                    "RX",
+                    [
+                      23
+                    ],
+                    "Z"
+                  ],
+                  [
+                    285,
+                    "CX",
+                    [
+                      39,
+                      11
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    286,
+                    "CX",
+                    [
+                      39,
+                      17
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    287,
+                    "CX",
+                    [
+                      48,
+                      24
+                    ],
+                    "IZ"
+                  ]
+                ]
+              }
+            ]
+          },
+          "pair_ZZ": {
+            "locations": {
+              "M": 1459,
+              "idle": 9176,
+              "MX": 1400,
+              "CX": 8290,
+              "R": 1475,
+              "RX": 1384
+            },
+            "projected_signatures": 5561,
+            "signs": [
+              {
+                "distance": 3,
+                "mask": 3,
+                "faults": [
+                  [
+                    75,
+                    "CX",
+                    [
+                      100,
+                      43
+                    ],
+                    "XI"
+                  ],
+                  [
+                    81,
+                    "CX",
+                    [
+                      38,
+                      89
+                    ],
+                    "XI"
+                  ],
+                  [
+                    82,
+                    "CX",
+                    [
+                      83,
+                      33
+                    ],
+                    "XI"
+                  ]
+                ]
+              },
+              {
+                "distance": 3,
+                "mask": 3,
+                "faults": [
+                  [
+                    75,
+                    "CX",
+                    [
+                      100,
+                      43
+                    ],
+                    "XI"
+                  ],
+                  [
+                    81,
+                    "CX",
+                    [
+                      38,
+                      89
+                    ],
+                    "XI"
+                  ],
+                  [
+                    82,
+                    "CX",
+                    [
+                      83,
+                      33
+                    ],
+                    "XI"
+                  ]
+                ]
+              },
+              {
+                "distance": 3,
+                "mask": 4,
+                "faults": [
+                  [
+                    93,
+                    "CX",
+                    [
+                      205,
+                      198
+                    ],
+                    "XI"
+                  ],
+                  [
+                    99,
+                    "CX",
+                    [
+                      186,
+                      181
+                    ],
+                    "XI"
+                  ],
+                  [
+                    100,
+                    "CX",
+                    [
+                      175,
+                      181
+                    ],
+                    "XI"
+                  ]
+                ]
+              }
+            ]
+          },
+          "pair_XX": {
+            "locations": {
+              "MX": 1450,
+              "idle": 9176,
+              "M": 1409,
+              "CX": 8290,
+              "R": 1425,
+              "RX": 1434
+            },
+            "projected_signatures": 5451,
+            "signs": [
+              {
+                "distance": 4,
+                "mask": 1,
+                "faults": [
+                  [
+                    99,
+                    "CX",
+                    [
+                      141,
+                      132
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    105,
+                    "CX",
+                    [
+                      119,
+                      131
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    110,
+                    "CX",
+                    [
+                      103,
+                      118
+                    ],
+                    "IZ"
+                  ],
+                  [
+                    111,
+                    "CX",
+                    [
+                      103,
+                      117
+                    ],
+                    "IZ"
+                  ]
+                ]
+              }
+            ]
+          },
+          "pair_XZ": {
+            "locations": {
+              "M": 1459,
+              "idle": 9176,
+              "MX": 1400,
+              "CX": 8290,
+              "R": 1425,
+              "RX": 1434
+            },
+            "projected_signatures": 5461,
+            "signs": [
+              {
+                "distance": 3,
+                "mask": 1,
+                "faults": [
+                  [
+                    93,
+                    "CX",
+                    [
+                      205,
+                      198
+                    ],
+                    "XI"
+                  ],
+                  [
+                    99,
+                    "CX",
+                    [
+                      186,
+                      181
+                    ],
+                    "XI"
+                  ],
+                  [
+                    100,
+                    "CX",
+                    [
+                      175,
+                      181
+                    ],
+                    "XI"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "d": 7,
+      "circumference": 64,
+      "before": 16,
+      "after": 41,
+      "native": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "exchanged": [
+        4,
+        6,
+        4,
+        4,
+        4,
+        6,
+        4
+      ],
+      "exchanged_clean_middle_CX": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "cuts": [
+        {
+          "k": 1,
+          "live_ZZ": 1,
+          "split": [
+            1,
+            7,
+            7,
+            7,
+            1
+          ]
+        },
+        {
+          "k": 2,
+          "live_ZZ": 2,
+          "split": [
+            2,
+            7,
+            7,
+            7,
+            2
+          ]
+        },
+        {
+          "k": 3,
+          "live_ZZ": 3,
+          "split": [
+            3,
+            7,
+            7,
+            7,
+            3
+          ]
+        },
+        {
+          "k": 4,
+          "live_ZZ": 4,
+          "split": [
+            4,
+            7,
+            7,
+            7,
+            4
+          ]
+        },
+        {
+          "k": 5,
+          "live_ZZ": 5,
+          "split": [
+            5,
+            7,
+            7,
+            7,
+            5
+          ]
+        },
+        {
+          "k": 6,
+          "live_ZZ": 6,
+          "split": [
+            6,
+            7,
+            7,
+            7,
+            6
+          ]
+        },
+        {
+          "k": 7,
+          "live_ZZ": 7,
+          "split": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      ],
+      "witnesses": {}
+    },
+    {
+      "d": 9,
+      "circumference": 80,
+      "before": 20,
+      "after": 51,
+      "native": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "exchanged": [
+        5,
+        8,
+        5,
+        5,
+        5,
+        8,
+        5
+      ],
+      "exchanged_clean_middle_CX": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "cuts": [
+        {
+          "k": 1,
+          "live_ZZ": 1,
+          "split": [
+            1,
+            9,
+            9,
+            9,
+            1
+          ]
+        },
+        {
+          "k": 2,
+          "live_ZZ": 2,
+          "split": [
+            2,
+            9,
+            9,
+            9,
+            2
+          ]
+        },
+        {
+          "k": 3,
+          "live_ZZ": 3,
+          "split": [
+            3,
+            9,
+            9,
+            9,
+            3
+          ]
+        },
+        {
+          "k": 4,
+          "live_ZZ": 4,
+          "split": [
+            4,
+            9,
+            9,
+            9,
+            4
+          ]
+        },
+        {
+          "k": 5,
+          "live_ZZ": 5,
+          "split": [
+            5,
+            9,
+            9,
+            9,
+            5
+          ]
+        },
+        {
+          "k": 6,
+          "live_ZZ": 6,
+          "split": [
+            6,
+            9,
+            9,
+            9,
+            6
+          ]
+        },
+        {
+          "k": 7,
+          "live_ZZ": 7,
+          "split": [
+            7,
+            9,
+            9,
+            9,
+            7
+          ]
+        },
+        {
+          "k": 8,
+          "live_ZZ": 8,
+          "split": [
+            8,
+            9,
+            9,
+            9,
+            8
+          ]
+        },
+        {
+          "k": 9,
+          "live_ZZ": 9,
+          "split": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        }
+      ],
+      "witnesses": {}
+    }
+  ]
+}

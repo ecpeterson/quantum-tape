@@ -1,0 +1,39 @@
+/* Construction 4.3. The top clock chooses a slot. The second clock
+   follows its current state across the compiled stations. */
+#ribbonBar{
+  padding:11px 15px 9px;background:#f7f8fe;
+  border-block:1px solid #dfe3f0
+}
+.rb-steps,#rbClock{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#ribbonBar button,#ribbonBar select,#ribbonReg{font-size:12px;padding:6px 8px;height:31px}
+#rbSection{flex:1 1 140px;min-width:0;max-width:330px}
+.rb-station{font:12px var(--mono);margin:0 4px;color:#3b4568}
+#rbStation{width:84px;height:30px;padding:4px 6px;background:white;border:1px solid #cfd3e3;border-radius:6px;cursor:text}
+#rbSlide{margin:10px 0 8px}
+#rbClock{gap:5px}
+#rbClock button{font-size:11px;padding:3px 9px;height:26px;border:1px solid transparent;color:#485371;background:transparent}
+#rbClock button[aria-pressed=true]{color:#4d35c7;background:#ebe6ff;border-color:#d4cdfb}
+#rbClock #rbTrace{color:#00725f;border-color:#b2e0d5;background:#edfbf7}
+#rbClock #rbSwap{color:#a84208;border-color:#f2cfb9;background:#fff4ed}
+#rbClock #rbSwap:disabled{color:#68738f;background:transparent;border-color:transparent}
+#rbClock label{display:flex;align-items:center;gap:3px;font-size:12px;color:#525b72}
+#rbClock input{accent-color:var(--purple)}
+.unified.ribbon #netlist{height:clamp(420px,54vh,700px)}
+.unified.ribbon aside{overflow:auto}
+.rb-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.rb-actions button{padding:5px 7px;color:#4f37b2;background:#f2eeff;font-size:12px}
+#rbDiagnostics summary{font-weight:550;font-size:13px;color:#4f37b2;cursor:pointer}
+#rbDiagnostics .block{margin-top:12px}
+.unified.ribbon .transport{background:#fff}
+.unified.ribbon #legend{font-size:11.5px}
+@media(max-width:760px){
+  .unified.ribbon #netlist{height:410px}
+  #ribbonBar{padding:8px}
+  #ribbonBar button,#ribbonBar select{font-size:11px}
+}
+.rb-bits{display:flex;gap:2px;margin:12px 0 8px}
+.rb-bits button{flex:1 1 13px;min-width:0;max-width:24px;padding:5px 0;border-radius:4px;
+  background:#edf0f7;color:#5e6a84;font:12px var(--mono)}
+.rb-bits .v1{color:#006f5c;background:#d6f5ed;border-color:#b5e9dc}
+.rb-bits .now{border-color:#6141cb;box-shadow:inset 0 0 0 1px #6141cb}
+.rb-actions .chosen{color:white;background:var(--purple)}

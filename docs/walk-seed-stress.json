@@ -1,0 +1,152 @@
+[
+  {
+    "d": 3,
+    "shots": 100000,
+    "seed": 420,
+    "p": 0.001,
+    "idle": 0.0001,
+    "detectors": 62,
+    "silent_probability": 0.0027277298168862196,
+    "silent_pauli_alternatives": {
+      "DEPOLARIZE2": 24,
+      "DEPOLARIZE1": 4,
+      "X_ERROR": 1
+    },
+    "ambiguous": [
+      {
+        "vertices": [
+          [
+            5,
+            1,
+            1
+          ]
+        ],
+        "by_sign": [
+          0.0030598376510574087,
+          0.0033900520068193773
+        ]
+      }
+    ],
+    "counts": {
+      "ca": {
+        "wrong": 2907,
+        "flagged": 9032,
+        "with_matching_on_flags": 3346
+      },
+      "filtered": {
+        "wrong": 1095,
+        "flagged": 56,
+        "with_matching_on_flags": 1103
+      },
+      "hybrid": {
+        "wrong": 1114,
+        "flagged": 13,
+        "with_matching_on_flags": 1117
+      },
+      "matching": {
+        "wrong": 914,
+        "flagged": 0
+      }
+    }
+  },
+  {
+    "d": 5,
+    "shots": 100000,
+    "seed": 420,
+    "p": 0.001,
+    "idle": 0.0001,
+    "detectors": 284,
+    "silent_probability": 0.0027277298168862196,
+    "silent_pauli_alternatives": {
+      "DEPOLARIZE2": 24,
+      "DEPOLARIZE1": 4,
+      "X_ERROR": 1
+    },
+    "ambiguous": [
+      {
+        "vertices": [
+          [
+            7,
+            1,
+            1
+          ]
+        ],
+        "by_sign": [
+          0.0030598376510574087,
+          0.0033900520068193773
+        ]
+      }
+    ],
+    "counts": {
+      "ca": {
+        "wrong": 2602,
+        "flagged": 27858,
+        "with_matching_on_flags": 3000
+      },
+      "filtered": {
+        "wrong": 722,
+        "flagged": 903,
+        "with_matching_on_flags": 747
+      },
+      "hybrid": {
+        "wrong": 764,
+        "flagged": 268,
+        "with_matching_on_flags": 776
+      },
+      "matching": {
+        "wrong": 663,
+        "flagged": 0
+      }
+    }
+  },
+  {
+    "d": 7,
+    "shots": 100000,
+    "seed": 420,
+    "p": 0.001,
+    "idle": 0.0001,
+    "detectors": 762,
+    "silent_probability": 0.0027277298168862196,
+    "silent_pauli_alternatives": {
+      "DEPOLARIZE2": 24,
+      "DEPOLARIZE1": 4,
+      "X_ERROR": 1
+    },
+    "ambiguous": [
+      {
+        "vertices": [
+          [
+            9,
+            1,
+            1
+          ]
+        ],
+        "by_sign": [
+          0.0030598376510574087,
+          0.0033900520068193773
+        ]
+      }
+    ],
+    "counts": {
+      "ca": {
+        "wrong": 930,
+        "flagged": 24143,
+        "with_matching_on_flags": 1070
+      },
+      "filtered": {
+        "wrong": 523,
+        "flagged": 4273,
+        "with_matching_on_flags": 550
+      },
+      "hybrid": {
+        "wrong": 577,
+        "flagged": 1228,
+        "with_matching_on_flags": 592
+      },
+      "matching": {
+        "wrong": 534,
+        "flagged": 0
+      }
+    }
+  }
+]

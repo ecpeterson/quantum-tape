@@ -1,0 +1,10 @@
+{
+  "scope": "Synthetic logic test including a quiet d5 physical triple. Compare both packet banks, q, promotions and validity each row. Compare correction at commitment.",
+  "rows": 3370,
+  "hits": 114501,
+  "straddling_pairs": 199,
+  "promotions": 4,
+  "wave_pairs": 1,
+  "wave_exits": 2,
+  "joins": 18
+}

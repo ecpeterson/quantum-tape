@@ -1,0 +1,354 @@
+[
+  {
+    "d": 5,
+    "name": "INIT",
+    "readout_flips": 12180,
+    "data_components": 21000,
+    "pairs": 20535,
+    "ends": 5075,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 10140,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "NARROW",
+    "readout_flips": 14080,
+    "data_components": 23500,
+    "pairs": 23768,
+    "ends": 5639,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 11640,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "T+Y",
+    "readout_flips": 12619,
+    "data_components": 21734,
+    "pairs": 21427,
+    "ends": 5236,
+    "silent": [],
+    "max_jump": [
+      2,
+      2,
+      2
+    ],
+    "detectors": 10596,
+    "max_degree": 7
+  },
+  {
+    "d": 5,
+    "name": "S+NARROW",
+    "readout_flips": 14275,
+    "data_components": 23740,
+    "pairs": 24092,
+    "ends": 5690,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 11796,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "DUMP+NARROW",
+    "readout_flips": 14250,
+    "data_components": 23700,
+    "pairs": 23989,
+    "ends": 5704,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 11772,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "S",
+    "readout_flips": 12375,
+    "data_components": 21240,
+    "pairs": 20904,
+    "ends": 5116,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 10356,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "DUMP",
+    "readout_flips": 12350,
+    "data_components": 21200,
+    "pairs": 20801,
+    "ends": 5130,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 10332,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "CHECK",
+    "readout_flips": 3116,
+    "data_components": 5000,
+    "pairs": 5000,
+    "ends": 1273,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 2568,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "WAIT_OUT",
+    "readout_flips": 2436,
+    "data_components": 4200,
+    "pairs": 4116,
+    "ends": 1013,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 2040,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "ACCEPT",
+    "readout_flips": 2436,
+    "data_components": 4200,
+    "pairs": 4116,
+    "ends": 1013,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 2040,
+    "max_degree": 6
+  },
+  {
+    "d": 5,
+    "name": "PARK",
+    "readout_flips": 120,
+    "data_components": 250,
+    "pairs": 270,
+    "ends": 60,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 144,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "INIT",
+    "readout_flips": 30800,
+    "data_components": 54880,
+    "pairs": 62060,
+    "ends": 9045,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 27000,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "NARROW",
+    "readout_flips": 35462,
+    "data_components": 61796,
+    "pairs": 71515,
+    "ends": 10047,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 30960,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "T+Y",
+    "readout_flips": 31906,
+    "data_components": 56818,
+    "pairs": 64600,
+    "ends": 9309,
+    "silent": [],
+    "max_jump": [
+      2,
+      2,
+      2
+    ],
+    "detectors": 28152,
+    "max_degree": 7
+  },
+  {
+    "d": 7,
+    "name": "S+NARROW",
+    "readout_flips": 35938,
+    "data_components": 62468,
+    "pairs": 72459,
+    "ends": 10139,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 31368,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "DUMP+NARROW",
+    "readout_flips": 35896,
+    "data_components": 62384,
+    "pairs": 72237,
+    "ends": 10174,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 31320,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "S",
+    "readout_flips": 31276,
+    "data_components": 55552,
+    "pairs": 63104,
+    "ends": 9087,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 27528,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "DUMP",
+    "readout_flips": 31234,
+    "data_components": 55468,
+    "pairs": 62882,
+    "ends": 9122,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 27480,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "CHECK",
+    "readout_flips": 7896,
+    "data_components": 13328,
+    "pairs": 15320,
+    "ends": 2307,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 6864,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "WAIT_OUT",
+    "readout_flips": 6160,
+    "data_components": 10976,
+    "pairs": 12432,
+    "ends": 1799,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 5424,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "ACCEPT",
+    "readout_flips": 6160,
+    "data_components": 10976,
+    "pairs": 12432,
+    "ends": 1799,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 5424,
+    "max_degree": 6
+  },
+  {
+    "d": 7,
+    "name": "PARK",
+    "readout_flips": 336,
+    "data_components": 686,
+    "pairs": 826,
+    "ends": 112,
+    "silent": [],
+    "max_jump": [
+      1,
+      1,
+      1
+    ],
+    "detectors": 384,
+    "max_degree": 6
+  }
+]

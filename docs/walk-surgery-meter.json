@@ -1,0 +1,41 @@
+{
+  "description": "Random logical Z signs labeled by hidden reference bits. No reference readout enters either meter.",
+  "trials": [
+    {
+      "d": 7,
+      "p": 0,
+      "seed": 1044,
+      "shots": 10000,
+      "odd": 5038,
+      "early_wrong": 0,
+      "pending": 0,
+      "failed_live_or_output": 0,
+      "live_reports": 2572,
+      "full_reports": 7180
+    },
+    {
+      "d": 7,
+      "p": 0.0001,
+      "seed": 1045,
+      "shots": 10000,
+      "odd": 5070,
+      "early_wrong": 0,
+      "pending": 1,
+      "failed_live_or_output": 1,
+      "live_reports": 2572,
+      "full_reports": 7180
+    },
+    {
+      "d": 7,
+      "p": 0.001,
+      "seed": 1046,
+      "shots": 10000,
+      "odd": 5015,
+      "early_wrong": 39,
+      "pending": 49,
+      "failed_live_or_output": 159,
+      "live_reports": 2572,
+      "full_reports": 7180
+    }
+  ]
+}

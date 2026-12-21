@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- LICENSE -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clocked quantum processor · Trace explorer</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="bounds mast">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="10" fill="#252343"/>
+      <g fill="none" stroke-width="2.2" transform="rotate(-38 20 20)">
+        <rect x="6" y="10" width="28" height="12" rx="6" stroke="#bfb5ff"/>
+        <rect x="6" y="18" width="28" height="12" rx="6" stroke="#52e5bf"/>
+        <circle cx="14" cy="10" r="2.7" fill="white"/>
+      </g>
+    </svg>
+    <div class="name">Clocked quantum processor</div>
+    <div class="authors">Pattison, Haah &amp; Preskill</div>
+    <a class="paper" href="https://arxiv.org/abs/2611.23919" target="_blank" rel="noopener">arXiv:2611.23919 ↗</a>
+  </div>
+</header>
+<main class="bounds">
+  <div id="explorer">
+  <div class="intro">
+    <div><h1 id="title"></h1><p id="description"></p></div>
+    <div class="example">
+      <button id="openMatch" hidden>Compare layouts</button>
+      <label id="exampleLabel" for="example">Circuit</label>
+      <select aria-label="Example trace" id="example"></select>
+    </div>
+  </div>
+  <div id="deviceBar">
+    <nav id="lens" aria-label="Device drawing">
+      <button data-lens="device">Full circuit</button>
+      <button data-lens="device1d">Full circuit · 1D</button>
+      <button id="gridLens">Full circuit · 1D + teleportation</button>
+      <button data-lens="signals">Classical logic</button>
+    </nav>
+    <div id="zoomBar">
+      <button id="mapFit">Fit all</button><button id="mapBlock">Block</button>
+      <button id="mapGate">Gate</button><button id="mapMinus" aria-label="Zoom out">−</button><button id="mapPlus" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <section id="gridPanel" hidden></section>
+  <div id="gridViews" hidden>
+    <span id="gridStats"></span>
+    <button id="gridChanged" hidden>Next changed fixup →</button>
+  </div>
+  <form id="simulate" hidden>
+    <label>Steane levels
+      <select id="simLevel"><option value="0">0 · Bare</option><option value="1">1 · 7 lanes</option><option value="2">2 · 49 lanes</option><option value="3">3 · 343 lanes</option><option value="4">4 · 2,401 lanes</option></select>
+    </label>
+    <label title="Fast wires send classical bits directly to the receiving gates. Quantum gates remain local.">Classical links
+      <select id="simLayout"><option value="local">Local relays</option><option value="broadcast">Fast wires</option></select>
+    </label>
+    <label title="Probability of a Pauli fault per quantum output or flip per protected basis lane">Gate p
+      <input required id="simGate" type="number" min="0" max="1" step="any"></label>
+    <label title="Probability of X, Y or Z on each live qubit after a transport SWAP. Use 0 for ideal transport. Leave blank for the original incoming moves at Gate p.">SWAP p
+      <input id="simSwap" type="number" min="0" max="1" step="any" placeholder="Incoming" aria-describedby="simBudget"></label>
+    <label title="Probability of flipping a measurement or decoder gate output">Decoder p
+      <input required id="simLogic" type="number" min="0" max="1" step="any"></label>
+    <label title="Probability per external interface bit">Wire p
+      <input required id="simWire" type="number" min="0" max="1" step="any"></label>
+    <label>Seed<input id="simSeed" type="number" min="0" max="4294967295" step="1" placeholder="Random"></label>
+    <button id="simRun" type="submit">▶ Run simulation</button>
+    <button id="simCancel" type="button" hidden>Cancel</button>
+    <div class="simFeedback">
+      <output id="simDepth" for="simLevel simLayout"></output>
+      <output id="simBudget" for="simLevel simSwap simLayout"></output>
+      <button type="button" id="simMatch" title="Set SWAP p for about 12 expected transport faults at the selected level">Set SWAP p for ≈12 faults</button>
+      <output id="simStatus" aria-live="polite"></output>
+    </div>
+  </form>
+  <output id="matchStatus" aria-live="polite" hidden></output>
+  <section id="comparison" aria-label="Cost of the same logical circuit on both layouts" hidden></section>
+  <section id="program" aria-label="Logical circuit and device schematic"></section>
+  <details id="instructionEncoding" hidden></details>
+  <div id="trail" hidden aria-live="polite" title="Amber marks Pauli frames and bits that change when only the selected fault is removed. Measurement samples stay fixed."></div>
+  <section class="instrument unified" id="instrument">
+    <div class="diagram">
+      <div class="topline">
+        <a id="reference" target="_blank" rel="noopener"></a><span id="details"></span>
+        <div id="systemTools" hidden>
+          <button id="inspectBit" hidden>Open bit decoder</button>
+          <button id="bitBack" hidden>← All signals</button>
+          <button id="bitFault" hidden>Next bit fault →</button>
+          <label id="ribbonPick" hidden>Register <select id="ribbonReg"></select></label>
+          <div id="microTools">
+          <label>Slot <select id="slot" aria-label="Tracked slot"></select></label>
+          <label id="groupLabel">Lanes <select id="laneGroup" aria-label="Seven-lane block"></select></label>
+          <button id="fault">Next fault →</button>
+          </div>
+        </div>
+      </div>
+      <div id="ribbonBar" hidden>
+        <div class="rb-steps">
+          <button id="rbPrev" aria-label="Previous physical layer">|◀</button>
+          <button id="rbNext" aria-label="Next physical layer">▶|</button>
+          <label class="rb-station">Station <input id="rbStation" type="number" aria-label="Compiled station" min="0" step="1" value="0"> <span id="rbLocation"></span></label>
+          <select id="rbSection" aria-label="Gadget stage"></select>
+          <button id="rbGate">Next gate</button>
+          <button id="rbCross">Crossing</button>
+          <button id="rbFault">Fault here</button>
+        </div>
+        <input id="rbSlide" type="range" aria-label="Physical layer in this gadget" min="0" value="0">
+        <div id="rbClock">
+          <button id="rbPhase0">0 · Gate</button>
+          <button id="rbPhase1">1 · To buffer</button>
+          <button id="rbPhase2">2 · Advance</button>
+          <label><input type="checkbox" id="rbFade" checked>Fade later layers</label>
+          <button id="rbTrace" hidden title="Follow a high control bit from a switch to its physical gates"></button>
+          <button id="rbSwap">Next SWAP fault →</button>
+        </div>
+      </div>
+      <div id="mapArea" hidden>
+        <canvas id="netlist" tabindex="0" role="img" aria-label="Physical circuit. Drag to pan, scroll to zoom, click a gate to inspect."></canvas>
+        <div id="mapReadout" aria-live="off"></div>
+      </div>
+      <div id="gridPhysical" hidden></div>
+      <div id="legend"></div>
+    </div>
+    <aside id="inspector" aria-label="Execution inspector"></aside>
+    <div class="transport">
+      <div class="buttons">
+        <button id="play" title="Play or pause (space)" aria-label="Play"></button>
+        <button id="back" title="Previous step (←)" aria-label="Previous step">|◀</button>
+        <button id="next" title="Next step (→)" aria-label="Next step">▶|</button>
+      </div>
+      <span id="position"></span>
+      <div class="track">
+        <div id="marks"></div>
+        <input id="slider" type="range" aria-label="Trace position" min="0" value="0">
+      </div>
+      <button id="jump">Next gate →</button>
+      <select id="speed" aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option></select>
+    </div>
+  </section>
+  <section id="sequence"></section>
+  <footer><span id="note"></span><span id="seed"></span></footer>
+  </div>
+</main>
+<!-- RUNTIME -->
+<script id="data" type="application/json">/* TRACE */</script>
+<script>/* REPLAY */</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+{
+  "coverage": "Ring active pair. Each trial uses its own projected signatures and signs. Include repeated edges. A silent signature reduces to a single. Enumerate all pairs with start gap <= 2. Disjoint start windows follow by single clearance.",
+  "results": [
+    {
+      "distance": 5,
+      "checks": {
+        "live": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 1985,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 551281,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 1971105
+        },
+        "ZZ": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 5561,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 1569603,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 15465141
+        },
+        "XX": {
+          "unit_colors": 8,
+          "double_colors": 28,
+          "max_degree": 12,
+          "singles": {
+            "trials": 5471,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 1511368,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 14968656
+        },
+        "XZ": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 5461,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 1542297,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 14913991
+        }
+      }
+    },
+    {
+      "distance": 7,
+      "checks": {
+        "live": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 5689,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 3398323,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 16185205
+        },
+        "ZZ": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 15743,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 9481384,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 123928896
+        },
+        "XX": {
+          "unit_colors": 8,
+          "double_colors": 28,
+          "max_degree": 12,
+          "singles": {
+            "trials": 15563,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 9240244,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 121111266
+        },
+        "XZ": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 15535,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 9360832,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 120675880
+        }
+      }
+    },
+    {
+      "distance": 9,
+      "checks": {
+        "live": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 12353,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 12807125,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 76304481
+        },
+        "ZZ": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 33933,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 35363061,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 575741211
+        },
+        "XX": {
+          "unit_colors": 8,
+          "double_colors": 28,
+          "max_degree": 12,
+          "singles": {
+            "trials": 33631,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 34677148,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 565538896
+        },
+        "XZ": {
+          "unit_colors": 11,
+          "double_colors": 31,
+          "max_degree": 12,
+          "singles": {
+            "trials": 33577,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "near_pairs": {
+            "trials": 35006923,
+            "wrong": 0,
+            "promoted": 0
+          },
+          "all_pairs_with_repetition": 563724253
+        }
+      }
+    }
+  ]
+}

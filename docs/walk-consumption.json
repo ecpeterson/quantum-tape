@@ -1,0 +1,98 @@
+[
+  {
+    "d": 3,
+    "branch": "DUMP",
+    "measures": "X",
+    "comparisons": 102,
+    "detectors": 957,
+    "incoming": 8,
+    "raw_terms": 178,
+    "selector_terms": 68,
+    "last_selector": 40,
+    "next_dock": 96
+  },
+  {
+    "d": 3,
+    "branch": "S",
+    "measures": "-Y",
+    "comparisons": 102,
+    "detectors": 965,
+    "incoming": 8,
+    "raw_terms": 349,
+    "selector_terms": 68,
+    "last_selector": 40,
+    "next_dock": 96
+  },
+  {
+    "d": 5,
+    "branch": "DUMP",
+    "measures": "X",
+    "comparisons": 154,
+    "detectors": 4334,
+    "incoming": 24,
+    "raw_terms": 441,
+    "selector_terms": 168,
+    "last_selector": 60,
+    "next_dock": 144
+  },
+  {
+    "d": 5,
+    "branch": "S",
+    "measures": "-Y",
+    "comparisons": 154,
+    "detectors": 4358,
+    "incoming": 24,
+    "raw_terms": 866,
+    "selector_terms": 168,
+    "last_selector": 60,
+    "next_dock": 144
+  },
+  {
+    "d": 7,
+    "branch": "DUMP",
+    "measures": "X",
+    "comparisons": 206,
+    "detectors": 11595,
+    "incoming": 48,
+    "raw_terms": 820,
+    "selector_terms": 312,
+    "last_selector": 80,
+    "next_dock": 192
+  },
+  {
+    "d": 7,
+    "branch": "S",
+    "measures": "-Y",
+    "comparisons": 206,
+    "detectors": 11643,
+    "incoming": 48,
+    "raw_terms": 1611,
+    "selector_terms": 312,
+    "last_selector": 80,
+    "next_dock": 192
+  },
+  {
+    "d": 9,
+    "branch": "DUMP",
+    "measures": "X",
+    "comparisons": 258,
+    "detectors": 24204,
+    "incoming": 80,
+    "raw_terms": 1315,
+    "selector_terms": 500,
+    "last_selector": 100,
+    "next_dock": 240
+  },
+  {
+    "d": 9,
+    "branch": "S",
+    "measures": "-Y",
+    "comparisons": 258,
+    "detectors": 24284,
+    "incoming": 80,
+    "raw_terms": 2584,
+    "selector_terms": 500,
+    "last_selector": 100,
+    "next_dock": 240
+  }
+]

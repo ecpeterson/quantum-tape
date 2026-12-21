@@ -1,0 +1,7 @@
+# A nonadjacent controlled phase needs brickwork routing.
+QUBITS 5
+H 0
+H 4
+CS 0 4
+H 0
+H 4

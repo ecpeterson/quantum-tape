@@ -1,0 +1,116 @@
+// One transaction per syndrome round. Only the whole program resets the
+// decoder. The counter also runs the two front drains and the CA cleanout.
+// Generated taps consume this slice and the preceding physical reports.
+// A register write at launch reads the two *old* patch bits.
+module walk_carry #(
+    parameter integer P=@PATCHES@, K=@BANK@, M=@REPORTS@, N=@SITES@,
+    localparam integer S=P+K, NT=@ROUNDS@, LIMIT=@LIMIT@, FINAL=@FINAL@
+) (
+    input wire clk, rst, en, in_valid,
+    input wire [M-1:0] reports,
+    output wire in_ready,
+    output reg zz_valid, zz,
+    output wire [P-1:0] z,
+    output reg done, pending,
+    // Observation ports for equivalence tests. No data feeds back.
+    output reg retired,
+    output reg [S-1:0] raw, frame,
+    output reg promoted, occupied
+);
+    localparam [1:0] LOAD=0, FRONT=1, UPPER=2, CLOSED=3;
+    reg [1:0] phase;
+    reg [$clog2(LIMIT+1)-1:0] tick;
+    reg [M-1:0] prior;
+    reg [N-1:0] events;
+    reg [S-1:0] next_raw, next_frame;
+    reg [K-1:0] commit;
+    always @* begin
+        events = 0;
+        next_raw = raw;
+        next_frame = frame;
+        case (tick)
+@TAPS@
+            default: begin end
+        endcase
+    end
+    always @* begin
+        commit = 0;
+        case (tick)
+@COMMIT@
+            default: begin end
+        endcase
+    end
+    wire f_ready, f_valid, f_done, s_ready, s_valid, s_busy;
+    wire [N-1:0] promote;
+    wire [S-1:0] gauge, exits, unused_frame, delta;
+    reg [S-1:0] local_change;
+    assign in_ready = phase==LOAD && tick<NT && f_ready;
+    wire send_f = phase==LOAD && tick<NT+2 && (tick>=NT || in_valid);
+    wire send_s = phase==FRONT && f_valid;
+    wire clean = phase==LOAD && tick>=NT+2;
+    walk_surgery front (
+        .clk(clk), .rst(rst), .en(en), .in_valid(send_f),
+        .events(events), .in_ready(f_ready), .out_valid(f_valid),
+        .done(f_done), .promote(promote), .gauge_delta(gauge),
+        .boundary_delta(exits), .correction(unused_frame)
+    );
+    walk_stack stack (
+        .clk(clk), .rst(rst), .en(en), .in_valid(send_s || clean),
+        .promote(clean ? {N{1'b0}} : promote),
+        .in_ready(s_ready), .out_valid(s_valid), .occupied(s_busy),
+        .delta(delta)
+    );
+    wire [S-1:0] updated = frame ^ local_change ^ delta;
+    assign z = frame[S-1:K] ^ raw[S-1:K];
+    always @(posedge clk) begin
+        if (rst) begin
+            phase <= LOAD;
+            tick <= 0;
+            prior <= 0;
+            raw <= 0;
+            frame <= 0;
+            local_change <= 0;
+            promoted <= 0;
+            occupied <= 0;
+            zz <= 0;
+            zz_valid <= 0;
+            retired <= 0;
+            done <= 0;
+            pending <= 0;
+        end else if (en) begin
+            zz_valid <= 0;
+            retired <= 0;
+            case (phase)
+                LOAD: if (send_f && f_ready) begin
+                    if (tick<NT) prior <= reports;
+                    raw <= next_raw;
+                    frame <= next_frame;
+                    phase <= FRONT;
+                end else if (clean && s_ready) begin
+                    local_change <= 0;
+                    promoted <= 0;
+                    phase <= UPPER;
+                end
+                FRONT: if (send_s && s_ready) begin
+                    local_change <= gauge ^ exits;
+                    promoted <= |promote;
+                    phase <= UPPER;
+                end
+                UPPER: if (s_valid) begin
+                    frame <= updated;
+                    retired <= 1;
+                    occupied <= s_busy;
+                    zz_valid <= |commit;
+                    zz <= ^((updated[K-1:0] ^ raw[K-1:0]) & commit);
+                    tick <= tick+1;
+                    if (tick>=FINAL && (!s_busy || tick==LIMIT-1)) begin
+                        pending <= s_busy;
+                        done <= 1;
+                        phase <= CLOSED;
+                    end else phase <= LOAD;
+                end
+                CLOSED: begin end
+            endcase
+        end
+    end
+endmodule

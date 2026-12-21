@@ -1,0 +1,8 @@
+# With L=3, R=4 the last two qubits are in the northeast cell.
+QUBITS 36
+H 34
+H 35
+CS 34 35
+H 34
+M 34
+M 35

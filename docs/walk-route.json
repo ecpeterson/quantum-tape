@@ -1,0 +1,290 @@
+{
+  "target": [
+    "CX0",
+    "XC1",
+    "SWAP1",
+    "SWAP2",
+    "SWAP3"
+  ],
+  "rows": "Peak and existing meter width count raw reports and detector outputs including carry.",
+  "flows": "Signed open X, Y, Z generators compared with the target Clifford on five inputs.",
+  "distances": "Fewest silent physical faults per output with common X or Z preparation and readout. Includes resets, measurements, CX and occupied idles. Witnesses replayed in Stim.",
+  "trials": [
+    {
+      "macro": "ROUTE",
+      "active_rounds": 15,
+      "peak_sites": 224,
+      "lap_reports": 3821,
+      "physical_cx": 9360,
+      "peak_row": [
+        161,
+        108
+      ],
+      "meter_width": [
+        107,
+        96
+      ],
+      "fits_width": false,
+      "d": 3,
+      "flows": 15,
+      "Z": {
+        "rounds": 56,
+        "detectors": 2704,
+        "reports": 3866,
+        "distances": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "signatures": 5511,
+        "locations": 31134
+      },
+      "X": {
+        "rounds": 56,
+        "detectors": 2704,
+        "reports": 3866,
+        "distances": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "signatures": 5513,
+        "locations": 31134
+      }
+    },
+    {
+      "macro": "NARROW",
+      "active_rounds": 21,
+      "peak_sites": 152,
+      "lap_reports": 3602,
+      "physical_cx": 8820,
+      "peak_row": [
+        107,
+        80
+      ],
+      "meter_width": [
+        107,
+        96
+      ],
+      "fits_width": true,
+      "d": 3,
+      "flows": 15,
+      "Z": {
+        "rounds": 56,
+        "detectors": 2560,
+        "reports": 3647,
+        "distances": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "signatures": 5201,
+        "locations": 29550
+      },
+      "X": {
+        "rounds": 56,
+        "detectors": 2560,
+        "reports": 3647,
+        "distances": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "signatures": 5209,
+        "locations": 29550
+      }
+    },
+    {
+      "macro": "ROUTE",
+      "active_rounds": 25,
+      "peak_sites": 576,
+      "lap_reports": 14930,
+      "physical_cx": 43765,
+      "peak_row": [
+        401,
+        300
+      ],
+      "meter_width": [
+        271,
+        288
+      ],
+      "fits_width": false,
+      "d": 5,
+      "flows": 15,
+      "Z": {
+        "rounds": 84,
+        "detectors": 12192,
+        "reports": 15055,
+        "distances": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "signatures": 28782,
+        "locations": 120375
+      },
+      "X": {
+        "rounds": 84,
+        "detectors": 12192,
+        "reports": 15055,
+        "distances": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "signatures": 28796,
+        "locations": 120375
+      }
+    },
+    {
+      "macro": "NARROW",
+      "active_rounds": 35,
+      "peak_sites": 396,
+      "lap_reports": 14080,
+      "physical_cx": 41250,
+      "peak_row": [
+        271,
+        240
+      ],
+      "meter_width": [
+        271,
+        288
+      ],
+      "fits_width": true,
+      "d": 5,
+      "flows": 15,
+      "Z": {
+        "rounds": 84,
+        "detectors": 11520,
+        "reports": 14205,
+        "distances": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "signatures": 27129,
+        "locations": 113980
+      },
+      "X": {
+        "rounds": 84,
+        "detectors": 11520,
+        "reports": 14205,
+        "distances": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "signatures": 27185,
+        "locations": 113980
+      }
+    },
+    {
+      "macro": "ROUTE",
+      "active_rounds": 35,
+      "peak_sites": 1088,
+      "lap_reports": 37611,
+      "physical_cx": 119742,
+      "peak_row": [
+        745,
+        584
+      ],
+      "meter_width": [
+        507,
+        576
+      ],
+      "fits_width": false,
+      "d": 7,
+      "flows": 15,
+      "Z": {
+        "rounds": 112,
+        "detectors": 32544,
+        "reports": 37856,
+        "distances": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "signatures": 82049,
+        "locations": 302260
+      },
+      "X": {
+        "rounds": 112,
+        "detectors": 32544,
+        "reports": 37856,
+        "distances": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "signatures": 82083,
+        "locations": 302260
+      }
+    },
+    {
+      "macro": "NARROW",
+      "active_rounds": 49,
+      "peak_sites": 752,
+      "lap_reports": 35462,
+      "physical_cx": 112840,
+      "peak_row": [
+        507,
+        480
+      ],
+      "meter_width": [
+        507,
+        576
+      ],
+      "fits_width": true,
+      "d": 7,
+      "flows": 15,
+      "Z": {
+        "rounds": 112,
+        "detectors": 30720,
+        "reports": 35707,
+        "distances": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "signatures": 77305,
+        "locations": 285810
+      },
+      "X": {
+        "rounds": 112,
+        "detectors": 30720,
+        "reports": 35707,
+        "distances": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "signatures": 77441,
+        "locations": 285810
+      }
+    }
+  ]
+}

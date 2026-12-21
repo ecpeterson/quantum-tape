@@ -1,0 +1,4 @@
+# The program used in walk_address_noise. CX is control first.
+CX 0 4
+SWAP 1 4
+CX 1 0

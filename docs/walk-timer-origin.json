@@ -1,0 +1,1392 @@
+{
+  "coordinates": "Hits are [tick, one-based column, zero-based row]. Data are lab coordinates. Landings are [width, tick, local tick].",
+  "controls": [
+    {
+      "d": 9,
+      "injections": {
+        "stationary_two": {
+          "data": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "hits": [
+            [
+              6,
+              1,
+              0
+            ],
+            [
+              6,
+              8,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "stationary_four": {
+          "data": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              7,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "rotated_still": {
+          "data": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              17,
+              1
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              7,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "rotated_moving": {
+          "data": [
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              7,
+              0
+            ]
+          ],
+          "truth": 1
+        }
+      },
+      "results": [
+        {
+          "timer": 4,
+          "bare_two": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ],
+              [
+                4,
+                12,
+                6
+              ]
+            ],
+            "finish": 18,
+            "prediction": 0
+          },
+          "bare_four": {
+            "landings": [
+              [
+                8,
+                4,
+                4
+              ],
+              [
+                4,
+                10,
+                5
+              ]
+            ],
+            "finish": 16,
+            "prediction": 0
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ],
+              [
+                4,
+                12,
+                6
+              ]
+            ],
+            "finish": 18,
+            "prediction": 0
+          },
+          "phases": {
+            "d": 9,
+            "timer": 4,
+            "even_phases": 20,
+            "wrong": 16,
+            "wrong_at_four": true,
+            "ever": [
+              20,
+              20,
+              2
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ],
+              [
+                4,
+                12,
+                6
+              ]
+            ],
+            "finish": 18,
+            "prediction": 0
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        },
+        {
+          "timer": 10,
+          "bare_two": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "finish": 11,
+            "prediction": 1
+          },
+          "bare_four": {
+            "landings": [
+              [
+                8,
+                4,
+                4
+              ]
+            ],
+            "finish": 9,
+            "prediction": 0
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "finish": 12,
+            "prediction": 0
+          },
+          "phases": {
+            "d": 9,
+            "timer": 10,
+            "even_phases": 20,
+            "wrong": 20,
+            "wrong_at_four": true,
+            "ever": [
+              20,
+              0,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "finish": 12,
+            "prediction": 0
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        },
+        {
+          "timer": 20,
+          "bare_two": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "finish": 11,
+            "prediction": 1
+          },
+          "bare_four": {
+            "landings": [
+              [
+                8,
+                4,
+                4
+              ]
+            ],
+            "finish": 9,
+            "prediction": 0
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "finish": 12,
+            "prediction": 0
+          },
+          "phases": {
+            "d": 9,
+            "timer": 20,
+            "even_phases": 20,
+            "wrong": 20,
+            "wrong_at_four": true,
+            "ever": [
+              20,
+              0,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                8,
+                6,
+                6
+              ]
+            ],
+            "finish": 12,
+            "prediction": 0
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        }
+      ],
+      "no_shrink_timer_four": {
+        "bare_two": {
+          "landings": [
+            [
+              8,
+              6,
+              6
+            ],
+            [
+              8,
+              12,
+              6
+            ],
+            [
+              8,
+              24,
+              6
+            ]
+          ],
+          "finish": 44,
+          "prediction": 1
+        },
+        "bare_four": {
+          "landings": [
+            [
+              8,
+              4,
+              4
+            ],
+            [
+              8,
+              10,
+              5
+            ],
+            [
+              8,
+              24,
+              6
+            ]
+          ],
+          "finish": 48,
+          "prediction": 0
+        }
+      }
+    },
+    {
+      "d": 17,
+      "injections": {
+        "stationary_two": {
+          "data": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ]
+          ],
+          "hits": [
+            [
+              6,
+              1,
+              0
+            ],
+            [
+              6,
+              16,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "stationary_four": {
+          "data": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              32
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              15,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "rotated_still": {
+          "data": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              31,
+              1
+            ],
+            [
+              33,
+              1
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              15,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "rotated_moving": {
+          "data": [
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              35,
+              1
+            ],
+            [
+              37,
+              1
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              15,
+              0
+            ]
+          ],
+          "truth": 1
+        }
+      },
+      "results": [
+        {
+          "timer": 4,
+          "bare_two": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                12,
+                6
+              ],
+              [
+                4,
+                24,
+                6
+              ]
+            ],
+            "finish": 36,
+            "prediction": 0
+          },
+          "bare_four": {
+            "landings": [
+              [
+                16,
+                4,
+                4
+              ],
+              [
+                8,
+                10,
+                5
+              ],
+              [
+                4,
+                24,
+                6
+              ]
+            ],
+            "finish": 36,
+            "prediction": 0
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                12,
+                6
+              ],
+              [
+                4,
+                24,
+                6
+              ]
+            ],
+            "finish": 36,
+            "prediction": 0
+          },
+          "phases": {
+            "d": 17,
+            "timer": 4,
+            "even_phases": 40,
+            "wrong": 16,
+            "wrong_at_four": true,
+            "ever": [
+              40,
+              40,
+              24,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                12,
+                6
+              ],
+              [
+                4,
+                24,
+                6
+              ]
+            ],
+            "finish": 36,
+            "prediction": 0
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        },
+        {
+          "timer": 10,
+          "bare_two": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ]
+            ],
+            "finish": 11,
+            "prediction": 1
+          },
+          "bare_four": {
+            "landings": [
+              [
+                16,
+                4,
+                4
+              ],
+              [
+                8,
+                16,
+                8
+              ]
+            ],
+            "finish": 22,
+            "prediction": 1
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                18,
+                9
+              ]
+            ],
+            "finish": 22,
+            "prediction": 1
+          },
+          "phases": {
+            "d": 17,
+            "timer": 10,
+            "even_phases": 40,
+            "wrong": 16,
+            "wrong_at_four": false,
+            "ever": [
+              40,
+              40,
+              8,
+              4
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                18,
+                9
+              ]
+            ],
+            "finish": 22,
+            "prediction": 1
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        },
+        {
+          "timer": 20,
+          "bare_two": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ]
+            ],
+            "finish": 11,
+            "prediction": 1
+          },
+          "bare_four": {
+            "landings": [
+              [
+                16,
+                4,
+                4
+              ],
+              [
+                8,
+                26,
+                13
+              ]
+            ],
+            "finish": 42,
+            "prediction": 0
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                28,
+                14
+              ],
+              [
+                4,
+                72,
+                18
+              ]
+            ],
+            "finish": 84,
+            "prediction": 0
+          },
+          "phases": {
+            "d": 17,
+            "timer": 20,
+            "even_phases": 40,
+            "wrong": 24,
+            "wrong_at_four": true,
+            "ever": [
+              40,
+              16,
+              8,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                16,
+                6,
+                6
+              ],
+              [
+                8,
+                28,
+                14
+              ],
+              [
+                4,
+                72,
+                18
+              ]
+            ],
+            "finish": 84,
+            "prediction": 0
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        }
+      ],
+      "no_shrink_timer_four": {
+        "bare_two": {
+          "landings": [
+            [
+              16,
+              6,
+              6
+            ],
+            [
+              16,
+              12,
+              6
+            ],
+            [
+              16,
+              24,
+              6
+            ],
+            [
+              16,
+              48,
+              6
+            ]
+          ],
+          "finish": 88,
+          "prediction": 1
+        },
+        "bare_four": {
+          "landings": [
+            [
+              16,
+              4,
+              4
+            ],
+            [
+              16,
+              10,
+              5
+            ],
+            [
+              16,
+              24,
+              6
+            ],
+            [
+              16,
+              48,
+              6
+            ]
+          ],
+          "finish": 808,
+          "prediction": 0
+        }
+      }
+    },
+    {
+      "d": 33,
+      "injections": {
+        "stationary_two": {
+          "data": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              64
+            ]
+          ],
+          "hits": [
+            [
+              6,
+              1,
+              0
+            ],
+            [
+              6,
+              32,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "stationary_four": {
+          "data": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              62
+            ],
+            [
+              0,
+              64
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              31,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "rotated_still": {
+          "data": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              63,
+              1
+            ],
+            [
+              65,
+              1
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              31,
+              0
+            ]
+          ],
+          "truth": 1
+        },
+        "rotated_moving": {
+          "data": [
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              67,
+              1
+            ],
+            [
+              69,
+              1
+            ]
+          ],
+          "hits": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              4,
+              31,
+              0
+            ]
+          ],
+          "truth": 1
+        }
+      },
+      "results": [
+        {
+          "timer": 4,
+          "bare_two": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ],
+              [
+                16,
+                12,
+                6
+              ],
+              [
+                8,
+                24,
+                6
+              ],
+              [
+                4,
+                48,
+                6
+              ]
+            ],
+            "finish": 72,
+            "prediction": 0
+          },
+          "bare_four": {
+            "landings": [
+              [
+                32,
+                4,
+                4
+              ],
+              [
+                16,
+                10,
+                5
+              ],
+              [
+                8,
+                24,
+                6
+              ],
+              [
+                4,
+                48,
+                6
+              ]
+            ],
+            "finish": 72,
+            "prediction": 0
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ],
+              [
+                16,
+                12,
+                6
+              ],
+              [
+                8,
+                24,
+                6
+              ],
+              [
+                4,
+                48,
+                6
+              ]
+            ],
+            "finish": 72,
+            "prediction": 0
+          },
+          "phases": {
+            "d": 33,
+            "timer": 4,
+            "even_phases": 80,
+            "wrong": 24,
+            "wrong_at_four": true,
+            "ever": [
+              80,
+              80,
+              48,
+              32,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ],
+              [
+                16,
+                12,
+                6
+              ],
+              [
+                8,
+                24,
+                6
+              ],
+              [
+                4,
+                48,
+                6
+              ]
+            ],
+            "finish": 72,
+            "prediction": 0
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        },
+        {
+          "timer": 10,
+          "bare_two": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ]
+            ],
+            "finish": 11,
+            "prediction": 1
+          },
+          "bare_four": {
+            "landings": [
+              [
+                32,
+                4,
+                4
+              ],
+              [
+                16,
+                16,
+                8
+              ]
+            ],
+            "finish": 22,
+            "prediction": 1
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ],
+              [
+                16,
+                18,
+                9
+              ]
+            ],
+            "finish": 22,
+            "prediction": 1
+          },
+          "phases": {
+            "d": 33,
+            "timer": 10,
+            "even_phases": 80,
+            "wrong": 0,
+            "wrong_at_four": false,
+            "ever": [
+              80,
+              80,
+              0,
+              0,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ],
+              [
+                16,
+                18,
+                9
+              ]
+            ],
+            "finish": 22,
+            "prediction": 1
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        },
+        {
+          "timer": 20,
+          "bare_two": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ]
+            ],
+            "finish": 11,
+            "prediction": 1
+          },
+          "bare_four": {
+            "landings": [
+              [
+                32,
+                4,
+                4
+              ]
+            ],
+            "finish": 21,
+            "prediction": 1
+          },
+          "delayed_four": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ]
+            ],
+            "finish": 21,
+            "prediction": 1
+          },
+          "phases": {
+            "d": 33,
+            "timer": 20,
+            "even_phases": 80,
+            "wrong": 0,
+            "wrong_at_four": false,
+            "ever": [
+              80,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "walking_four_one_column": {
+            "landings": [
+              [
+                32,
+                6,
+                6
+              ]
+            ],
+            "finish": 21,
+            "prediction": 1
+          },
+          "walking_four_two_columns": {
+            "landings": [],
+            "finish": 6,
+            "prediction": 1
+          }
+        }
+      ],
+      "no_shrink_timer_four": {
+        "bare_two": {
+          "landings": [
+            [
+              32,
+              6,
+              6
+            ],
+            [
+              32,
+              12,
+              6
+            ],
+            [
+              32,
+              24,
+              6
+            ],
+            [
+              32,
+              48,
+              6
+            ],
+            [
+              32,
+              96,
+              6
+            ]
+          ],
+          "finish": 176,
+          "prediction": 1
+        },
+        "bare_four": {
+          "landings": [
+            [
+              32,
+              4,
+              4
+            ],
+            [
+              32,
+              10,
+              5
+            ],
+            [
+              32,
+              24,
+              6
+            ],
+            [
+              32,
+              48,
+              6
+            ],
+            [
+              32,
+              96,
+              6
+            ]
+          ],
+          "finish": 336,
+          "prediction": 1
+        }
+      }
+    }
+  ],
+  "full_resolution": {
+    "9": {
+      "two": {
+        "wrong_times": [],
+        "unfinished_times": []
+      },
+      "four": {
+        "wrong_times": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "unfinished_times": [
+          8
+        ]
+      }
+    },
+    "13": {
+      "two": {
+        "wrong_times": [],
+        "unfinished_times": []
+      },
+      "four": {
+        "wrong_times": [],
+        "unfinished_times": []
+      }
+    },
+    "17": {
+      "two": {
+        "wrong_times": [],
+        "unfinished_times": []
+      },
+      "four": {
+        "wrong_times": [],
+        "unfinished_times": []
+      }
+    },
+    "19": {
+      "two": {
+        "wrong_times": [],
+        "unfinished_times": []
+      },
+      "four": {
+        "wrong_times": [],
+        "unfinished_times": []
+      }
+    },
+    "25": {
+      "two": {
+        "wrong_times": [],
+        "unfinished_times": []
+      },
+      "four": {
+        "wrong_times": [],
+        "unfinished_times": []
+      }
+    },
+    "31": {
+      "two": {
+        "wrong_times": [],
+        "unfinished_times": []
+      },
+      "four": {
+        "wrong_times": [],
+        "unfinished_times": []
+      }
+    }
+  }
+}

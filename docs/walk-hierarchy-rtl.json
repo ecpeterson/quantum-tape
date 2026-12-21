@@ -1,0 +1,168 @@
+{
+  "d": 9,
+  "circumference": 20,
+  "comparisons": 2180,
+  "cycles": 69,
+  "planes_compared": [
+    "cut",
+    "front.q",
+    "front.rim",
+    "fields0",
+    "inbox0",
+    "younger0",
+    "older0",
+    "fields1",
+    "inbox1",
+    "younger1",
+    "older1",
+    "fields2",
+    "inbox2",
+    "younger2",
+    "older2"
+  ],
+  "cases": [
+    {
+      "name": "empty",
+      "inputs": 10,
+      "drain": 0,
+      "reached": [
+        0,
+        0,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 0,
+      "truth": 0
+    },
+    {
+      "name": "four-idle chain",
+      "inputs": 141,
+      "drain": 0,
+      "reached": [
+        1,
+        0,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 0,
+      "truth": 0
+    },
+    {
+      "name": "isolated hit",
+      "inputs": 25,
+      "drain": 148,
+      "reached": [
+        1,
+        1,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 0,
+      "truth": null
+    },
+    {
+      "name": "dense synthetic",
+      "inputs": 93,
+      "drain": 108,
+      "reached": [
+        1,
+        1,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": null
+    },
+    {
+      "name": "walking circuit 0",
+      "inputs": 141,
+      "drain": 108,
+      "reached": [
+        1,
+        1,
+        1
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": 1
+    },
+    {
+      "name": "walking circuit 1",
+      "inputs": 141,
+      "drain": 108,
+      "reached": [
+        0,
+        0,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": 1
+    },
+    {
+      "name": "walking circuit 2",
+      "inputs": 141,
+      "drain": 108,
+      "reached": [
+        0,
+        0,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": 1
+    },
+    {
+      "name": "walking circuit 3",
+      "inputs": 141,
+      "drain": 108,
+      "reached": [
+        1,
+        1,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": 1
+    },
+    {
+      "name": "walking circuit 4",
+      "inputs": 141,
+      "drain": 108,
+      "reached": [
+        0,
+        0,
+        0
+      ],
+      "unfinished": false,
+      "prediction": 0,
+      "truth": 0
+    },
+    {
+      "name": "late walking circuit 46",
+      "inputs": 141,
+      "drain": 64,
+      "reached": [
+        1,
+        1,
+        1
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": 0
+    },
+    {
+      "name": "late walking circuit 725",
+      "inputs": 141,
+      "drain": 64,
+      "reached": [
+        1,
+        1,
+        1
+      ],
+      "unfinished": false,
+      "prediction": 1,
+      "truth": 1
+    }
+  ]
+}

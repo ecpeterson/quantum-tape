@@ -1,0 +1,530 @@
+{
+  "early-low7": {
+    "job": {
+      "d": 7,
+      "slack": null,
+      "seed": 41071,
+      "p": 0.0001,
+      "idle": 1e-05,
+      "raw_p": 0.001,
+      "decoder": "hierarchy",
+      "laps": 35,
+      "templates": {
+        "INIT": 1,
+        "NARROW": 1,
+        "T+Y": 15,
+        "DUMP+NARROW": 9,
+        "S+NARROW": 5,
+        "S": 1,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "ACCEPT": 1
+      },
+      "din": "1",
+      "reply": "1111",
+      "checks": 0,
+      "corrections": {
+        "x": 30,
+        "z": 31,
+        "other": 1
+      },
+      "detectors": 955947,
+      "events": 1505,
+      "slices": 3927,
+      "clocks": 4148,
+      "reports_sha256": "3bda4cdece957a94b8b15bc6bb4679dc0258aa6bd2028ee93bf587e75e7f433a",
+      "early_y": true,
+      "rtl_decoder": true,
+      "stress": false,
+      "ratio": 18,
+      "depth": 8,
+      "slots": 8,
+      "eager": true,
+      "master_edges": 66368,
+      "launches": 15,
+      "detector_words": 51051,
+      "decoder_rows": 3927,
+      "empty_tail": 0,
+      "timing": {
+        "total_fast": 1194624,
+        "peak_fifo": 0,
+        "queue_wait_fast": 0,
+        "commit_wait_fast": 0,
+        "early_wait_fast": 0,
+        "service_fast": 73436,
+        "max_service_fast": 270,
+        "max_latency_fast": 270,
+        "extra_fast": 0
+      }
+    },
+    "measured": {
+      "ratio": 18,
+      "depth": 8,
+      "peak": 0,
+      "queue": 0,
+      "early": 0,
+      "commit": 0,
+      "extra": 0
+    },
+    "decisions": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "service_p50_p95_p99_max": [
+      5,
+      95,
+      156,
+      270
+    ],
+    "max_pairs": 7,
+    "active_chart_rows": 0,
+    "coverage": {
+      "assignments": {
+        "unit": 670,
+        "exit": 162,
+        "double": 1,
+        "hint": 1
+      },
+      "hierarchy": {
+        "hits": 1505,
+        "rows": 3927,
+        "packets": 35,
+        "pending_packets": 4,
+        "live_hits": 34,
+        "live_promotions": 0,
+        "straddling_pairs": 6
+      },
+      "charts": 0,
+      "peak_charts": 0,
+      "live_hit_checks": 2566
+    },
+    "other_measured": [
+      {
+        "ratio": 8,
+        "depth": 8,
+        "peak": 2,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 15,
+        "depth": 16,
+        "peak": 1,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      }
+    ],
+    "depth8_model": [
+      {
+        "ratio": 4,
+        "depth": 8,
+        "peak": 5,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 8,
+        "depth": 8,
+        "peak": 2,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 12,
+        "depth": 8,
+        "peak": 1,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 14,
+        "depth": 8,
+        "peak": 1,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 15,
+        "depth": 8,
+        "peak": 1,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 16,
+        "depth": 8,
+        "peak": 1,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 17,
+        "depth": 8,
+        "peak": 0,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 18,
+        "depth": 8,
+        "peak": 0,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 20,
+        "depth": 8,
+        "peak": 0,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      }
+    ],
+    "first_unstalled_ratio": {
+      "depth8": 4,
+      "depth16": 2,
+      "depth8_wait92": 75
+    },
+    "wait92_model": {
+      "ratio": 8,
+      "depth": 8,
+      "peak": 2,
+      "queue": 0,
+      "early": 311,
+      "commit": 0,
+      "extra": 311
+    },
+    "fixed_schedule_stress": {
+      "assignments": {
+        "unit": 665,
+        "exit": 350,
+        "double": 11,
+        "hint": 5
+      },
+      "hierarchy": {
+        "hits": 2052,
+        "rows": 3927,
+        "promotions": 344,
+        "entered_0": 341,
+        "entered_1": 292,
+        "entered_2": 126,
+        "right_exits": 120,
+        "unique": 3,
+        "chart_transfers": 87,
+        "retagged": 40,
+        "packets": 35,
+        "pending_packets": 11,
+        "live_hits": 48,
+        "live_promotions": 0,
+        "live_at_commit": 33,
+        "straddling_pairs": 6,
+        "parity_exits": 4
+      },
+      "charts": 10249,
+      "peak_charts": 7,
+      "live_hit_checks": 3648
+    }
+  },
+  "early-noisy7": {
+    "job": {
+      "d": 7,
+      "slack": null,
+      "seed": 41271,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "hierarchy",
+      "laps": 35,
+      "templates": {
+        "INIT": 1,
+        "NARROW": 1,
+        "T+Y": 15,
+        "S+NARROW": 8,
+        "DUMP+NARROW": 6,
+        "S": 1,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "REJECT": 1
+      },
+      "din": "1",
+      "reply": "1000",
+      "checks": 9,
+      "corrections": {
+        "x": 74,
+        "z": 75,
+        "other": 7
+      },
+      "detectors": 950739,
+      "events": 13512,
+      "slices": 3920,
+      "clocks": 4148,
+      "reports_sha256": "21e0f5c3f8ecd5397d2a5f95d4725bda75ea1e5bf7363449c07ed255a07312aa",
+      "early_y": true,
+      "rtl_decoder": true,
+      "stress": true,
+      "ratio": 18,
+      "depth": 8,
+      "slots": 8,
+      "eager": true,
+      "master_edges": 66368,
+      "launches": 15,
+      "detector_words": 50960,
+      "decoder_rows": 3927,
+      "empty_tail": 7,
+      "timing": {
+        "total_fast": 1194624,
+        "peak_fifo": 8,
+        "queue_wait_fast": 0,
+        "commit_wait_fast": 0,
+        "early_wait_fast": 0,
+        "service_fast": 687024,
+        "max_service_fast": 963,
+        "max_latency_fast": 2557,
+        "extra_fast": 0
+      }
+    },
+    "measured": {
+      "ratio": 18,
+      "depth": 8,
+      "peak": 8,
+      "queue": 0,
+      "early": 0,
+      "commit": 0,
+      "extra": 0
+    },
+    "decisions": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      30,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "service_p50_p95_p99_max": [
+      167,
+      406,
+      533,
+      963
+    ],
+    "max_pairs": 25,
+    "active_chart_rows": 322,
+    "coverage": {
+      "assignments": {
+        "exit": 1239,
+        "unit": 6047,
+        "hint": 79,
+        "double": 44
+      },
+      "hierarchy": {
+        "rows": 3920,
+        "hits": 13512,
+        "straddling_pairs": 36,
+        "packets": 34,
+        "pending_packets": 18,
+        "live_hits": 227,
+        "live_promotions": 0,
+        "promotions": 12,
+        "entered_0": 12,
+        "entered_1": 8,
+        "right_exits": 2,
+        "entered_2": 3,
+        "chart_transfers": 1,
+        "retagged": 1,
+        "live_at_commit": 1
+      },
+      "charts": 322,
+      "peak_charts": 1,
+      "live_hit_checks": 22976
+    },
+    "other_measured": [
+      {
+        "ratio": 8,
+        "depth": 8,
+        "peak": 8,
+        "queue": 220145,
+        "early": 0,
+        "commit": 0,
+        "extra": 220145
+      },
+      {
+        "ratio": 15,
+        "depth": 16,
+        "peak": 14,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      }
+    ],
+    "depth8_model": [
+      {
+        "ratio": 4,
+        "depth": 8,
+        "peak": 8,
+        "queue": 449739,
+        "early": 0,
+        "commit": 0,
+        "extra": 449739
+      },
+      {
+        "ratio": 8,
+        "depth": 8,
+        "peak": 8,
+        "queue": 220145,
+        "early": 0,
+        "commit": 0,
+        "extra": 220145
+      },
+      {
+        "ratio": 12,
+        "depth": 8,
+        "peak": 8,
+        "queue": 46222,
+        "early": 0,
+        "commit": 0,
+        "extra": 46222
+      },
+      {
+        "ratio": 14,
+        "depth": 8,
+        "peak": 8,
+        "queue": 10366,
+        "early": 0,
+        "commit": 0,
+        "extra": 10366
+      },
+      {
+        "ratio": 15,
+        "depth": 8,
+        "peak": 8,
+        "queue": 4788,
+        "early": 0,
+        "commit": 0,
+        "extra": 4788
+      },
+      {
+        "ratio": 16,
+        "depth": 8,
+        "peak": 8,
+        "queue": 1336,
+        "early": 0,
+        "commit": 0,
+        "extra": 1336
+      },
+      {
+        "ratio": 17,
+        "depth": 8,
+        "peak": 8,
+        "queue": 397,
+        "early": 0,
+        "commit": 0,
+        "extra": 397
+      },
+      {
+        "ratio": 18,
+        "depth": 8,
+        "peak": 8,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      },
+      {
+        "ratio": 20,
+        "depth": 8,
+        "peak": 6,
+        "queue": 0,
+        "early": 0,
+        "commit": 0,
+        "extra": 0
+      }
+    ],
+    "first_unstalled_ratio": {
+      "depth8": 18,
+      "depth16": 15,
+      "depth8_wait92": 141
+    },
+    "wait92_model": {
+      "ratio": 8,
+      "depth": 8,
+      "peak": 8,
+      "queue": 204716,
+      "early": 18734,
+      "commit": 0,
+      "extra": 223450
+    },
+    "fixed_schedule_stress": {
+      "assignments": {
+        "exit": 1416,
+        "unit": 6015,
+        "double": 85,
+        "hint": 98
+      },
+      "hierarchy": {
+        "rows": 3920,
+        "hits": 14034,
+        "promotions": 320,
+        "entered_0": 317,
+        "entered_1": 262,
+        "entered_2": 116,
+        "right_exits": 120,
+        "unique": 3,
+        "straddling_pairs": 36,
+        "chart_transfers": 81,
+        "retagged": 41,
+        "packets": 34,
+        "pending_packets": 19,
+        "live_hits": 240,
+        "live_promotions": 0,
+        "live_at_commit": 29,
+        "parity_exits": 4
+      },
+      "charts": 9680,
+      "peak_charts": 7,
+      "live_hit_checks": 23975
+    }
+  }
+}

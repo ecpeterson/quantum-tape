@@ -1,0 +1,254 @@
+[
+  {
+    "d": 3,
+    "lookahead": 3,
+    "T": {
+      "lap_reports": 3166,
+      "prefix_reports": 165,
+      "a": {
+        "distance": 3,
+        "reports": [
+          57,
+          119,
+          179
+        ]
+      }
+    },
+    "open": {
+      "lap_reports": 616,
+      "prefix_reports": 0,
+      "x0": {
+        "distance": 3,
+        "reports": [
+          9,
+          19,
+          27
+        ]
+      },
+      "z0": {
+        "distance": 1,
+        "reports": [
+          605
+        ]
+      }
+    },
+    "moving": {
+      "lap_reports": 616,
+      "prefix_reports": 33,
+      "x0": {
+        "distance": 3,
+        "reports": [
+          9,
+          19,
+          27
+        ]
+      },
+      "z0": {
+        "distance": 2,
+        "reports": [
+          608,
+          618
+        ]
+      }
+    },
+    "parked": {
+      "lap_reports": 616,
+      "prefix_reports": 24,
+      "x0": {
+        "distance": 3,
+        "reports": [
+          9,
+          19,
+          27
+        ]
+      },
+      "z0": {
+        "distance": 4,
+        "reports": [
+          605,
+          616,
+          624,
+          632
+        ]
+      }
+    }
+  },
+  {
+    "d": 5,
+    "lookahead": 5,
+    "T": {
+      "lap_reports": 12519,
+      "prefix_reports": 725,
+      "a": {
+        "distance": 5,
+        "reports": [
+          154,
+          321,
+          486,
+          653,
+          818
+        ]
+      }
+    },
+    "open": {
+      "lap_reports": 2436,
+      "prefix_reports": 0,
+      "x0": {
+        "distance": 5,
+        "reports": [
+          26,
+          53,
+          78,
+          105,
+          130
+        ]
+      },
+      "z0": {
+        "distance": 1,
+        "reports": [
+          2407
+        ]
+      }
+    },
+    "moving": {
+      "lap_reports": 2436,
+      "prefix_reports": 145,
+      "x0": {
+        "distance": 5,
+        "reports": [
+          26,
+          53,
+          78,
+          105,
+          130
+        ]
+      },
+      "z0": {
+        "distance": 2,
+        "reports": [
+          2412,
+          2440
+        ]
+      }
+    },
+    "parked": {
+      "lap_reports": 2436,
+      "prefix_reports": 120,
+      "x0": {
+        "distance": 5,
+        "reports": [
+          26,
+          53,
+          78,
+          105,
+          130
+        ]
+      },
+      "z0": {
+        "distance": 6,
+        "reports": [
+          2407,
+          2436,
+          2460,
+          2484,
+          2508,
+          2532
+        ]
+      }
+    }
+  },
+  {
+    "d": 7,
+    "lookahead": 7,
+    "T": {
+      "lap_reports": 31660,
+      "prefix_reports": 1925,
+      "a": {
+        "distance": 7,
+        "reports": [
+          295,
+          615,
+          933,
+          1253,
+          1571,
+          1891,
+          2209
+        ]
+      }
+    },
+    "open": {
+      "lap_reports": 6160,
+      "prefix_reports": 0,
+      "x0": {
+        "distance": 7,
+        "reports": [
+          51,
+          103,
+          153,
+          205,
+          255,
+          307,
+          357
+        ]
+      },
+      "z0": {
+        "distance": 1,
+        "reports": [
+          6105
+        ]
+      }
+    },
+    "moving": {
+      "lap_reports": 6160,
+      "prefix_reports": 385,
+      "x0": {
+        "distance": 7,
+        "reports": [
+          51,
+          103,
+          153,
+          205,
+          255,
+          307,
+          357
+        ]
+      },
+      "z0": {
+        "distance": 2,
+        "reports": [
+          6112,
+          6166
+        ]
+      }
+    },
+    "parked": {
+      "lap_reports": 6160,
+      "prefix_reports": 336,
+      "x0": {
+        "distance": 7,
+        "reports": [
+          51,
+          103,
+          153,
+          205,
+          255,
+          307,
+          357
+        ]
+      },
+      "z0": {
+        "distance": 8,
+        "reports": [
+          6105,
+          6160,
+          6208,
+          6256,
+          6304,
+          6352,
+          6400,
+          6448
+        ]
+      }
+    }
+  }
+]

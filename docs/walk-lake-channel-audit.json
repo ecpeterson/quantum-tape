@@ -1,0 +1,121 @@
+{
+  "d": 7,
+  "phase": 0,
+  "slot": 328,
+  "cases": [
+    {
+      "basis": "X",
+      "tick": 328,
+      "region": "AB",
+      "physical": 6969,
+      "signatures": 2328
+    },
+    {
+      "basis": "X",
+      "tick": 329,
+      "region": "AB",
+      "physical": 6983,
+      "signatures": 2328
+    },
+    {
+      "basis": "X",
+      "tick": 654,
+      "region": "AB",
+      "physical": 6983,
+      "signatures": 2328
+    },
+    {
+      "basis": "X",
+      "tick": 655,
+      "region": "AB",
+      "physical": 6969,
+      "signatures": 2328
+    },
+    {
+      "basis": "X",
+      "tick": 327,
+      "region": "A",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "X",
+      "tick": 327,
+      "region": "B",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "X",
+      "tick": 656,
+      "region": "A",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "X",
+      "tick": 656,
+      "region": "B",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "Z",
+      "tick": 328,
+      "region": "AB",
+      "physical": 6969,
+      "signatures": 2328
+    },
+    {
+      "basis": "Z",
+      "tick": 329,
+      "region": "AB",
+      "physical": 6983,
+      "signatures": 2328
+    },
+    {
+      "basis": "Z",
+      "tick": 654,
+      "region": "AB",
+      "physical": 6983,
+      "signatures": 2328
+    },
+    {
+      "basis": "Z",
+      "tick": 655,
+      "region": "AB",
+      "physical": 6969,
+      "signatures": 2328
+    },
+    {
+      "basis": "Z",
+      "tick": 327,
+      "region": "A",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "Z",
+      "tick": 327,
+      "region": "B",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "Z",
+      "tick": 656,
+      "region": "A",
+      "physical": 3227,
+      "signatures": 1024
+    },
+    {
+      "basis": "Z",
+      "tick": 656,
+      "region": "B",
+      "physical": 3227,
+      "signatures": 1024
+    }
+  ],
+  "physical": 81624,
+  "passed": 26816
+}

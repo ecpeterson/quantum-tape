@@ -1,0 +1,1457 @@
+{
+  "trials": 2162688,
+  "cases": [
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 2,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        2,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 11,
+      "drained_by": 17
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 2,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 2,
+      "growth": 3,
+      "phase": 0,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        131071,
+        2,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 11,
+      "drained_by": 17
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 2,
+      "growth": 3,
+      "phase": 1,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 2,
+      "growth": 4,
+      "phase": 0,
+      "timers": [
+        6,
+        24,
+        96,
+        384
+      ],
+      "reached": [
+        131071,
+        2,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 11,
+      "drained_by": 17
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 2,
+      "growth": 4,
+      "phase": 1,
+      "timers": [
+        6,
+        24,
+        96,
+        384
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 3,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 3,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        3,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 9,
+      "drained_by": 14
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 3,
+      "growth": 2,
+      "phase": 2,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 3,
+      "growth": 3,
+      "phase": 0,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 3,
+      "growth": 3,
+      "phase": 1,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        131071,
+        3,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 9,
+      "drained_by": 14
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 3,
+      "growth": 3,
+      "phase": 2,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 4,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 4,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 4,
+      "growth": 2,
+      "phase": 2,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        3,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 9,
+      "drained_by": 13
+    },
+    {
+      "box": [
+        3,
+        2,
+        3
+      ],
+      "shots": 131072,
+      "exhaustive": true,
+      "period": 4,
+      "growth": 2,
+      "phase": 3,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        131071,
+        0,
+        0,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 5,
+      "drained_by": 7
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        272,
+        174,
+        173
+      ],
+      "overflow": 173,
+      "charge_ticks": 93,
+      "drained_by": 93
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        268,
+        182,
+        181
+      ],
+      "overflow": 180,
+      "charge_ticks": 93,
+      "drained_by": 93
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 3,
+      "phase": 0,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        1960,
+        272,
+        167,
+        166
+      ],
+      "overflow": 159,
+      "charge_ticks": 243,
+      "drained_by": 243
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 3,
+      "phase": 1,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        1960,
+        268,
+        177,
+        174
+      ],
+      "overflow": 172,
+      "charge_ticks": 243,
+      "drained_by": 243
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 4,
+      "phase": 0,
+      "timers": [
+        6,
+        24,
+        96,
+        384
+      ],
+      "reached": [
+        1960,
+        272,
+        157,
+        39
+      ],
+      "overflow": 0,
+      "charge_ticks": 449,
+      "drained_by": 512
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 4,
+      "phase": 1,
+      "timers": [
+        6,
+        24,
+        96,
+        384
+      ],
+      "reached": [
+        1960,
+        268,
+        171,
+        37
+      ],
+      "overflow": 0,
+      "charge_ticks": 310,
+      "drained_by": 512
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        246,
+        148,
+        136
+      ],
+      "overflow": 100,
+      "charge_ticks": 93,
+      "drained_by": 93
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        197,
+        128,
+        113
+      ],
+      "overflow": 81,
+      "charge_ticks": 93,
+      "drained_by": 93
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 2,
+      "phase": 2,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        213,
+        121,
+        109
+      ],
+      "overflow": 79,
+      "charge_ticks": 93,
+      "drained_by": 93
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 3,
+      "phase": 0,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        1960,
+        246,
+        87,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 73,
+      "drained_by": 80
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 3,
+      "phase": 1,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        1960,
+        197,
+        66,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 72,
+      "drained_by": 80
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 3,
+      "phase": 2,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        1960,
+        213,
+        64,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 64,
+      "drained_by": 80
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        200,
+        79,
+        31
+      ],
+      "overflow": 0,
+      "charge_ticks": 88,
+      "drained_by": 92
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        196,
+        98,
+        35
+      ],
+      "overflow": 0,
+      "charge_ticks": 84,
+      "drained_by": 92
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 2,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        178,
+        62,
+        20
+      ],
+      "overflow": 0,
+      "charge_ticks": 88,
+      "drained_by": 92
+    },
+    {
+      "box": [
+        5,
+        4,
+        4
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 3,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        1960,
+        180,
+        71,
+        18
+      ],
+      "overflow": 0,
+      "charge_ticks": 78,
+      "drained_by": 92
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        1174,
+        384,
+        356
+      ],
+      "overflow": 352,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        1110,
+        378,
+        353
+      ],
+      "overflow": 352,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 3,
+      "phase": 0,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        2048,
+        1174,
+        346,
+        299
+      ],
+      "overflow": 296,
+      "charge_ticks": 244,
+      "drained_by": 244
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 3,
+      "phase": 1,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        2048,
+        1110,
+        344,
+        320
+      ],
+      "overflow": 315,
+      "charge_ticks": 244,
+      "drained_by": 244
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 4,
+      "phase": 0,
+      "timers": [
+        6,
+        24,
+        96,
+        384
+      ],
+      "reached": [
+        2048,
+        1174,
+        304,
+        227
+      ],
+      "overflow": 5,
+      "charge_ticks": 514,
+      "drained_by": 514
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 2,
+      "growth": 4,
+      "phase": 1,
+      "timers": [
+        6,
+        24,
+        96,
+        384
+      ],
+      "reached": [
+        2048,
+        1110,
+        319,
+        253
+      ],
+      "overflow": 3,
+      "charge_ticks": 514,
+      "drained_by": 514
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        787,
+        303,
+        261
+      ],
+      "overflow": 244,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        702,
+        296,
+        254
+      ],
+      "overflow": 240,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 2,
+      "phase": 2,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        776,
+        321,
+        280
+      ],
+      "overflow": 257,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 3,
+      "phase": 0,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        2048,
+        787,
+        235,
+        88
+      ],
+      "overflow": 0,
+      "charge_ticks": 194,
+      "drained_by": 243
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 3,
+      "phase": 1,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        2048,
+        702,
+        228,
+        82
+      ],
+      "overflow": 0,
+      "charge_ticks": 194,
+      "drained_by": 243
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 3,
+      "growth": 3,
+      "phase": 2,
+      "timers": [
+        6,
+        18,
+        54,
+        162
+      ],
+      "reached": [
+        2048,
+        776,
+        252,
+        100
+      ],
+      "overflow": 0,
+      "charge_ticks": 201,
+      "drained_by": 243
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 0,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        741,
+        272,
+        215
+      ],
+      "overflow": 127,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 1,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        693,
+        240,
+        172
+      ],
+      "overflow": 91,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 2,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        669,
+        253,
+        188
+      ],
+      "overflow": 103,
+      "charge_ticks": 94,
+      "drained_by": 94
+    },
+    {
+      "box": [
+        10,
+        6,
+        5
+      ],
+      "shots": 2048,
+      "exhaustive": false,
+      "period": 4,
+      "growth": 2,
+      "phase": 3,
+      "timers": [
+        6,
+        12,
+        24,
+        48
+      ],
+      "reached": [
+        2048,
+        695,
+        275,
+        221
+      ],
+      "overflow": 131,
+      "charge_ticks": 94,
+      "drained_by": 94
+    }
+  ],
+  "continuations": [
+    {
+      "period": 2,
+      "growth": 4,
+      "phase": 0,
+      "shots": 2048,
+      "timers": [
+        6,
+        24,
+        96,
+        384,
+        1536
+      ],
+      "reached": [
+        2048,
+        1174,
+        304,
+        227,
+        5
+      ],
+      "overflow": 0,
+      "charge_ticks": 621,
+      "drained_by": null
+    },
+    {
+      "period": 2,
+      "growth": 4,
+      "phase": 1,
+      "shots": 2048,
+      "timers": [
+        6,
+        24,
+        96,
+        384,
+        1536
+      ],
+      "reached": [
+        2048,
+        1110,
+        319,
+        253,
+        3
+      ],
+      "overflow": 0,
+      "charge_ticks": 677,
+      "drained_by": null
+    },
+    {
+      "period": 4,
+      "growth": 2,
+      "phase": 0,
+      "shots": 2048,
+      "timers": [
+        6,
+        12,
+        24,
+        48,
+        96,
+        192,
+        384
+      ],
+      "reached": [
+        2048,
+        741,
+        272,
+        215,
+        127,
+        11,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 320,
+      "drained_by": null
+    },
+    {
+      "period": 4,
+      "growth": 2,
+      "phase": 1,
+      "shots": 2048,
+      "timers": [
+        6,
+        12,
+        24,
+        48,
+        96,
+        192,
+        384
+      ],
+      "reached": [
+        2048,
+        693,
+        240,
+        172,
+        91,
+        5,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 201,
+      "drained_by": null
+    },
+    {
+      "period": 4,
+      "growth": 2,
+      "phase": 2,
+      "shots": 2048,
+      "timers": [
+        6,
+        12,
+        24,
+        48,
+        96,
+        192,
+        384
+      ],
+      "reached": [
+        2048,
+        669,
+        253,
+        188,
+        103,
+        10,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 326,
+      "drained_by": null
+    },
+    {
+      "period": 4,
+      "growth": 2,
+      "phase": 3,
+      "shots": 2048,
+      "timers": [
+        6,
+        12,
+        24,
+        48,
+        96,
+        192,
+        384
+      ],
+      "reached": [
+        2048,
+        695,
+        275,
+        221,
+        131,
+        8,
+        0
+      ],
+      "overflow": 0,
+      "charge_ticks": 332,
+      "drained_by": null
+    }
+  ]
+}

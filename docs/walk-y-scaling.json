@@ -1,0 +1,170 @@
+{
+  "mask_classes": 39,
+  "local_clip": 18,
+  "polynomial_checks": [
+    33,
+    35,
+    37
+  ],
+  "bundled_matches": [
+    3,
+    5,
+    7
+  ],
+  "templates": [
+    {
+      "d": 5,
+      "old": 24,
+      "final": 28,
+      "data": 25,
+      "independent_pairs": 4,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 7,
+      "old": 48,
+      "final": 54,
+      "data": 49,
+      "independent_pairs": 6,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 9,
+      "old": 80,
+      "final": 88,
+      "data": 81,
+      "independent_pairs": 8,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 11,
+      "old": 120,
+      "final": 130,
+      "data": 121,
+      "independent_pairs": 10,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 13,
+      "old": 168,
+      "final": 180,
+      "data": 169,
+      "independent_pairs": 12,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 15,
+      "old": 224,
+      "final": 238,
+      "data": 225,
+      "independent_pairs": 14,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 17,
+      "old": 288,
+      "final": 304,
+      "data": 289,
+      "independent_pairs": 16,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 19,
+      "old": 360,
+      "final": 378,
+      "data": 361,
+      "independent_pairs": 18,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 21,
+      "old": 440,
+      "final": 460,
+      "data": 441,
+      "independent_pairs": 20,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 23,
+      "old": 528,
+      "final": 550,
+      "data": 529,
+      "independent_pairs": 22,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 25,
+      "old": 624,
+      "final": 648,
+      "data": 625,
+      "independent_pairs": 24,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 27,
+      "old": 728,
+      "final": 754,
+      "data": 729,
+      "independent_pairs": 26,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 29,
+      "old": 840,
+      "final": 868,
+      "data": 841,
+      "independent_pairs": 28,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 31,
+      "old": 960,
+      "final": 990,
+      "data": 961,
+      "independent_pairs": 30,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 33,
+      "old": 1088,
+      "final": 1120,
+      "data": 1089,
+      "independent_pairs": 32,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 35,
+      "old": 1224,
+      "final": 1258,
+      "data": 1225,
+      "independent_pairs": 34,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 37,
+      "old": 1368,
+      "final": 1404,
+      "data": 1369,
+      "independent_pairs": 36,
+      "maximum_incidence": 2
+    },
+    {
+      "d": 39,
+      "old": 1520,
+      "final": 1558,
+      "data": 1521,
+      "independent_pairs": 38,
+      "maximum_incidence": 2
+    }
+  ],
+  "archive_matches": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+  ]
+}

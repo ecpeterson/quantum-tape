@@ -1,0 +1,686 @@
+{
+  "experiment": "Moving AB, BC, AB with three resident patches and an empty slot. d rounds per merge. One pitch before and after. No data readout between merges.",
+  "distance": "Minimum distinct physical fault locations for an undetected flip of the indicated sign. Other signs unrestricted. Each minimizing witness replayed in Stim.",
+  "prefix_ZZ": "Each cut returns the whole incoming parity history through that merge. No later walking or data readout.",
+  "Z_to_Z": [
+    "AB1",
+    "BC",
+    "AB2",
+    "A",
+    "B",
+    "C"
+  ],
+  "X_to_X": [
+    "X_A X_B X_C"
+  ],
+  "X_to_Z": [
+    "AB1 xor A xor B",
+    "BC xor B xor C",
+    "AB2 xor A xor B"
+  ],
+  "signed_flows_checked": "Three ZZ measurements, three transported Z representatives and the transported X product. Tested on the circuit body after stripping preparation and terminal readout.",
+  "runs": [
+    {
+      "d": 3,
+      "gap": 5,
+      "pitch": 8,
+      "circumference": 32,
+      "starts": [
+        8,
+        16,
+        24
+      ],
+      "bridge_x": [
+        15,
+        31,
+        31
+      ],
+      "steps": 35,
+      "reports_at_cuts": [
+        375,
+        651,
+        927
+      ],
+      "reports_total": 1218,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "Z_to_Z": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "X_to_X": [
+        3
+      ],
+      "X_to_Z": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "d": 3,
+      "gap": 0,
+      "pitch": 8,
+      "circumference": 32,
+      "starts": [
+        8,
+        11,
+        14
+      ],
+      "bridge_x": [
+        15,
+        26,
+        21
+      ],
+      "steps": 25,
+      "reports_at_cuts": [
+        375,
+        486,
+        597
+      ],
+      "reports_total": 888,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "Z_to_Z": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "X_to_X": [
+        3
+      ],
+      "X_to_Z": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "d": 5,
+      "gap": 7,
+      "pitch": 12,
+      "circumference": 48,
+      "starts": [
+        12,
+        24,
+        36
+      ],
+      "bridge_x": [
+        23,
+        47,
+        47
+      ],
+      "steps": 53,
+      "reports_at_cuts": [
+        1504,
+        2573,
+        3642
+      ],
+      "reports_total": 4761,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "Z_to_Z": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "X_to_X": [
+        5
+      ],
+      "X_to_Z": [
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "d": 5,
+      "gap": 0,
+      "pitch": 12,
+      "circumference": 48,
+      "starts": [
+        12,
+        17,
+        22
+      ],
+      "bridge_x": [
+        23,
+        40,
+        33
+      ],
+      "steps": 39,
+      "reports_at_cuts": [
+        1504,
+        1964,
+        2424
+      ],
+      "reports_total": 3543,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "Z_to_Z": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "X_to_X": [
+        5
+      ],
+      "X_to_Z": [
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "d": 7,
+      "gap": 9,
+      "pitch": 16,
+      "circumference": 64,
+      "starts": [
+        16,
+        32,
+        48
+      ],
+      "bridge_x": [
+        31,
+        63,
+        63
+      ],
+      "steps": 71,
+      "reports_at_cuts": [
+        3837,
+        6519,
+        9201
+      ],
+      "reports_total": 11988,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "Z_to_Z": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "X_to_X": [
+        7
+      ],
+      "X_to_Z": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "d": 7,
+      "gap": 0,
+      "pitch": 16,
+      "circumference": 64,
+      "starts": [
+        16,
+        23,
+        30
+      ],
+      "bridge_x": [
+        31,
+        54,
+        45
+      ],
+      "steps": 53,
+      "reports_at_cuts": [
+        3837,
+        5034,
+        6231
+      ],
+      "reports_total": 9018,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "Z_to_Z": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "X_to_X": [
+        7
+      ],
+      "X_to_Z": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "d": 9,
+      "gap": 11,
+      "pitch": 20,
+      "circumference": 80,
+      "starts": [
+        20,
+        40,
+        60
+      ],
+      "bridge_x": [
+        39,
+        79,
+        79
+      ],
+      "steps": 89,
+      "reports_at_cuts": [
+        7806,
+        13209,
+        18612
+      ],
+      "reports_total": 24195,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "Z_to_Z": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "X_to_X": [
+        9
+      ],
+      "X_to_Z": [
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "d": 9,
+      "gap": 0,
+      "pitch": 20,
+      "circumference": 80,
+      "starts": [
+        20,
+        29,
+        38
+      ],
+      "bridge_x": [
+        39,
+        68,
+        57
+      ],
+      "steps": 67,
+      "reports_at_cuts": [
+        7806,
+        10272,
+        12738
+      ],
+      "reports_total": 18321,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "Z_to_Z": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "X_to_X": [
+        9
+      ],
+      "X_to_Z": [
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "single_station": [
+    {
+      "d": 3,
+      "gap": [
+        21,
+        5
+      ],
+      "pitch": 8,
+      "circumference": 32,
+      "starts": [
+        8,
+        32,
+        40
+      ],
+      "bridge_x": [
+        15,
+        15,
+        15
+      ],
+      "steps": 51,
+      "reports_at_cuts": [
+        375,
+        1179,
+        1455
+      ],
+      "reports_total": 1746,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "Z_to_Z": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "X_to_X": [
+        3
+      ],
+      "X_to_Z": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "d": 5,
+      "gap": [
+        31,
+        7
+      ],
+      "pitch": 12,
+      "circumference": 48,
+      "starts": [
+        12,
+        48,
+        60
+      ],
+      "bridge_x": [
+        23,
+        23,
+        23
+      ],
+      "steps": 77,
+      "reports_at_cuts": [
+        1504,
+        4661,
+        5730
+      ],
+      "reports_total": 6849,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "Z_to_Z": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "X_to_X": [
+        5
+      ],
+      "X_to_Z": [
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "d": 7,
+      "gap": [
+        41,
+        9
+      ],
+      "pitch": 16,
+      "circumference": 64,
+      "starts": [
+        16,
+        64,
+        80
+      ],
+      "bridge_x": [
+        31,
+        31,
+        31
+      ],
+      "steps": 103,
+      "reports_at_cuts": [
+        3837,
+        11799,
+        14481
+      ],
+      "reports_total": 17268,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "Z_to_Z": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "X_to_X": [
+        7
+      ],
+      "X_to_Z": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "d": 9,
+      "gap": [
+        51,
+        11
+      ],
+      "pitch": 20,
+      "circumference": 80,
+      "starts": [
+        20,
+        80,
+        100
+      ],
+      "bridge_x": [
+        39,
+        39,
+        39
+      ],
+      "steps": 129,
+      "reports_at_cuts": [
+        7806,
+        23889,
+        29292
+      ],
+      "reports_total": 34875,
+      "signed_flows_checked": 7,
+      "prefix_ZZ": [
+        [
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9,
+          9
+        ]
+      ],
+      "Z_to_Z": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "X_to_X": [
+        9
+      ],
+      "X_to_Z": [
+        9,
+        9,
+        9
+      ]
+    }
+  ]
+}

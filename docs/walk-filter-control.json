@@ -1,0 +1,658 @@
+{
+  "distance": 7,
+  "shots_per_row": 4096,
+  "seed": 418919,
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "isolated_slabs": true,
+  "matching_weight": 1,
+  "scoring": "14-bit packet and, for T+Y, bit 10 before frame propagation",
+  "filter": "intact physical signatures before the same matching decoder",
+  "NARROW": {
+    "detectors": 30960,
+    "edges": 81562,
+    "parallel_discarded": 0,
+    "rates": [
+      {
+        "p": 1e-05,
+        "seed": 6524316237441095017,
+        "shots": 4096,
+        "hits": 17960,
+        "residual_hits": 9,
+        "any_packet": {
+          "both_clean": 4096,
+          "introduced": 0,
+          "rescued": 0,
+          "both_wrong": 0,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 0,
+          "with_filter_wrong": 0
+        },
+        "no_singletons": {
+          "residual_hits": 946,
+          "any_packet": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 0,
+            "with_filter_wrong": 0
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 0,
+            "with_singletons_wrong": 0
+          }
+        }
+      },
+      {
+        "p": 3e-05,
+        "seed": 5902152504029241125,
+        "shots": 4096,
+        "hits": 54589,
+        "residual_hits": 93,
+        "any_packet": {
+          "both_clean": 4095,
+          "introduced": 0,
+          "rescued": 1,
+          "both_wrong": 0,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 1,
+          "with_filter_wrong": 0
+        },
+        "no_singletons": {
+          "residual_hits": 2849,
+          "any_packet": {
+            "both_clean": 4095,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 1,
+            "with_filter_wrong": 0
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 0,
+            "with_singletons_wrong": 0
+          }
+        },
+        "rescued_example": {
+          "shot": 2713,
+          "hits": 25,
+          "residual_hits": 0,
+          "truth": 0,
+          "direct": 1,
+          "front": 0,
+          "tail": 0
+        }
+      },
+      {
+        "p": 0.0001,
+        "seed": 3928035869277131784,
+        "shots": 4096,
+        "hits": 181564,
+        "residual_hits": 1117,
+        "any_packet": {
+          "both_clean": 4096,
+          "introduced": 0,
+          "rescued": 0,
+          "both_wrong": 0,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 0,
+          "with_filter_wrong": 0
+        },
+        "no_singletons": {
+          "residual_hits": 10097,
+          "any_packet": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 0,
+            "with_filter_wrong": 0
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 0,
+            "with_singletons_wrong": 0
+          }
+        }
+      },
+      {
+        "p": 0.0003,
+        "seed": 1473260874775912655,
+        "shots": 4096,
+        "hits": 543386,
+        "residual_hits": 9773,
+        "any_packet": {
+          "both_clean": 4067,
+          "introduced": 6,
+          "rescued": 22,
+          "both_wrong": 1,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 23,
+          "with_filter_wrong": 7
+        },
+        "no_singletons": {
+          "residual_hits": 36387,
+          "any_packet": {
+            "both_clean": 4068,
+            "introduced": 5,
+            "rescued": 21,
+            "both_wrong": 2,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 23,
+            "with_filter_wrong": 7
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4088,
+            "introduced": 1,
+            "rescued": 1,
+            "both_wrong": 6,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 7,
+            "with_singletons_wrong": 7
+          }
+        },
+        "introduced_example": {
+          "shot": 303,
+          "hits": 150,
+          "residual_hits": 2,
+          "truth": 530,
+          "direct": 530,
+          "front": 656,
+          "tail": 2
+        },
+        "rescued_example": {
+          "shot": 381,
+          "hits": 112,
+          "residual_hits": 3,
+          "truth": 560,
+          "direct": 561,
+          "front": 544,
+          "tail": 16
+        }
+      },
+      {
+        "p": 0.001,
+        "seed": 1127907102412492429,
+        "shots": 4096,
+        "hits": 1796760,
+        "residual_hits": 103439,
+        "any_packet": {
+          "both_clean": 3551,
+          "introduced": 135,
+          "rescued": 374,
+          "both_wrong": 36,
+          "changed_among_both_wrong": 13,
+          "without_filter_wrong": 410,
+          "with_filter_wrong": 171
+        },
+        "no_singletons": {
+          "residual_hits": 186883,
+          "any_packet": {
+            "both_clean": 3559,
+            "introduced": 127,
+            "rescued": 373,
+            "both_wrong": 37,
+            "changed_among_both_wrong": 13,
+            "without_filter_wrong": 410,
+            "with_filter_wrong": 164
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 3906,
+            "introduced": 26,
+            "rescued": 19,
+            "both_wrong": 145,
+            "changed_among_both_wrong": 2,
+            "without_singletons_wrong": 164,
+            "with_singletons_wrong": 171
+          }
+        },
+        "introduced_example": {
+          "shot": 30,
+          "hits": 469,
+          "residual_hits": 34,
+          "truth": 385,
+          "direct": 385,
+          "front": 384,
+          "tail": 5
+        },
+        "rescued_example": {
+          "shot": 20,
+          "hits": 472,
+          "residual_hits": 26,
+          "truth": 841,
+          "direct": 833,
+          "front": 347,
+          "tail": 530
+        }
+      }
+    ]
+  },
+  "T+Y": {
+    "detectors": 28152,
+    "edges": 73907,
+    "parallel_discarded": 2,
+    "rates": [
+      {
+        "p": 1e-05,
+        "seed": 7886675822026206287,
+        "shots": 4096,
+        "hits": 16475,
+        "residual_hits": 5,
+        "any_packet": {
+          "both_clean": 4095,
+          "introduced": 0,
+          "rescued": 1,
+          "both_wrong": 0,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 1,
+          "with_filter_wrong": 0
+        },
+        "no_singletons": {
+          "residual_hits": 841,
+          "any_packet": {
+            "both_clean": 4095,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 1,
+            "with_filter_wrong": 0
+          },
+          "selector": {
+            "both_clean": 4095,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 1,
+            "with_filter_wrong": 0
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 0,
+            "with_singletons_wrong": 0
+          },
+          "selector": {
+            "both_clean": 4096,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 0,
+            "with_singletons_wrong": 0
+          }
+        },
+        "selector": {
+          "both_clean": 4095,
+          "introduced": 0,
+          "rescued": 1,
+          "both_wrong": 0,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 1,
+          "with_filter_wrong": 0
+        },
+        "rescued_example": {
+          "shot": 4000,
+          "hits": 4,
+          "residual_hits": 0,
+          "truth": 1024,
+          "direct": 512,
+          "front": 1024,
+          "tail": 0
+        }
+      },
+      {
+        "p": 3e-05,
+        "seed": 8024278317209111521,
+        "shots": 4096,
+        "hits": 50342,
+        "residual_hits": 106,
+        "any_packet": {
+          "both_clean": 4093,
+          "introduced": 0,
+          "rescued": 2,
+          "both_wrong": 1,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 3,
+          "with_filter_wrong": 1
+        },
+        "no_singletons": {
+          "residual_hits": 2642,
+          "any_packet": {
+            "both_clean": 4093,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 2,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 3,
+            "with_filter_wrong": 2
+          },
+          "selector": {
+            "both_clean": 4094,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 1,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 2,
+            "with_filter_wrong": 1
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4094,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 1,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 2,
+            "with_singletons_wrong": 1
+          },
+          "selector": {
+            "both_clean": 4095,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 1,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 1,
+            "with_singletons_wrong": 1
+          }
+        },
+        "selector": {
+          "both_clean": 4094,
+          "introduced": 0,
+          "rescued": 1,
+          "both_wrong": 1,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 2,
+          "with_filter_wrong": 1
+        },
+        "rescued_example": {
+          "shot": 2093,
+          "hits": 17,
+          "residual_hits": 0,
+          "truth": 0,
+          "direct": 512,
+          "front": 0,
+          "tail": 0
+        }
+      },
+      {
+        "p": 0.0001,
+        "seed": 3765283983420801519,
+        "shots": 4096,
+        "hits": 166066,
+        "residual_hits": 947,
+        "any_packet": {
+          "both_clean": 4092,
+          "introduced": 0,
+          "rescued": 3,
+          "both_wrong": 1,
+          "changed_among_both_wrong": 1,
+          "without_filter_wrong": 4,
+          "with_filter_wrong": 1
+        },
+        "no_singletons": {
+          "residual_hits": 8955,
+          "any_packet": {
+            "both_clean": 4092,
+            "introduced": 0,
+            "rescued": 3,
+            "both_wrong": 1,
+            "changed_among_both_wrong": 1,
+            "without_filter_wrong": 4,
+            "with_filter_wrong": 1
+          },
+          "selector": {
+            "both_clean": 4093,
+            "introduced": 1,
+            "rescued": 2,
+            "both_wrong": 0,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 2,
+            "with_filter_wrong": 1
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4095,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 1,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 1,
+            "with_singletons_wrong": 1
+          },
+          "selector": {
+            "both_clean": 4095,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 1,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 1,
+            "with_singletons_wrong": 1
+          }
+        },
+        "selector": {
+          "both_clean": 4093,
+          "introduced": 1,
+          "rescued": 2,
+          "both_wrong": 0,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 2,
+          "with_filter_wrong": 1
+        },
+        "rescued_example": {
+          "shot": 1107,
+          "hits": 46,
+          "residual_hits": 0,
+          "truth": 0,
+          "direct": 1024,
+          "front": 0,
+          "tail": 0
+        }
+      },
+      {
+        "p": 0.0003,
+        "seed": 8671762863330680919,
+        "shots": 4096,
+        "hits": 494024,
+        "residual_hits": 8710,
+        "any_packet": {
+          "both_clean": 4047,
+          "introduced": 7,
+          "rescued": 27,
+          "both_wrong": 15,
+          "changed_among_both_wrong": 3,
+          "without_filter_wrong": 42,
+          "with_filter_wrong": 22
+        },
+        "no_singletons": {
+          "residual_hits": 32448,
+          "any_packet": {
+            "both_clean": 4046,
+            "introduced": 8,
+            "rescued": 25,
+            "both_wrong": 17,
+            "changed_among_both_wrong": 3,
+            "without_filter_wrong": 42,
+            "with_filter_wrong": 25
+          },
+          "selector": {
+            "both_clean": 4078,
+            "introduced": 4,
+            "rescued": 5,
+            "both_wrong": 9,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 14,
+            "with_filter_wrong": 13
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 4071,
+            "introduced": 0,
+            "rescued": 3,
+            "both_wrong": 22,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 25,
+            "with_singletons_wrong": 22
+          },
+          "selector": {
+            "both_clean": 4083,
+            "introduced": 0,
+            "rescued": 0,
+            "both_wrong": 13,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 13,
+            "with_singletons_wrong": 13
+          }
+        },
+        "selector": {
+          "both_clean": 4078,
+          "introduced": 4,
+          "rescued": 5,
+          "both_wrong": 9,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 14,
+          "with_filter_wrong": 13
+        },
+        "introduced_example": {
+          "shot": 224,
+          "hits": 136,
+          "residual_hits": 7,
+          "truth": 4,
+          "direct": 4,
+          "front": 516,
+          "tail": 1552
+        },
+        "rescued_example": {
+          "shot": 14,
+          "hits": 155,
+          "residual_hits": 2,
+          "truth": 341,
+          "direct": 1365,
+          "front": 341,
+          "tail": 0
+        }
+      },
+      {
+        "p": 0.001,
+        "seed": 4801216000412436973,
+        "shots": 4096,
+        "hits": 1630105,
+        "residual_hits": 93345,
+        "any_packet": {
+          "both_clean": 3555,
+          "introduced": 106,
+          "rescued": 358,
+          "both_wrong": 77,
+          "changed_among_both_wrong": 24,
+          "without_filter_wrong": 435,
+          "with_filter_wrong": 183
+        },
+        "no_singletons": {
+          "residual_hits": 167928,
+          "any_packet": {
+            "both_clean": 3547,
+            "introduced": 114,
+            "rescued": 353,
+            "both_wrong": 82,
+            "changed_among_both_wrong": 21,
+            "without_filter_wrong": 435,
+            "with_filter_wrong": 196
+          },
+          "selector": {
+            "both_clean": 4039,
+            "introduced": 6,
+            "rescued": 25,
+            "both_wrong": 26,
+            "changed_among_both_wrong": 0,
+            "without_filter_wrong": 51,
+            "with_filter_wrong": 32
+          }
+        },
+        "enable_singletons": {
+          "any_packet": {
+            "both_clean": 3888,
+            "introduced": 12,
+            "rescued": 25,
+            "both_wrong": 171,
+            "changed_among_both_wrong": 4,
+            "without_singletons_wrong": 196,
+            "with_singletons_wrong": 183
+          },
+          "selector": {
+            "both_clean": 4064,
+            "introduced": 0,
+            "rescued": 1,
+            "both_wrong": 31,
+            "changed_among_both_wrong": 0,
+            "without_singletons_wrong": 32,
+            "with_singletons_wrong": 31
+          }
+        },
+        "selector": {
+          "both_clean": 4040,
+          "introduced": 5,
+          "rescued": 25,
+          "both_wrong": 26,
+          "changed_among_both_wrong": 0,
+          "without_filter_wrong": 51,
+          "with_filter_wrong": 31
+        },
+        "introduced_example": {
+          "shot": 8,
+          "hits": 379,
+          "residual_hits": 10,
+          "truth": 8870,
+          "direct": 8870,
+          "front": 8230,
+          "tail": 128
+        },
+        "rescued_example": {
+          "shot": 19,
+          "hits": 424,
+          "residual_hits": 26,
+          "truth": 152,
+          "direct": 408,
+          "front": 664,
+          "tail": 512
+        }
+      }
+    ]
+  }
+}

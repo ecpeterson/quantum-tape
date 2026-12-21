@@ -1,0 +1,419 @@
+[
+  {
+    "source": {
+      "d": 3,
+      "width": 56,
+      "issue": 22,
+      "prefix_rounds": 48,
+      "station_depth": 6,
+      "delivered": 34,
+      "margin": 14
+    },
+    "buffer": {
+      "banks": 10,
+      "detector_width": 96,
+      "count_width": 7,
+      "bits": 57820
+    },
+    "runs": {
+      "last_on_time": {
+        "service": {
+          "*": 18
+        },
+        "d": 3,
+        "width": 56,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 124,
+        "extra_waits": 0,
+        "feedback_waits": 0,
+        "pressure_waits": 0,
+        "peak": 1,
+        "rounds": 7000,
+        "commit": 7021,
+        "response": 7022,
+        "receiver_rounds": 26
+      },
+      "one_late": {
+        "service": {
+          "*": 18,
+          "T": 19,
+          "CHECK": 19
+        },
+        "d": 3,
+        "width": 56,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 140,
+        "extra_waits": 16,
+        "feedback_waits": 16,
+        "pressure_waits": 0,
+        "peak": 1,
+        "rounds": 7896,
+        "commit": 7917,
+        "response": 7918,
+        "receiver_rounds": 26
+      },
+      "half_lap": {
+        "service": {
+          "*": 28,
+          "T": 84
+        },
+        "d": 3,
+        "width": 56,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 155,
+        "extra_waits": 31,
+        "feedback_waits": 31,
+        "pressure_waits": 0,
+        "peak": 2,
+        "rounds": 8736,
+        "commit": 8767,
+        "response": 8768,
+        "receiver_rounds": 36
+      },
+      "burst": {
+        "service": {
+          "*": 28,
+          "CX0": 168,
+          "T": 84
+        },
+        "d": 3,
+        "width": 56,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 185,
+        "extra_waits": 61,
+        "feedback_waits": 31,
+        "pressure_waits": 30,
+        "peak": 3,
+        "rounds": 10416,
+        "commit": 10447,
+        "response": 10448,
+        "receiver_rounds": 36
+      },
+      "overload": {
+        "service": {
+          "*": 112
+        },
+        "d": 3,
+        "width": 56,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": false,
+        "fault": {
+          "kind": "overflow",
+          "edge": 899
+        },
+        "laps": 16,
+        "extra_waits": 11,
+        "feedback_waits": 0,
+        "pressure_waits": 11,
+        "peak": 8,
+        "rounds": 899,
+        "commit": null,
+        "response": null,
+        "receiver_rounds": 0
+      }
+    },
+    "controller_only": {
+      "source_sha256": "0cd3a8e1bcbe9b7b4e5f1159f24cb35462989e924e44547ba75d59e1135712e0",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 425,
+      "flip_flops": 241,
+      "longest_lut_path": 11
+    }
+  },
+  {
+    "source": {
+      "d": 5,
+      "width": 84,
+      "issue": 36,
+      "prefix_rounds": 72,
+      "station_depth": 10,
+      "delivered": 52,
+      "margin": 20
+    },
+    "buffer": {
+      "banks": 10,
+      "detector_width": 288,
+      "count_width": 9,
+      "bits": 249620
+    },
+    "runs": {
+      "last_on_time": {
+        "service": {
+          "*": 30
+        },
+        "d": 5,
+        "width": 84,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 124,
+        "extra_waits": 0,
+        "feedback_waits": 0,
+        "pressure_waits": 0,
+        "peak": 1,
+        "rounds": 10500,
+        "commit": 10535,
+        "response": 10536,
+        "receiver_rounds": 40
+      },
+      "one_late": {
+        "service": {
+          "*": 30,
+          "T": 31,
+          "CHECK": 31
+        },
+        "d": 5,
+        "width": 84,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 140,
+        "extra_waits": 16,
+        "feedback_waits": 16,
+        "pressure_waits": 0,
+        "peak": 1,
+        "rounds": 11844,
+        "commit": 11879,
+        "response": 11880,
+        "receiver_rounds": 40
+      },
+      "half_lap": {
+        "service": {
+          "*": 42,
+          "T": 126
+        },
+        "d": 5,
+        "width": 84,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 155,
+        "extra_waits": 31,
+        "feedback_waits": 31,
+        "pressure_waits": 0,
+        "peak": 2,
+        "rounds": 13104,
+        "commit": 13151,
+        "response": 13152,
+        "receiver_rounds": 52
+      },
+      "burst": {
+        "service": {
+          "*": 42,
+          "CX0": 252,
+          "T": 126
+        },
+        "d": 5,
+        "width": 84,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 185,
+        "extra_waits": 61,
+        "feedback_waits": 31,
+        "pressure_waits": 30,
+        "peak": 3,
+        "rounds": 15624,
+        "commit": 15671,
+        "response": 15672,
+        "receiver_rounds": 52
+      },
+      "overload": {
+        "service": {
+          "*": 168
+        },
+        "d": 5,
+        "width": 84,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": false,
+        "fault": {
+          "kind": "overflow",
+          "edge": 1349
+        },
+        "laps": 16,
+        "extra_waits": 11,
+        "feedback_waits": 0,
+        "pressure_waits": 11,
+        "peak": 8,
+        "rounds": 1349,
+        "commit": null,
+        "response": null,
+        "receiver_rounds": 0
+      }
+    },
+    "controller_only": {
+      "source_sha256": "0cd3a8e1bcbe9b7b4e5f1159f24cb35462989e924e44547ba75d59e1135712e0",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 442,
+      "flip_flops": 337,
+      "longest_lut_path": 12
+    }
+  },
+  {
+    "source": {
+      "d": 7,
+      "width": 112,
+      "issue": 50,
+      "prefix_rounds": 96,
+      "station_depth": 14,
+      "delivered": 70,
+      "margin": 26
+    },
+    "buffer": {
+      "banks": 10,
+      "detector_width": 576,
+      "count_width": 10,
+      "bits": 656460
+    },
+    "runs": {
+      "last_on_time": {
+        "service": {
+          "*": 42
+        },
+        "d": 7,
+        "width": 112,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 124,
+        "extra_waits": 0,
+        "feedback_waits": 0,
+        "pressure_waits": 0,
+        "peak": 1,
+        "rounds": 14000,
+        "commit": 14049,
+        "response": 14050,
+        "receiver_rounds": 54
+      },
+      "one_late": {
+        "service": {
+          "*": 42,
+          "T": 43,
+          "CHECK": 43
+        },
+        "d": 7,
+        "width": 112,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 140,
+        "extra_waits": 16,
+        "feedback_waits": 16,
+        "pressure_waits": 0,
+        "peak": 1,
+        "rounds": 15792,
+        "commit": 15841,
+        "response": 15842,
+        "receiver_rounds": 54
+      },
+      "half_lap": {
+        "service": {
+          "*": 56,
+          "T": 168
+        },
+        "d": 7,
+        "width": 112,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 155,
+        "extra_waits": 31,
+        "feedback_waits": 31,
+        "pressure_waits": 0,
+        "peak": 2,
+        "rounds": 17472,
+        "commit": 17535,
+        "response": 17536,
+        "receiver_rounds": 68
+      },
+      "burst": {
+        "service": {
+          "*": 56,
+          "CX0": 336,
+          "T": 168
+        },
+        "d": 7,
+        "width": 112,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": true,
+        "fault": null,
+        "laps": 185,
+        "extra_waits": 61,
+        "feedback_waits": 31,
+        "pressure_waits": 30,
+        "peak": 3,
+        "rounds": 20832,
+        "commit": 20895,
+        "response": 20896,
+        "receiver_rounds": 68
+      },
+      "overload": {
+        "service": {
+          "*": 224
+        },
+        "d": 7,
+        "width": 112,
+        "capacity": 8,
+        "high_water": 3,
+        "max_laps": 512,
+        "ok": false,
+        "fault": {
+          "kind": "overflow",
+          "edge": 1799
+        },
+        "laps": 16,
+        "extra_waits": 11,
+        "feedback_waits": 0,
+        "pressure_waits": 11,
+        "peak": 8,
+        "rounds": 1799,
+        "commit": null,
+        "response": null,
+        "receiver_rounds": 0
+      }
+    },
+    "controller_only": {
+      "source_sha256": "0cd3a8e1bcbe9b7b4e5f1159f24cb35462989e924e44547ba75d59e1135712e0",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 424,
+      "flip_flops": 481,
+      "longest_lut_path": 11
+    }
+  }
+]

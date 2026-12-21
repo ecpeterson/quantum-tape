@@ -1,0 +1,534 @@
+{
+  "scope": "Ordinary D0 motion in WAIT_OUT followed by ACCEPT. Four or five independent X faults on occupied idles after the indicated number of moving rounds. Singles and the simultaneous pattern are physically injected. All subsets follow by XOR. The full pattern is also checked with destructive Z readout. Both local decoders use bounded costs, eight ports and the six-hit solver. Positions are co-moving [round,x,y]. Null partners indicate separate exits. These software counterexamples test the rule beyond the RTL distances.",
+  "runs": [
+    {
+      "d": 9,
+      "round": 18,
+      "retirement": 27,
+      "cases": [
+        {
+          "faults": 4,
+          "sites": [
+            [
+              23,
+              1
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              27,
+              1
+            ],
+            [
+              29,
+              1
+            ]
+          ],
+          "wires": [
+            81,
+            82,
+            83,
+            84
+          ],
+          "single_hits": [
+            [
+              1485,
+              1490
+            ],
+            [
+              1490,
+              1495
+            ],
+            [
+              1495,
+              1500
+            ],
+            [
+              1500,
+              1505
+            ]
+          ],
+          "hits": [
+            1485,
+            1505
+          ],
+          "positions": [
+            [
+              18,
+              2,
+              0
+            ],
+            [
+              18,
+              6,
+              0
+            ]
+          ],
+          "pair_distance": 4,
+          "boundary_distances": [
+            2,
+            3
+          ],
+          "true_x0": 0,
+          "radii": {
+            "3": {
+              "chosen": [
+                [
+                  1485,
+                  null
+                ],
+                [
+                  1505,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 0
+            },
+            "4": {
+              "chosen": [
+                [
+                  1485,
+                  1505
+                ],
+                [
+                  1505,
+                  1485
+                ]
+              ],
+              "predicted_x0": 0,
+              "wrong_proper_subsets": 0
+            }
+          },
+          "matching_x0": 0
+        }
+      ]
+    },
+    {
+      "d": 11,
+      "round": 22,
+      "retirement": 33,
+      "cases": [
+        {
+          "faults": 4,
+          "sites": [
+            [
+              29,
+              1
+            ],
+            [
+              31,
+              1
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              35,
+              1
+            ]
+          ],
+          "wires": [
+            98,
+            99,
+            100,
+            101
+          ],
+          "single_hits": [
+            [
+              2712,
+              2718
+            ],
+            [
+              2718,
+              2724
+            ],
+            [
+              2724,
+              2730
+            ],
+            [
+              2730,
+              2736
+            ]
+          ],
+          "hits": [
+            2712,
+            2736
+          ],
+          "positions": [
+            [
+              22,
+              3,
+              1
+            ],
+            [
+              22,
+              7,
+              1
+            ]
+          ],
+          "pair_distance": 4,
+          "boundary_distances": [
+            3,
+            4
+          ],
+          "true_x0": 0,
+          "radii": {
+            "3": {
+              "chosen": [
+                [
+                  2712,
+                  null
+                ],
+                [
+                  2736,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 0
+            },
+            "4": {
+              "chosen": [
+                [
+                  2712,
+                  2736
+                ],
+                [
+                  2736,
+                  2712
+                ]
+              ],
+              "predicted_x0": 0,
+              "wrong_proper_subsets": 0
+            }
+          },
+          "matching_x0": 0
+        },
+        {
+          "faults": 5,
+          "sites": [
+            [
+              29,
+              1
+            ],
+            [
+              31,
+              1
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              35,
+              1
+            ],
+            [
+              37,
+              1
+            ]
+          ],
+          "wires": [
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "single_hits": [
+            [
+              2712,
+              2718
+            ],
+            [
+              2718,
+              2724
+            ],
+            [
+              2724,
+              2730
+            ],
+            [
+              2730,
+              2736
+            ],
+            [
+              2736,
+              2742
+            ]
+          ],
+          "hits": [
+            2712,
+            2742
+          ],
+          "positions": [
+            [
+              22,
+              3,
+              1
+            ],
+            [
+              22,
+              8,
+              0
+            ]
+          ],
+          "pair_distance": 5,
+          "boundary_distances": [
+            3,
+            3
+          ],
+          "true_x0": 0,
+          "radii": {
+            "3": {
+              "chosen": [
+                [
+                  2712,
+                  null
+                ],
+                [
+                  2742,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 2
+            },
+            "4": {
+              "chosen": [
+                [
+                  2712,
+                  null
+                ],
+                [
+                  2742,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 0
+            }
+          },
+          "matching_x0": 0
+        }
+      ]
+    },
+    {
+      "d": 13,
+      "round": 26,
+      "retirement": 39,
+      "cases": [
+        {
+          "faults": 4,
+          "sites": [
+            [
+              35,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              39,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "wires": [
+            115,
+            116,
+            117,
+            118
+          ],
+          "single_hits": [
+            [
+              4473,
+              4480
+            ],
+            [
+              4480,
+              4487
+            ],
+            [
+              4487,
+              4494
+            ],
+            [
+              4494,
+              4501
+            ]
+          ],
+          "hits": [
+            4473,
+            4501
+          ],
+          "positions": [
+            [
+              26,
+              4,
+              0
+            ],
+            [
+              26,
+              8,
+              0
+            ]
+          ],
+          "pair_distance": 4,
+          "boundary_distances": [
+            4,
+            5
+          ],
+          "true_x0": 0,
+          "radii": {
+            "3": {
+              "chosen": [
+                [
+                  4473,
+                  null
+                ],
+                [
+                  4501,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 0
+            },
+            "4": {
+              "chosen": [
+                [
+                  4473,
+                  4501
+                ],
+                [
+                  4501,
+                  4473
+                ]
+              ],
+              "predicted_x0": 0,
+              "wrong_proper_subsets": 0
+            }
+          },
+          "matching_x0": 0
+        },
+        {
+          "faults": 5,
+          "sites": [
+            [
+              35,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              39,
+              1
+            ],
+            [
+              41,
+              1
+            ],
+            [
+              43,
+              1
+            ]
+          ],
+          "wires": [
+            115,
+            116,
+            117,
+            118,
+            119
+          ],
+          "single_hits": [
+            [
+              4473,
+              4480
+            ],
+            [
+              4480,
+              4487
+            ],
+            [
+              4487,
+              4494
+            ],
+            [
+              4494,
+              4501
+            ],
+            [
+              4501,
+              4508
+            ]
+          ],
+          "hits": [
+            4473,
+            4508
+          ],
+          "positions": [
+            [
+              26,
+              4,
+              0
+            ],
+            [
+              26,
+              9,
+              1
+            ]
+          ],
+          "pair_distance": 5,
+          "boundary_distances": [
+            4,
+            4
+          ],
+          "true_x0": 0,
+          "radii": {
+            "3": {
+              "chosen": [
+                [
+                  4473,
+                  null
+                ],
+                [
+                  4508,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 2
+            },
+            "4": {
+              "chosen": [
+                [
+                  4473,
+                  null
+                ],
+                [
+                  4508,
+                  null
+                ]
+              ],
+              "predicted_x0": 1,
+              "wrong_proper_subsets": 0
+            }
+          },
+          "matching_x0": 0
+        }
+      ]
+    }
+  ]
+}

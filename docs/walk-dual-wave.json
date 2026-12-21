@@ -1,0 +1,249 @@
+{
+  "route": [
+    "CX0",
+    "XC1",
+    "SWAP1",
+    "SWAP2",
+    "SWAP3"
+  ],
+  "scope": "Physical Stim replay on all five laps. Rolling decoder on the first two laps, then exact Clifford frame transport over the quiet SWAPs.",
+  "keys": "Faults give [tick, gate, wires, Pauli]. Detector indices refer to the scored X circuit. live_ids count both input interfaces. Coordinates are [x, y, round, X].",
+  "frames": "X corrections on bits 0..4 and Z corrections on bits 5..9. Compare at the final slot after all SWAPs.",
+  "examples": [
+    {
+      "d": 5,
+      "witnesses": [
+        {
+          "fault": [
+            511,
+            "RX",
+            [
+              304
+            ],
+            "Z"
+          ],
+          "hits": [
+            10625,
+            10775
+          ],
+          "frame": 0
+        },
+        {
+          "fault": [
+            513,
+            "CX",
+            [
+              261,
+              303
+            ],
+            "IZ"
+          ],
+          "hits": [
+            10625,
+            10753
+          ],
+          "frame": 0
+        },
+        {
+          "fault": [
+            519,
+            "CX",
+            [
+              301,
+              260
+            ],
+            "IZ"
+          ],
+          "hits": [
+            10753,
+            10885
+          ],
+          "frame": 0
+        }
+      ],
+      "hits": [
+        10775,
+        10885
+      ],
+      "live_ids": [
+        10835,
+        10945
+      ],
+      "coords": [
+        [
+          22,
+          6,
+          86,
+          1
+        ],
+        [
+          15,
+          7,
+          87,
+          1
+        ]
+      ],
+      "expected": 0,
+      "packets": [
+        {
+          "op": "CX0",
+          "correction": 0,
+          "pending_hits": [
+            433
+          ],
+          "promotions_in_flight": [
+            323
+          ],
+          "next_packet": 0,
+          "frame": 0
+        },
+        {
+          "op": "XC1",
+          "correction": 0,
+          "pending_hits": [],
+          "promotions_in_flight": [],
+          "next_packet": 0,
+          "frame": 0
+        },
+        {
+          "op": "SWAP1",
+          "frame": 0
+        },
+        {
+          "op": "SWAP2",
+          "frame": 0
+        },
+        {
+          "op": "SWAP3",
+          "frame": 0
+        }
+      ],
+      "predicted": 0,
+      "counts": {
+        "rows": 168,
+        "hits": 2,
+        "promotions": 2,
+        "packets": 2,
+        "pending_packets": 0,
+        "live_hits": 1,
+        "live_promotions": 1,
+        "wave_pairs": 1
+      }
+    },
+    {
+      "d": 7,
+      "witnesses": [
+        {
+          "fault": [
+            667,
+            "RX",
+            [
+              518
+            ],
+            "Z"
+          ],
+          "hits": [
+            27742,
+            28006
+          ],
+          "frame": 0
+        },
+        {
+          "fault": [
+            673,
+            "RX",
+            [
+              463
+            ],
+            "Z"
+          ],
+          "hits": [
+            28006,
+            28274
+          ],
+          "frame": 512
+        },
+        {
+          "fault": [
+            679,
+            "RX",
+            [
+              519
+            ],
+            "Z"
+          ],
+          "hits": [
+            28274,
+            28570
+          ],
+          "frame": 0
+        }
+      ],
+      "hits": [
+        27742,
+        28570
+      ],
+      "live_ids": [
+        27862,
+        28690
+      ],
+      "coords": [
+        [
+          29,
+          9,
+          111,
+          1
+        ],
+        [
+          32,
+          8,
+          114,
+          1
+        ]
+      ],
+      "expected": 512,
+      "packets": [
+        {
+          "op": "CX0",
+          "correction": 0,
+          "pending_hits": [],
+          "promotions_in_flight": [],
+          "next_packet": 64,
+          "frame": 0
+        },
+        {
+          "op": "XC1",
+          "correction": 64,
+          "pending_hits": [],
+          "promotions_in_flight": [],
+          "next_packet": 0,
+          "frame": 64
+        },
+        {
+          "op": "SWAP1",
+          "frame": 128
+        },
+        {
+          "op": "SWAP2",
+          "frame": 256
+        },
+        {
+          "op": "SWAP3",
+          "frame": 512
+        }
+      ],
+      "predicted": 512,
+      "counts": {
+        "rows": 224,
+        "hits": 2,
+        "promotions": 2,
+        "wave_pairs": 1,
+        "straddling_wave_pairs": 1,
+        "packets": 2,
+        "pending_packets": 1,
+        "live_hits": 0,
+        "live_promotions": 0
+      }
+    }
+  ]
+}

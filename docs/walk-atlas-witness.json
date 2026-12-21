@@ -1,0 +1,53 @@
+{
+  "generator": "python -m php.walk_atlas_witness <d> --template <template>",
+  "span": 3,
+  "quiet_sheet": true,
+  "endpoint_format": ["base", "mask", ["column", "row"]],
+  "certificate_count": 12,
+  "cases": [
+    {
+      "d": 5,
+      "clock_at_row_zero": 84,
+      "reset_tick_qubit": [[31, 131], [37, 90], [43, 132]],
+      "txy": [[5, 3, 1], [6, 3, 1], [7, 3, 1], [8, 3, 1]],
+      "detectors": {"NARROW": [744, 888, 1038, 1188], "S+NARROW": [900, 1044, 1194, 1344], "DUMP+NARROW": [876, 1020, 1170, 1320]},
+      "distances": {"start": {"L": 3, "P": 2, "Q_at_least": 4}, "end": {"L": 3, "P": 3, "Q": 2}},
+      "endpoints": [[16, 17, [2, 0]], [0, 16, [2, 0]]],
+      "actual": 0,
+      "correction": 16
+    },
+    {
+      "d": 7,
+      "clock_at_row_zero": 112,
+      "reset_tick_qubit": [[49, 8], [55, 64], [61, 9]],
+      "txy": [[8, 4, 0], [9, 4, 0], [10, 4, 0], [11, 4, 0]],
+      "detectors": {"NARROW": [2352, 2648, 2944, 3240], "S+NARROW": [2760, 3056, 3352, 3648], "DUMP+NARROW": [2712, 3008, 3304, 3600]},
+      "distances": {"start": {"L": 4, "P": 3, "Q_at_least": 5}, "end": {"L": 4, "P": 4, "Q": 3}},
+      "endpoints": [[16, 17, [3, 0]], [0, 16, [3, 0]]],
+      "actual": 0,
+      "correction": 16
+    },
+    {
+      "d": 9,
+      "clock_at_row_zero": 140,
+      "reset_tick_qubit": [[67, 220], [73, 151], [79, 221]],
+      "txy": [[11, 5, 1], [12, 5, 1], [13, 5, 1], [14, 5, 1]],
+      "detectors": {"NARROW": [5370, 5860, 6350, 6840], "S+NARROW": [6210, 6700, 7190, 7680], "DUMP+NARROW": [6130, 6620, 7110, 7600]},
+      "distances": {"start": {"L": 5, "P": 4, "Q_at_least": 6}, "end": {"L": 5, "P": 5, "Q": 4}},
+      "endpoints": [[16, 17, [4, 0]], [0, 16, [4, 0]]],
+      "actual": 0,
+      "correction": 16
+    },
+    {
+      "d": 11,
+      "clock_at_row_zero": 168,
+      "reset_tick_qubit": [[85, 13], [91, 97], [97, 14]],
+      "txy": [[14, 6, 0], [15, 6, 0], [16, 6, 0], [17, 6, 0]],
+      "detectors": {"NARROW": [10224, 10956, 11688, 12420], "S+NARROW": [11724, 12456, 13188, 13920], "DUMP+NARROW": [11604, 12336, 13068, 13800]},
+      "distances": {"start": {"L": 6, "P": 5, "Q_at_least": 7}, "end": {"L": 6, "P": 6, "Q": 5}},
+      "endpoints": [[16, 17, [5, 0]], [0, 16, [5, 0]]],
+      "actual": 0,
+      "correction": 16
+    }
+  ]
+}

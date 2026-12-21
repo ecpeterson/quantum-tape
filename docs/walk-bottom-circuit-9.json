@@ -1,0 +1,1030 @@
+{
+  "d": 9,
+  "rounds": 9,
+  "p": 0.001,
+  "idle": {
+    "locations": 6507,
+    "nonempty_signatures": 1945,
+    "silent_outcomes": 14790,
+    "singles": {
+      "signatures": 1946,
+      "distinct_nonempty": 1945,
+      "outcomes": 48393,
+      "mass": 0.050000767030986944,
+      "coefficient": 4498.2000000000235
+    },
+    "pairs": {
+      "signatures": 1894431,
+      "distinct_nonempty": 1890540,
+      "outcomes": 1170629667,
+      "mass": 0.11254035814489288,
+      "coefficient": 10114752.960000105
+    },
+    "rules": {
+      "lake": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 172,
+          "distinct_nonempty": 172,
+          "outcomes": 21384,
+          "mass": 1.265508955150035e-06,
+          "coefficient": 113.73333333333335
+        },
+        "pair_unfinished": {
+          "signatures": 223,
+          "distinct_nonempty": 223,
+          "outcomes": 40316,
+          "mass": 2.2497748607271023e-06,
+          "coefficient": 202.19999999999993
+        },
+        "pair_failed": {
+          "signatures": 395,
+          "distinct_nonempty": 395,
+          "outcomes": 61700,
+          "mass": 3.5152838158771376e-06,
+          "coefficient": 315.9333333333333
+        },
+        "wrong_pair_kinds": {
+          "xt+xyt": 39,
+          "xyt+xyt": 58,
+          "xy+xy": 6,
+          "xy+xyt": 38,
+          "xt+xy": 11,
+          "t+xyt": 8,
+          "xyt+yt": 8,
+          "boundary+xyt": 4
+        },
+        "unfinished_pair_kinds": {
+          "xyt+xyt": 31,
+          "xy+xy": 15,
+          "xt+xy": 18,
+          "t+xy": 4,
+          "xy+yt": 4,
+          "boundary+xy": 4,
+          "xt+xyt": 33,
+          "boundary+xyt": 32,
+          "t+xyt": 12,
+          "x+xyt": 8,
+          "xy+xyt": 34,
+          "xyt+yt": 11,
+          "xt+yt": 8,
+          "xt+xt": 9
+        },
+        "changes": {}
+      },
+      "axes": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 72,
+          "distinct_nonempty": 72,
+          "outcomes": 6736,
+          "mass": 4.985046431201037e-07,
+          "coefficient": 44.8
+        },
+        "pair_unfinished": {
+          "signatures": 121,
+          "distinct_nonempty": 121,
+          "outcomes": 12384,
+          "mass": 8.517972466373541e-07,
+          "coefficient": 76.55111111111111
+        },
+        "pair_failed": {
+          "signatures": 193,
+          "distinct_nonempty": 193,
+          "outcomes": 19120,
+          "mass": 1.350301889757458e-06,
+          "coefficient": 121.3511111111111
+        },
+        "wrong_pair_kinds": {
+          "xt+xyt": 37,
+          "t+xyt": 7,
+          "xyt+yt": 17,
+          "xt+xt": 4,
+          "xyt+xyt": 7
+        },
+        "unfinished_pair_kinds": {
+          "t+xyt": 12,
+          "x+xyt": 7,
+          "xyt+yt": 26,
+          "xt+xyt": 34,
+          "xt+yt": 22,
+          "xyt+xyt": 3,
+          "xy+xyt": 6,
+          "yt+yt": 2,
+          "xt+xt": 9
+        },
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 306,
+              "distinct_nonempty": 306,
+              "outcomes": 52780,
+              "mass": 2.8529891854431034e-06,
+              "coefficient": 256.4133333333333
+            },
+            "introduced": {
+              "signatures": 104,
+              "distinct_nonempty": 104,
+              "outcomes": 10200,
+              "mass": 6.880072593234241e-07,
+              "coefficient": 61.83111111111111
+            }
+          }
+        }
+      },
+      "rotated": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 160,
+          "distinct_nonempty": 160,
+          "outcomes": 22344,
+          "mass": 1.4891377643242392e-06,
+          "coefficient": 133.83111111111108
+        },
+        "pair_unfinished": {
+          "signatures": 133,
+          "distinct_nonempty": 133,
+          "outcomes": 18048,
+          "mass": 1.178171429876656e-06,
+          "coefficient": 105.88444444444444
+        },
+        "pair_failed": {
+          "signatures": 293,
+          "distinct_nonempty": 293,
+          "outcomes": 40392,
+          "mass": 2.667309194200895e-06,
+          "coefficient": 239.7155555555555
+        },
+        "wrong_pair_kinds": {
+          "xyt+xyt": 29,
+          "xt+xyt": 60,
+          "xyt+yt": 27,
+          "t+xyt": 18,
+          "boundary+xyt": 22,
+          "xt+xt": 4
+        },
+        "unfinished_pair_kinds": {
+          "boundary+xyt": 4,
+          "boundary+yt": 8,
+          "t+xyt": 12,
+          "x+xyt": 7,
+          "xyt+yt": 26,
+          "xt+xyt": 34,
+          "xt+yt": 22,
+          "xyt+xyt": 3,
+          "xy+xyt": 6,
+          "yt+yt": 2,
+          "xt+xt": 9
+        },
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 275,
+              "distinct_nonempty": 275,
+              "outcomes": 47732,
+              "mass": 2.5606282192431947e-06,
+              "coefficient": 230.13777777777779
+            },
+            "introduced": {
+              "signatures": 173,
+              "distinct_nonempty": 173,
+              "outcomes": 26424,
+              "mass": 1.7126535975669524e-06,
+              "coefficient": 153.92000000000002
+            }
+          },
+          "axes": {
+            "repaired": {
+              "signatures": 14,
+              "distinct_nonempty": 14,
+              "outcomes": 1600,
+              "mass": 1.3412132282634268e-07,
+              "coefficient": 12.053333333333331
+            },
+            "introduced": {
+              "signatures": 114,
+              "distinct_nonempty": 114,
+              "outcomes": 22872,
+              "mass": 1.4511286272697801e-06,
+              "coefficient": 130.41777777777776
+            }
+          }
+        }
+      },
+      "reports": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 1711,
+          "distinct_nonempty": 1711,
+          "outcomes": 309034,
+          "mass": 2.509143444528953e-05,
+          "coefficient": 2255.0533333333333
+        },
+        "pair_unfinished": {
+          "signatures": 2573,
+          "distinct_nonempty": 2573,
+          "outcomes": 457538,
+          "mass": 3.562665722085648e-05,
+          "coefficient": 3201.879999999999
+        },
+        "pair_failed": {
+          "signatures": 4284,
+          "distinct_nonempty": 4284,
+          "outcomes": 766572,
+          "mass": 6.071809166614601e-05,
+          "coefficient": 5456.9333333333325
+        },
+        "wrong_pair_kinds": {
+          "x+xt": 207,
+          "xt+xy": 184,
+          "xt+xt": 349,
+          "xt+yt": 242,
+          "xt+xyt": 96,
+          "xyt+yt": 230,
+          "xyt+xyt": 208,
+          "x+xyt": 104,
+          "xy+xyt": 91
+        },
+        "unfinished_pair_kinds": {
+          "xyt+xyt": 189,
+          "xyt+yt": 354,
+          "x+xyt": 184,
+          "xy+xyt": 167,
+          "x+xt": 177,
+          "xt+xy": 152,
+          "xt+yt": 502,
+          "yt+yt": 110,
+          "x+yt": 167,
+          "xy+yt": 149,
+          "t+xt": 36,
+          "xt+xyt": 188,
+          "xt+xt": 112,
+          "boundary+xyt": 44,
+          "t+xyt": 16,
+          "boundary+xt": 26
+        },
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 357,
+              "distinct_nonempty": 357,
+              "outcomes": 57860,
+              "mass": 3.310349135343285e-06,
+              "coefficient": 297.5155555555555
+            },
+            "introduced": {
+              "signatures": 4246,
+              "distinct_nonempty": 4246,
+              "outcomes": 762732,
+              "mass": 6.051315698561217e-05,
+              "coefficient": 5438.515555555554
+            }
+          },
+          "axes": {
+            "repaired": {
+              "signatures": 154,
+              "distinct_nonempty": 154,
+              "outcomes": 15808,
+              "mass": 1.121227878135353e-06,
+              "coefficient": 100.76444444444444
+            },
+            "introduced": {
+              "signatures": 4245,
+              "distinct_nonempty": 4245,
+              "outcomes": 763260,
+              "mass": 6.048901765452391e-05,
+              "coefficient": 5436.346666666666
+            }
+          },
+          "rotated": {
+            "repaired": {
+              "signatures": 254,
+              "distinct_nonempty": 254,
+              "outcomes": 37080,
+              "mass": 2.4382351825787905e-06,
+              "coefficient": 219.12888888888887
+            },
+            "introduced": {
+              "signatures": 4245,
+              "distinct_nonempty": 4245,
+              "outcomes": 763260,
+              "mass": 6.048901765452391e-05,
+              "coefficient": 5436.346666666666
+            }
+          }
+        }
+      },
+      "spacetime": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_failed": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "wrong_pair_kinds": {},
+        "unfinished_pair_kinds": {},
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 395,
+              "distinct_nonempty": 395,
+              "outcomes": 61700,
+              "mass": 3.5152838158771376e-06,
+              "coefficient": 315.9333333333333
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          },
+          "axes": {
+            "repaired": {
+              "signatures": 193,
+              "distinct_nonempty": 193,
+              "outcomes": 19120,
+              "mass": 1.350301889757458e-06,
+              "coefficient": 121.3511111111111
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          },
+          "rotated": {
+            "repaired": {
+              "signatures": 293,
+              "distinct_nonempty": 293,
+              "outcomes": 40392,
+              "mass": 2.667309194200895e-06,
+              "coefficient": 239.7155555555555
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          },
+          "reports": {
+            "repaired": {
+              "signatures": 4284,
+              "distinct_nonempty": 4284,
+              "outcomes": 766572,
+              "mass": 6.071809166614601e-05,
+              "coefficient": 5456.9333333333325
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          }
+        }
+      },
+      "matching": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_failed": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "wrong_pair_kinds": {},
+        "unfinished_pair_kinds": {},
+        "changes": {}
+      }
+    }
+  },
+  "conventions": {
+    "signatures": "One compressed signature or unordered pair of signatures, including silent and identical signatures where realizable.",
+    "distinct_nonempty": "Signature count excluding silent signatures and repeated-signature pairs.",
+    "outcomes": "Physical error outcomes at one location or two distinct locations, including all nonidentity Pauli alternatives.",
+    "mass": "Unconditional probability of these outcomes and no other faults at the specified p.",
+    "coefficient": "Leading factor of p for singles or p^2 for pairs with idle rate p/10.",
+    "pair_kinds": "Counts by signature pair, letters denote detector coordinates that differ."
+  },
+  "static_idle": {
+    "locations": 6102,
+    "nonempty_signatures": 1945,
+    "silent_outcomes": 13734,
+    "singles": {
+      "signatures": 1946,
+      "distinct_nonempty": 1945,
+      "outcomes": 46530,
+      "mass": 0.0610694365919338,
+      "coefficient": 4239.00000000003
+    },
+    "pairs": {
+      "signatures": 1894431,
+      "distinct_nonempty": 1890540,
+      "outcomes": 1082218815,
+      "mass": 0.12953131922742578,
+      "coefficient": 8982534.150000129
+    },
+    "rules": {
+      "lake": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 270,
+          "distinct_nonempty": 270,
+          "outcomes": 31352,
+          "mass": 2.052420809034409e-06,
+          "coefficient": 142.32000000000002
+        },
+        "pair_unfinished": {
+          "signatures": 249,
+          "distinct_nonempty": 249,
+          "outcomes": 40672,
+          "mass": 2.55360670742699e-06,
+          "coefficient": 177.08444444444444
+        },
+        "pair_failed": {
+          "signatures": 519,
+          "distinct_nonempty": 519,
+          "outcomes": 72024,
+          "mass": 4.606027516461399e-06,
+          "coefficient": 319.4044444444444
+        },
+        "wrong_pair_kinds": {
+          "xt+xyt": 51,
+          "xyt+xyt": 129,
+          "xy+xy": 6,
+          "xy+xyt": 50,
+          "xt+xy": 11,
+          "t+xyt": 8,
+          "xyt+yt": 11,
+          "boundary+xyt": 4
+        },
+        "unfinished_pair_kinds": {
+          "xyt+xyt": 24,
+          "xy+xy": 15,
+          "xt+xy": 30,
+          "t+xy": 4,
+          "xy+yt": 4,
+          "boundary+xy": 4,
+          "xt+xyt": 37,
+          "boundary+xyt": 52,
+          "xy+xyt": 12,
+          "t+xyt": 12,
+          "xyt+yt": 21,
+          "x+xyt": 8,
+          "xt+yt": 12,
+          "xt+xt": 14
+        },
+        "changes": {}
+      },
+      "axes": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 69,
+          "distinct_nonempty": 69,
+          "outcomes": 6416,
+          "mass": 5.107167716355977e-07,
+          "coefficient": 35.41333333333334
+        },
+        "pair_unfinished": {
+          "signatures": 116,
+          "distinct_nonempty": 116,
+          "outcomes": 11152,
+          "mass": 8.711798321952166e-07,
+          "coefficient": 60.40888888888888
+        },
+        "pair_failed": {
+          "signatures": 185,
+          "distinct_nonempty": 185,
+          "outcomes": 17568,
+          "mass": 1.3818966038308143e-06,
+          "coefficient": 95.82222222222222
+        },
+        "wrong_pair_kinds": {
+          "xt+xyt": 29,
+          "t+xyt": 7,
+          "xyt+yt": 15,
+          "xt+xt": 4,
+          "xyt+xyt": 14
+        },
+        "unfinished_pair_kinds": {
+          "t+xyt": 12,
+          "xyt+yt": 23,
+          "xt+xyt": 27,
+          "x+xyt": 7,
+          "xt+yt": 21,
+          "xy+xyt": 6,
+          "yt+yt": 2,
+          "xt+xt": 18
+        },
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 407,
+              "distinct_nonempty": 407,
+              "outcomes": 61048,
+              "mass": 3.6799735797517687e-06,
+              "coefficient": 255.19111111111113
+            },
+            "introduced": {
+              "signatures": 73,
+              "distinct_nonempty": 73,
+              "outcomes": 6592,
+              "mass": 4.5584266712118386e-07,
+              "coefficient": 31.608888888888888
+            }
+          }
+        }
+      },
+      "rotated": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 156,
+          "distinct_nonempty": 156,
+          "outcomes": 21360,
+          "mass": 1.5582419837581134e-06,
+          "coefficient": 108.05333333333334
+        },
+        "pair_unfinished": {
+          "signatures": 128,
+          "distinct_nonempty": 128,
+          "outcomes": 16560,
+          "mass": 1.180858938409536e-06,
+          "coefficient": 81.88444444444444
+        },
+        "pair_failed": {
+          "signatures": 284,
+          "distinct_nonempty": 284,
+          "outcomes": 37920,
+          "mass": 2.7391009221676498e-06,
+          "coefficient": 189.93777777777774
+        },
+        "wrong_pair_kinds": {
+          "xyt+xyt": 42,
+          "xt+xyt": 45,
+          "xyt+yt": 25,
+          "t+xyt": 18,
+          "boundary+xyt": 22,
+          "xt+xt": 4
+        },
+        "unfinished_pair_kinds": {
+          "boundary+xyt": 4,
+          "boundary+yt": 8,
+          "t+xyt": 12,
+          "xyt+yt": 23,
+          "xt+xyt": 27,
+          "x+xyt": 7,
+          "xt+yt": 21,
+          "xy+xyt": 6,
+          "yt+yt": 2,
+          "xt+xt": 18
+        },
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 376,
+              "distinct_nonempty": 376,
+              "outcomes": 56152,
+              "mass": 3.3897676868002895e-06,
+              "coefficient": 235.06666666666666
+            },
+            "introduced": {
+              "signatures": 141,
+              "distinct_nonempty": 141,
+              "outcomes": 22048,
+              "mass": 1.5228410925065397e-06,
+              "coefficient": 105.59999999999998
+            }
+          },
+          "axes": {
+            "repaired": {
+              "signatures": 14,
+              "distinct_nonempty": 14,
+              "outcomes": 1632,
+              "mass": 2.0459427760850425e-07,
+              "coefficient": 14.186666666666667
+            },
+            "introduced": {
+              "signatures": 113,
+              "distinct_nonempty": 113,
+              "outcomes": 21984,
+              "mass": 1.5617985959453395e-06,
+              "coefficient": 108.30222222222221
+            }
+          }
+        }
+      },
+      "reports": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 1679,
+          "distinct_nonempty": 1679,
+          "outcomes": 289780,
+          "mass": 1.741060741726549e-05,
+          "coefficient": 1207.328888888889
+        },
+        "pair_unfinished": {
+          "signatures": 2626,
+          "distinct_nonempty": 2626,
+          "outcomes": 445076,
+          "mass": 2.8153893717801106e-05,
+          "coefficient": 1952.3155555555554
+        },
+        "pair_failed": {
+          "signatures": 4305,
+          "distinct_nonempty": 4305,
+          "outcomes": 734856,
+          "mass": 4.5564501135066596e-05,
+          "coefficient": 3159.6444444444446
+        },
+        "wrong_pair_kinds": {
+          "x+xt": 216,
+          "xt+xy": 192,
+          "xt+xt": 156,
+          "xt+yt": 242,
+          "xt+xyt": 294,
+          "xyt+yt": 219,
+          "xyt+xyt": 180,
+          "x+xyt": 96,
+          "xy+xyt": 84
+        },
+        "unfinished_pair_kinds": {
+          "xt+xyt": 294,
+          "xt+yt": 653,
+          "x+xyt": 144,
+          "xy+xyt": 132,
+          "x+xt": 222,
+          "xt+xy": 192,
+          "xyt+yt": 210,
+          "yt+yt": 99,
+          "x+yt": 143,
+          "xy+yt": 173,
+          "t+xt": 54,
+          "xt+xt": 232,
+          "boundary+xt": 78
+        },
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 465,
+              "distinct_nonempty": 465,
+              "outcomes": 67016,
+              "mass": 4.293759181805561e-06,
+              "coefficient": 297.75111111111113
+            },
+            "introduced": {
+              "signatures": 4251,
+              "distinct_nonempty": 4251,
+              "outcomes": 729848,
+              "mass": 4.525223280041076e-05,
+              "coefficient": 3137.991111111111
+            }
+          },
+          "axes": {
+            "repaired": {
+              "signatures": 137,
+              "distinct_nonempty": 137,
+              "outcomes": 13728,
+              "mass": 1.1357675943312042e-06,
+              "coefficient": 78.75555555555555
+            },
+            "introduced": {
+              "signatures": 4257,
+              "distinct_nonempty": 4257,
+              "outcomes": 731016,
+              "mass": 4.531837212556699e-05,
+              "coefficient": 3142.5777777777776
+            }
+          },
+          "rotated": {
+            "repaired": {
+              "signatures": 236,
+              "distinct_nonempty": 236,
+              "outcomes": 34080,
+              "mass": 2.4929719126680395e-06,
+              "coefficient": 172.87111111111113
+            },
+            "introduced": {
+              "signatures": 4257,
+              "distinct_nonempty": 4257,
+              "outcomes": 731016,
+              "mass": 4.531837212556699e-05,
+              "coefficient": 3142.5777777777776
+            }
+          }
+        }
+      },
+      "spacetime": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_failed": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "wrong_pair_kinds": {},
+        "unfinished_pair_kinds": {},
+        "changes": {
+          "lake": {
+            "repaired": {
+              "signatures": 519,
+              "distinct_nonempty": 519,
+              "outcomes": 72024,
+              "mass": 4.606027516461399e-06,
+              "coefficient": 319.4044444444444
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          },
+          "axes": {
+            "repaired": {
+              "signatures": 185,
+              "distinct_nonempty": 185,
+              "outcomes": 17568,
+              "mass": 1.3818966038308143e-06,
+              "coefficient": 95.82222222222222
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          },
+          "rotated": {
+            "repaired": {
+              "signatures": 284,
+              "distinct_nonempty": 284,
+              "outcomes": 37920,
+              "mass": 2.7391009221676498e-06,
+              "coefficient": 189.93777777777774
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          },
+          "reports": {
+            "repaired": {
+              "signatures": 4305,
+              "distinct_nonempty": 4305,
+              "outcomes": 734856,
+              "mass": 4.5564501135066596e-05,
+              "coefficient": 3159.6444444444446
+            },
+            "introduced": {
+              "signatures": 0,
+              "distinct_nonempty": 0,
+              "outcomes": 0,
+              "mass": 0.0,
+              "coefficient": 0.0
+            }
+          }
+        }
+      },
+      "matching": {
+        "single_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "single_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_wrong": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_unfinished": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "pair_failed": {
+          "signatures": 0,
+          "distinct_nonempty": 0,
+          "outcomes": 0,
+          "mass": 0.0,
+          "coefficient": 0.0
+        },
+        "wrong_pair_kinds": {},
+        "unfinished_pair_kinds": {},
+        "changes": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,714 @@
+[
+  {
+    "d": 5,
+    "flipped": {
+      "ACCEPT": [],
+      "CHECK": [],
+      "CX0": [
+        64
+      ],
+      "DUMP": [],
+      "INIT": [],
+      "PARK": [],
+      "REJECT": [],
+      "S": [],
+      "SWAP1": [],
+      "SWAP2": [],
+      "SWAP3": [],
+      "T": [],
+      "WAIT_OUT": [],
+      "WAIT+Y": [
+        8192
+      ],
+      "XC1": [
+        6,
+        64
+      ]
+    },
+    "data": {
+      "common": 4340,
+      "changed": 490,
+      "bad_before": 105,
+      "bad_after": 0
+    },
+    "categories": {
+      "data": {
+        "single_to_binary": {
+          "edges": 175,
+          "intersect": 175,
+          "disjoint": 0
+        },
+        "erased_to_single": {
+          "edges": 315,
+          "intersect": 315,
+          "disjoint": 0
+        }
+      },
+      "dock": {
+        "single_to_binary": {
+          "edges": 36,
+          "intersect": 22,
+          "disjoint": 14
+        },
+        "different_nonzero": {
+          "edges": 24,
+          "intersect": 24,
+          "disjoint": 0
+        },
+        "erased_to_single": {
+          "edges": 45,
+          "intersect": 45,
+          "disjoint": 0
+        },
+        "single_to_single": {
+          "edges": 36,
+          "intersect": 36,
+          "disjoint": 0
+        }
+      }
+    },
+    "joins": [
+      {
+        "first": "INIT",
+        "second": "CX0",
+        "data": {
+          "common": 175,
+          "changed": 175,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 175,
+              "intersect": 175,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "CX0",
+        "second": "XC1",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 70,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "XC1",
+        "second": "SWAP1",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 35,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "SWAP1",
+        "second": "SWAP2",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "SWAP2",
+        "second": "SWAP3",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "SWAP3",
+        "second": "T",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "T",
+        "second": "WAIT+Y",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "S",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 21,
+          "changed": 60,
+          "bad_before": 21,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 36,
+              "intersect": 22,
+              "disjoint": 14
+            },
+            "different_nonzero": {
+              "edges": 24,
+              "intersect": 24,
+              "disjoint": 0
+            }
+          },
+          "first_disjoint": {
+            "old_vertex": 10145,
+            "incoming_vertex": 122,
+            "edge": 8192,
+            "old_chart": [
+              0,
+              0,
+              null
+            ],
+            "incoming_chart": [
+              0,
+              1024,
+              [
+                4,
+                0
+              ]
+            ],
+            "transferred": [
+              512
+            ],
+            "receiver": [
+              0,
+              1024
+            ]
+          },
+          "controller_on_disjoint": {
+            "intersect": 14,
+            "disjoint": 0,
+            "patterns": [
+              {
+                "transferred": [
+                  512
+                ],
+                "receiver": [
+                  0,
+                  1024
+                ],
+                "normalized_transferred": [
+                  512
+                ],
+                "normalized_receiver": [
+                  0,
+                  512
+                ],
+                "intersection": [
+                  512
+                ],
+                "edges": 14
+              }
+            ]
+          }
+        }
+      },
+      {
+        "first": "S",
+        "second": "CX0",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "S",
+        "second": "CHECK",
+        "data": {
+          "common": 210,
+          "changed": 140,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 140,
+              "intersect": 140,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "DUMP",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 0,
+          "changed": 81,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 45,
+              "intersect": 45,
+              "disjoint": 0
+            },
+            "single_to_single": {
+              "edges": 36,
+              "intersect": 36,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "DUMP",
+        "second": "CX0",
+        "data": {
+          "common": 350,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "DUMP",
+        "second": "CHECK",
+        "data": {
+          "common": 210,
+          "changed": 140,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 140,
+              "intersect": 140,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "CHECK",
+        "second": "WAIT_OUT",
+        "data": {
+          "common": 70,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT_OUT",
+        "second": "ACCEPT",
+        "data": {
+          "common": 70,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "ACCEPT",
+        "second": "PARK",
+        "data": {
+          "common": 70,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT_OUT",
+        "second": "REJECT",
+        "data": {
+          "common": 35,
+          "changed": 35,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 35,
+              "intersect": 35,
+              "disjoint": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "flipped": {
+      "ACCEPT": [],
+      "CHECK": [],
+      "CX0": [
+        64
+      ],
+      "DUMP": [],
+      "INIT": [],
+      "PARK": [],
+      "REJECT": [],
+      "S": [],
+      "SWAP1": [],
+      "SWAP2": [],
+      "SWAP3": [],
+      "T": [],
+      "WAIT_OUT": [],
+      "WAIT+Y": [
+        8192
+      ],
+      "XC1": [
+        6,
+        64
+      ]
+    },
+    "data": {
+      "common": 9548,
+      "changed": 1078,
+      "bad_before": 231,
+      "bad_after": 0
+    },
+    "categories": {
+      "data": {
+        "single_to_binary": {
+          "edges": 385,
+          "intersect": 385,
+          "disjoint": 0
+        },
+        "erased_to_single": {
+          "edges": 693,
+          "intersect": 693,
+          "disjoint": 0
+        }
+      },
+      "dock": {
+        "single_to_binary": {
+          "edges": 78,
+          "intersect": 45,
+          "disjoint": 33
+        },
+        "different_nonzero": {
+          "edges": 49,
+          "intersect": 49,
+          "disjoint": 0
+        },
+        "erased_to_single": {
+          "edges": 93,
+          "intersect": 93,
+          "disjoint": 0
+        },
+        "single_to_single": {
+          "edges": 78,
+          "intersect": 78,
+          "disjoint": 0
+        }
+      }
+    },
+    "joins": [
+      {
+        "first": "INIT",
+        "second": "CX0",
+        "data": {
+          "common": 385,
+          "changed": 385,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 385,
+              "intersect": 385,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "CX0",
+        "second": "XC1",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 154,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "XC1",
+        "second": "SWAP1",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "SWAP1",
+        "second": "SWAP2",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "SWAP2",
+        "second": "SWAP3",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "SWAP3",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "T",
+        "second": "WAIT+Y",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "S",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 44,
+          "changed": 127,
+          "bad_before": 44,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 78,
+              "intersect": 45,
+              "disjoint": 33
+            },
+            "different_nonzero": {
+              "edges": 49,
+              "intersect": 49,
+              "disjoint": 0
+            }
+          },
+          "first_disjoint": {
+            "old_vertex": 27057,
+            "incoming_vertex": 243,
+            "edge": 8192,
+            "old_chart": [
+              0,
+              0,
+              null
+            ],
+            "incoming_chart": [
+              0,
+              1024,
+              [
+                6,
+                0
+              ]
+            ],
+            "transferred": [
+              512
+            ],
+            "receiver": [
+              0,
+              1024
+            ]
+          },
+          "controller_on_disjoint": {
+            "intersect": 33,
+            "disjoint": 0,
+            "patterns": [
+              {
+                "transferred": [
+                  512
+                ],
+                "receiver": [
+                  0,
+                  1024
+                ],
+                "normalized_transferred": [
+                  512
+                ],
+                "normalized_receiver": [
+                  0,
+                  512
+                ],
+                "intersection": [
+                  512
+                ],
+                "edges": 33
+              }
+            ]
+          }
+        }
+      },
+      {
+        "first": "S",
+        "second": "CX0",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "S",
+        "second": "CHECK",
+        "data": {
+          "common": 462,
+          "changed": 308,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 308,
+              "intersect": 308,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "DUMP",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 0,
+          "changed": 171,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 93,
+              "intersect": 93,
+              "disjoint": 0
+            },
+            "single_to_single": {
+              "edges": 78,
+              "intersect": 78,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "DUMP",
+        "second": "CX0",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "DUMP",
+        "second": "CHECK",
+        "data": {
+          "common": 462,
+          "changed": 308,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 308,
+              "intersect": 308,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "CHECK",
+        "second": "WAIT_OUT",
+        "data": {
+          "common": 154,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT_OUT",
+        "second": "ACCEPT",
+        "data": {
+          "common": 154,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "ACCEPT",
+        "second": "PARK",
+        "data": {
+          "common": 154,
+          "changed": 0,
+          "bad_before": 0,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT_OUT",
+        "second": "REJECT",
+        "data": {
+          "common": 77,
+          "changed": 77,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 77,
+              "intersect": 77,
+              "disjoint": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+{
+  "source": "https://github.com/a7b/local-decoders/blob/64b3ce2bf2948cf29b0b5214dd3150bcaa229614/phenomenological/surface_ca.py",
+  "source_sha256": "dadb33a4d9038bab5efbcfb0dc69d38b0578481cdeb7389138e2263137c49402",
+  "jax": "0.12.1",
+  "rows": [
+    {
+      "d": 7,
+      "K": 5,
+      "shots": 128,
+      "cutoff": 240,
+      "physical": 64,
+      "predicted": 46,
+      "residual": 5,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    },
+    {
+      "d": 7,
+      "K": 5,
+      "shots": 128,
+      "cutoff": 0,
+      "physical": 64,
+      "predicted": 32,
+      "residual": 118,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    },
+    {
+      "d": 13,
+      "K": 5,
+      "shots": 64,
+      "cutoff": 420,
+      "physical": 32,
+      "predicted": 34,
+      "residual": 4,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    },
+    {
+      "d": 19,
+      "K": 5,
+      "shots": 16,
+      "cutoff": 600,
+      "physical": 8,
+      "predicted": 8,
+      "residual": 1,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    },
+    {
+      "d": 25,
+      "K": 5,
+      "shots": 8,
+      "cutoff": 780,
+      "physical": 4,
+      "predicted": 3,
+      "residual": 2,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    },
+    {
+      "d": 31,
+      "K": 6,
+      "shots": 8,
+      "cutoff": 992,
+      "physical": 4,
+      "predicted": 4,
+      "residual": 1,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    },
+    {
+      "d": 31,
+      "K": 6,
+      "shots": 8,
+      "cutoff": 11,
+      "physical": 4,
+      "predicted": 5,
+      "residual": 8,
+      "mismatched_signs": 0,
+      "mismatched_flags": 0
+    }
+  ],
+  "upstream_monte_carlo": {
+    "L": [
+      7,
+      7,
+      7,
+      13,
+      13,
+      13
+    ],
+    "p": [
+      0.006,
+      0.011,
+      0.014,
+      0.006,
+      0.011,
+      0.014
+    ],
+    "ler": [
+      0.01171875,
+      0.0234375,
+      0.078125,
+      0.0,
+      0.03125,
+      0.078125
+    ],
+    "avg_steps": [
+      11.201581027667984,
+      12.5,
+      13.69915254237288,
+      20.13671875,
+      27.072580645161292,
+      30.91949152542373
+    ],
+    "num_samples": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      256
+    ],
+    "K": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "seed": 42,
+    "extra_substeps": 2,
+    "splitting_period": 10
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "stim": "1.16.0",
+  "seed": 74071,
+  "d": 3,
+  "program": [
+    [
+      "CX",
+      0,
+      4
+    ],
+    [
+      "SWAP",
+      1,
+      4
+    ],
+    [
+      "CX",
+      1,
+      0
+    ]
+  ],
+  "stream": "08 18 19 1a 13 34 3b 14 0b 22 21 20 10 01 09 19 1a 1b 2b 22 21 11 00 00 00 00 00 33 30 40 10 00 00 00 00 00 00 00 00 00 00 ac",
+  "comparisons": 168,
+  "detectors": 7912,
+  "observables": 10,
+  "rows": [
+    {
+      "p": 3e-05,
+      "shots": 128,
+      "wrong": 0,
+      "pending": 0,
+      "hits": 347,
+      "filter": 181,
+      "r2": 0,
+      "repaired_nonzero_frame": 39
+    },
+    {
+      "p": 0.0001,
+      "shots": 128,
+      "wrong": 1,
+      "pending": 0,
+      "hits": 1283,
+      "filter": 650,
+      "r2": 7,
+      "repaired_nonzero_frame": 91
+    }
+  ]
+}

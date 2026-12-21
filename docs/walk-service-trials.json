@@ -1,0 +1,531 @@
+{
+  "scope": "Cycle model on adaptive circuit-level jobs, excluding any closure overflow from timing. Holds freeze the recorded quantum trajectory.",
+  "trials": [
+    {
+      "experiment": {
+        "d": 7,
+        "decoder": "reconsider",
+        "p": 0.001,
+        "idle": 0.0001,
+        "raw_p": 0.001,
+        "shots": 500,
+        "seed": 15701,
+        "slack": 1,
+        "raw_records": false,
+        "raw_faults": 4,
+        "events": 24130408,
+        "used_s": 3776,
+        "wrong_s": 897,
+        "shots_wrong_s": 188,
+        "accepted_after_wrong_s": 53,
+        "accepted": 222,
+        "perfect": 207,
+        "orthogonal": 13,
+        "infidelity": 0.06306306306306309,
+        "acceptance": 0.444,
+        "resources": {
+          "hits": 24130408,
+          "rows": 6945776,
+          "packets": 62222,
+          "pending_packets": 17,
+          "live_hits": 1664157,
+          "six": true,
+          "radius": 3,
+          "ports": 8,
+          "stride": 1,
+          "weighted": "bounded",
+          "steps": 8,
+          "passes": 3,
+          "refine": 2,
+          "straddling_pairs": 66383,
+          "visited": 154497921,
+          "overflow": 120169,
+          "max_depth": 4,
+          "max_fan": 224,
+          "links": 31122874
+        }
+      },
+      "jobs_over_capacity": 0,
+      "max_vertices_per_job": {
+        "mean": 38.748,
+        "min": 32,
+        "median": 38,
+        "p95": 47,
+        "p99": 52,
+        "max": 56
+      },
+      "jobs_in_timing": 500,
+      "service_mean": 195.13052191435767,
+      "max_row_cycles_per_job": {
+        "mean": 1870.214,
+        "min": 1472,
+        "median": 1843,
+        "p95": 2260,
+        "p99": 2451,
+        "max": 2993
+      },
+      "thresholds": [
+        {
+          "capacity": 8,
+          "minimum_budget": {
+            "mean": 475.822,
+            "min": 365,
+            "median": 468,
+            "p95": 578,
+            "p99": 646,
+            "max": 739
+          },
+          "jobs_needing_holds": {
+            "25": 500,
+            "50": 500,
+            "100": 500,
+            "150": 500,
+            "200": 500,
+            "225": 500,
+            "250": 500,
+            "275": 500,
+            "300": 500,
+            "350": 500,
+            "400": 485,
+            "500": 142,
+            "600": 16
+          }
+        },
+        {
+          "capacity": 32,
+          "minimum_budget": {
+            "mean": 262.246,
+            "min": 226,
+            "median": 259,
+            "p95": 299,
+            "p99": 319,
+            "max": 358
+          },
+          "jobs_needing_holds": {
+            "25": 500,
+            "50": 500,
+            "100": 500,
+            "150": 500,
+            "200": 500,
+            "225": 500,
+            "250": 357,
+            "275": 99,
+            "300": 20,
+            "350": 2,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "capacity": 64,
+          "minimum_budget": {
+            "mean": 231.808,
+            "min": 210,
+            "median": 230,
+            "p95": 255,
+            "p99": 268,
+            "max": 276
+          },
+          "jobs_needing_holds": {
+            "25": 500,
+            "50": 500,
+            "100": 500,
+            "150": 500,
+            "200": 500,
+            "225": 349,
+            "250": 36,
+            "275": 1,
+            "300": 0,
+            "350": 0,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "capacity": null,
+          "minimum_budget": {
+            "mean": 231.694,
+            "min": 210,
+            "median": 230,
+            "p95": 254,
+            "p99": 267,
+            "max": 276
+          },
+          "jobs_needing_holds": {
+            "25": 500,
+            "50": 500,
+            "100": 500,
+            "150": 500,
+            "200": 500,
+            "225": 347,
+            "250": 36,
+            "275": 1,
+            "300": 0,
+            "350": 0,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "capacity": 8,
+          "budget": 250,
+          "jobs_needing_holds": 500,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 481.984,
+            "min": 305,
+            "median": 482,
+            "p95": 588,
+            "p99": 625,
+            "max": 680
+          }
+        },
+        {
+          "capacity": 32,
+          "budget": 250,
+          "jobs_needing_holds": 357,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 8.516,
+            "min": 0,
+            "median": 5,
+            "p95": 31,
+            "p99": 45,
+            "max": 76
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 250,
+          "jobs_needing_holds": 36,
+          "jobs_packet_limited": 35,
+          "extra_rounds": {
+            "mean": 0.502,
+            "min": 0,
+            "median": 0,
+            "p95": 3,
+            "p99": 12,
+            "max": 31
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 200,
+          "jobs_needing_holds": 500,
+          "jobs_packet_limited": 500,
+          "extra_rounds": {
+            "mean": 323.912,
+            "min": 68,
+            "median": 316,
+            "p95": 514,
+            "p99": 649,
+            "max": 783
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 300,
+          "jobs_needing_holds": 0,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.0,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        }
+      ]
+    },
+    {
+      "experiment": {
+        "d": 7,
+        "decoder": "reconsider",
+        "p": 0.0001,
+        "idle": 1e-05,
+        "raw_p": 0.001,
+        "shots": 500,
+        "seed": 15700,
+        "slack": 1,
+        "raw_records": false,
+        "raw_faults": 9,
+        "events": 2448972,
+        "used_s": 3741,
+        "wrong_s": 9,
+        "shots_wrong_s": 3,
+        "accepted_after_wrong_s": 2,
+        "accepted": 474,
+        "perfect": 474,
+        "orthogonal": 0,
+        "infidelity": 0.0,
+        "acceptance": 0.948,
+        "resources": {
+          "hits": 2448972,
+          "rows": 6947792,
+          "packets": 62474,
+          "pending_packets": 0,
+          "live_hits": 169009,
+          "six": true,
+          "radius": 3,
+          "ports": 8,
+          "stride": 1,
+          "weighted": "bounded",
+          "steps": 8,
+          "passes": 3,
+          "refine": 2,
+          "straddling_pairs": 6690,
+          "visited": 5081836,
+          "overflow": 0,
+          "max_depth": 4,
+          "max_fan": 224,
+          "links": 31122874
+        }
+      },
+      "jobs_over_capacity": 0,
+      "max_vertices_per_job": {
+        "mean": 10.786,
+        "min": 8,
+        "median": 10,
+        "p95": 14,
+        "p99": 15,
+        "max": 16
+      },
+      "jobs_in_timing": 500,
+      "service_mean": 9.71818754947823,
+      "max_row_cycles_per_job": {
+        "mean": 514.012,
+        "min": 370,
+        "median": 504,
+        "p95": 668,
+        "p99": 727,
+        "max": 782
+      },
+      "thresholds": [
+        {
+          "capacity": 8,
+          "minimum_budget": {
+            "mean": 75.15,
+            "min": 49,
+            "median": 72,
+            "p95": 103,
+            "p99": 123,
+            "max": 147
+          },
+          "jobs_needing_holds": {
+            "25": 500,
+            "50": 499,
+            "100": 30,
+            "150": 0,
+            "200": 0,
+            "225": 0,
+            "250": 0,
+            "275": 0,
+            "300": 0,
+            "350": 0,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "capacity": 32,
+          "minimum_budget": {
+            "mean": 26.75,
+            "min": 18,
+            "median": 26,
+            "p95": 36,
+            "p99": 44,
+            "max": 49
+          },
+          "jobs_needing_holds": {
+            "25": 255,
+            "50": 0,
+            "100": 0,
+            "150": 0,
+            "200": 0,
+            "225": 0,
+            "250": 0,
+            "275": 0,
+            "300": 0,
+            "350": 0,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "capacity": 64,
+          "minimum_budget": {
+            "mean": 18.212,
+            "min": 13,
+            "median": 18,
+            "p95": 24,
+            "p99": 28,
+            "max": 34
+          },
+          "jobs_needing_holds": {
+            "25": 16,
+            "50": 0,
+            "100": 0,
+            "150": 0,
+            "200": 0,
+            "225": 0,
+            "250": 0,
+            "275": 0,
+            "300": 0,
+            "350": 0,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "capacity": null,
+          "minimum_budget": {
+            "mean": 17.868,
+            "min": 13,
+            "median": 17,
+            "p95": 24,
+            "p99": 28,
+            "max": 34
+          },
+          "jobs_needing_holds": {
+            "25": 14,
+            "50": 0,
+            "100": 0,
+            "150": 0,
+            "200": 0,
+            "225": 0,
+            "250": 0,
+            "275": 0,
+            "300": 0,
+            "350": 0,
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "capacity": 8,
+          "budget": 250,
+          "jobs_needing_holds": 0,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.0,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        {
+          "capacity": 32,
+          "budget": 250,
+          "jobs_needing_holds": 0,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.0,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 250,
+          "jobs_needing_holds": 0,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.0,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 200,
+          "jobs_needing_holds": 0,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.0,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 300,
+          "jobs_needing_holds": 0,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.0,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        {
+          "capacity": 8,
+          "budget": 50,
+          "jobs_needing_holds": 499,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 15.234,
+            "min": 0,
+            "median": 14,
+            "p95": 33,
+            "p99": 38,
+            "max": 60
+          }
+        },
+        {
+          "capacity": 8,
+          "budget": 100,
+          "jobs_needing_holds": 30,
+          "jobs_packet_limited": 0,
+          "extra_rounds": {
+            "mean": 0.114,
+            "min": 0,
+            "median": 0,
+            "p95": 1,
+            "p99": 3,
+            "max": 6
+          }
+        },
+        {
+          "capacity": 64,
+          "budget": 25,
+          "jobs_needing_holds": 16,
+          "jobs_packet_limited": 14,
+          "extra_rounds": {
+            "mean": 0.182,
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 5,
+            "max": 22
+          }
+        }
+      ]
+    }
+  ]
+}

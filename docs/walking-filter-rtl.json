@@ -1,0 +1,153 @@
+{
+  "experiment": "Icarus simulation of the moving ZZ prefix, alternating initial |00> and |10> with gate errors on active operations and ideal idles",
+  "source": "php/walk_filter_rtl.py + rtl/walk_automaton.sv",
+  "commands": [
+    "python -m tests.test_walk_filter_rtl -d 3 5 7 --p 0.001 --shots 256",
+    "python -m tests.test_walk_filter_rtl -d 3 5 7 --p 0.01 --shots 8"
+  ],
+  "observations": "Each raw trajectory was run twice. Filtered uses the radius-four graph filter followed by the two-level automaton. Bypass sends events directly to the same automaton after the same pipeline delay. The testbench compares detector and residual slices and final results with the independent bit-parallel reference.",
+  "units": {
+    "clocks": "Valid and drain cycles per job excluding reset and deliberate stalls",
+    "readout_width": "Maximum number of measurement bits in a physical round",
+    "wrong": "Wrong logical ZZ with no rejection",
+    "flagged": "Rejected job, counted separately",
+    "events": "All Z detector hits",
+    "forwarded": "Hits reaching the seam folding step",
+    "verified_edges": "Testbench clocks for both modes including reset, stalls and done checks"
+  },
+  "total_verified_edges": 59246,
+  "runs": [
+    {
+      "d": 3,
+      "hold": 3,
+      "p": 0.001,
+      "shots": 256,
+      "seed": 953,
+      "clocks": 28,
+      "readout_width": 28,
+      "filtered": {
+        "wrong": 1,
+        "flagged": 0,
+        "events": 281,
+        "forwarded": 0
+      },
+      "bypass": {
+        "wrong": 7,
+        "flagged": 17,
+        "events": 281,
+        "forwarded": 281
+      },
+      "verified_edges": 16486
+    },
+    {
+      "d": 5,
+      "hold": 5,
+      "p": 0.001,
+      "shots": 256,
+      "seed": 953,
+      "clocks": 32,
+      "readout_width": 67,
+      "filtered": {
+        "wrong": 1,
+        "flagged": 0,
+        "events": 1430,
+        "forwarded": 6
+      },
+      "bypass": {
+        "wrong": 14,
+        "flagged": 62,
+        "events": 1430,
+        "forwarded": 1430
+      },
+      "verified_edges": 19150
+    },
+    {
+      "d": 7,
+      "hold": 7,
+      "p": 0.001,
+      "shots": 256,
+      "seed": 953,
+      "clocks": 36,
+      "readout_width": 122,
+      "filtered": {
+        "wrong": 0,
+        "flagged": 5,
+        "events": 4026,
+        "forwarded": 74
+      },
+      "bypass": {
+        "wrong": 4,
+        "flagged": 90,
+        "events": 4026,
+        "forwarded": 4026
+      },
+      "verified_edges": 21812
+    },
+    {
+      "d": 3,
+      "hold": 3,
+      "p": 0.01,
+      "shots": 8,
+      "seed": 953,
+      "clocks": 28,
+      "readout_width": 28,
+      "filtered": {
+        "wrong": 2,
+        "flagged": 1,
+        "events": 104,
+        "forwarded": 23
+      },
+      "bypass": {
+        "wrong": 4,
+        "flagged": 1,
+        "events": 104,
+        "forwarded": 104
+      },
+      "verified_edges": 516
+    },
+    {
+      "d": 5,
+      "hold": 5,
+      "p": 0.01,
+      "shots": 8,
+      "seed": 953,
+      "clocks": 32,
+      "readout_width": 67,
+      "filtered": {
+        "wrong": 3,
+        "flagged": 5,
+        "events": 401,
+        "forwarded": 135
+      },
+      "bypass": {
+        "wrong": 0,
+        "flagged": 8,
+        "events": 401,
+        "forwarded": 401
+      },
+      "verified_edges": 600
+    },
+    {
+      "d": 7,
+      "hold": 7,
+      "p": 0.01,
+      "shots": 8,
+      "seed": 953,
+      "clocks": 36,
+      "readout_width": 122,
+      "filtered": {
+        "wrong": 0,
+        "flagged": 7,
+        "events": 1094,
+        "forwarded": 594
+      },
+      "bypass": {
+        "wrong": 0,
+        "flagged": 7,
+        "events": 1094,
+        "forwarded": 1094
+      },
+      "verified_edges": 682
+    }
+  ]
+}

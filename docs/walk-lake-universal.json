@@ -1,0 +1,774 @@
+{
+  "wire": "a8631d1f1d9b522d00224cc080000904180004181c522d00224cc0800009041b00041b2f522d00224cc0800009041d00041d49513c00210c014cc0840041041b04001b2a513c00210c014cc0840041041d04001d4c533c00210c014cc0840041041d080004081d06524b00200c010c014cc08000cb041d080400081d34631d1f1d9b74c9ed02",
+  "bytes": 134,
+  "seed_strike_request": 2,
+  "blocks": 306,
+  "sources": 253,
+  "decisions": [
+    {
+      "t": 15792,
+      "kind": "H",
+      "raw": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "value": 528,
+      "known": 528
+    },
+    {
+      "t": 246008,
+      "kind": "DOCK",
+      "raw": 1,
+      "correction": 0,
+      "value": 1,
+      "actual": 1
+    },
+    {
+      "t": 714952,
+      "kind": "DOCK",
+      "raw": 1,
+      "correction": 1,
+      "value": 0,
+      "actual": 0
+    },
+    {
+      "t": 976136,
+      "kind": "DOCK",
+      "raw": 0,
+      "correction": 0,
+      "value": 0,
+      "actual": 0
+    },
+    {
+      "t": 1256696,
+      "kind": "DOCK",
+      "inverse": true,
+      "raw": 0,
+      "correction": 0,
+      "value": 1,
+      "actual": 0
+    },
+    {
+      "t": 1516872,
+      "kind": "DOCK",
+      "inverse": true,
+      "raw": 1,
+      "correction": 0,
+      "value": 0,
+      "actual": 1
+    },
+    {
+      "t": 1771000,
+      "kind": "DOCK",
+      "inverse": true,
+      "raw": 1,
+      "correction": 0,
+      "value": 0,
+      "actual": 1
+    },
+    {
+      "t": 2082472,
+      "kind": "DOCK",
+      "raw": 1,
+      "correction": 0,
+      "value": 1,
+      "actual": 1
+    },
+    {
+      "t": 2148608,
+      "kind": "H",
+      "raw": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "value": 0,
+      "known": 512
+    }
+  ],
+  "result": {
+    "exhausted": false,
+    "requests": [
+      {
+        "index": 0,
+        "start": 0,
+        "step": 0,
+        "issue": 0,
+        "prefetched": false,
+        "stop": 25648,
+        "checks": [],
+        "status": "done",
+        "target": null,
+        "actual": null,
+        "installed": null,
+        "data": [
+          705,
+          705
+        ],
+        "known": 132,
+        "factory": null,
+        "active": {
+          "D0": 0,
+          "D1": 1,
+          "D4": 23,
+          "D3": 25,
+          "D2": 27
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "start": 25648,
+        "step": 3,
+        "issue": 3,
+        "prefetched": false,
+        "stop": 306208,
+        "checks": [
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 1,
+          "power": 1
+        },
+        "actual": 1,
+        "installed": 1,
+        "data": [
+          953,
+          953
+        ],
+        "known": 132,
+        "factory": [
+          940,
+          940
+        ],
+        "active": {
+          "F0": 205,
+          "F1": 215,
+          "F2": 219,
+          "F3": 223,
+          "F4": 226,
+          "D4": 264,
+          "D3": 266,
+          "D2": 268,
+          "D1": 270,
+          "D0": 272
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "start": 306208,
+        "step": 41,
+        "issue": 39,
+        "prefetched": true,
+        "stop": 771904,
+        "checks": [
+          3,
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 2,
+          "power": 1
+        },
+        "actual": 0,
+        "installed": 0,
+        "data": [
+          485,
+          485
+        ],
+        "known": 132,
+        "factory": [
+          146,
+          146
+        ],
+        "active": {
+          "F0": 588,
+          "F1": 598,
+          "F2": 602,
+          "F3": 606,
+          "F4": 609,
+          "D0": 637,
+          "D4": 645,
+          "D3": 647,
+          "D2": 649,
+          "D1": 651
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "start": 771904,
+        "step": 114,
+        "issue": 110,
+        "prefetched": true,
+        "stop": 1029728,
+        "checks": [
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 4,
+          "power": 1
+        },
+        "actual": 0,
+        "installed": 0,
+        "data": [
+          191,
+          191
+        ],
+        "known": 132,
+        "factory": [
+          187,
+          187
+        ],
+        "active": {
+          "F0": 808,
+          "F1": 818,
+          "F2": 822,
+          "F3": 826,
+          "F4": 829,
+          "D1": 855,
+          "D0": 857,
+          "D4": 863,
+          "D3": 865,
+          "D2": 867
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "start": 1029728,
+        "step": 152,
+        "issue": 146,
+        "prefetched": true,
+        "stop": 1293264,
+        "checks": [
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 3,
+          "power": -1
+        },
+        "actual": 0,
+        "installed": 1,
+        "data": [
+          483,
+          483
+        ],
+        "known": 228,
+        "factory": [
+          38,
+          38
+        ],
+        "active": {
+          "F0": 1046,
+          "F1": 1056,
+          "F2": 1060,
+          "F3": 1064,
+          "F4": 1067,
+          "D0": 1077,
+          "D4": 1085,
+          "D3": 1087,
+          "D2": 1089,
+          "D1": 1091
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "start": 1293264,
+        "step": 189,
+        "issue": 182,
+        "prefetched": true,
+        "stop": 1550080,
+        "checks": [
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 5,
+          "power": -1
+        },
+        "actual": 1,
+        "installed": 0,
+        "data": [
+          519,
+          519
+        ],
+        "known": 228,
+        "factory": [
+          884,
+          884
+        ],
+        "active": {
+          "F0": 1266,
+          "F1": 1276,
+          "F2": 1280,
+          "F3": 1284,
+          "F4": 1287,
+          "D1": 1295,
+          "D0": 1297,
+          "D4": 1303,
+          "D3": 1305,
+          "D2": 1307
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 6,
+        "start": 1550080,
+        "step": 226,
+        "issue": 218,
+        "prefetched": true,
+        "stop": 1841728,
+        "checks": [
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 6,
+          "power": -1
+        },
+        "actual": 1,
+        "installed": 0,
+        "data": [
+          109,
+          109
+        ],
+        "known": 228,
+        "factory": [
+          812,
+          812
+        ],
+        "active": {
+          "F0": 1478,
+          "F1": 1488,
+          "F2": 1492,
+          "F3": 1496,
+          "F4": 1499,
+          "D0": 1527,
+          "D1": 1541,
+          "D4": 1547,
+          "D3": 1549,
+          "D2": 1551
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 7,
+        "start": 1841728,
+        "step": 265,
+        "issue": 254,
+        "prefetched": true,
+        "stop": 2132816,
+        "checks": [
+          0
+        ],
+        "status": "done",
+        "target": {
+          "rows": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "mask": 7,
+          "power": 1
+        },
+        "actual": 1,
+        "installed": 1,
+        "data": [
+          649,
+          649
+        ],
+        "known": 4,
+        "factory": [
+          346,
+          346
+        ],
+        "active": {
+          "F0": 1740,
+          "F1": 1750,
+          "F2": 1754,
+          "F3": 1758,
+          "F4": 1761,
+          "D0": 1771,
+          "D1": 1785,
+          "D4": 1791,
+          "D3": 1793,
+          "D2": 1795
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 8,
+        "start": 2132816,
+        "step": 303,
+        "issue": 290,
+        "prefetched": true,
+        "stop": 2159121,
+        "checks": [],
+        "status": "done",
+        "target": null,
+        "actual": null,
+        "installed": null,
+        "data": [
+          793,
+          793
+        ],
+        "known": 128,
+        "factory": [
+          383,
+          383
+        ],
+        "active": {
+          "F0": 1740,
+          "F1": 1750,
+          "F2": 1754,
+          "F3": 1758,
+          "F4": 1761,
+          "D0": 1771,
+          "D1": 1785,
+          "D4": 1814,
+          "D3": 1816,
+          "D2": 1818
+        },
+        "pending": 0,
+        "levels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "terminal_tick": 2158464,
+    "fidelity": 0.9999999999999998,
+    "residual": 0,
+    "known_frame": 128,
+    "rows": null,
+    "powers": null,
+    "d": 7,
+    "p": 2e-06,
+    "seed": 1,
+    "phase": 0,
+    "attempts": [
+      {
+        "start": 25648,
+        "branches": 19082,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      },
+      {
+        "start": 306208,
+        "branches": 31783,
+        "syndrome": 3,
+        "accepted": false,
+        "probability": 0.0
+      },
+      {
+        "start": 510720,
+        "branches": 7775,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      },
+      {
+        "start": 771904,
+        "branches": 31184,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      },
+      {
+        "start": 1029728,
+        "branches": 1338,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      },
+      {
+        "start": 1293264,
+        "branches": 11998,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      },
+      {
+        "start": 1550080,
+        "branches": 17691,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      },
+      {
+        "start": 1841728,
+        "branches": 5198,
+        "syndrome": 0,
+        "accepted": true,
+        "probability": 1.0
+      }
+    ],
+    "ticks": 2159121,
+    "hits": 32592,
+    "faults": 14223,
+    "changes": 2,
+    "rejected": false,
+    "released": true
+  },
+  "rtl": {
+    "layers": 3778,
+    "cycles": 2780904,
+    "peak_row_cycles": 29,
+    "levels": 3,
+    "received": 0,
+    "outframe": 921,
+    "spatial": {
+      "period": 100,
+      "stalled_rows": 0,
+      "stall_clocks": 0,
+      "peak_stall": 0,
+      "peak_fill": 0,
+      "queued_rows": 0,
+      "queue_clocks": 0,
+      "peak_wait": 0,
+      "hops": 134904,
+      "live_hops": 2800,
+      "wraps": 19272,
+      "peak_lanes": 4,
+      "row_cycles": 2758508,
+      "physical_row_cycles": 2757851,
+      "boundary_slack": 66,
+      "meter_slack": 74,
+      "depth": 2
+    },
+    "control": {
+      "isolated": 0,
+      "lost": 0,
+      "upset_tick": null
+    },
+    "pins": {
+      "contraction_bits": 15691,
+      "expansion_bits": 16927,
+      "checked_hits": 32592,
+      "seam_hits": 127
+    },
+    "snapshots": [
+      127512,
+      25060,
+      0,
+      0
+    ]
+  },
+  "worst_entry_error": 2.227291784682086e-16
+}

@@ -1,0 +1,525 @@
+{
+  "d": 17,
+  "timers": [
+    7,
+    12,
+    36,
+    108
+  ],
+  "duration": 328,
+  "old_from": 1,
+  "reject_from": 163,
+  "new_from": 220,
+  "cases": [
+    {
+      "join": 688,
+      "sector": "X",
+      "phase": 0,
+      "old_mask": 576,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 688,
+      "sector": "X",
+      "phase": 1,
+      "old_mask": 576,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 688,
+      "sector": "X",
+      "phase": 2,
+      "old_mask": 576,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 2000,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 0,
+      "new_mask": 16,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 2000,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 0,
+      "new_mask": 16,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 2000,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 0,
+      "new_mask": 16,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 3312,
+      "sector": "X",
+      "phase": 0,
+      "old_mask": 0,
+      "new_mask": 64,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 3312,
+      "sector": "X",
+      "phase": 1,
+      "old_mask": 0,
+      "new_mask": 64,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 3312,
+      "sector": "X",
+      "phase": 2,
+      "old_mask": 0,
+      "new_mask": 64,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 4624,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 16,
+      "new_mask": 2,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 4624,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 16,
+      "new_mask": 2,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 4624,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 16,
+      "new_mask": 2,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 4624,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 4624,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 4624,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 5936,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 4,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 5936,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 4,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 5936,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 4,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 5936,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 5936,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 5936,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 7248,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 8,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 7248,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 8,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 7248,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 8,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 7248,
+      "sector": "Z",
+      "phase": 0,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 7248,
+      "sector": "Z",
+      "phase": 1,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 7248,
+      "sector": "Z",
+      "phase": 2,
+      "old_mask": 16,
+      "new_mask": 0,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 8560,
+      "sector": "X",
+      "phase": 0,
+      "old_mask": 64,
+      "new_mask": 576,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 390
+    },
+    {
+      "join": 8560,
+      "sector": "X",
+      "phase": 1,
+      "old_mask": 64,
+      "new_mask": 576,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    },
+    {
+      "join": 8560,
+      "sector": "X",
+      "phase": 2,
+      "old_mask": 64,
+      "new_mask": 576,
+      "tested": 327,
+      "levels": [
+        327,
+        320,
+        309,
+        273
+      ],
+      "receiver_seam": 108,
+      "reject": 57,
+      "last_activity": 389
+    }
+  ]
+}

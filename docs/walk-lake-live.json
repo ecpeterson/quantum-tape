@@ -1,0 +1,4340 @@
+{
+  "stim": "1.16.0",
+  "hold": 18,
+  "gap": 18,
+  "distances": [
+    {
+      "target": {
+        "513": {
+          "trials": 190,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 0,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "358": {
+          "trials": 264,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 264,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "782": {
+          "trials": 126,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 126,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "72": {},
+        "relay": {
+          "trials": 3920,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 3920,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "before_join": {
+          "trials": 16,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 16,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "shifted_72": {
+          "trials": 16,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 8,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "mixed": {
+        "trials": 228932,
+        "failed": 2523,
+        "wrong_finished": 2523,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 24154,
+        "level2": 1855,
+        "seam": 0,
+        "preparation": 0
+      },
+      "delayed": {
+        "trials": 67872,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 67872,
+        "level2": 204,
+        "seam": 0,
+        "preparation": 0
+      },
+      "strings": {
+        "trials": 149294,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 9826,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "seams": {
+        "trials": 515652,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 515652,
+        "level2": 9554,
+        "seam": 0,
+        "preparation": 0
+      },
+      "distance": 7,
+      "bypass_mixed": {
+        "trials": 228932,
+        "failed": 2470,
+        "wrong_finished": 2470,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 22426,
+        "level2": 3846,
+        "seam": 0,
+        "preparation": 0
+      },
+      "through": {
+        "0": {
+          "trials": 932792,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 135086,
+          "level2": 934,
+          "seam": 0,
+          "preparation": 0
+        },
+        "1": {
+          "trials": 940252,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 105092,
+          "level2": 1204,
+          "seam": 0,
+          "preparation": 0
+        },
+        "3": {
+          "trials": 940252,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 105092,
+          "level2": 1204,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "examples": {
+        "513": {
+          "truth": 0,
+          "faults": [
+            {
+              "hits": [
+                51905,
+                52145
+              ],
+              "mask": 0,
+              "tick": 1133,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                345,
+                288
+              ],
+              "paulis": [
+                "X345",
+                "X288"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4923,
+                  0
+                ]
+              ],
+              "offset": 228
+            },
+            {
+              "hits": [
+                51912,
+                52157
+              ],
+              "mask": 0,
+              "tick": 1132,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                178,
+                234
+              ],
+              "paulis": [
+                "X178",
+                "X234"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4919,
+                  0
+                ]
+              ],
+              "offset": 214
+            },
+            {
+              "hits": [
+                52147,
+                52389
+              ],
+              "mask": 0,
+              "tick": 1140,
+              "gate": "M",
+              "targets": [
+                681
+              ],
+              "paulis": [],
+              "record": 59950,
+              "stack": [
+                [
+                  4953,
+                  0
+                ]
+              ],
+              "offset": 33
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "358": {
+          "truth": 2,
+          "faults": [
+            {
+              "hits": [
+                49598
+              ],
+              "mask": 2,
+              "tick": 1074,
+              "gate": "M",
+              "targets": [
+                97
+              ],
+              "paulis": [],
+              "record": 56971,
+              "stack": [
+                [
+                  4667,
+                  0
+                ]
+              ],
+              "offset": 84
+            },
+            {
+              "hits": [
+                49859,
+                49866
+              ],
+              "mask": 0,
+              "tick": 1077,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                213,
+                270
+              ],
+              "paulis": [
+                "X213",
+                "X270"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4681,
+                  0
+                ]
+              ],
+              "offset": 130
+            },
+            {
+              "hits": [
+                49875
+              ],
+              "mask": 0,
+              "tick": 1078,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                384,
+                327
+              ],
+              "paulis": [
+                "X384",
+                "X327"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4685,
+                  0
+                ]
+              ],
+              "offset": 158
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 2,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "diagonal": {
+          "truth": 576,
+          "faults": [
+            {
+              "hits": [
+                11409,
+                11645
+              ],
+              "mask": 0,
+              "tick": 286,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                764,
+                708
+              ],
+              "paulis": [
+                "Z764",
+                "Z708"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1253,
+                  0
+                ]
+              ],
+              "offset": 138
+            },
+            {
+              "hits": [
+                11876,
+                12112
+              ],
+              "mask": 0,
+              "tick": 298,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                539,
+                483
+              ],
+              "paulis": [
+                "Z539",
+                "Z483"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1305,
+                  0
+                ]
+              ],
+              "offset": 108
+            },
+            {
+              "hits": [
+                12112,
+                12343
+              ],
+              "mask": 576,
+              "tick": 306,
+              "gate": "MX",
+              "targets": [
+                314
+              ],
+              "paulis": [],
+              "record": 14051,
+              "stack": [
+                [
+                  1338,
+                  0
+                ]
+              ],
+              "offset": 61
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "mixed": {
+          "truth": 608,
+          "faults": [
+            {
+              "hits": [
+                11627
+              ],
+              "mask": 608,
+              "tick": 294,
+              "gate": "MX",
+              "targets": [
+                89
+              ],
+              "paulis": [],
+              "record": 13500,
+              "stack": [
+                [
+                  1286,
+                  0
+                ]
+              ],
+              "offset": 60
+            },
+            {
+              "hits": [
+                11860,
+                12100
+              ],
+              "mask": 0,
+              "tick": 300,
+              "gate": "MX",
+              "targets": [
+                369
+              ],
+              "paulis": [],
+              "record": 13775,
+              "stack": [
+                [
+                  1312,
+                  0
+                ]
+              ],
+              "offset": 60
+            },
+            {
+              "hits": [
+                11862,
+                12100
+              ],
+              "mask": 0,
+              "tick": 298,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                537,
+                481
+              ],
+              "paulis": [
+                "Z537",
+                "Z481"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1305,
+                  0
+                ]
+              ],
+              "offset": 86
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 608,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 608,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "before_split": {
+          "truth": 0,
+          "faults": [
+            {
+              "hits": [
+                15960,
+                16229
+              ],
+              "mask": 0,
+              "tick": 382,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                939,
+                882
+              ],
+              "paulis": [
+                "Z939",
+                "Z882"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1669,
+                  0
+                ]
+              ],
+              "offset": 86
+            },
+            {
+              "hits": [
+                16525,
+                16807
+              ],
+              "mask": 0,
+              "tick": 394,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                882,
+                826
+              ],
+              "paulis": [
+                "Z882",
+                "Z826"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1721,
+                  0
+                ]
+              ],
+              "offset": 26
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "old_hit": {
+          "truth": 0,
+          "faults": [
+            {
+              "hits": [
+                42461
+              ],
+              "mask": 0,
+              "tick": 946,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1493,
+                1436
+              ],
+              "paulis": [
+                "X1493",
+                "X1436"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4113,
+                  0
+                ]
+              ],
+              "offset": 498
+            },
+            {
+              "hits": [
+                45840,
+                45854
+              ],
+              "mask": 0,
+              "tick": 1005,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1553,
+                1610
+              ],
+              "paulis": [
+                "X1553",
+                "X1610"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4369,
+                  0
+                ]
+              ],
+              "offset": 268
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        }
+      },
+      "same": {
+        "trials": 10632800,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1196838,
+        "level2": 3936,
+        "seam": 0,
+        "preparation": 0
+      },
+      "parallel": {
+        "trials": 5936064,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 642778,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "memory": {
+        "trials": 444734,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 57556,
+        "level2": 344,
+        "seam": 0,
+        "preparation": 0
+      },
+      "consecutive": {
+        "live_0": 0,
+        "live_1": 0,
+        "live_2": 0,
+        "live_charges": 0,
+        "pairs": 59766022,
+        "independent": 59766022
+      },
+      "combined": {
+        "phases": 2,
+        "corners": [
+          {
+            "slot": 8,
+            "operation": "prep",
+            "switch": 51,
+            "padded": 42,
+            "paired": 8296,
+            "changed_truth": 0,
+            "simultaneous_only": 582,
+            "padded_only": 408
+          },
+          {
+            "slot": 1,
+            "operation": "read",
+            "switch": 105,
+            "padded": 114,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 1,
+            "operation": "prep",
+            "switch": 123,
+            "padded": 114,
+            "paired": 8160,
+            "changed_truth": 1440,
+            "simultaneous_only": 632,
+            "padded_only": 544
+          },
+          {
+            "slot": 2,
+            "operation": "read",
+            "switch": 177,
+            "padded": 186,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 8,
+            "operation": "read",
+            "switch": 177,
+            "padded": 186,
+            "paired": 4980,
+            "changed_truth": 0,
+            "simultaneous_only": 3752,
+            "padded_only": 3724
+          },
+          {
+            "slot": 9,
+            "operation": "prep",
+            "switch": 159,
+            "padded": 150,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 2,
+            "operation": "prep",
+            "switch": 195,
+            "padded": 186,
+            "paired": 4980,
+            "changed_truth": 1440,
+            "simultaneous_only": 3752,
+            "padded_only": 3724
+          },
+          {
+            "slot": 3,
+            "operation": "read",
+            "switch": 213,
+            "padded": 222,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 9,
+            "operation": "read",
+            "switch": 213,
+            "padded": 222,
+            "paired": 4980,
+            "changed_truth": 0,
+            "simultaneous_only": 3752,
+            "padded_only": 3724
+          },
+          {
+            "slot": 10,
+            "operation": "prep",
+            "switch": 195,
+            "padded": 186,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 3,
+            "operation": "prep",
+            "switch": 231,
+            "padded": 222,
+            "paired": 4980,
+            "changed_truth": 1440,
+            "simultaneous_only": 3752,
+            "padded_only": 3724
+          },
+          {
+            "slot": 4,
+            "operation": "read",
+            "switch": 249,
+            "padded": 258,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 10,
+            "operation": "read",
+            "switch": 249,
+            "padded": 258,
+            "paired": 4980,
+            "changed_truth": 0,
+            "simultaneous_only": 3752,
+            "padded_only": 3724
+          },
+          {
+            "slot": 11,
+            "operation": "prep",
+            "switch": 231,
+            "padded": 222,
+            "paired": 5063,
+            "changed_truth": 0,
+            "simultaneous_only": 3876,
+            "padded_only": 3641
+          },
+          {
+            "slot": 4,
+            "operation": "prep",
+            "switch": 267,
+            "padded": 258,
+            "paired": 8160,
+            "changed_truth": 1440,
+            "simultaneous_only": 632,
+            "padded_only": 544
+          },
+          {
+            "slot": 11,
+            "operation": "read",
+            "switch": 285,
+            "padded": 294,
+            "paired": 8160,
+            "changed_truth": 0,
+            "simultaneous_only": 632,
+            "padded_only": 544
+          }
+        ],
+        "paired": {
+          "simultaneous": {
+            "trials": 186234,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 52034,
+            "level2": 0,
+            "seam": 0,
+            "preparation": 0
+          },
+          "padded": {
+            "trials": 186234,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 68408,
+            "level2": 0,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        "differences": {
+          "changed_truth": 11520,
+          "changed_status": 0
+        },
+        "unmatched": {
+          "simultaneous": {
+            "trials": 96740,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 18412,
+            "level2": 0,
+            "seam": 0,
+            "preparation": 0
+          },
+          "padded": {
+            "trials": 92294,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 31432,
+            "level2": 0,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        "examples": {
+          "changed_truth": {
+            "slot": 1,
+            "switch": 123,
+            "phase": 0,
+            "simultaneous": {
+              "edges": [
+                [
+                  [
+                    32696
+                  ],
+                  64
+                ],
+                [
+                  [
+                    32699
+                  ],
+                  64
+                ]
+              ],
+              "positions": [
+                [
+                  [
+                    124,
+                    8,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    124,
+                    8,
+                    7
+                  ]
+                ]
+              ],
+              "truth": 0,
+              "output": 0,
+              "rejected": false,
+              "pending": false
+            },
+            "padded": {
+              "edges": [
+                [
+                  [
+                    31400
+                  ],
+                  0
+                ],
+                [
+                  [
+                    33995
+                  ],
+                  64
+                ]
+              ],
+              "positions": [
+                [
+                  [
+                    115,
+                    8,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    124,
+                    8,
+                    7
+                  ]
+                ]
+              ],
+              "truth": 64,
+              "output": 64,
+              "rejected": false,
+              "pending": false
+            }
+          }
+        }
+      },
+      "single": {
+        "trials": 931252,
+        "level1": 58732,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0
+      },
+      "paths": {
+        "trials": 511506,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 30310,
+        "level2": 3900,
+        "seam": 0,
+        "preparation": 0
+      },
+      "noise": [
+        {
+          "seed": 1001,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 18,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 74021,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 6,
+            "wrong_finished": 6,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 15,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 20491,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 1,
+            "wrong_finished": 1,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 20,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 1001,
+          "p": 0.001,
+          "counts": {
+            "trials": 1024,
+            "failed": 890,
+            "wrong_finished": 890,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 938,
+            "seam": 2,
+            "preparation": 0
+          }
+        }
+      ],
+      "reductions": [
+        {
+          "seed": 20491,
+          "shot": 786,
+          "faults": [
+            {
+              "hits": [
+                29241,
+                29483
+              ],
+              "mask": 0,
+              "tick": 660,
+              "gate": "M",
+              "targets": [
+                707
+              ],
+              "paulis": [],
+              "record": 33690,
+              "stack": [
+                [
+                  2873,
+                  0
+                ]
+              ],
+              "offset": 122
+            },
+            {
+              "hits": [
+                29716,
+                29723
+              ],
+              "mask": 0,
+              "tick": 668,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                819,
+                874
+              ],
+              "paulis": [
+                "X819",
+                "X874"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  2909,
+                  0
+                ]
+              ],
+              "offset": 296
+            },
+            {
+              "hits": [
+                30199,
+                30439
+              ],
+              "mask": 0,
+              "tick": 684,
+              "gate": "M",
+              "targets": [
+                875
+              ],
+              "paulis": [],
+              "record": 34787,
+              "stack": [
+                [
+                  2977,
+                  0
+                ]
+              ],
+              "offset": 119
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 74021,
+          "shot": 101,
+          "faults": [
+            {
+              "hits": [
+                48537
+              ],
+              "mask": 0,
+              "tick": 1056,
+              "gate": "MX",
+              "targets": [
+                796
+              ],
+              "paulis": [],
+              "record": 55620,
+              "stack": [
+                [
+                  4588,
+                  0
+                ]
+              ],
+              "offset": 45
+            },
+            {
+              "hits": [
+                49524
+              ],
+              "mask": 256,
+              "tick": 1074,
+              "gate": "MX",
+              "targets": [
+                68
+              ],
+              "paulis": [],
+              "record": 56792,
+              "stack": [
+                [
+                  4666,
+                  0
+                ]
+              ],
+              "offset": 40
+            },
+            {
+              "hits": [
+                49540,
+                49773
+              ],
+              "mask": 0,
+              "tick": 1072,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                351,
+                406
+              ],
+              "paulis": [
+                "Z351",
+                "Z406"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4659,
+                  0
+                ]
+              ],
+              "offset": 316
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 74021,
+          "shot": 379,
+          "faults": [
+            {
+              "hits": [
+                67187
+              ],
+              "mask": 0,
+              "tick": 1440,
+              "gate": "MX",
+              "targets": [
+                824
+              ],
+              "paulis": [],
+              "record": 76908,
+              "stack": [
+                [
+                  6252,
+                  0
+                ]
+              ],
+              "offset": 149
+            },
+            {
+              "hits": [
+                67917,
+                68241
+              ],
+              "mask": 0,
+              "tick": 1450,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                603,
+                546
+              ],
+              "paulis": [
+                "Z603",
+                "Z546"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  6297,
+                  0
+                ]
+              ],
+              "offset": 130
+            },
+            {
+              "hits": [
+                67957
+              ],
+              "mask": 256,
+              "tick": 1450,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                214,
+                158
+              ],
+              "paulis": [
+                "Z214",
+                "Z158"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  6297,
+                  0
+                ]
+              ],
+              "offset": 162
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 74021,
+          "shot": 525,
+          "faults": [
+            {
+              "hits": [
+                67987
+              ],
+              "mask": 32,
+              "tick": 1458,
+              "gate": "MX",
+              "targets": [
+                66
+              ],
+              "paulis": [],
+              "record": 77950,
+              "stack": [
+                [
+                  6330,
+                  0
+                ]
+              ],
+              "offset": 6
+            },
+            {
+              "hits": [
+                69078,
+                69418
+              ],
+              "mask": 0,
+              "tick": 1474,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                577,
+                520
+              ],
+              "paulis": [
+                "Z577",
+                "Z520"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  6401,
+                  0
+                ]
+              ],
+              "offset": 454
+            },
+            {
+              "hits": [
+                69399,
+                69742
+              ],
+              "mask": 0,
+              "tick": 1482,
+              "gate": "MX",
+              "targets": [
+                516
+              ],
+              "paulis": [],
+              "record": 79532,
+              "stack": [
+                [
+                  6434,
+                  0
+                ]
+              ],
+              "offset": 8
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 74021,
+          "shot": 730,
+          "faults": [
+            {
+              "hits": [
+                54135
+              ],
+              "mask": 2,
+              "tick": 1182,
+              "gate": "M",
+              "targets": [
+                330
+              ],
+              "paulis": [],
+              "record": 62195,
+              "stack": [
+                [
+                  5135,
+                  0
+                ]
+              ],
+              "offset": 182
+            },
+            {
+              "hits": [
+                54158,
+                54501
+              ],
+              "mask": 0,
+              "tick": 1182,
+              "gate": "M",
+              "targets": [
+                445
+              ],
+              "paulis": [],
+              "record": 62207,
+              "stack": [
+                [
+                  5135,
+                  0
+                ]
+              ],
+              "offset": 194
+            },
+            {
+              "hits": [
+                54499,
+                54867
+              ],
+              "mask": 0,
+              "tick": 1186,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                278,
+                221
+              ],
+              "paulis": [
+                "X278",
+                "X221"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  5153,
+                  0
+                ]
+              ],
+              "offset": 494
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 74021,
+          "shot": 977,
+          "faults": [
+            {
+              "hits": [
+                84042
+              ],
+              "mask": 0,
+              "tick": 1812,
+              "gate": "MX",
+              "targets": [
+                795
+              ],
+              "paulis": [],
+              "record": 96298,
+              "stack": [
+                [
+                  7864,
+                  0
+                ]
+              ],
+              "offset": 41
+            },
+            {
+              "hits": [
+                84513,
+                84751
+              ],
+              "mask": 0,
+              "tick": 1824,
+              "gate": "MX",
+              "targets": [
+                570
+              ],
+              "paulis": [],
+              "record": 96844,
+              "stack": [
+                [
+                  7916,
+                  0
+                ]
+              ],
+              "offset": 37
+            },
+            {
+              "hits": [
+                84742,
+                84977
+              ],
+              "mask": 0,
+              "tick": 1830,
+              "gate": "MX",
+              "targets": [
+                400
+              ],
+              "paulis": [],
+              "record": 97113,
+              "stack": [
+                [
+                  7942,
+                  0
+                ]
+              ],
+              "offset": 31
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 74021,
+          "shot": 996,
+          "faults": [
+            {
+              "hits": [
+                1830,
+                1839
+              ],
+              "mask": 0,
+              "tick": 45,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                532,
+                589
+              ],
+              "paulis": [
+                "Z532",
+                "Z589"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  209,
+                  0
+                ]
+              ],
+              "offset": 264
+            },
+            {
+              "hits": [
+                1860
+              ],
+              "mask": 0,
+              "tick": 48,
+              "gate": "MX",
+              "targets": [
+                816
+              ],
+              "paulis": [],
+              "record": 2269,
+              "stack": [
+                [
+                  220,
+                  0
+                ]
+              ],
+              "offset": 104
+            },
+            {
+              "hits": [
+                2065,
+                2070
+              ],
+              "mask": 0,
+              "tick": 50,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                364,
+                420
+              ],
+              "paulis": [
+                "Y364",
+                "Y420"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  231,
+                  0
+                ]
+              ],
+              "offset": 254
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "single_move_mixed": {
+        "trials": 228932,
+        "failed": 2523,
+        "wrong_finished": 2523,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 25662,
+        "level2": 1971,
+        "seam": 0,
+        "preparation": 0
+      },
+      "bypass_relay": {
+        "trials": 3920,
+        "failed": 1776,
+        "wrong_finished": 1776,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 2984,
+        "level2": 1888,
+        "seam": 0,
+        "preparation": 0
+      }
+    },
+    {
+      "target": {
+        "513": {
+          "trials": 468,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 0,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "358": {
+          "trials": 528,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 528,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "782": {
+          "trials": 168,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 168,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "72": {
+          "trials": 12,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 6,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "relay": {
+          "trials": 4900,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 4900,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "before_join": {
+          "trials": 16,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 16,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "mixed": {
+        "trials": 461226,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 33122,
+        "level2": 1698,
+        "seam": 0,
+        "preparation": 0
+      },
+      "delayed": {
+        "trials": 150192,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 150192,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "strings": {
+        "trials": 265158,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 12488,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "seams": {
+        "trials": 834150,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 834150,
+        "level2": 12893,
+        "seam": 0,
+        "preparation": 0
+      },
+      "distance": 9,
+      "bypass_mixed": {
+        "trials": 461226,
+        "failed": 146,
+        "wrong_finished": 146,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 31048,
+        "level2": 5110,
+        "seam": 0,
+        "preparation": 0
+      },
+      "through": {
+        "0": {
+          "trials": 1544124,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 221212,
+          "level2": 1262,
+          "seam": 0,
+          "preparation": 0
+        },
+        "1": {
+          "trials": 1556322,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 171188,
+          "level2": 1635,
+          "seam": 0,
+          "preparation": 0
+        },
+        "3": {
+          "trials": 1556322,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 171188,
+          "level2": 1635,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "examples": {
+        "782": {
+          "truth": 0,
+          "faults": [
+            {
+              "hits": [
+                96112,
+                96674
+              ],
+              "mask": 0,
+              "tick": 1230,
+              "gate": "MX",
+              "targets": [
+                1894
+              ],
+              "paulis": [],
+              "record": 107243,
+              "stack": [
+                [
+                  5342,
+                  0
+                ]
+              ],
+              "offset": 41
+            },
+            {
+              "hits": [
+                96660
+              ],
+              "mask": 0,
+              "tick": 1236,
+              "gate": "MX",
+              "targets": [
+                2663
+              ],
+              "paulis": [],
+              "record": 107872,
+              "stack": [
+                [
+                  5368,
+                  0
+                ]
+              ],
+              "offset": 35
+            },
+            {
+              "hits": [
+                96694,
+                97276
+              ],
+              "mask": 0,
+              "tick": 1236,
+              "gate": "MX",
+              "targets": [
+                2385
+              ],
+              "paulis": [],
+              "record": 107889,
+              "stack": [
+                [
+                  5368,
+                  0
+                ]
+              ],
+              "offset": 52
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 512,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 512,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 0,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "72": {
+          "truth": 16,
+          "faults": [
+            {
+              "hits": [
+                26851
+              ],
+              "mask": 16,
+              "tick": 354,
+              "gate": "M",
+              "targets": [
+                39
+              ],
+              "paulis": [],
+              "record": 29885,
+              "stack": [
+                [
+                  1547,
+                  0
+                ]
+              ],
+              "offset": 89
+            },
+            {
+              "hits": [
+                30772,
+                31264
+              ],
+              "mask": 0,
+              "tick": 408,
+              "gate": "M",
+              "targets": [
+                600
+              ],
+              "paulis": [],
+              "record": 34750,
+              "stack": [
+                [
+                  1781,
+                  0
+                ]
+              ],
+              "offset": 89
+            },
+            {
+              "hits": [
+                28803,
+                29302
+              ],
+              "mask": 0,
+              "tick": 383,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                389,
+                459
+              ],
+              "paulis": [
+                "X389",
+                "X459"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1673,
+                  0
+                ]
+              ],
+              "offset": 130
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 16,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "diagonal": {
+          "truth": 576,
+          "faults": [
+            {
+              "hits": [
+                7327,
+                7718
+              ],
+              "mask": 0,
+              "tick": 114,
+              "gate": "MX",
+              "targets": [
+                1073
+              ],
+              "paulis": [],
+              "record": 8479,
+              "stack": [
+                [
+                  506,
+                  0
+                ]
+              ],
+              "offset": 69
+            },
+            {
+              "hits": [
+                8107,
+                8498
+              ],
+              "mask": 0,
+              "tick": 126,
+              "gate": "MX",
+              "targets": [
+                792
+              ],
+              "paulis": [],
+              "record": 9359,
+              "stack": [
+                [
+                  558,
+                  0
+                ]
+              ],
+              "offset": 59
+            },
+            {
+              "hits": [
+                8498,
+                8887
+              ],
+              "mask": 576,
+              "tick": 130,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                792,
+                722
+              ],
+              "paulis": [
+                "Z792",
+                "Z722"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  577,
+                  0
+                ]
+              ],
+              "offset": 160
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        }
+      },
+      "single": {
+        "trials": 1371844,
+        "level1": 62398,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0
+      },
+      "paths": {
+        "trials": 941534,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 38990,
+        "level2": 164,
+        "seam": 0,
+        "preparation": 0
+      },
+      "noise": [
+        {
+          "seed": 1001,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 1,
+            "wrong_finished": 1,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 4,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 74021,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 2,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 20491,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 1,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 1001,
+          "p": 0.001,
+          "counts": {
+            "trials": 1024,
+            "failed": 833,
+            "wrong_finished": 833,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 901,
+            "seam": 4,
+            "preparation": 0
+          }
+        }
+      ],
+      "reductions": [
+        {
+          "seed": 1001,
+          "shot": 394,
+          "faults": [
+            {
+              "hits": [
+                85524
+              ],
+              "mask": 4,
+              "tick": 1086,
+              "gate": "M",
+              "targets": [
+                950
+              ],
+              "paulis": [],
+              "record": 95605,
+              "stack": [
+                [
+                  4719,
+                  0
+                ]
+              ],
+              "offset": 93
+            },
+            {
+              "hits": [
+                85596,
+                85614
+              ],
+              "mask": 0,
+              "tick": 1083,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                885,
+                815
+              ],
+              "paulis": [
+                "X885",
+                "X815"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4707,
+                  0
+                ]
+              ],
+              "offset": 86
+            },
+            {
+              "hits": [
+                86194,
+                86778
+              ],
+              "mask": 0,
+              "tick": 1091,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                956,
+                1026
+              ],
+              "paulis": [
+                "X956",
+                "X1026"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  4741,
+                  0
+                ]
+              ],
+              "offset": 102
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "single_move_mixed": {
+        "trials": 461226,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 36846,
+        "level2": 2108,
+        "seam": 0,
+        "preparation": 0
+      },
+      "bypass_relay": {
+        "trials": 4900,
+        "failed": 2220,
+        "wrong_finished": 2220,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 3730,
+        "level2": 2360,
+        "seam": 0,
+        "preparation": 0
+      }
+    },
+    {
+      "target": {
+        "513": {
+          "trials": 950,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 0,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "358": {
+          "trials": 880,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 880,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "782": {
+          "trials": 210,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 210,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "72": {},
+        "relay": {
+          "trials": 5880,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 5880,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "before_join": {
+          "trials": 16,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 16,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "shifted_72": {
+          "trials": 32,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 16,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "mixed": {
+        "trials": 774190,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 45576,
+        "level2": 2127,
+        "seam": 0,
+        "preparation": 0
+      },
+      "delayed": {
+        "trials": 280544,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 280544,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "strings": {
+        "trials": 413814,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 15170,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "seams": {
+        "trials": 1223600,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1223600,
+        "level2": 16034,
+        "seam": 0,
+        "preparation": 0
+      },
+      "distance": 11,
+      "bypass_mixed": {
+        "trials": 774190,
+        "failed": 171,
+        "wrong_finished": 96,
+        "rejected": 75,
+        "charges": 0,
+        "messages": 0,
+        "level1": 42760,
+        "level2": 6644,
+        "seam": 0,
+        "preparation": 0
+      },
+      "through": {
+        "0": {
+          "trials": 2308914,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 328602,
+          "level2": 1590,
+          "seam": 0,
+          "preparation": 0
+        },
+        "1": {
+          "trials": 2326936,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 253460,
+          "level2": 2034,
+          "seam": 0,
+          "preparation": 0
+        },
+        "3": {
+          "trials": 2326936,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 253460,
+          "level2": 2034,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "examples": {
+        "diagonal": {
+          "truth": 576,
+          "faults": [
+            {
+              "hits": [
+                28378,
+                28967
+              ],
+              "mask": 0,
+              "tick": 286,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1804,
+                1720
+              ],
+              "paulis": [
+                "Z1804",
+                "Z1720"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1253,
+                  0
+                ]
+              ],
+              "offset": 310
+            },
+            {
+              "hits": [
+                29554,
+                30148
+              ],
+              "mask": 0,
+              "tick": 298,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1467,
+                1383
+              ],
+              "paulis": [
+                "Z1467",
+                "Z1383"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1305,
+                  0
+                ]
+              ],
+              "offset": 264
+            },
+            {
+              "hits": [
+                30148,
+                30735
+              ],
+              "mask": 576,
+              "tick": 306,
+              "gate": "MX",
+              "targets": [
+                1130
+              ],
+              "paulis": [],
+              "record": 33428,
+              "stack": [
+                [
+                  1338,
+                  0
+                ]
+              ],
+              "offset": 78
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 0,
+              "rejected": true,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        }
+      },
+      "single": {
+        "trials": 2460148,
+        "level1": 88524,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0
+      },
+      "paths": {
+        "trials": 1499974,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 47718,
+        "level2": 202,
+        "seam": 0,
+        "preparation": 0
+      },
+      "noise": [
+        {
+          "seed": 1001,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 4,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 74021,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 8,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 20491,
+          "p": 0.0001,
+          "counts": {
+            "trials": 1024,
+            "failed": 3,
+            "wrong_finished": 3,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 5,
+            "seam": 0,
+            "preparation": 0
+          }
+        },
+        {
+          "seed": 1001,
+          "p": 0.001,
+          "counts": {
+            "trials": 1024,
+            "failed": 753,
+            "wrong_finished": 741,
+            "rejected": 12,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 1011,
+            "seam": 4,
+            "preparation": 0
+          }
+        }
+      ],
+      "reductions": [
+        {
+          "seed": 20491,
+          "shot": 201,
+          "faults": [
+            {
+              "hits": [
+                3948
+              ],
+              "mask": 0,
+              "tick": 40,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                625,
+                709
+              ],
+              "paulis": [
+                "X625",
+                "X709"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  187,
+                  0
+                ]
+              ],
+              "offset": 644
+            },
+            {
+              "hits": [
+                6295,
+                6884
+              ],
+              "mask": 0,
+              "tick": 66,
+              "gate": "M",
+              "targets": [
+                1125
+              ],
+              "paulis": [],
+              "record": 7634,
+              "stack": [
+                [
+                  299,
+                  0
+                ]
+              ],
+              "offset": 159
+            },
+            {
+              "hits": [
+                6306,
+                6317
+              ],
+              "mask": 0,
+              "tick": 62,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1127,
+                1043
+              ],
+              "paulis": [
+                "X1127",
+                "X1043"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  283,
+                  0
+                ]
+              ],
+              "offset": 566
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 20491,
+          "shot": 541,
+          "faults": [
+            {
+              "hits": [
+                25599
+              ],
+              "mask": 128,
+              "tick": 258,
+              "gate": "MX",
+              "targets": [
+                144
+              ],
+              "paulis": [],
+              "record": 28326,
+              "stack": [
+                [
+                  1130,
+                  0
+                ]
+              ],
+              "offset": 216
+            },
+            {
+              "hits": [
+                26225,
+                26814
+              ],
+              "mask": 0,
+              "tick": 264,
+              "gate": "MX",
+              "targets": [
+                1071
+              ],
+              "paulis": [],
+              "record": 28998,
+              "stack": [
+                [
+                  1156,
+                  0
+                ]
+              ],
+              "offset": 233
+            },
+            {
+              "hits": [
+                26234,
+                26247
+              ],
+              "mask": 0,
+              "tick": 261,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                820,
+                905
+              ],
+              "paulis": [
+                "Z820",
+                "Z905"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1145,
+                  0
+                ]
+              ],
+              "offset": 802
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 20491,
+          "shot": 571,
+          "faults": [
+            {
+              "hits": [
+                218044
+              ],
+              "mask": 0,
+              "tick": 1900,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                636,
+                720
+              ],
+              "paulis": [
+                "X636",
+                "X720"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  8247,
+                  0
+                ]
+              ],
+              "offset": 1084
+            },
+            {
+              "hits": [
+                219842,
+                220455
+              ],
+              "mask": 0,
+              "tick": 1918,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                804,
+                720
+              ],
+              "paulis": [
+                "X804",
+                "X720"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  8325,
+                  0
+                ]
+              ],
+              "offset": 1042
+            },
+            {
+              "hits": [
+                222217,
+                222226
+              ],
+              "mask": 0,
+              "tick": 1940,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1726,
+                1809
+              ],
+              "paulis": [
+                "X1726",
+                "X1809"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  8421,
+                  0
+                ]
+              ],
+              "offset": 972
+            },
+            {
+              "hits": [
+                222828,
+                223426
+              ],
+              "mask": 0,
+              "tick": 1948,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1558,
+                1641
+              ],
+              "paulis": [
+                "X1558",
+                "X1641"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  8455,
+                  0
+                ]
+              ],
+              "offset": 950
+            }
+          ],
+          "failed_alone": 1,
+          "remainder_failed": 0,
+          "subset_failures": [
+            0,
+            0
+          ]
+        }
+      ],
+      "single_move_mixed": {
+        "trials": 774190,
+        "failed": 102,
+        "wrong_finished": 0,
+        "rejected": 102,
+        "charges": 0,
+        "messages": 0,
+        "level1": 52204,
+        "level2": 2995,
+        "seam": 0,
+        "preparation": 0
+      },
+      "bypass_relay": {
+        "trials": 5880,
+        "failed": 2664,
+        "wrong_finished": 2664,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 4476,
+        "level2": 2832,
+        "seam": 0,
+        "preparation": 0
+      }
+    },
+    {
+      "target": {
+        "513": {
+          "trials": 1558,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 0,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "358": {
+          "trials": 1320,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 1320,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "782": {
+          "trials": 252,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 252,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "72": {},
+        "relay": {
+          "trials": 6860,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 6860,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "before_join": {
+          "trials": 16,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 16,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        },
+        "shifted_72": {
+          "trials": 40,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 20,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "mixed": {
+        "trials": 1167824,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 60042,
+        "level2": 2556,
+        "seam": 0,
+        "preparation": 0
+      },
+      "delayed": {
+        "trials": 469872,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 469872,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "strings": {
+        "trials": 595226,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 17842,
+        "level2": 0,
+        "seam": 0,
+        "preparation": 0
+      },
+      "seams": {
+        "trials": 1690290,
+        "failed": 0,
+        "wrong_finished": 0,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 1690290,
+        "level2": 19274,
+        "seam": 0,
+        "preparation": 0
+      },
+      "distance": 13,
+      "bypass_mixed": {
+        "trials": 1167824,
+        "failed": 328,
+        "wrong_finished": 56,
+        "rejected": 272,
+        "charges": 0,
+        "messages": 0,
+        "level1": 56326,
+        "level2": 8290,
+        "seam": 0,
+        "preparation": 0
+      },
+      "through": {
+        "0": {
+          "trials": 3227162,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 457352,
+          "level2": 1918,
+          "seam": 0,
+          "preparation": 0
+        },
+        "1": {
+          "trials": 3252130,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 351960,
+          "level2": 2449,
+          "seam": 0,
+          "preparation": 0
+        },
+        "3": {
+          "trials": 3252130,
+          "failed": 0,
+          "wrong_finished": 0,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 351960,
+          "level2": 2449,
+          "seam": 0,
+          "preparation": 0
+        }
+      },
+      "examples": {
+        "diagonal": {
+          "truth": 576,
+          "faults": [
+            {
+              "hits": [
+                63347,
+                64187
+              ],
+              "mask": 0,
+              "tick": 454,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                2506,
+                2408
+              ],
+              "paulis": [
+                "Z2506",
+                "Z2408"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  1981,
+                  0
+                ]
+              ],
+              "offset": 420
+            },
+            {
+              "hits": [
+                65012,
+                65852
+              ],
+              "mask": 0,
+              "tick": 466,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                2113,
+                2015
+              ],
+              "paulis": [
+                "Z2113",
+                "Z2015"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  2033,
+                  0
+                ]
+              ],
+              "offset": 366
+            },
+            {
+              "hits": [
+                65852,
+                66677
+              ],
+              "mask": 576,
+              "tick": 474,
+              "gate": "MX",
+              "targets": [
+                1720
+              ],
+              "paulis": [],
+              "record": 71601,
+              "stack": [
+                [
+                  2066,
+                  0
+                ]
+              ],
+              "offset": 171
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "wrong": {
+          "truth": 576,
+          "faults": [
+            {
+              "hits": [
+                67619,
+                68625
+              ],
+              "mask": 0,
+              "tick": 486,
+              "gate": "MX",
+              "targets": [
+                1132
+              ],
+              "paulis": [],
+              "record": 73605,
+              "stack": [
+                [
+                  2118,
+                  0
+                ]
+              ],
+              "offset": 176
+            },
+            {
+              "hits": [
+                65025,
+                65863
+              ],
+              "mask": 0,
+              "tick": 466,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1918,
+                1820
+              ],
+              "paulis": [
+                "Z1918",
+                "Z1820"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  2033,
+                  0
+                ]
+              ],
+              "offset": 390
+            },
+            {
+              "hits": [
+                65863,
+                66697
+              ],
+              "mask": 576,
+              "tick": 474,
+              "gate": "MX",
+              "targets": [
+                1525
+              ],
+              "paulis": [],
+              "record": 71607,
+              "stack": [
+                [
+                  2066,
+                  0
+                ]
+              ],
+              "offset": 177
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 32,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        },
+        "reject": {
+          "truth": 576,
+          "faults": [
+            {
+              "hits": [
+                67617,
+                68624
+              ],
+              "mask": 0,
+              "tick": 486,
+              "gate": "MX",
+              "targets": [
+                740
+              ],
+              "paulis": [],
+              "record": 73604,
+              "stack": [
+                [
+                  2118,
+                  0
+                ]
+              ],
+              "offset": 175
+            },
+            {
+              "hits": [
+                65023,
+                65861
+              ],
+              "mask": 0,
+              "tick": 466,
+              "gate": "DEPOLARIZE2",
+              "targets": [
+                1526,
+                1428
+              ],
+              "paulis": [
+                "Z1526",
+                "Z1428"
+              ],
+              "record": null,
+              "stack": [
+                [
+                  2033,
+                  0
+                ]
+              ],
+              "offset": 386
+            },
+            {
+              "hits": [
+                65861,
+                66695
+              ],
+              "mask": 576,
+              "tick": 474,
+              "gate": "MX",
+              "targets": [
+                1133
+              ],
+              "paulis": [],
+              "record": 71606,
+              "stack": [
+                [
+                  2066,
+                  0
+                ]
+              ],
+              "offset": 176
+            }
+          ],
+          "extended": [
+            {
+              "prediction": 608,
+              "rejected": true,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 608,
+              "rejected": true,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "bypass": [
+            {
+              "prediction": 608,
+              "rejected": true,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 608,
+              "rejected": true,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "single_move": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "live": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_single": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ],
+          "eight_fast": [
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            },
+            {
+              "prediction": 576,
+              "rejected": false,
+              "pending": false,
+              "subset_failures": 0
+            }
+          ]
+        }
+      },
+      "single_move_mixed": {
+        "trials": 1167824,
+        "failed": 304,
+        "wrong_finished": 0,
+        "rejected": 304,
+        "charges": 0,
+        "messages": 0,
+        "level1": 70312,
+        "level2": 4028,
+        "seam": 0,
+        "preparation": 0
+      },
+      "bypass_relay": {
+        "trials": 6860,
+        "failed": 3108,
+        "wrong_finished": 3108,
+        "rejected": 0,
+        "charges": 0,
+        "messages": 0,
+        "level1": 5222,
+        "level2": 3304,
+        "seam": 0,
+        "preparation": 0
+      }
+    }
+  ]
+}

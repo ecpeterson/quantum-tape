@@ -1,0 +1,464 @@
+{
+  "tiles": {
+    "three_levels": {
+      "pins": [
+        0,
+        1,
+        4,
+        10,
+        11,
+        63,
+        66
+      ],
+      "packet_bits": 14,
+      "clocks": 15,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 7,
+          "roots": 7,
+          "proposals": 320,
+          "unique": 10
+        },
+        {
+          "radius": 32,
+          "cells": 3,
+          "roots": 4,
+          "proposals": 128,
+          "unique": 4
+        },
+        {
+          "radius": 512,
+          "cells": 1,
+          "roots": 2,
+          "proposals": 64,
+          "unique": 1
+        }
+      ],
+      "vectors": 128,
+      "unresolved": 64,
+      "stalled_output_cycles": 78,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 115,
+        "flip_flops": 195,
+        "longest_lut_path": 2,
+        "replayed": 128
+      }
+    },
+    "halo": {
+      "pins": [
+        0,
+        1
+      ],
+      "packet_bits": 14,
+      "clocks": 5,
+      "scales": [
+        {
+          "radius": 8,
+          "cells": 1,
+          "roots": 1,
+          "proposals": 64,
+          "unique": 1
+        }
+      ],
+      "vectors": 4,
+      "unresolved": 2,
+      "stalled_output_cycles": 1,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 12,
+        "flip_flops": 21,
+        "longest_lut_path": 2,
+        "replayed": 4
+      }
+    },
+    "route": {
+      "pins": [
+        2352,
+        2648,
+        2944,
+        3240
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 4,
+          "roots": 4,
+          "proposals": 124,
+          "unique": 20
+        },
+        {
+          "radius": 4,
+          "cells": 2,
+          "roots": 2,
+          "proposals": 80,
+          "unique": 3
+        }
+      ],
+      "vectors": 16,
+      "unresolved": 0,
+      "stalled_output_cycles": 12,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 121,
+        "flip_flops": 137,
+        "longest_lut_path": 3,
+        "replayed": 16
+      }
+    },
+    "promote": {
+      "pins": [
+        1496,
+        2088,
+        2663,
+        3537
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 4,
+          "roots": 4,
+          "proposals": 192,
+          "unique": 7
+        },
+        {
+          "radius": 4,
+          "cells": 4,
+          "roots": 4,
+          "proposals": 128,
+          "unique": 6
+        }
+      ],
+      "vectors": 16,
+      "unresolved": 1,
+      "stalled_output_cycles": 12,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 94,
+        "flip_flops": 121,
+        "longest_lut_path": 5,
+        "replayed": 16
+      }
+    },
+    "retire": {
+      "pins": [
+        8434,
+        8598,
+        8752,
+        9045
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 3,
+          "roots": 4,
+          "proposals": 96,
+          "unique": 5
+        },
+        {
+          "radius": 4,
+          "cells": 2,
+          "roots": 4,
+          "proposals": 80,
+          "unique": 3
+        }
+      ],
+      "vectors": 16,
+      "unresolved": 0,
+      "stalled_output_cycles": 12,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 62,
+        "flip_flops": 113,
+        "longest_lut_path": 3,
+        "replayed": 16
+      }
+    },
+    "wedge": {
+      "pins": [
+        241,
+        243,
+        249,
+        255,
+        2289,
+        2568
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 6,
+          "roots": 6,
+          "proposals": 293,
+          "unique": 13
+        },
+        {
+          "radius": 4,
+          "cells": 6,
+          "roots": 6,
+          "proposals": 228,
+          "unique": 12
+        }
+      ],
+      "vectors": 18,
+      "unresolved": 0,
+      "stalled_output_cycles": 13,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 136,
+        "flip_flops": 190,
+        "longest_lut_path": 5,
+        "replayed": 18
+      }
+    },
+    "y_s": {
+      "pins": [
+        27818,
+        28104,
+        28204,
+        28205
+      ],
+      "packet_bits": 28,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 4,
+          "roots": 4,
+          "proposals": 112,
+          "unique": 9
+        },
+        {
+          "radius": 4,
+          "cells": 2,
+          "roots": 4,
+          "proposals": 80,
+          "unique": 3
+        }
+      ],
+      "vectors": 16,
+      "unresolved": 0,
+      "stalled_output_cycles": 12,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 89,
+        "flip_flops": 130,
+        "longest_lut_path": 2,
+        "replayed": 16
+      }
+    },
+    "head": {
+      "pins": [
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        2289,
+        2568
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 23,
+          "roots": 23,
+          "proposals": 481,
+          "unique": 153
+        },
+        {
+          "radius": 4,
+          "cells": 17,
+          "roots": 17,
+          "proposals": 284,
+          "unique": 49
+        }
+      ],
+      "vectors": 42,
+      "unresolved": 0,
+      "stalled_output_cycles": 29,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 1858,
+        "flip_flops": 1055,
+        "longest_lut_path": 5,
+        "replayed": 42
+      }
+    },
+    "narrow": {
+      "pins": [
+        2352,
+        2648,
+        2944,
+        3240,
+        1496,
+        2088,
+        2663,
+        3537,
+        8434,
+        8598,
+        8752,
+        9045
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 11,
+          "roots": 12,
+          "proposals": 355,
+          "unique": 46
+        },
+        {
+          "radius": 4,
+          "cells": 8,
+          "roots": 10,
+          "proposals": 228,
+          "unique": 17
+        }
+      ],
+      "vectors": 48,
+      "unresolved": 2,
+      "stalled_output_cycles": 33,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 486,
+        "flip_flops": 430,
+        "longest_lut_path": 5,
+        "replayed": 48
+      }
+    },
+    "park3": {
+      "pins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "packet_bits": 14,
+      "clocks": 10,
+      "scales": [
+        {
+          "radius": 2,
+          "cells": 32,
+          "roots": 32,
+          "proposals": 287,
+          "unique": 175
+        },
+        {
+          "radius": 4,
+          "cells": 8,
+          "roots": 16,
+          "proposals": 125,
+          "unique": 27
+        }
+      ],
+      "vectors": 100,
+      "unresolved": 0,
+      "stalled_output_cycles": 66,
+      "mapping": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 4874,
+        "flip_flops": 1478,
+        "longest_lut_path": 7,
+        "replayed": 100
+      }
+    }
+  },
+  "receiver_sweep": [
+    {
+      "d": 3,
+      "columns": 66,
+      "unresolved": 0,
+      "wrong": 9,
+      "first_error": {
+        "hits": [
+          10
+        ],
+        "expected": 0,
+        "decoded": 32
+      }
+    },
+    {
+      "d": 5,
+      "columns": 330,
+      "unresolved": 0,
+      "wrong": 25,
+      "first_error": {
+        "hits": [
+          29
+        ],
+        "expected": 0,
+        "decoded": 32
+      }
+    },
+    {
+      "d": 7,
+      "columns": 938,
+      "unresolved": 0,
+      "wrong": 0,
+      "first_error": null
+    },
+    {
+      "d": 9,
+      "columns": 2034,
+      "unresolved": 0,
+      "wrong": 0,
+      "first_error": null
+    }
+  ]
+}

@@ -1,0 +1,1814 @@
+{
+  "stim": "1.16.0",
+  "rows": [
+    {
+      "d": 3,
+      "extra": 0,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19
+      ],
+      "windows": [
+        {
+          "start": 48,
+          "stop": 51,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 212,
+          "reports": 122
+        },
+        {
+          "start": 51,
+          "stop": 54,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 212,
+          "reports": 158
+        },
+        {
+          "start": 54,
+          "stop": 56,
+          "joins": [],
+          "sites": 120,
+          "reports": 66
+        }
+      ],
+      "comparisons": 8,
+      "layers": 48,
+      "signed_flows": 12,
+      "readouts": 876,
+      "signal_terms": {
+        "X": 63,
+        "Z": 63
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 3,
+        "peak_reports": 136,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "extra": 0,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19
+      ],
+      "windows": [
+        {
+          "start": 44,
+          "stop": 47,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 47,
+          "stop": 50,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 50,
+          "stop": 53,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 53,
+          "stop": 56,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        }
+      ],
+      "comparisons": 12,
+      "layers": 72,
+      "signed_flows": 12,
+      "readouts": 1008,
+      "signal_terms": {
+        "X": 50,
+        "Z": 48
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 3,
+        "peak_reports": 136,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "extra": 2,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33
+      ],
+      "windows": [
+        {
+          "start": 48,
+          "stop": 51,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 258,
+          "reports": 150
+        },
+        {
+          "start": 51,
+          "stop": 54,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 258,
+          "reports": 204
+        },
+        {
+          "start": 54,
+          "stop": 56,
+          "joins": [],
+          "sites": 120,
+          "reports": 66
+        }
+      ],
+      "comparisons": 8,
+      "layers": 48,
+      "signed_flows": 12,
+      "readouts": 1050,
+      "signal_terms": {
+        "X": 85,
+        "Z": 92
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 3,
+        "peak_reports": 136,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "extra": 2,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33
+      ],
+      "windows": [
+        {
+          "start": 38,
+          "stop": 41,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 41,
+          "stop": 44,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 44,
+          "stop": 47,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 47,
+          "stop": 50,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 50,
+          "stop": 53,
+          "joins": [
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 53,
+          "stop": 56,
+          "joins": [
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        }
+      ],
+      "comparisons": 18,
+      "layers": 108,
+      "signed_flows": 12,
+      "readouts": 1512,
+      "signal_terms": {
+        "X": 71,
+        "Z": 77
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 3,
+        "peak_reports": 136,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "extra": 4,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33,
+        40,
+        47
+      ],
+      "windows": [
+        {
+          "start": 48,
+          "stop": 51,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              26,
+              33
+            ],
+            [
+              40,
+              47
+            ]
+          ],
+          "sites": 304,
+          "reports": 178
+        },
+        {
+          "start": 51,
+          "stop": 54,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              19,
+              26
+            ],
+            [
+              33,
+              40
+            ]
+          ],
+          "sites": 304,
+          "reports": 250
+        },
+        {
+          "start": 54,
+          "stop": 56,
+          "joins": [],
+          "sites": 120,
+          "reports": 66
+        }
+      ],
+      "comparisons": 8,
+      "layers": 48,
+      "signed_flows": 12,
+      "readouts": 1224,
+      "signal_terms": {
+        "X": 107,
+        "Z": 121
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 3,
+        "peak_reports": 136,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "d": 3,
+      "extra": 4,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33,
+        40,
+        47
+      ],
+      "windows": [
+        {
+          "start": 32,
+          "stop": 35,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 35,
+          "stop": 38,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 38,
+          "stop": 41,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 41,
+          "stop": 44,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 44,
+          "stop": 47,
+          "joins": [
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 47,
+          "stop": 50,
+          "joins": [
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 50,
+          "stop": 53,
+          "joins": [
+            [
+              33,
+              40
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        },
+        {
+          "start": 53,
+          "stop": 56,
+          "joins": [
+            [
+              40,
+              47
+            ]
+          ],
+          "sites": 146,
+          "reports": 92
+        }
+      ],
+      "comparisons": 24,
+      "layers": 144,
+      "signed_flows": 12,
+      "readouts": 2016,
+      "signal_terms": {
+        "X": 92,
+        "Z": 106
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 3,
+        "peak_reports": 136,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "extra": 0,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19
+      ],
+      "windows": [
+        {
+          "start": 72,
+          "stop": 77,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 558,
+          "reports": 308
+        },
+        {
+          "start": 77,
+          "stop": 82,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 558,
+          "reports": 408
+        },
+        {
+          "start": 82,
+          "stop": 84,
+          "joins": [],
+          "sites": 324,
+          "reports": 174
+        }
+      ],
+      "comparisons": 12,
+      "layers": 72,
+      "signed_flows": 12,
+      "readouts": 3448,
+      "signal_terms": {
+        "X": 153,
+        "Z": 153
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 5,
+        "peak_reports": 353,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "extra": 0,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19
+      ],
+      "windows": [
+        {
+          "start": 64,
+          "stop": 69,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 69,
+          "stop": 74,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 74,
+          "stop": 79,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 79,
+          "stop": 84,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        }
+      ],
+      "comparisons": 20,
+      "layers": 120,
+      "signed_flows": 12,
+      "readouts": 4260,
+      "signal_terms": {
+        "X": 122,
+        "Z": 118
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 5,
+        "peak_reports": 353,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "extra": 2,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33
+      ],
+      "windows": [
+        {
+          "start": 72,
+          "stop": 77,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 675,
+          "reports": 375
+        },
+        {
+          "start": 77,
+          "stop": 82,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 675,
+          "reports": 525
+        },
+        {
+          "start": 82,
+          "stop": 84,
+          "joins": [],
+          "sites": 324,
+          "reports": 174
+        }
+      ],
+      "comparisons": 12,
+      "layers": 72,
+      "signed_flows": 12,
+      "readouts": 4128,
+      "signal_terms": {
+        "X": 209,
+        "Z": 220
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 5,
+        "peak_reports": 353,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "extra": 2,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33
+      ],
+      "windows": [
+        {
+          "start": 54,
+          "stop": 59,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 59,
+          "stop": 64,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 64,
+          "stop": 69,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 69,
+          "stop": 74,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 74,
+          "stop": 79,
+          "joins": [
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 79,
+          "stop": 84,
+          "joins": [
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        }
+      ],
+      "comparisons": 30,
+      "layers": 180,
+      "signed_flows": 12,
+      "readouts": 6390,
+      "signal_terms": {
+        "X": 177,
+        "Z": 185
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 5,
+        "peak_reports": 353,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "extra": 4,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33,
+        40,
+        47
+      ],
+      "windows": [
+        {
+          "start": 72,
+          "stop": 77,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              26,
+              33
+            ],
+            [
+              40,
+              47
+            ]
+          ],
+          "sites": 792,
+          "reports": 442
+        },
+        {
+          "start": 77,
+          "stop": 82,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              19,
+              26
+            ],
+            [
+              33,
+              40
+            ]
+          ],
+          "sites": 792,
+          "reports": 642
+        },
+        {
+          "start": 82,
+          "stop": 84,
+          "joins": [],
+          "sites": 324,
+          "reports": 174
+        }
+      ],
+      "comparisons": 12,
+      "layers": 72,
+      "signed_flows": 12,
+      "readouts": 4808,
+      "signal_terms": {
+        "X": 265,
+        "Z": 287
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 5,
+        "peak_reports": 353,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "d": 5,
+      "extra": 4,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33,
+        40,
+        47
+      ],
+      "windows": [
+        {
+          "start": 44,
+          "stop": 49,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 49,
+          "stop": 54,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 54,
+          "stop": 59,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 59,
+          "stop": 64,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 64,
+          "stop": 69,
+          "joins": [
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 69,
+          "stop": 74,
+          "joins": [
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 74,
+          "stop": 79,
+          "joins": [
+            [
+              33,
+              40
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        },
+        {
+          "start": 79,
+          "stop": 84,
+          "joins": [
+            [
+              40,
+              47
+            ]
+          ],
+          "sites": 387,
+          "reports": 237
+        }
+      ],
+      "comparisons": 40,
+      "layers": 240,
+      "signed_flows": 12,
+      "readouts": 8520,
+      "signal_terms": {
+        "X": 232,
+        "Z": 252
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 5,
+        "peak_reports": 353,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "extra": 0,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19
+      ],
+      "windows": [
+        {
+          "start": 96,
+          "stop": 103,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 1064,
+          "reports": 574
+        },
+        {
+          "start": 103,
+          "stop": 110,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 1064,
+          "reports": 770
+        },
+        {
+          "start": 110,
+          "stop": 112,
+          "joins": [],
+          "sites": 624,
+          "reports": 330
+        }
+      ],
+      "comparisons": 16,
+      "layers": 96,
+      "signed_flows": 12,
+      "readouts": 8724,
+      "signal_terms": {
+        "X": 283,
+        "Z": 283
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 7,
+        "peak_reports": 666,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "extra": 0,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19
+      ],
+      "windows": [
+        {
+          "start": 84,
+          "stop": 91,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 91,
+          "stop": 98,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 98,
+          "stop": 105,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 105,
+          "stop": 112,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        }
+      ],
+      "comparisons": 28,
+      "layers": 168,
+      "signed_flows": 12,
+      "readouts": 11144,
+      "signal_terms": {
+        "X": 226,
+        "Z": 220
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 7,
+        "peak_reports": 666,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "extra": 2,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33
+      ],
+      "windows": [
+        {
+          "start": 96,
+          "stop": 103,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 1284,
+          "reports": 696
+        },
+        {
+          "start": 103,
+          "stop": 110,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 1284,
+          "reports": 990
+        },
+        {
+          "start": 110,
+          "stop": 112,
+          "joins": [],
+          "sites": 624,
+          "reports": 330
+        }
+      ],
+      "comparisons": 16,
+      "layers": 96,
+      "signed_flows": 12,
+      "readouts": 10446,
+      "signal_terms": {
+        "X": 389,
+        "Z": 404
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 7,
+        "peak_reports": 666,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "extra": 2,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33
+      ],
+      "windows": [
+        {
+          "start": 70,
+          "stop": 77,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 77,
+          "stop": 84,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 84,
+          "stop": 91,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 91,
+          "stop": 98,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 98,
+          "stop": 105,
+          "joins": [
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 105,
+          "stop": 112,
+          "joins": [
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        }
+      ],
+      "comparisons": 42,
+      "layers": 252,
+      "signed_flows": 12,
+      "readouts": 16716,
+      "signal_terms": {
+        "X": 331,
+        "Z": 341
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 7,
+        "peak_reports": 666,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "extra": 4,
+      "method": "bell",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33,
+        40,
+        47
+      ],
+      "windows": [
+        {
+          "start": 96,
+          "stop": 103,
+          "joins": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              19
+            ],
+            [
+              26,
+              33
+            ],
+            [
+              40,
+              47
+            ]
+          ],
+          "sites": 1504,
+          "reports": 818
+        },
+        {
+          "start": 103,
+          "stop": 110,
+          "joins": [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              19,
+              26
+            ],
+            [
+              33,
+              40
+            ]
+          ],
+          "sites": 1504,
+          "reports": 1210
+        },
+        {
+          "start": 110,
+          "stop": 112,
+          "joins": [],
+          "sites": 624,
+          "reports": 330
+        }
+      ],
+      "comparisons": 16,
+      "layers": 96,
+      "signed_flows": 12,
+      "readouts": 12168,
+      "signal_terms": {
+        "X": 495,
+        "Z": 525
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 7,
+        "peak_reports": 666,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "extra": 4,
+      "method": "step",
+      "path": [
+        0,
+        7,
+        13,
+        12,
+        19,
+        26,
+        33,
+        40,
+        47
+      ],
+      "windows": [
+        {
+          "start": 56,
+          "stop": 63,
+          "joins": [
+            [
+              0,
+              7
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 63,
+          "stop": 70,
+          "joins": [
+            [
+              13,
+              7
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 70,
+          "stop": 77,
+          "joins": [
+            [
+              12,
+              13
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 77,
+          "stop": 84,
+          "joins": [
+            [
+              12,
+              19
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 84,
+          "stop": 91,
+          "joins": [
+            [
+              19,
+              26
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 91,
+          "stop": 98,
+          "joins": [
+            [
+              26,
+              33
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 98,
+          "stop": 105,
+          "joins": [
+            [
+              33,
+              40
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        },
+        {
+          "start": 105,
+          "stop": 112,
+          "joins": [
+            [
+              40,
+              47
+            ]
+          ],
+          "sites": 740,
+          "reports": 446
+        }
+      ],
+      "comparisons": 56,
+      "layers": 336,
+      "signed_flows": 12,
+      "readouts": 22288,
+      "signal_terms": {
+        "X": 436,
+        "Z": 462
+      },
+      "successor": {
+        "phase": 0,
+        "comparisons": 7,
+        "peak_reports": 666,
+        "live": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    }
+  ]
+}

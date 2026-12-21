@@ -1,0 +1,757 @@
+{
+  "7": {
+    "T": {
+      "vertices": 358,
+      "edges": 1691,
+      "reports": 432,
+      "sweeps": 3,
+      "activity": 14,
+      "contraction": 86,
+      "forest": 2364,
+      "peeling": 204,
+      "interface": 43,
+      "clocks": 2611
+    },
+    "Y": {
+      "vertices": 412,
+      "edges": 1971,
+      "reports": 487,
+      "sweeps": 4,
+      "activity": 14,
+      "contraction": 86,
+      "forest": 3152,
+      "peeling": 204,
+      "interface": 43,
+      "clocks": 3399
+    },
+    "design": {
+      "d": 7,
+      "guard": 328,
+      "pitch": 16,
+      "row": 34,
+      "control": 48,
+      "reservation": 4000,
+      "min_period": 89,
+      "period": 100,
+      "depth": 64,
+      "upstream_bits": 229376,
+      "launch_rows": 40,
+      "reader_rows": 56,
+      "launch_slack": 11,
+      "reader_slack": 11,
+      "restart_slack": 11
+    },
+    "exercise": {
+      "wire": "a3c4609ec4407ec0a084c08064ee58b978",
+      "seed": 29,
+      "p": 2e-06,
+      "residual": 0,
+      "ticks": 5025,
+      "rtl": {
+        "layers": 7,
+        "cycles": 25419,
+        "peak_row_cycles": 22,
+        "levels": 3,
+        "received": 0,
+        "outframe": 0,
+        "spatial": {
+          "period": 100,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 2,
+          "queued_rows": 164,
+          "queue_clocks": 272,
+          "peak_wait": 3,
+          "hops": 273,
+          "live_hops": 3,
+          "wraps": 39,
+          "peak_lanes": 2,
+          "row_cycles": 5624,
+          "physical_row_cycles": 4967,
+          "boundary_slack": 42,
+          "meter_slack": 95,
+          "depth": 2,
+          "source_clocks": 8000,
+          "source_rows": 40,
+          "source_lag": 4000,
+          "reader_clocks": 11200,
+          "upstream_rows": 56,
+          "reader_lag": 5600
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 10,
+          "expansion_bits": 18,
+          "checked_hits": 28,
+          "seam_hits": 0
+        },
+        "snapshots": [
+          90,
+          10,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "9": {
+    "T": {
+      "vertices": 757,
+      "edges": 3770,
+      "reports": 880,
+      "sweeps": 4,
+      "activity": 14,
+      "contraction": 92,
+      "forest": 3736,
+      "peeling": 247,
+      "interface": 43,
+      "clocks": 4026
+    },
+    "Y": {
+      "vertices": 845,
+      "edges": 4238,
+      "reports": 969,
+      "sweeps": 5,
+      "activity": 14,
+      "contraction": 92,
+      "forest": 4670,
+      "peeling": 247,
+      "interface": 45,
+      "clocks": 4962
+    },
+    "design": {
+      "d": 9,
+      "guard": 328,
+      "pitch": 20,
+      "row": 35,
+      "control": 48,
+      "reservation": 5000,
+      "min_period": 92,
+      "period": 100,
+      "depth": 128,
+      "upstream_bits": 716800,
+      "launch_rows": 50,
+      "reader_rows": 70,
+      "launch_slack": 8,
+      "reader_slack": 8,
+      "restart_slack": 8
+    }
+  },
+  "11": {
+    "T": {
+      "vertices": 1376,
+      "edges": 7085,
+      "reports": 1560,
+      "sweeps": 5,
+      "activity": 16,
+      "contraction": 113,
+      "forest": 6295,
+      "peeling": 265,
+      "interface": 48,
+      "clocks": 6608
+    },
+    "Y": {
+      "vertices": 1506,
+      "edges": 7789,
+      "reports": 1691,
+      "sweeps": 6,
+      "activity": 16,
+      "contraction": 113,
+      "forest": 7554,
+      "peeling": 265,
+      "interface": 48,
+      "clocks": 7867
+    },
+    "design": {
+      "d": 11,
+      "guard": 328,
+      "pitch": 24,
+      "row": 36,
+      "control": 48,
+      "reservation": 8000,
+      "min_period": 95,
+      "period": 100,
+      "depth": 128,
+      "upstream_bits": 1032192,
+      "launch_rows": 80,
+      "reader_rows": 104,
+      "launch_slack": 5,
+      "reader_slack": 5,
+      "restart_slack": 5
+    }
+  },
+  "13": {
+    "T": {
+      "vertices": 2263,
+      "edges": 11924,
+      "reports": 2520,
+      "sweeps": 6,
+      "activity": 16,
+      "contraction": 120,
+      "forest": 8736,
+      "peeling": 314,
+      "interface": 48,
+      "clocks": 9098
+    },
+    "Y": {
+      "vertices": 2443,
+      "edges": 12912,
+      "reports": 2701,
+      "sweeps": 7,
+      "activity": 16,
+      "contraction": 120,
+      "forest": 10192,
+      "peeling": 314,
+      "interface": 48,
+      "clocks": 10554
+    },
+    "design": {
+      "d": 13,
+      "guard": 328,
+      "pitch": 28,
+      "row": 36,
+      "control": 48,
+      "reservation": 11000,
+      "min_period": 97,
+      "period": 100,
+      "depth": 256,
+      "upstream_bits": 2809856,
+      "launch_rows": 110,
+      "reader_rows": 138,
+      "launch_slack": 3,
+      "reader_slack": 3,
+      "restart_slack": 3
+    }
+  },
+  "15": {
+    "T": {
+      "vertices": 3466,
+      "edges": 18575,
+      "reports": 3808,
+      "sweeps": 7,
+      "activity": 16,
+      "contraction": 120,
+      "forest": 10192,
+      "peeling": 314,
+      "interface": 50,
+      "clocks": 10556
+    },
+    "Y": {
+      "vertices": 3704,
+      "edges": 19895,
+      "reports": 4047,
+      "sweeps": 8,
+      "activity": 16,
+      "contraction": 120,
+      "forest": 11648,
+      "peeling": 314,
+      "interface": 50,
+      "clocks": 12012
+    },
+    "design": {
+      "d": 15,
+      "guard": 328,
+      "pitch": 32,
+      "row": 36,
+      "control": 48,
+      "reservation": 13000,
+      "min_period": 99,
+      "period": 100,
+      "depth": 256,
+      "upstream_bits": 3670016,
+      "launch_rows": 130,
+      "reader_rows": 162,
+      "launch_slack": 1,
+      "reader_slack": 1,
+      "restart_slack": 1
+    }
+  },
+  "17": {
+    "T": {
+      "vertices": 5033,
+      "edges": 27326,
+      "reports": 5472,
+      "sweeps": 8,
+      "activity": 18,
+      "contraction": 144,
+      "forest": 15120,
+      "peeling": 334,
+      "interface": 53,
+      "clocks": 15507
+    },
+    "Y": {
+      "vertices": 5337,
+      "edges": 29026,
+      "reports": 5777,
+      "sweeps": 9,
+      "activity": 18,
+      "contraction": 144,
+      "forest": 17010,
+      "peeling": 334,
+      "interface": 53,
+      "clocks": 17397
+    },
+    "design": {
+      "d": 17,
+      "guard": 328,
+      "pitch": 36,
+      "row": 36,
+      "control": 48,
+      "reservation": 18000,
+      "min_period": 103,
+      "period": 110,
+      "depth": 256,
+      "upstream_bits": 4644864,
+      "launch_rows": 164,
+      "reader_rows": 200,
+      "launch_slack": 9,
+      "reader_slack": 9,
+      "restart_slack": 9
+    },
+    "exercise": {
+      "wire": "a3c4609ec4407ec0a084c08064ee58b978",
+      "seed": 29,
+      "p": 2e-06,
+      "residual": 0,
+      "ticks": 5445,
+      "rtl": {
+        "layers": 7,
+        "cycles": 87998,
+        "peak_row_cycles": 24,
+        "levels": 3,
+        "received": 0,
+        "outframe": 0,
+        "spatial": {
+          "period": 110,
+          "stalled_rows": 0,
+          "stall_clocks": 0,
+          "peak_stall": 0,
+          "peak_fill": 2,
+          "queued_rows": 647,
+          "queue_clocks": 1720,
+          "peak_wait": 48,
+          "hops": 133,
+          "live_hops": 1,
+          "wraps": 19,
+          "peak_lanes": 3,
+          "row_cycles": 7441,
+          "physical_row_cycles": 6784,
+          "boundary_slack": 49,
+          "meter_slack": 106,
+          "depth": 2,
+          "source_clocks": 36000,
+          "source_rows": 164,
+          "source_lag": 18000,
+          "reader_clocks": 43920,
+          "upstream_rows": 200,
+          "reader_lag": 21960
+        },
+        "control": {
+          "isolated": 0,
+          "lost": 0,
+          "upset_tick": null
+        },
+        "pins": {
+          "contraction_bits": 83,
+          "expansion_bits": 75,
+          "checked_hits": 158,
+          "seam_hits": 0
+        },
+        "snapshots": [
+          414,
+          38,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "raw": {
+    "seed": 29,
+    "p": 2e-06,
+    "d": 7,
+    "input_label": 0,
+    "seed_strikes": [],
+    "wire": "a3c470eec33042f2d0da013f4469784b",
+    "bytes": 16,
+    "checks": [],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "decisions": [
+      {
+        "t": 1344,
+        "kind": "MR",
+        "wire": 4,
+        "basis": "Z",
+        "reset": "T",
+        "dest": 2,
+        "before": 0,
+        "raw": 0,
+        "correction": 0,
+        "value": 0
+      },
+      {
+        "t": 2352,
+        "kind": "MR",
+        "wire": 3,
+        "basis": "Z",
+        "reset": "X",
+        "dest": 2,
+        "before": 0,
+        "raw": 0,
+        "correction": 0,
+        "value": 0
+      },
+      {
+        "t": 3664,
+        "kind": "BASIS",
+        "meters": [
+          1,
+          1
+        ],
+        "raw": 0,
+        "correction": 1,
+        "inverse": false,
+        "value": 1
+      },
+      {
+        "t": 4368,
+        "kind": "PARITY",
+        "meters": [
+          0,
+          1
+        ],
+        "raw": 2,
+        "correction": 0,
+        "value": 3,
+        "before": 0,
+        "after": 3
+      },
+      {
+        "t": 4368,
+        "kind": "WHEN",
+        "wire": 2,
+        "axis": "Z",
+        "source": 1,
+        "invert": false,
+        "before": 3,
+        "value": 1
+      }
+    ],
+    "ticks": 5025,
+    "terminal_tick": 4368,
+    "hits": 28,
+    "faults": 12,
+    "blocks": 4,
+    "sources": 1,
+    "requests": [
+      {
+        "listing": [
+          "MZ D4 -> m2, reset raw T"
+        ],
+        "start": 0,
+        "stop": 1344,
+        "status": "done",
+        "mid": 0
+      },
+      {
+        "listing": [
+          "MZ D3 -> m2, reset X"
+        ],
+        "start": 1344,
+        "stop": 2352,
+        "status": "done",
+        "mid": 0
+      },
+      {
+        "listing": [
+          "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+        ],
+        "start": 2352,
+        "stop": 4368,
+        "status": "done",
+        "mid": 3
+      },
+      {
+        "listing": [
+          "Z D2 if m1"
+        ],
+        "start": 4368,
+        "stop": 5025,
+        "status": "done",
+        "mid": 3
+      }
+    ],
+    "rtl": {
+      "layers": 7,
+      "cycles": 15707,
+      "peak_row_cycles": 22,
+      "levels": 3,
+      "received": 0,
+      "outframe": 0,
+      "spatial": {
+        "period": 100,
+        "stalled_rows": 0,
+        "stall_clocks": 0,
+        "peak_stall": 0,
+        "peak_fill": 2,
+        "queued_rows": 82,
+        "queue_clocks": 136,
+        "peak_wait": 3,
+        "hops": 273,
+        "live_hops": 4,
+        "wraps": 39,
+        "peak_lanes": 2,
+        "row_cycles": 5716,
+        "physical_row_cycles": 5059,
+        "boundary_slack": 42,
+        "meter_slack": 94,
+        "depth": 2,
+        "source_clocks": 4000,
+        "source_rows": 40,
+        "source_lag": 4000,
+        "reader_clocks": 5600,
+        "upstream_rows": 56,
+        "reader_lag": 5600
+      },
+      "control": {
+        "isolated": 0,
+        "lost": 0,
+        "upset_tick": null
+      },
+      "pins": {
+        "contraction_bits": 11,
+        "expansion_bits": 17,
+        "checked_hits": 28,
+        "seam_hits": 0
+      },
+      "snapshots": [
+        129,
+        20,
+        0,
+        0
+      ]
+    },
+    "mid": 3,
+    "branch_probability": 0.06249999999999998,
+    "score": {
+      "max_entry_error": 7.465474612560172e-17,
+      "min_probability": 0.06249999999999997,
+      "max_probability": 0.06249999999999997
+    },
+    "residual": 0,
+    "known": 128,
+    "circuit": "parity",
+    "raw": true,
+    "inverse": false,
+    "laps": 39,
+    "tail_laps": 27,
+    "direct": true
+  },
+  "retry": {
+    "seed": 1,
+    "p": 2e-06,
+    "d": 7,
+    "input_label": 0,
+    "seed_strikes": [
+      0
+    ],
+    "wire": "a3e2a0c33042f2d0da013ff1b26ada",
+    "bytes": 15,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "decisions": [
+      {
+        "t": 200256,
+        "kind": "CHECK",
+        "raw": 11,
+        "correction": 8,
+        "value": 3
+      },
+      {
+        "t": 401184,
+        "kind": "CHECK",
+        "raw": 13,
+        "correction": 13,
+        "value": 0
+      },
+      {
+        "t": 416080,
+        "kind": "TAKE",
+        "raw": [
+          0,
+          1,
+          0
+        ],
+        "value": 1
+      },
+      {
+        "t": 417088,
+        "kind": "MR",
+        "wire": 3,
+        "basis": "Z",
+        "reset": "X",
+        "dest": 2,
+        "before": 0,
+        "raw": 0,
+        "correction": 0,
+        "value": 0
+      },
+      {
+        "t": 418400,
+        "kind": "BASIS",
+        "meters": [
+          0,
+          0
+        ],
+        "raw": 0,
+        "correction": 1,
+        "inverse": false,
+        "value": 1
+      },
+      {
+        "t": 419104,
+        "kind": "PARITY",
+        "meters": [
+          0,
+          1
+        ],
+        "raw": 2,
+        "correction": 0,
+        "value": 3,
+        "before": 0,
+        "after": 3
+      },
+      {
+        "t": 419104,
+        "kind": "WHEN",
+        "wire": 2,
+        "axis": "Z",
+        "source": 1,
+        "invert": false,
+        "before": 3,
+        "value": 1
+      }
+    ],
+    "ticks": 419761,
+    "terminal_tick": 419104,
+    "hits": 6443,
+    "faults": 2792,
+    "blocks": 74,
+    "sources": 60,
+    "requests": [
+      {
+        "listing": [
+          "TAKE T D4, limit 3"
+        ],
+        "start": 0,
+        "stop": 416080,
+        "status": "done",
+        "mid": null
+      },
+      {
+        "listing": [
+          "MZ D3 -> m2, reset X"
+        ],
+        "start": 416080,
+        "stop": 417088,
+        "status": "done",
+        "mid": 0
+      },
+      {
+        "listing": [
+          "ZZ23 ZZ34 MX3 M[X/Y]4 -> m0,m1"
+        ],
+        "start": 417088,
+        "stop": 419104,
+        "status": "done",
+        "mid": 3
+      },
+      {
+        "listing": [
+          "Z D2 if m1"
+        ],
+        "start": 419104,
+        "stop": 419761,
+        "status": "done",
+        "mid": 3
+      }
+    ],
+    "rtl": {
+      "layers": 729,
+      "cycles": 793758,
+      "peak_row_cycles": 29,
+      "levels": 3,
+      "received": 0,
+      "outframe": 102,
+      "spatial": {
+        "period": 100,
+        "stalled_rows": 0,
+        "stall_clocks": 0,
+        "peak_stall": 0,
+        "peak_fill": 2,
+        "queued_rows": 2051,
+        "queue_clocks": 4314,
+        "peak_wait": 44,
+        "hops": 26194,
+        "live_hops": 529,
+        "wraps": 3742,
+        "peak_lanes": 4,
+        "row_cycles": 537892,
+        "physical_row_cycles": 537235,
+        "boundary_slack": 5,
+        "meter_slack": 85,
+        "depth": 2,
+        "source_clocks": 240000,
+        "source_rows": 40,
+        "source_lag": 4000,
+        "reader_clocks": 5600,
+        "upstream_rows": 56,
+        "reader_lag": 5600
+      },
+      "control": {
+        "isolated": 0,
+        "lost": 0,
+        "upset_tick": null
+      },
+      "pins": {
+        "contraction_bits": 3103,
+        "expansion_bits": 3340,
+        "checked_hits": 6443,
+        "seam_hits": 30
+      },
+      "snapshots": [
+        24649,
+        5070,
+        0,
+        0
+      ]
+    },
+    "mid": 3,
+    "branch_probability": 0.0625,
+    "score": {
+      "max_entry_error": 2.7755575615628914e-17,
+      "min_probability": 0.0625,
+      "max_probability": 0.0625
+    },
+    "residual": 0,
+    "known": 0,
+    "circuit": "parity",
+    "raw": false,
+    "inverse": false,
+    "laps": 3742,
+    "tail_laps": 27,
+    "direct": true
+  }
+}

@@ -1,0 +1,1354 @@
+{
+  "rom": {
+    "d": 7,
+    "lanes": 16,
+    "joins": 18,
+    "opcodes": 14,
+    "rows": 2142,
+    "unique_rows": 334,
+    "sites": 82879,
+    "unique_lists": 44928,
+    "lines": 218195,
+    "route_bits": 53,
+    "fan": 224,
+    "rom_bits": 190044940
+  },
+  "cycle_cross_check": [
+    {
+      "name": "bounded7",
+      "d": 7,
+      "rows": 13895,
+      "clocks": 2768884
+    },
+    {
+      "name": "reject7",
+      "d": 7,
+      "rows": 13895,
+      "clocks": 2760419
+    },
+    {
+      "name": "quiet7",
+      "d": 7,
+      "rows": 13895,
+      "clocks": 136461
+    }
+  ],
+  "shots": [
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 41271,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "DUMP": 9,
+        "S": 6,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "ACCEPT": 1
+      },
+      "din": "1",
+      "reply": "1110",
+      "checks": 0,
+      "corrections": {
+        "x": 298,
+        "z": 283,
+        "other": 9,
+        "pair_x": 176,
+        "pair_z": 175,
+        "pair_other": 0
+      },
+      "detectors": 3394347,
+      "events": 48452,
+      "slices": 13895,
+      "clocks": 14116,
+      "reports_sha256": "bbda6dcc739ddccd793ce645a3988a13d267831da54d273d3e8b05faa50c19bc",
+      "decoder_rows": 13895,
+      "ticks_total": 2768884,
+      "ticks_peak": 2056,
+      "ticks_p99": 979,
+      "capacity": 64,
+      "max_vertices": 41,
+      "exact_calls": 6659,
+      "phase_ticks": {
+        "gather": 1132869,
+        "messages_and_votes": 842286,
+        "exchange": 468010,
+        "groups": 277964,
+        "commit": 47755
+      },
+      "measured": {
+        "budget": 250,
+        "capacity": 8,
+        "extra_rounds": 596,
+        "paused_edges": 363,
+        "packet_pauses": 0,
+        "peak_pause_rounds": 6,
+        "peak_waiting": 8,
+        "extra_ticks": 138441
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 2056,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 12547,
+            "last_row": 12547,
+            "work_ticks": 2056,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 1287,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9040,
+            "last_row": 9042,
+            "work_ticks": 5145,
+            "available_periods": 4
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 1029,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9040,
+            "last_row": 9042,
+            "work_ticks": 5145,
+            "available_periods": 5
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 736,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9040,
+            "last_row": 9045,
+            "work_ticks": 7354,
+            "available_periods": 10
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 527,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9038,
+            "last_row": 9045,
+            "work_ticks": 8418,
+            "available_periods": 16
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 363,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 5595,
+            "last_row": 5635,
+            "work_ticks": 20636,
+            "available_periods": 57
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 283,
+          "peak_waiting": 32,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 5595,
+            "last_row": 5635,
+            "work_ticks": 20636,
+            "available_periods": 73
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 238,
+          "peak_waiting": 48,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 5595,
+            "last_row": 5668,
+            "work_ticks": 29036,
+            "available_periods": 122
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 231,
+          "peak_waiting": 55,
+          "binding": {
+            "kind": "packet",
+            "first_row": 5499,
+            "last_row": 5718,
+            "work_ticks": 60172,
+            "available_periods": 261
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 231,
+          "peak_waiting": 55,
+          "binding": {
+            "kind": "packet",
+            "first_row": 5499,
+            "last_row": 5718,
+            "work_ticks": 60172,
+            "available_periods": 261
+          }
+        }
+      ],
+      "mean_ticks": 199.27196833393307
+    },
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 41270,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "S": 7,
+        "DUMP": 8,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "REJECT": 1
+      },
+      "din": "1",
+      "reply": "1000",
+      "checks": 3,
+      "corrections": {
+        "x": 282,
+        "z": 285,
+        "other": 10,
+        "pair_x": 171,
+        "pair_z": 174,
+        "pair_other": 0
+      },
+      "detectors": 3389043,
+      "events": 48419,
+      "slices": 13888,
+      "clocks": 14116,
+      "reports_sha256": "0f5352d9d7abcb19042c3fe20f225f1e96db704ef92c3c33571cc696d40867e5",
+      "decoder_rows": 13895,
+      "ticks_total": 2760419,
+      "ticks_peak": 1918,
+      "ticks_p99": 975,
+      "capacity": 64,
+      "max_vertices": 37,
+      "exact_calls": 6629,
+      "phase_ticks": {
+        "gather": 1127087,
+        "messages_and_votes": 840600,
+        "exchange": 466684,
+        "groups": 278416,
+        "commit": 47632
+      },
+      "measured": {
+        "budget": 250,
+        "capacity": 8,
+        "extra_rounds": 581,
+        "paused_edges": 378,
+        "packet_pauses": 0,
+        "peak_pause_rounds": 5,
+        "peak_waiting": 8,
+        "extra_ticks": 133831
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 1918,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 458,
+            "work_ticks": 1918,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 1152,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 3
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 864,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 4
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 620,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 461,
+            "work_ticks": 4955,
+            "available_periods": 8
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 437,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 28
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 340,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 36
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 252,
+          "peak_waiting": 32,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 8040,
+            "last_row": 8214,
+            "work_ticks": 51974,
+            "available_periods": 207
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 241,
+          "peak_waiting": 48,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 7684,
+            "last_row": 8195,
+            "work_ticks": 134625,
+            "available_periods": 560
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        }
+      ],
+      "mean_ticks": 198.66275638718963
+    },
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 821,
+      "p": 0.0001,
+      "idle": 1e-05,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "DUMP": 7,
+        "S": 8,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "ACCEPT": 1
+      },
+      "din": "1",
+      "reply": "1111",
+      "checks": 0,
+      "corrections": {
+        "x": 113,
+        "z": 99,
+        "other": 1,
+        "pair_x": 75,
+        "pair_z": 59,
+        "pair_other": 0
+      },
+      "detectors": 3394443,
+      "events": 4950,
+      "slices": 13895,
+      "clocks": 14116,
+      "reports_sha256": "0cb5685ffa46f5e9262b9917453ff9bfb1b6ab0420a7c18a4276fbac5ce25d11",
+      "decoder_rows": 13895,
+      "ticks_total": 136461,
+      "ticks_peak": 483,
+      "ticks_p99": 98,
+      "capacity": 64,
+      "max_vertices": 10,
+      "exact_calls": 107,
+      "phase_ticks": {
+        "gather": 90398,
+        "messages_and_votes": 21312,
+        "exchange": 3992,
+        "groups": 3395,
+        "commit": 17364
+      },
+      "measured": {
+        "budget": 250,
+        "capacity": 8,
+        "extra_rounds": 0,
+        "paused_edges": 0,
+        "packet_pauses": 0,
+        "peak_pause_rounds": 0,
+        "peak_waiting": 1,
+        "extra_ticks": 0
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 483,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 3777,
+            "last_row": 3777,
+            "work_ticks": 483,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 242,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 3777,
+            "last_row": 3777,
+            "work_ticks": 483,
+            "available_periods": 2
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 161,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 3777,
+            "last_row": 3777,
+            "work_ticks": 483,
+            "available_periods": 3
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 97,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 3777,
+            "last_row": 3777,
+            "work_ticks": 483,
+            "available_periods": 5
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 54,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 3777,
+            "last_row": 3777,
+            "work_ticks": 483,
+            "available_periods": 9
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 31,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 12170,
+            "last_row": 12172,
+            "work_ticks": 583,
+            "available_periods": 19
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 20,
+          "peak_waiting": 30,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 470,
+            "last_row": 497,
+            "work_ticks": 1156,
+            "available_periods": 60
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 16,
+          "peak_waiting": 45,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 470,
+            "last_row": 497,
+            "work_ticks": 1156,
+            "available_periods": 76
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 15,
+          "peak_waiting": 50,
+          "binding": {
+            "kind": "packet",
+            "first_row": 10635,
+            "last_row": 10646,
+            "work_ticks": 755,
+            "available_periods": 53
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 15,
+          "peak_waiting": 50,
+          "binding": {
+            "kind": "packet",
+            "first_row": 10635,
+            "last_row": 10646,
+            "work_ticks": 755,
+            "available_periods": 53
+          }
+        }
+      ],
+      "mean_ticks": 9.820870816840591
+    },
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 41271,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "DUMP": 9,
+        "S": 6,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "ACCEPT": 1
+      },
+      "din": "1",
+      "reply": "1110",
+      "checks": 0,
+      "corrections": {
+        "x": 298,
+        "z": 283,
+        "other": 9,
+        "pair_x": 176,
+        "pair_z": 175,
+        "pair_other": 0
+      },
+      "detectors": 3394347,
+      "events": 48452,
+      "slices": 13895,
+      "clocks": 14116,
+      "reports_sha256": "bbda6dcc739ddccd793ce645a3988a13d267831da54d273d3e8b05faa50c19bc",
+      "decoder_rows": 13895,
+      "ticks_total": 2768884,
+      "ticks_peak": 2056,
+      "ticks_p99": 979,
+      "capacity": 64,
+      "max_vertices": 41,
+      "exact_calls": 6659,
+      "phase_ticks": {
+        "gather": 1132869,
+        "messages_and_votes": 842286,
+        "exchange": 468010,
+        "groups": 277964,
+        "commit": 47755
+      },
+      "measured": {
+        "budget": 250,
+        "capacity": 64,
+        "extra_rounds": 0,
+        "paused_edges": 0,
+        "packet_pauses": 0,
+        "peak_pause_rounds": 0,
+        "peak_waiting": 43,
+        "extra_ticks": 0
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 2056,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 12547,
+            "last_row": 12547,
+            "work_ticks": 2056,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 1287,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9040,
+            "last_row": 9042,
+            "work_ticks": 5145,
+            "available_periods": 4
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 1029,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9040,
+            "last_row": 9042,
+            "work_ticks": 5145,
+            "available_periods": 5
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 736,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9040,
+            "last_row": 9045,
+            "work_ticks": 7354,
+            "available_periods": 10
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 527,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 9038,
+            "last_row": 9045,
+            "work_ticks": 8418,
+            "available_periods": 16
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 363,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 5595,
+            "last_row": 5635,
+            "work_ticks": 20636,
+            "available_periods": 57
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 283,
+          "peak_waiting": 32,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 5595,
+            "last_row": 5635,
+            "work_ticks": 20636,
+            "available_periods": 73
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 238,
+          "peak_waiting": 48,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 5595,
+            "last_row": 5668,
+            "work_ticks": 29036,
+            "available_periods": 122
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 231,
+          "peak_waiting": 55,
+          "binding": {
+            "kind": "packet",
+            "first_row": 5499,
+            "last_row": 5718,
+            "work_ticks": 60172,
+            "available_periods": 261
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 231,
+          "peak_waiting": 55,
+          "binding": {
+            "kind": "packet",
+            "first_row": 5499,
+            "last_row": 5718,
+            "work_ticks": 60172,
+            "available_periods": 261
+          }
+        }
+      ],
+      "mean_ticks": 199.27196833393307
+    },
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 41270,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "S": 7,
+        "DUMP": 8,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "REJECT": 1
+      },
+      "din": "1",
+      "reply": "1000",
+      "checks": 3,
+      "corrections": {
+        "x": 282,
+        "z": 285,
+        "other": 10,
+        "pair_x": 171,
+        "pair_z": 174,
+        "pair_other": 0
+      },
+      "detectors": 3389043,
+      "events": 48419,
+      "slices": 13888,
+      "clocks": 14116,
+      "reports_sha256": "0f5352d9d7abcb19042c3fe20f225f1e96db704ef92c3c33571cc696d40867e5",
+      "decoder_rows": 13895,
+      "ticks_total": 2760419,
+      "ticks_peak": 1918,
+      "ticks_p99": 975,
+      "capacity": 64,
+      "max_vertices": 37,
+      "exact_calls": 6629,
+      "phase_ticks": {
+        "gather": 1127087,
+        "messages_and_votes": 840600,
+        "exchange": 466684,
+        "groups": 278416,
+        "commit": 47632
+      },
+      "measured": {
+        "budget": 250,
+        "capacity": 64,
+        "extra_rounds": 0,
+        "paused_edges": 0,
+        "packet_pauses": 0,
+        "peak_pause_rounds": 0,
+        "peak_waiting": 33,
+        "extra_ticks": 0
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 1918,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 458,
+            "work_ticks": 1918,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 1152,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 3
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 864,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 4
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 620,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 461,
+            "work_ticks": 4955,
+            "available_periods": 8
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 437,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 28
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 340,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 36
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 252,
+          "peak_waiting": 32,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 8040,
+            "last_row": 8214,
+            "work_ticks": 51974,
+            "available_periods": 207
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 241,
+          "peak_waiting": 48,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 7684,
+            "last_row": 8195,
+            "work_ticks": 134625,
+            "available_periods": 560
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        }
+      ],
+      "mean_ticks": 198.66275638718963
+    },
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 41270,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "S": 7,
+        "DUMP": 8,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "REJECT": 1
+      },
+      "din": "1",
+      "reply": "1000",
+      "checks": 3,
+      "corrections": {
+        "x": 282,
+        "z": 285,
+        "other": 10,
+        "pair_x": 171,
+        "pair_z": 174,
+        "pair_other": 0
+      },
+      "detectors": 3389043,
+      "events": 48419,
+      "slices": 13888,
+      "clocks": 14116,
+      "reports_sha256": "0f5352d9d7abcb19042c3fe20f225f1e96db704ef92c3c33571cc696d40867e5",
+      "decoder_rows": 13895,
+      "ticks_total": 2760419,
+      "ticks_peak": 1918,
+      "ticks_p99": 975,
+      "capacity": 64,
+      "max_vertices": 37,
+      "exact_calls": 6629,
+      "phase_ticks": {
+        "gather": 1127087,
+        "messages_and_votes": 840600,
+        "exchange": 466684,
+        "groups": 278416,
+        "commit": 47632
+      },
+      "measured": {
+        "budget": 237,
+        "capacity": 64,
+        "extra_rounds": 0,
+        "paused_edges": 0,
+        "packet_pauses": 0,
+        "peak_pause_rounds": 0,
+        "peak_waiting": 58,
+        "extra_ticks": 0
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 1918,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 458,
+            "work_ticks": 1918,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 1152,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 3
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 864,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 4
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 620,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 461,
+            "work_ticks": 4955,
+            "available_periods": 8
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 437,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 28
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 340,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 36
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 252,
+          "peak_waiting": 32,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 8040,
+            "last_row": 8214,
+            "work_ticks": 51974,
+            "available_periods": 207
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 241,
+          "peak_waiting": 48,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 7684,
+            "last_row": 8195,
+            "work_ticks": 134625,
+            "available_periods": 560
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        }
+      ],
+      "mean_ticks": 198.66275638718963
+    },
+    {
+      "d": 7,
+      "slack": 1,
+      "seed": 41270,
+      "p": 0.001,
+      "idle": 0.0001,
+      "raw_p": 0.001,
+      "decoder": "reconsider",
+      "laps": 124,
+      "templates": {
+        "INIT": 1,
+        "CX0": 15,
+        "XC1": 15,
+        "SWAP1": 15,
+        "SWAP2": 15,
+        "SWAP3": 15,
+        "T": 15,
+        "WAIT+Y": 15,
+        "S": 7,
+        "DUMP": 8,
+        "CHECK": 1,
+        "WAIT_OUT": 1,
+        "REJECT": 1
+      },
+      "din": "1",
+      "reply": "1000",
+      "checks": 3,
+      "corrections": {
+        "x": 282,
+        "z": 285,
+        "other": 10,
+        "pair_x": 171,
+        "pair_z": 174,
+        "pair_other": 0
+      },
+      "detectors": 3389043,
+      "events": 48419,
+      "slices": 13888,
+      "clocks": 14116,
+      "reports_sha256": "0f5352d9d7abcb19042c3fe20f225f1e96db704ef92c3c33571cc696d40867e5",
+      "decoder_rows": 13895,
+      "ticks_total": 2760419,
+      "ticks_peak": 1918,
+      "ticks_p99": 975,
+      "capacity": 64,
+      "max_vertices": 37,
+      "exact_calls": 6629,
+      "phase_ticks": {
+        "gather": 1127087,
+        "messages_and_votes": 840600,
+        "exchange": 466684,
+        "groups": 278416,
+        "commit": 47632
+      },
+      "measured": {
+        "budget": 236,
+        "capacity": 64,
+        "extra_rounds": 1,
+        "paused_edges": 1,
+        "packet_pauses": 1,
+        "peak_pause_rounds": 1,
+        "peak_waiting": 59,
+        "extra_ticks": 234
+      },
+      "limits": [
+        {
+          "capacity": 0,
+          "min_budget": 1918,
+          "peak_waiting": 0,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 458,
+            "work_ticks": 1918,
+            "available_periods": 1
+          }
+        },
+        {
+          "capacity": 1,
+          "min_budget": 1152,
+          "peak_waiting": 1,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 3
+          }
+        },
+        {
+          "capacity": 2,
+          "min_budget": 864,
+          "peak_waiting": 2,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 459,
+            "work_ticks": 3456,
+            "available_periods": 4
+          }
+        },
+        {
+          "capacity": 4,
+          "min_budget": 620,
+          "peak_waiting": 4,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 458,
+            "last_row": 461,
+            "work_ticks": 4955,
+            "available_periods": 8
+          }
+        },
+        {
+          "capacity": 8,
+          "min_budget": 437,
+          "peak_waiting": 8,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 28
+          }
+        },
+        {
+          "capacity": 16,
+          "min_budget": 340,
+          "peak_waiting": 16,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 4756,
+            "last_row": 4775,
+            "work_ticks": 12213,
+            "available_periods": 36
+          }
+        },
+        {
+          "capacity": 32,
+          "min_budget": 252,
+          "peak_waiting": 32,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 8040,
+            "last_row": 8214,
+            "work_ticks": 51974,
+            "available_periods": 207
+          }
+        },
+        {
+          "capacity": 48,
+          "min_budget": 241,
+          "peak_waiting": 48,
+          "binding": {
+            "kind": "fifo",
+            "first_row": 7684,
+            "last_row": 8195,
+            "work_ticks": 134625,
+            "available_periods": 560
+          }
+        },
+        {
+          "capacity": 64,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        },
+        {
+          "capacity": null,
+          "min_budget": 237,
+          "peak_waiting": 58,
+          "binding": {
+            "kind": "packet",
+            "first_row": 7684,
+            "last_row": 8182,
+            "work_ticks": 127674,
+            "available_periods": 540
+          }
+        }
+      ],
+      "mean_ticks": 198.66275638718963
+    }
+  ]
+}

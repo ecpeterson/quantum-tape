@@ -1,0 +1,455 @@
+{
+  "stim": "1.16.0",
+  "rows": [
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        0,
+        1
+      ],
+      "packet": "31 38 11 00 00 00 00 00 00 00 00 00 00 be",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        0,
+        2
+      ],
+      "packet": "08 18 11 32 39 12 09 20 10 00 00 00 00 fa",
+      "surgery": 45,
+      "memory": 39,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        0,
+        3
+      ],
+      "packet": "08 18 19 12 33 3a 13 0a 21 20 10 00 00 1a",
+      "surgery": 55,
+      "memory": 29,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        0,
+        4
+      ],
+      "packet": "08 18 19 1a 13 34 3b 14 0b 22 21 20 10 01",
+      "surgery": 65,
+      "memory": 19,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        1,
+        0
+      ],
+      "packet": "30 40 10 00 00 00 00 00 00 00 00 00 00 ac",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        1,
+        2
+      ],
+      "packet": "32 39 12 00 00 00 00 00 00 00 00 00 00 79",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        1,
+        3
+      ],
+      "packet": "09 19 12 33 3a 13 0a 21 11 00 00 00 00 cf",
+      "surgery": 45,
+      "memory": 39,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        1,
+        4
+      ],
+      "packet": "09 19 1a 13 34 3b 14 0b 22 21 11 00 00 00",
+      "surgery": 55,
+      "memory": 29,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        2,
+        0
+      ],
+      "packet": "08 18 11 31 41 11 09 20 10 00 00 00 00 24",
+      "surgery": 45,
+      "memory": 39,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        2,
+        1
+      ],
+      "packet": "31 41 11 00 00 00 00 00 00 00 00 00 00 7a",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        2,
+        3
+      ],
+      "packet": "33 3a 13 00 00 00 00 00 00 00 00 00 00 15",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        2,
+        4
+      ],
+      "packet": "0a 1a 13 34 3b 14 0b 22 12 00 00 00 00 91",
+      "surgery": 45,
+      "memory": 39,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        3,
+        0
+      ],
+      "packet": "08 18 19 12 32 42 12 0a 21 20 10 00 00 a1",
+      "surgery": 55,
+      "memory": 29,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        3,
+        1
+      ],
+      "packet": "09 19 12 32 42 12 0a 21 11 00 00 00 00 e7",
+      "surgery": 45,
+      "memory": 39,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        3,
+        2
+      ],
+      "packet": "32 42 12 00 00 00 00 00 00 00 00 00 00 07",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        3,
+        4
+      ],
+      "packet": "34 3b 14 00 00 00 00 00 00 00 00 00 00 f0",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        4,
+        0
+      ],
+      "packet": "08 18 19 1a 13 33 43 13 0b 22 21 20 10 7a",
+      "surgery": 65,
+      "memory": 19,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        4,
+        1
+      ],
+      "packet": "09 19 1a 13 33 43 13 0b 22 21 11 00 00 66",
+      "surgery": 55,
+      "memory": 29,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        4,
+        2
+      ],
+      "packet": "0a 1a 13 33 43 13 0b 22 12 00 00 00 00 a4",
+      "surgery": 45,
+      "memory": 39,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "CX",
+        4,
+        3
+      ],
+      "packet": "33 43 13 00 00 00 00 00 00 00 00 00 00 d1",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 333,
+      "reports": 208,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        0,
+        1
+      ],
+      "packet": "08 18 11 00 00 00 00 00 00 00 00 00 00 86",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        0,
+        2
+      ],
+      "packet": "08 18 19 29 20 10 00 00 00 00 00 00 00 46",
+      "surgery": 30,
+      "memory": 54,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        0,
+        3
+      ],
+      "packet": "08 18 19 1a 2a 21 20 10 00 00 00 00 00 09",
+      "surgery": 40,
+      "memory": 44,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        0,
+        4
+      ],
+      "packet": "08 18 19 1a 1b 2b 22 21 20 10 00 00 00 70",
+      "surgery": 50,
+      "memory": 34,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        1,
+        2
+      ],
+      "packet": "09 19 12 00 00 00 00 00 00 00 00 00 00 6e",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        1,
+        3
+      ],
+      "packet": "09 19 1a 2a 21 11 00 00 00 00 00 00 00 7c",
+      "surgery": 30,
+      "memory": 54,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        1,
+        4
+      ],
+      "packet": "09 19 1a 1b 2b 22 21 11 00 00 00 00 00 33",
+      "surgery": 40,
+      "memory": 44,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        2,
+        3
+      ],
+      "packet": "0a 1a 13 00 00 00 00 00 00 00 00 00 00 2d",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        2,
+        4
+      ],
+      "packet": "0a 1a 1b 2b 22 12 00 00 00 00 00 00 00 e9",
+      "surgery": 30,
+      "memory": 54,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    },
+    {
+      "d": 5,
+      "gate": [
+        "SWAP",
+        3,
+        4
+      ],
+      "packet": "0b 1b 14 00 00 00 00 00 00 00 00 00 00 b9",
+      "surgery": 15,
+      "memory": 69,
+      "peak": 396,
+      "reports": 271,
+      "comparisons": 84,
+      "flows": 10
+    }
+  ]
+}

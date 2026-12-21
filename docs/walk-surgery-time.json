@@ -1,0 +1,369 @@
+{
+  "description": "Live ZZ. Every subset of the d Z preparation flips on one co-moving seam line (d,1). Index zero means no flips. Lags from start of physical merge to activation in each upper layer.",
+  "trials": [
+    {
+      "d": 5,
+      "patterns": 32,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          10,
+          5,
+          1
+        ],
+        "first_three_wrong": true,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          9,
+          17,
+          33
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          10,
+          5,
+          1
+        ],
+        "first_three_wrong": true,
+        "last_three_wrong": true
+      }
+    },
+    {
+      "d": 7,
+      "patterns": 128,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          8,
+          27,
+          21,
+          7,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          10,
+          18,
+          34
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          10,
+          25,
+          21,
+          7,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": false
+      }
+    },
+    {
+      "d": 9,
+      "patterns": 512,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          3,
+          35,
+          91,
+          81,
+          36,
+          9,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          11,
+          19,
+          35
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          7,
+          43,
+          83,
+          77,
+          36,
+          9,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": false
+      }
+    },
+    {
+      "d": 11,
+      "patterns": 2048,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          3,
+          29,
+          147,
+          315,
+          301,
+          162,
+          55,
+          11,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          12,
+          20,
+          36
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          2,
+          40,
+          163,
+          299,
+          290,
+          163,
+          55,
+          11,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": false
+      }
+    },
+    {
+      "d": 13,
+      "patterns": 8192,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          3,
+          33,
+          175,
+          599,
+          1117,
+          1112,
+          682,
+          283,
+          78,
+          13,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          12,
+          21,
+          37
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          0,
+          28,
+          204,
+          634,
+          1082,
+          1083,
+          687,
+          286,
+          78,
+          13,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": false
+      }
+    },
+    {
+      "d": 15,
+      "patterns": 32768,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          3,
+          39,
+          235,
+          898,
+          2402,
+          4033,
+          4107,
+          2768,
+          1326,
+          452,
+          105,
+          15,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          12,
+          22,
+          38
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          0,
+          17,
+          194,
+          918,
+          2457,
+          3978,
+          4087,
+          2809,
+          1348,
+          455,
+          105,
+          15,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": false
+      }
+    },
+    {
+      "d": 17,
+      "patterns": 131072,
+      "uncapped": {
+        "lags": [
+          4,
+          12,
+          28,
+          60
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          3,
+          45,
+          316,
+          1375,
+          4220,
+          9533,
+          14777,
+          15228,
+          11001,
+          5872,
+          2335,
+          677,
+          136,
+          17,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": true
+      },
+      "capped": {
+        "lags": [
+          4,
+          12,
+          23,
+          39
+        ],
+        "wrong_by_weight": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          144,
+          998,
+          3879,
+          9452,
+          14858,
+          15569,
+          11378,
+          6044,
+          2372,
+          680,
+          136,
+          17,
+          1
+        ],
+        "first_three_wrong": false,
+        "last_three_wrong": false
+      }
+    }
+  ]
+}

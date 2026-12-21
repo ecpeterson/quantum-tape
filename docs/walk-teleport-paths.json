@@ -1,0 +1,80 @@
+{
+  "stim": "1.16.0",
+  "rate": "gate p, readout p, occupied idle p/10",
+  "rows": [
+    {
+      "distance": 7,
+      "links": 1,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 0.0001,
+      "seed": 20261219,
+      "comparisons": 224,
+      "detectors": 29307,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 136,
+      "deadline": 192,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 10857,
+        "physical_winners": 4535,
+        "radius_2": 40,
+        "S": 138,
+        "selector_changes": 87,
+        "selector_disagreements": 0,
+        "scored": 256,
+        "wrong": 0,
+        "loss": 0.0,
+        "xx_sum": 181.019335983757,
+        "xy_sum": 181.019335983757,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {}
+    },
+    {
+      "distance": 7,
+      "links": 3,
+      "reference": "tape",
+      "identity": false,
+      "factory": false,
+      "factory_filter": null,
+      "batched": false,
+      "p": 0.0001,
+      "seed": 20261219,
+      "comparisons": 224,
+      "detectors": 35067,
+      "scales": [
+        2,
+        4,
+        8
+      ],
+      "ready": 136,
+      "deadline": 192,
+      "decoder": "filter + boxes",
+      "results": {
+        "shots": 256,
+        "hits": 13052,
+        "physical_winners": 5442,
+        "radius_2": 68,
+        "S": 138,
+        "selector_changes": 87,
+        "selector_disagreements": 0,
+        "scored": 256,
+        "wrong": 0,
+        "loss": 0.0,
+        "xx_sum": 181.019335983757,
+        "xy_sum": 181.019335983757,
+        "zz_sum": 256
+      },
+      "paired_unfiltered": {}
+    }
+  ]
+}

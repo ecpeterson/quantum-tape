@@ -1,0 +1,389 @@
+{
+  "cases": [
+    {
+      "pad": 0,
+      "distance": 7,
+      "max_length": 16,
+      "max_time": 8,
+      "raw_pair": {
+        "edges": 436006,
+        "routes": {
+          "direct": 416067,
+          "lip": 2270,
+          "detour": 1010,
+          "vanish": 15862,
+          "temporal": 797
+        },
+        "max_length": 16,
+        "max_time": 7
+      },
+      "raw_single": {
+        "edges": 29620,
+        "routes": {
+          "lip": 28724,
+          "vanish": 656,
+          "temporal": 240
+        },
+        "max_length": 9,
+        "max_time": 8
+      },
+      "motion": {
+        "edges": 246300,
+        "routes": {
+          "direct": 240084,
+          "detour": 420,
+          "lip": 672,
+          "vanish": 5124
+        },
+        "max_length": 15,
+        "max_time": 7
+      },
+      "wait": {
+        "edges": 153848,
+        "routes": {
+          "direct": 150600,
+          "vanish": 3016,
+          "temporal": 200,
+          "lip": 32
+        },
+        "max_length": 1,
+        "max_time": 1
+      },
+      "absorption": {
+        "edges": 232,
+        "routes": {
+          "temporal": 200,
+          "lip": 32
+        },
+        "max_length": 8,
+        "max_time": 8
+      },
+      "intact": {
+        "terms": 1723193,
+        "sectors": {
+          "1Z 2X": 146721,
+          "1Z 1X": 21346,
+          "0Z 2X": 217188,
+          "0Z 1X": 14989,
+          "2Z 2X": 936959,
+          "2Z 0X": 218818,
+          "2Z 1X": 152541,
+          "1Z 0X": 14631
+        },
+        "max_span_txy": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "pad": 0,
+      "distance": 9,
+      "max_length": 16,
+      "max_time": 8,
+      "raw_pair": {
+        "edges": 654332,
+        "routes": {
+          "direct": 622991,
+          "lip": 2915,
+          "detour": 1390,
+          "vanish": 25722,
+          "temporal": 1314
+        },
+        "max_length": 16,
+        "max_time": 7
+      },
+      "raw_single": {
+        "edges": 31590,
+        "routes": {
+          "lip": 30310,
+          "vanish": 900,
+          "temporal": 380
+        },
+        "max_length": 9,
+        "max_time": 8
+      },
+      "motion": {
+        "edges": 365114,
+        "routes": {
+          "direct": 355090,
+          "detour": 560,
+          "lip": 840,
+          "vanish": 8624
+        },
+        "max_length": 15,
+        "max_time": 7
+      },
+      "wait": {
+        "edges": 215810,
+        "routes": {
+          "direct": 210630,
+          "vanish": 4810,
+          "temporal": 330,
+          "lip": 40
+        },
+        "max_length": 1,
+        "max_time": 1
+      },
+      "absorption": {
+        "edges": 370,
+        "routes": {
+          "temporal": 330,
+          "lip": 40
+        },
+        "max_length": 8,
+        "max_time": 8
+      },
+      "intact": {
+        "terms": 2558255,
+        "sectors": {
+          "1Z 2X": 171337,
+          "1Z 1X": 18170,
+          "0Z 2X": 326388,
+          "0Z 1X": 15977,
+          "2Z 2X": 1505241,
+          "2Z 0X": 327944,
+          "2Z 1X": 177585,
+          "1Z 0X": 15613
+        },
+        "max_span_txy": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "pad": 0,
+      "distance": 11,
+      "max_length": 16,
+      "max_time": 8,
+      "raw_pair": {
+        "edges": 1185254,
+        "routes": {
+          "direct": 1140011,
+          "lip": 3566,
+          "detour": 1770,
+          "vanish": 37950,
+          "temporal": 1957
+        },
+        "max_length": 16,
+        "max_time": 7
+      },
+      "raw_single": {
+        "edges": 44820,
+        "routes": {
+          "lip": 43092,
+          "vanish": 1176,
+          "temporal": 552
+        },
+        "max_length": 9,
+        "max_time": 8
+      },
+      "motion": {
+        "edges": 670120,
+        "routes": {
+          "direct": 655392,
+          "detour": 700,
+          "lip": 1008,
+          "vanish": 13020
+        },
+        "max_length": 15,
+        "max_time": 7
+      },
+      "wait": {
+        "edges": 383940,
+        "routes": {
+          "direct": 376380,
+          "vanish": 7020,
+          "temporal": 492,
+          "lip": 48
+        },
+        "max_length": 1,
+        "max_time": 1
+      },
+      "absorption": {
+        "edges": 540,
+        "routes": {
+          "temporal": 492,
+          "lip": 48
+        },
+        "max_length": 8,
+        "max_time": 8
+      },
+      "intact": {
+        "terms": 4610337,
+        "sectors": {
+          "1Z 2X": 258193,
+          "1Z 1X": 21698,
+          "0Z 2X": 591980,
+          "0Z 1X": 22581,
+          "2Z 2X": 2835919,
+          "2Z 0X": 593274,
+          "2Z 1X": 264453,
+          "1Z 0X": 22239
+        },
+        "max_span_txy": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "pad": 0,
+      "distance": 13,
+      "max_length": 16,
+      "max_time": 8,
+      "raw_pair": {
+        "edges": 1943646,
+        "routes": {
+          "direct": 1882007,
+          "lip": 4214,
+          "detour": 2150,
+          "vanish": 52546,
+          "temporal": 2729
+        },
+        "max_length": 16,
+        "max_time": 7
+      },
+      "raw_single": {
+        "edges": 60356,
+        "routes": {
+          "lip": 58116,
+          "vanish": 1484,
+          "temporal": 756
+        },
+        "max_length": 9,
+        "max_time": 8
+      },
+      "motion": {
+        "edges": 1108902,
+        "routes": {
+          "direct": 1088574,
+          "detour": 840,
+          "lip": 1176,
+          "vanish": 18312
+        },
+        "max_length": 15,
+        "max_time": 7
+      },
+      "wait": {
+        "edges": 621950,
+        "routes": {
+          "direct": 611562,
+          "vanish": 9646,
+          "temporal": 686,
+          "lip": 56
+        },
+        "max_length": 1,
+        "max_time": 1
+      },
+      "absorption": {
+        "edges": 742,
+        "routes": {
+          "temporal": 686,
+          "lip": 56
+        },
+        "max_length": 8,
+        "max_time": 8
+      },
+      "intact": {
+        "terms": 7536713,
+        "sectors": {
+          "1Z 2X": 362465,
+          "1Z 1X": 25234,
+          "0Z 2X": 971404,
+          "0Z 1X": 30321,
+          "2Z 2X": 4776691,
+          "2Z 0X": 972242,
+          "2Z 1X": 368321,
+          "1Z 0X": 30035
+        },
+        "max_span_txy": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "pad": 9,
+      "distance": 7,
+      "max_length": 16,
+      "max_time": 8,
+      "raw_pair": {
+        "edges": 468318,
+        "routes": {
+          "direct": 448380,
+          "vanish": 14910,
+          "lip": 3360,
+          "detour": 1010,
+          "temporal": 658
+        },
+        "max_length": 16,
+        "max_time": 7
+      },
+      "raw_single": {
+        "edges": 31916,
+        "routes": {
+          "lip": 30768,
+          "vanish": 940,
+          "temporal": 208
+        },
+        "max_length": 9,
+        "max_time": 8
+      },
+      "motion": {
+        "edges": 251772,
+        "routes": {
+          "direct": 245556,
+          "vanish": 4836,
+          "detour": 420,
+          "lip": 960
+        },
+        "max_length": 15,
+        "max_time": 7
+      },
+      "wait": {
+        "edges": 157304,
+        "routes": {
+          "direct": 154056,
+          "vanish": 3016,
+          "lip": 64,
+          "temporal": 168
+        },
+        "max_length": 1,
+        "max_time": 1
+      },
+      "absorption": {
+        "edges": 232,
+        "routes": {
+          "temporal": 168,
+          "lip": 64
+        },
+        "max_length": 8,
+        "max_time": 8
+      },
+      "intact": {
+        "terms": 1851031,
+        "sectors": {
+          "1Z 2X": 158038,
+          "1Z 1X": 23026,
+          "0Z 2X": 233331,
+          "0Z 1X": 16138,
+          "2Z 2X": 1005719,
+          "2Z 0X": 234987,
+          "2Z 1X": 164014,
+          "1Z 0X": 15778
+        },
+        "max_span_txy": [
+          1,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

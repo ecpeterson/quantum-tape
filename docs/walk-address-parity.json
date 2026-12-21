@@ -1,0 +1,1077 @@
+{
+  "conditional_checks": 2048,
+  "geometry": [
+    {
+      "d": 3,
+      "install": 0,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            92,
+            107
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 48
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            55,
+            81
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            107,
+            107
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 168
+    },
+    {
+      "d": 3,
+      "install": 0,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            37,
+            107
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 42
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            55,
+            81
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            107,
+            107
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 168
+    },
+    {
+      "d": 3,
+      "install": 1,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            92,
+            107
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 48
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            55,
+            81
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            107,
+            107
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 168
+    },
+    {
+      "d": 3,
+      "install": 1,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            37,
+            107
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 42
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            55,
+            81
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            107,
+            107
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 168
+    },
+    {
+      "d": 5,
+      "install": 0,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            234,
+            271
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 72
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            145,
+            208
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            271,
+            271
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 252
+    },
+    {
+      "d": 5,
+      "install": 0,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            92,
+            271
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 60
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            145,
+            208
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            271,
+            271
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 252
+    },
+    {
+      "d": 5,
+      "install": 1,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            234,
+            271
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 72
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            145,
+            208
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            271,
+            271
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 252
+    },
+    {
+      "d": 5,
+      "install": 1,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            92,
+            271
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 60
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            145,
+            208
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            271,
+            271
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 252
+    },
+    {
+      "d": 7,
+      "install": 0,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            440,
+            507
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 96
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            275,
+            391
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            507,
+            507
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 336
+    },
+    {
+      "d": 7,
+      "install": 0,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            171,
+            507
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 84
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            275,
+            391
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            507,
+            507
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 336
+    },
+    {
+      "d": 7,
+      "install": 1,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            440,
+            507
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 96
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            275,
+            391
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            507,
+            507
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 336
+    },
+    {
+      "d": 7,
+      "install": 1,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            171,
+            507
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 84
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            275,
+            391
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            507,
+            507
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 336
+    },
+    {
+      "d": 13,
+      "install": 0,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            1442,
+            1647
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 156
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            905,
+            1276
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            1647,
+            1647
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 588
+    },
+    {
+      "d": 13,
+      "install": 0,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            552,
+            1647
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 143
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            905,
+            1276
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            1647,
+            1647
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 588
+    },
+    {
+      "d": 13,
+      "install": 1,
+      "method": "bell",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            1442,
+            1647
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 156
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            905,
+            1276
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            1647,
+            1647
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 588
+    },
+    {
+      "d": 13,
+      "install": 1,
+      "method": "step",
+      "laps": [
+        {
+          "lap": 35,
+          "peak_reports": [
+            552,
+            1647
+          ],
+          "live": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "station": false,
+          "port_start": 143
+        },
+        {
+          "lap": 36,
+          "peak_reports": [
+            905,
+            1276
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": true,
+          "port_start": null
+        },
+        {
+          "lap": 37,
+          "peak_reports": [
+            1647,
+            1647
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "station": false,
+          "port_start": null
+        }
+      ],
+      "comparisons": 588
+    }
+  ]
+}

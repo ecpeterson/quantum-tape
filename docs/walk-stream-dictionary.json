@@ -1,0 +1,58 @@
+[
+  {
+    "lap": "T+Y",
+    "verified_rtl_words": 3603456,
+    "levels": [
+      {
+        "pins": 28152,
+        "pages": 1587,
+        "quartets": 748,
+        "width": 14,
+        "page_bits": 11,
+        "quartet_bits": 10,
+        "stored_bits": 653352,
+        "dense_bits": 54051840,
+        "verified_words": 1801728
+      },
+      {
+        "pins": 28152,
+        "pages": 969,
+        "quartets": 439,
+        "width": 14,
+        "page_bits": 10,
+        "quartet_bits": 9,
+        "stored_bits": 473736,
+        "dense_bits": 54051840,
+        "verified_words": 1801728
+      }
+    ]
+  },
+  {
+    "lap": "NARROW",
+    "verified_rtl_words": 3962880,
+    "levels": [
+      {
+        "pins": 30960,
+        "pages": 3791,
+        "quartets": 2025,
+        "width": 14,
+        "page_bits": 12,
+        "quartet_bits": 11,
+        "stored_bits": 1281736,
+        "dense_bits": 59443200,
+        "verified_words": 1981440
+      },
+      {
+        "pins": 30960,
+        "pages": 1749,
+        "quartets": 1581,
+        "width": 14,
+        "page_bits": 11,
+        "quartet_bits": 11,
+        "stored_bits": 838104,
+        "dense_bits": 59443200,
+        "verified_words": 1981440
+      }
+    ]
+  }
+]

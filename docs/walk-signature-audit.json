@@ -1,0 +1,128 @@
+{
+  "quotients": {
+    "signatures": 2097152,
+    "initial_x_generators": 5,
+    "branch_coefficients_per_generator": 15,
+    "receiver_axes": [
+      "X",
+      "Y"
+    ]
+  },
+  "marks": {
+    "marked_subsets": 2881,
+    "hyperplanes": 15,
+    "cases_with_multiplicity": 61440,
+    "distinct_signatures": 51781,
+    "positive_acceptance": 26326
+  },
+  "receivers": [
+    {
+      "d": 3,
+      "common_prefix": true,
+      "branches": [
+        {
+          "j": 0,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        },
+        {
+          "j": 1,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        }
+      ]
+    },
+    {
+      "d": 5,
+      "common_prefix": true,
+      "branches": [
+        {
+          "j": 0,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        },
+        {
+          "j": 1,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        }
+      ]
+    },
+    {
+      "d": 7,
+      "common_prefix": true,
+      "branches": [
+        {
+          "j": 0,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        },
+        {
+          "j": 1,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        }
+      ]
+    },
+    {
+      "d": 9,
+      "common_prefix": true,
+      "branches": [
+        {
+          "j": 0,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        },
+        {
+          "j": 1,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        }
+      ]
+    },
+    {
+      "d": 11,
+      "common_prefix": true,
+      "branches": [
+        {
+          "j": 0,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        },
+        {
+          "j": 1,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        }
+      ]
+    },
+    {
+      "d": 13,
+      "common_prefix": true,
+      "branches": [
+        {
+          "j": 0,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        },
+        {
+          "j": 1,
+          "selector_flip": 1,
+          "read_flip": 0,
+          "detector_flips": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "scope": "All five data slots. First detection from 3 rounds before each launch through 3 rounds after the 3d surgery, inclusive of those six extra rounds. Partner starts 0, 1 or 2 rounds later. Include repeats.",
+  "source": "Both readout settings of the six-lap physical circuit. WAIT supplies an ordinary walking predecessor to CX0. Reverse gate propagation gives sign changes at the very end of the route.",
+  "unit": "Projected signatures per sector. A trial is wrong if any of the ten output frame bits differs. Counts include independent spectator memory signatures.",
+  "straddling_pairs": "Number of detector pairings that connect hits on different laps.",
+  "live_hits": "Trials with a pending hit at the shift of packet banks d rounds into the new lap.",
+  "live_frames": "Trials with a nonzero next-lap correction at that shift.",
+  "run": {
+    "d": 5,
+    "ops": [
+      "WAIT",
+      "CX0",
+      "XC1",
+      "SWAP1",
+      "SWAP2",
+      "SWAP3"
+    ],
+    "Z": [
+      {
+        "op": "CX0",
+        "singles": {
+          "trials": 6959,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 692,
+          "live_frames": 54
+        },
+        "near_pairs": {
+          "trials": 5809540,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 265630,
+          "live_hits": 968447,
+          "live_frames": 87690
+        }
+      },
+      {
+        "op": "XC1",
+        "singles": {
+          "trials": 6959,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 692,
+          "live_frames": 54
+        },
+        "near_pairs": {
+          "trials": 5809540,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 265630,
+          "live_hits": 968447,
+          "live_frames": 87690
+        }
+      },
+      {
+        "op": "SWAP1",
+        "singles": {
+          "trials": 7268,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 716,
+          "live_frames": 54
+        },
+        "near_pairs": {
+          "trials": 6409188,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 265630,
+          "live_hits": 1011041,
+          "live_frames": 88122
+        }
+      },
+      {
+        "op": "SWAP2",
+        "singles": {
+          "trials": 7268,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 716,
+          "live_frames": 54
+        },
+        "near_pairs": {
+          "trials": 6409188,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 265630,
+          "live_hits": 1011041,
+          "live_frames": 88122
+        }
+      },
+      {
+        "op": "SWAP3",
+        "singles": {
+          "trials": 7268,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 716,
+          "live_frames": 54
+        },
+        "near_pairs": {
+          "trials": 6409188,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 265630,
+          "live_hits": 1011041,
+          "live_frames": 88122
+        }
+      }
+    ],
+    "X": [
+      {
+        "op": "CX0",
+        "singles": {
+          "trials": 6945,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 731,
+          "live_frames": 111
+        },
+        "near_pairs": {
+          "trials": 5795319,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 261860,
+          "live_hits": 1058639,
+          "live_frames": 176013
+        }
+      },
+      {
+        "op": "XC1",
+        "singles": {
+          "trials": 6945,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 731,
+          "live_frames": 111
+        },
+        "near_pairs": {
+          "trials": 5795319,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 261860,
+          "live_hits": 1058639,
+          "live_frames": 176013
+        }
+      },
+      {
+        "op": "SWAP1",
+        "singles": {
+          "trials": 7268,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 700,
+          "live_frames": 105
+        },
+        "near_pairs": {
+          "trials": 6397816,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 261860,
+          "live_hits": 1071589,
+          "live_frames": 165494
+        }
+      },
+      {
+        "op": "SWAP2",
+        "singles": {
+          "trials": 7268,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 700,
+          "live_frames": 105
+        },
+        "near_pairs": {
+          "trials": 6397816,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 261860,
+          "live_hits": 1071589,
+          "live_frames": 165494
+        }
+      },
+      {
+        "op": "SWAP3",
+        "singles": {
+          "trials": 7268,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 175,
+          "live_hits": 700,
+          "live_frames": 105
+        },
+        "near_pairs": {
+          "trials": 6397816,
+          "wrong": 0,
+          "promotions": 0,
+          "straddling_pairs": 261860,
+          "live_hits": 1071589,
+          "live_frames": 165494
+        }
+      }
+    ],
+    "totals": {
+      "singles": {
+        "trials": 71416,
+        "straddling_pairs": 1750,
+        "live_hits": 7094,
+        "live_frames": 807,
+        "wrong": 0,
+        "promotions": 0
+      },
+      "near_pairs": {
+        "trials": 61630730,
+        "straddling_pairs": 2637450,
+        "live_hits": 10302062,
+        "live_frames": 1288254,
+        "wrong": 0,
+        "promotions": 0
+      }
+    }
+  }
+}

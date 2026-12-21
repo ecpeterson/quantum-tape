@@ -1,0 +1,59 @@
+[
+  {
+    "d": 3,
+    "before": 8,
+    "hold": 3,
+    "automaton": {
+      "source_sha256": "716e1ab599e265eaa162f3dc365e6fb74ee0d089e4f874dbd046ddd568c0ca46",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 1395,
+      "flip_flops": 202,
+      "longest_lut_path": 14
+    },
+    "combined": {
+      "source_sha256": "25eadec3b36743cadecd312fa91aee14dd6fcb8e0ded18c2acde548a1f183bf3",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 3671,
+      "flip_flops": 813,
+      "longest_lut_path": 17
+    }
+  },
+  {
+    "d": 5,
+    "before": 12,
+    "hold": 5,
+    "automaton": {
+      "source_sha256": "716e1ab599e265eaa162f3dc365e6fb74ee0d089e4f874dbd046ddd568c0ca46",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 4663,
+      "flip_flops": 580,
+      "longest_lut_path": 14
+    },
+    "combined": {
+      "source_sha256": "2fd9da1268cace55a2a86f50c12a04e4cb257dfb693b35120e968c5b16a01209",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 14789,
+      "flip_flops": 2037,
+      "longest_lut_path": 18
+    }
+  },
+  {
+    "d": 7,
+    "before": 16,
+    "hold": 7,
+    "automaton": {
+      "source_sha256": "716e1ab599e265eaa162f3dc365e6fb74ee0d089e4f874dbd046ddd568c0ca46",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 9566,
+      "flip_flops": 1150,
+      "longest_lut_path": 14
+    },
+    "combined": {
+      "source_sha256": "7b492fb0e70b4e07cbc6be0ba197d4488efe8feb70515ab75ef269a0a7485295",
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 29668,
+      "flip_flops": 3805,
+      "longest_lut_path": 19
+    }
+  }
+]

@@ -1,0 +1,560 @@
+{
+  "distance": 7,
+  "p": 0.001,
+  "idle": 0.0001,
+  "conventions": "Zero-based round, instruction, location, signature and detector indices. Tick counts preceding TICKs. Physical sites use doubled coordinates. Pair spread means outgoing X weight two modulo X stabilizers in the Z memory, irrespective of accompanying record flips. Mass includes no other faults.",
+  "css_post_cx": {
+    "static": {
+      "X": {
+        "projections": 504,
+        "max_span": 1,
+        "pair_1_leg": 18,
+        "pair_displacement_0_2": 36,
+        "pair_span_0": 36,
+        "pair_2_leg": 18
+      },
+      "Z": {
+        "projections": 504,
+        "max_span": 1,
+        "pair_1_leg": 18,
+        "pair_displacement_2_0": 36,
+        "pair_span_0": 36,
+        "pair_2_leg": 18
+      }
+    },
+    "se": {
+      "X": {
+        "projections": 525,
+        "max_span": 1,
+        "pair_1_leg": 21,
+        "pair_displacement_2_0": 45,
+        "pair_span_1": 45,
+        "pair_2_leg": 24
+      },
+      "Z": {
+        "projections": 525,
+        "max_span": 1,
+        "pair_1_leg": 20,
+        "pair_displacement_0_2": 43,
+        "pair_span_1": 43,
+        "pair_2_leg": 23
+      }
+    },
+    "ne": {
+      "X": {
+        "projections": 525,
+        "max_span": 1,
+        "pair_1_leg": 20,
+        "pair_displacement_2_0": 43,
+        "pair_span_1": 43,
+        "pair_2_leg": 23
+      },
+      "Z": {
+        "projections": 525,
+        "max_span": 1,
+        "pair_1_leg": 21,
+        "pair_displacement_0_2": 45,
+        "pair_span_1": 45,
+        "pair_2_leg": 24
+      }
+    },
+    "merged_se": {
+      "X": {
+        "projections": 1161,
+        "max_span": 1,
+        "pair_1_leg": 49,
+        "pair_displacement_2_0": 105,
+        "pair_span_1": 105,
+        "pair_2_leg": 56
+      },
+      "Z": {
+        "projections": 1161,
+        "max_span": 1,
+        "pair_1_leg": 44,
+        "pair_displacement_0_2": 91,
+        "pair_span_1": 91,
+        "pair_2_leg": 47
+      }
+    },
+    "merged_ne": {
+      "X": {
+        "projections": 1161,
+        "max_span": 1,
+        "pair_1_leg": 48,
+        "pair_displacement_2_0": 103,
+        "pair_span_1": 103,
+        "pair_2_leg": 55
+      },
+      "Z": {
+        "projections": 1161,
+        "max_span": 1,
+        "pair_1_leg": 45,
+        "pair_displacement_0_2": 93,
+        "pair_span_1": 93,
+        "pair_2_leg": 48
+      }
+    }
+  },
+  "checked_locations": 3143,
+  "checked_outcomes": 22589,
+  "rotated": {
+    "wrong": {
+      "pairs": 315,
+      "always_involves_pair_spread": 276,
+      "never_involves_pair_spread": 39,
+      "mixed": 0,
+      "admits_measurements_only": 12,
+      "outcomes": 53281,
+      "outcomes_without_pair_spread": 16377,
+      "mass": 4.5392633240442926e-05,
+      "mass_without_pair_spread": 1.8669683907591712e-05
+    },
+    "pending": {
+      "pairs": 404,
+      "always_involves_pair_spread": 229,
+      "never_involves_pair_spread": 174,
+      "mixed": 1,
+      "admits_measurements_only": 19,
+      "outcomes": 112221,
+      "outcomes_without_pair_spread": 62621,
+      "mass": 8.089979110880627e-05,
+      "mass_without_pair_spread": 4.84725938793143e-05
+    },
+    "failed": {
+      "pairs": 719,
+      "always_involves_pair_spread": 505,
+      "never_involves_pair_spread": 213,
+      "mixed": 1,
+      "admits_measurements_only": 31,
+      "outcomes": 165502,
+      "outcomes_without_pair_spread": 78998,
+      "mass": 0.0001262924243492492,
+      "mass_without_pair_spread": 6.714227778690601e-05
+    }
+  },
+  "propagated_control": {
+    "faults": [
+      {
+        "round": 0,
+        "tick": 3,
+        "instruction": 13,
+        "location": 182,
+        "noise": "DEPOLARIZE2",
+        "gate_sites": [
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "x_wire": 170,
+        "signature": 90,
+        "detectors": [
+          17,
+          36
+        ],
+        "support_history": [
+          [
+            [
+              5,
+              3
+            ]
+          ],
+          [
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        ],
+        "outgoing": [
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "weight": 2,
+        "flipped_records": [
+          [
+            3,
+            3
+          ]
+        ],
+        "outgoing_syndrome": [
+          [
+            3,
+            3
+          ],
+          [
+            7,
+            3
+          ]
+        ],
+        "expansion_flips": [
+          [
+            3,
+            3
+          ]
+        ],
+        "earlier": [
+          [
+            4,
+            4
+          ]
+        ],
+        "later": [
+          [
+            7,
+            3
+          ]
+        ],
+        "logical": false
+      }
+    ],
+    "detectors": [
+      17,
+      36
+    ],
+    "logical": 0,
+    "matching": 0,
+    "rotated": {
+      "predicted": 0,
+      "pending": false
+    },
+    "spacetime": {
+      "predicted": 0,
+      "pending": false
+    }
+  },
+  "measurement_pair": {
+    "faults": [
+      {
+        "round": 0,
+        "tick": 6,
+        "instruction": 25,
+        "location": 392,
+        "noise": "M",
+        "gate_sites": [
+          [
+            11,
+            3
+          ]
+        ],
+        "x_wire": 173,
+        "signature": 9,
+        "detectors": [
+          1,
+          28
+        ],
+        "support_history": [
+          [
+            [
+              11,
+              3
+            ]
+          ]
+        ],
+        "outgoing": [],
+        "weight": 0,
+        "flipped_records": [
+          [
+            11,
+            3
+          ]
+        ],
+        "outgoing_syndrome": [],
+        "expansion_flips": [
+          [
+            11,
+            3
+          ]
+        ],
+        "earlier": [
+          [
+            12,
+            4
+          ]
+        ],
+        "later": [
+          [
+            11,
+            3
+          ]
+        ],
+        "logical": false
+      },
+      {
+        "round": 1,
+        "tick": 12,
+        "instruction": 76,
+        "location": 822,
+        "noise": "M",
+        "gate_sites": [
+          [
+            2,
+            4
+          ]
+        ],
+        "x_wire": 225,
+        "signature": 230,
+        "detectors": [
+          44
+        ],
+        "support_history": [
+          [
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        "outgoing": [],
+        "weight": 0,
+        "flipped_records": [
+          [
+            2,
+            4
+          ]
+        ],
+        "outgoing_syndrome": [],
+        "expansion_flips": [],
+        "earlier": [
+          [
+            3,
+            3
+          ]
+        ],
+        "later": [],
+        "logical": true
+      }
+    ],
+    "detectors": [
+      1,
+      28,
+      44
+    ],
+    "logical": 1,
+    "matching": 1,
+    "rotated": {
+      "predicted": 0,
+      "pending": false
+    },
+    "spacetime": {
+      "predicted": 1,
+      "pending": false
+    }
+  },
+  "final_idle_triple": {
+    "faults": [
+      {
+        "round": 6,
+        "tick": 42,
+        "instruction": 332,
+        "location": 3094,
+        "noise": "DEPOLARIZE1",
+        "gate_sites": [
+          [
+            8,
+            2
+          ]
+        ],
+        "x_wire": 116,
+        "signature": 880,
+        "detectors": [
+          188
+        ],
+        "support_history": [
+          [
+            [
+              8,
+              2
+            ]
+          ]
+        ],
+        "outgoing": [
+          [
+            8,
+            2
+          ]
+        ],
+        "weight": 1,
+        "flipped_records": [],
+        "outgoing_syndrome": [
+          [
+            9,
+            3
+          ]
+        ],
+        "expansion_flips": [],
+        "earlier": [],
+        "later": [
+          [
+            9,
+            3
+          ]
+        ],
+        "logical": true
+      },
+      {
+        "round": 6,
+        "tick": 42,
+        "instruction": 332,
+        "location": 3096,
+        "noise": "DEPOLARIZE1",
+        "gate_sites": [
+          [
+            12,
+            2
+          ]
+        ],
+        "x_wire": 118,
+        "signature": 866,
+        "detectors": [
+          180,
+          184
+        ],
+        "support_history": [
+          [
+            [
+              12,
+              2
+            ]
+          ]
+        ],
+        "outgoing": [
+          [
+            12,
+            2
+          ]
+        ],
+        "weight": 1,
+        "flipped_records": [],
+        "outgoing_syndrome": [
+          [
+            11,
+            1
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "expansion_flips": [],
+        "earlier": [],
+        "later": [
+          [
+            11,
+            1
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "logical": false
+      },
+      {
+        "round": 6,
+        "tick": 42,
+        "instruction": 332,
+        "location": 3097,
+        "noise": "DEPOLARIZE1",
+        "gate_sites": [
+          [
+            14,
+            2
+          ]
+        ],
+        "x_wire": 119,
+        "signature": 859,
+        "detectors": [
+          176,
+          180
+        ],
+        "support_history": [
+          [
+            [
+              14,
+              2
+            ]
+          ]
+        ],
+        "outgoing": [
+          [
+            14,
+            2
+          ]
+        ],
+        "weight": 1,
+        "flipped_records": [],
+        "outgoing_syndrome": [
+          [
+            13,
+            3
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "expansion_flips": [],
+        "earlier": [],
+        "later": [
+          [
+            13,
+            3
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "logical": false
+      }
+    ],
+    "detectors": [
+      176,
+      184,
+      188
+    ],
+    "logical": 1,
+    "matching": 1,
+    "rotated": {
+      "predicted": 0,
+      "pending": false
+    },
+    "spacetime": {
+      "predicted": 0,
+      "pending": false
+    }
+  }
+}

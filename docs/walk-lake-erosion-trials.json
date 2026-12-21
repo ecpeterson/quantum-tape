@@ -1,0 +1,621 @@
+{
+  "stim": "1.16.0",
+  "cases": [
+    {
+      "distance": 7,
+      "center": {
+        "original": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "retained": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "period3": {
+          "trials": 3,
+          "failed": 3,
+          "wrong_finished": 3,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 3,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "noise": [
+        {
+          "p": 0.0001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 136207,
+          "original": {
+            "trials": 1024,
+            "failed": 1,
+            "wrong_finished": 1,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 3,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 1,
+            "wrong_finished": 1,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 3,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 1,
+            "wrong_finished": 1,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 4,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          }
+        },
+        {
+          "p": 0.001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 1348093,
+          "original": {
+            "trials": 1024,
+            "failed": 721,
+            "wrong_finished": 721,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 792,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 721,
+            "wrong_finished": 721,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 792,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 741,
+            "wrong_finished": 741,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 941,
+            "seam": 2,
+            "preparation": 0,
+            "new_failures": 27,
+            "recoveries": 7
+          }
+        }
+      ]
+    },
+    {
+      "distance": 9,
+      "center": {
+        "original": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "retained": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "period3": {
+          "trials": 3,
+          "failed": 3,
+          "wrong_finished": 3,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 3,
+          "level2": 1,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "noise": [
+        {
+          "p": 0.0001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 198019,
+          "original": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 0,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 0,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 9,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          }
+        },
+        {
+          "p": 0.001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 1958986,
+          "original": {
+            "trials": 1024,
+            "failed": 498,
+            "wrong_finished": 498,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 663,
+            "seam": 1,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 498,
+            "wrong_finished": 498,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 663,
+            "seam": 1,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 508,
+            "wrong_finished": 482,
+            "rejected": 26,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 989,
+            "seam": 1,
+            "preparation": 0,
+            "new_failures": 16,
+            "recoveries": 6
+          }
+        }
+      ]
+    },
+    {
+      "distance": 11,
+      "center": {
+        "original": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "retained": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 0,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "period3": {
+          "trials": 3,
+          "failed": 3,
+          "wrong_finished": 3,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 3,
+          "level2": 3,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "noise": [
+        {
+          "p": 0.0001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 352364,
+          "original": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 2,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 2,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 8,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          }
+        },
+        {
+          "p": 0.001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 3494113,
+          "original": {
+            "trials": 1024,
+            "failed": 503,
+            "wrong_finished": 493,
+            "rejected": 10,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 919,
+            "seam": 3,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 503,
+            "wrong_finished": 493,
+            "rejected": 10,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 919,
+            "seam": 3,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 507,
+            "wrong_finished": 476,
+            "rejected": 31,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 1022,
+            "seam": 2,
+            "preparation": 0,
+            "new_failures": 14,
+            "recoveries": 10
+          }
+        }
+      ]
+    },
+    {
+      "distance": 13,
+      "center": {
+        "original": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 2,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "retained": {
+          "trials": 2,
+          "failed": 2,
+          "wrong_finished": 2,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 2,
+          "level2": 2,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1
+          ]
+        },
+        "period3": {
+          "trials": 3,
+          "failed": 3,
+          "wrong_finished": 3,
+          "rejected": 0,
+          "charges": 0,
+          "messages": 0,
+          "level1": 3,
+          "level2": 3,
+          "seam": 0,
+          "preparation": 0,
+          "failed_phases": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "noise": [
+        {
+          "p": 0.0001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 572230,
+          "original": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 5,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 5,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 0,
+            "wrong_finished": 0,
+            "rejected": 0,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 13,
+            "seam": 0,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          }
+        },
+        {
+          "p": 0.001,
+          "seed": 371149,
+          "phase": 0,
+          "shots": 1024,
+          "detections": 5652061,
+          "original": {
+            "trials": 1024,
+            "failed": 551,
+            "wrong_finished": 533,
+            "rejected": 18,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 1001,
+            "seam": 5,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 0
+          },
+          "retained": {
+            "trials": 1024,
+            "failed": 550,
+            "wrong_finished": 532,
+            "rejected": 18,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 1001,
+            "seam": 5,
+            "preparation": 0,
+            "new_failures": 0,
+            "recoveries": 1
+          },
+          "period3": {
+            "trials": 1024,
+            "failed": 551,
+            "wrong_finished": 500,
+            "rejected": 51,
+            "charges": 0,
+            "messages": 0,
+            "level1": 1024,
+            "level2": 1024,
+            "seam": 11,
+            "preparation": 0,
+            "new_failures": 16,
+            "recoveries": 16
+          }
+        }
+      ]
+    }
+  ]
+}

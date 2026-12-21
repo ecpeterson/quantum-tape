@@ -1,0 +1,134 @@
+[
+  {
+    "d": 5,
+    "shots_per_basis": 5000,
+    "seed": 8150,
+    "starts": [
+      12,
+      48,
+      60
+    ],
+    "commits": [
+      44,
+      80,
+      92
+    ],
+    "terminal": 101,
+    "rows": [
+      {
+        "p": 0,
+        "branches": [
+          1277,
+          1245,
+          1256,
+          1222
+        ],
+        "repeat_disagrees": 0,
+        "wrong_ab_completed": 0,
+        "wrong_bc_completed": 0,
+        "z_pending": 0,
+        "failed_z_or_repeat": 0,
+        "failed_xxx": 0,
+        "x_pending": 0
+      },
+      {
+        "p": 0.0001,
+        "branches": [
+          1257,
+          1307,
+          1239,
+          1197
+        ],
+        "repeat_disagrees": 0,
+        "wrong_ab_completed": 0,
+        "wrong_bc_completed": 0,
+        "z_pending": 0,
+        "failed_z_or_repeat": 0,
+        "failed_xxx": 0,
+        "x_pending": 0
+      },
+      {
+        "p": 0.001,
+        "branches": [
+          1269,
+          1242,
+          1233,
+          1256
+        ],
+        "repeat_disagrees": 39,
+        "wrong_ab_completed": 61,
+        "wrong_bc_completed": 39,
+        "z_pending": 0,
+        "failed_z_or_repeat": 86,
+        "failed_xxx": 127,
+        "x_pending": 0
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "shots_per_basis": 5000,
+    "seed": 8170,
+    "starts": [
+      16,
+      64,
+      80
+    ],
+    "commits": [
+      49,
+      97,
+      113
+    ],
+    "terminal": 135,
+    "rows": [
+      {
+        "p": 0,
+        "branches": [
+          1214,
+          1278,
+          1257,
+          1251
+        ],
+        "repeat_disagrees": 0,
+        "wrong_ab_completed": 0,
+        "wrong_bc_completed": 0,
+        "z_pending": 0,
+        "failed_z_or_repeat": 0,
+        "failed_xxx": 0,
+        "x_pending": 0
+      },
+      {
+        "p": 0.0001,
+        "branches": [
+          1242,
+          1241,
+          1245,
+          1272
+        ],
+        "repeat_disagrees": 0,
+        "wrong_ab_completed": 0,
+        "wrong_bc_completed": 0,
+        "z_pending": 0,
+        "failed_z_or_repeat": 0,
+        "failed_xxx": 0,
+        "x_pending": 0
+      },
+      {
+        "p": 0.001,
+        "branches": [
+          1298,
+          1196,
+          1255,
+          1251
+        ],
+        "repeat_disagrees": 64,
+        "wrong_ab_completed": 87,
+        "wrong_bc_completed": 65,
+        "z_pending": 79,
+        "failed_z_or_repeat": 207,
+        "failed_xxx": 243,
+        "x_pending": 83
+      }
+    ]
+  }
+]

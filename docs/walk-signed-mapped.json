@@ -1,0 +1,73 @@
+{
+  "tool": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "top": "walk_autonomous",
+  "luts": 61898,
+  "flip_flops": 37355,
+  "blocks": {
+    "walk_autonomous": {
+      "luts": 1818,
+      "flip_flops": 3896
+    },
+    "walk_signed_decoder": {
+      "luts": 18057,
+      "flip_flops": 12953
+    },
+    "walk_chart_bank": {
+      "luts": 6240,
+      "flip_flops": 5708
+    },
+    "walk_chart": {
+      "luts": 8608,
+      "flip_flops": 646
+    },
+    "walk_early": {
+      "luts": 27175,
+      "flip_flops": 14152
+    }
+  },
+  "rom": {
+    "colors": 130,
+    "bits": 6883607,
+    "tables": {
+      "rows": {
+        "bits": 75,
+        "words": 1337
+      },
+      "labels": {
+        "bits": 9,
+        "words": 18973
+      },
+      "mapping": {
+        "bits": 15,
+        "words": 90663
+      },
+      "descriptors": {
+        "bits": 34,
+        "words": 27521
+      },
+      "rules": {
+        "bits": 48,
+        "words": 517
+      },
+      "arcs": {
+        "bits": 15,
+        "words": 254378
+      },
+      "ports": {
+        "bits": 25,
+        "words": 19046
+      },
+      "masks": {
+        "bits": 28,
+        "words": 10
+      }
+    },
+    "last_t_source": 16,
+    "t_release": 18
+  },
+  "lanes": 3,
+  "depth": 8,
+  "slots": 8,
+  "cap": 40,
+  "pairs": 128
+}

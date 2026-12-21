@@ -1,0 +1,419 @@
+{
+  "experiment": "Active pair over one Ring(d) lap. Preparation, measurement and CX at p, occupied idles p/10. Seed+0,+1,+2 for ZZ,XX,XZ. Live is a cut of ZZ. Per-sign arrays in Stim order. Matching is a separate reference.",
+  "runs": [
+    {
+      "distance": 5,
+      "p": 0.001,
+      "shots": 20000,
+      "seed": 7350,
+      "checks": {
+        "live": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 53,
+          "failed": 53,
+          "by_sign_wrong_completed": [
+            53
+          ],
+          "mwpm_any": 19,
+          "mwpm_by_sign": [
+            19
+          ]
+        },
+        "ZZ": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 167,
+          "failed": 167,
+          "by_sign_wrong_completed": [
+            53,
+            82,
+            78
+          ],
+          "mwpm_any": 57,
+          "mwpm_by_sign": [
+            18,
+            31,
+            24
+          ]
+        },
+        "commit": {
+          "late_disagreements_completed": 6,
+          "early_wrong_late_right_completed": 3,
+          "failed_live_or_output": 170
+        },
+        "XX": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 146,
+          "failed": 146,
+          "by_sign_wrong_completed": [
+            146
+          ],
+          "mwpm_any": 59,
+          "mwpm_by_sign": [
+            59
+          ]
+        },
+        "XZ": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 142,
+          "failed": 142,
+          "by_sign_wrong_completed": [
+            142
+          ],
+          "mwpm_any": 63,
+          "mwpm_by_sign": [
+            63
+          ]
+        }
+      }
+    },
+    {
+      "distance": 5,
+      "p": 0.0001,
+      "shots": 20000,
+      "seed": 7353,
+      "checks": {
+        "live": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "ZZ": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0,
+            0,
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0,
+            0,
+            0
+          ]
+        },
+        "commit": {
+          "late_disagreements_completed": 0,
+          "early_wrong_late_right_completed": 0,
+          "failed_live_or_output": 0
+        },
+        "XX": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0
+          ],
+          "mwpm_any": 1,
+          "mwpm_by_sign": [
+            1
+          ]
+        },
+        "XZ": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 1,
+          "failed": 1,
+          "by_sign_wrong_completed": [
+            1
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "distance": 7,
+      "p": 0.001,
+      "shots": 20000,
+      "seed": 7370,
+      "checks": {
+        "live": {
+          "promoted": 106,
+          "pending": 0,
+          "wrong_completed": 84,
+          "failed": 84,
+          "by_sign_wrong_completed": [
+            84
+          ],
+          "mwpm_any": 6,
+          "mwpm_by_sign": [
+            6
+          ]
+        },
+        "ZZ": {
+          "promoted": 307,
+          "pending": 84,
+          "wrong_completed": 223,
+          "failed": 307,
+          "by_sign_wrong_completed": [
+            75,
+            94,
+            110
+          ],
+          "mwpm_any": 11,
+          "mwpm_by_sign": [
+            6,
+            5,
+            5
+          ]
+        },
+        "commit": {
+          "late_disagreements_completed": 22,
+          "early_wrong_late_right_completed": 10,
+          "failed_live_or_output": 295
+        },
+        "XX": {
+          "promoted": 329,
+          "pending": 121,
+          "wrong_completed": 222,
+          "failed": 343,
+          "by_sign_wrong_completed": [
+            222
+          ],
+          "mwpm_any": 3,
+          "mwpm_by_sign": [
+            3
+          ]
+        },
+        "XZ": {
+          "promoted": 276,
+          "pending": 93,
+          "wrong_completed": 153,
+          "failed": 246,
+          "by_sign_wrong_completed": [
+            153
+          ],
+          "mwpm_any": 4,
+          "mwpm_by_sign": [
+            4
+          ]
+        }
+      }
+    },
+    {
+      "distance": 7,
+      "p": 0.0001,
+      "shots": 20000,
+      "seed": 7373,
+      "checks": {
+        "live": {
+          "promoted": 1,
+          "pending": 0,
+          "wrong_completed": 1,
+          "failed": 1,
+          "by_sign_wrong_completed": [
+            1
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "ZZ": {
+          "promoted": 1,
+          "pending": 0,
+          "wrong_completed": 1,
+          "failed": 1,
+          "by_sign_wrong_completed": [
+            0,
+            0,
+            1
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0,
+            0,
+            0
+          ]
+        },
+        "commit": {
+          "late_disagreements_completed": 1,
+          "early_wrong_late_right_completed": 1,
+          "failed_live_or_output": 1
+        },
+        "XX": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "XZ": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "distance": 9,
+      "p": 0.001,
+      "shots": 20000,
+      "seed": 7390,
+      "checks": {
+        "live": {
+          "promoted": 282,
+          "pending": 0,
+          "wrong_completed": 90,
+          "failed": 90,
+          "by_sign_wrong_completed": [
+            90
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "ZZ": {
+          "promoted": 829,
+          "pending": 140,
+          "wrong_completed": 225,
+          "failed": 365,
+          "by_sign_wrong_completed": [
+            74,
+            96,
+            106
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0,
+            0,
+            0
+          ]
+        },
+        "commit": {
+          "late_disagreements_completed": 13,
+          "early_wrong_late_right_completed": 1,
+          "failed_live_or_output": 353
+        },
+        "XX": {
+          "promoted": 906,
+          "pending": 162,
+          "wrong_completed": 215,
+          "failed": 377,
+          "by_sign_wrong_completed": [
+            215
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "XZ": {
+          "promoted": 889,
+          "pending": 141,
+          "wrong_completed": 169,
+          "failed": 310,
+          "by_sign_wrong_completed": [
+            169
+          ],
+          "mwpm_any": 2,
+          "mwpm_by_sign": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "distance": 9,
+      "p": 0.0001,
+      "shots": 20000,
+      "seed": 7393,
+      "checks": {
+        "live": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "ZZ": {
+          "promoted": 0,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0,
+            0,
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0,
+            0,
+            0
+          ]
+        },
+        "commit": {
+          "late_disagreements_completed": 0,
+          "early_wrong_late_right_completed": 0,
+          "failed_live_or_output": 0
+        },
+        "XX": {
+          "promoted": 1,
+          "pending": 0,
+          "wrong_completed": 1,
+          "failed": 1,
+          "by_sign_wrong_completed": [
+            1
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        },
+        "XZ": {
+          "promoted": 2,
+          "pending": 0,
+          "wrong_completed": 0,
+          "failed": 0,
+          "by_sign_wrong_completed": [
+            0
+          ],
+          "mwpm_any": 0,
+          "mwpm_by_sign": [
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

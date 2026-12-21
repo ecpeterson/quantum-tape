@@ -1,0 +1,9 @@
+# Opposite corners of the 3 × 3 array at four slots per cell.
+# Compare the same operations on adjacent slots in remote.phpq.
+QUBITS 36
+H 0
+H 35
+CS 0 35
+H 0
+M 0
+M 35

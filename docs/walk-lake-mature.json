@@ -1,0 +1,55 @@
+{
+  "guard": "isolated",
+  "minimum_age": 2,
+  "expiry": false,
+  "charts": [
+    {
+      "distance": "7",
+      "cells": [4, 4],
+      "radii": [3, 2, 1],
+      "initial_masks": 65536,
+      "reference_checks": 65536,
+      "first_substep_images": 1842,
+      "images_by_comparisons_starting_at_one": [1466, 376],
+      "max_comparisons": 2,
+      "witness_by_comparison": [
+        [[0, 0], [0, 3], [1, 0], [2, 0]],
+        [[0, 3], [1, 0]],
+        []
+      ]
+    },
+    {
+      "distance": "9",
+      "cells": [5, 5],
+      "radii": [4, 2, 1],
+      "initial_masks": 33554432,
+      "reference_checks": 65536,
+      "first_substep_images": 281915,
+      "images_by_comparisons_starting_at_one": [134527, 145235, 2153],
+      "max_comparisons": 3,
+      "witness_by_comparison": [
+        [[0, 0], [0, 1], [0, 2], [0, 4], [1, 0], [2, 0], [3, 3], [4, 0]],
+        [[0, 0], [0, 2], [2, 0], [3, 3]],
+        [[1, 0], [3, 3]],
+        []
+      ]
+    },
+    {
+      "distance": ">=11",
+      "cells": [5, 6],
+      "radii": [5, 2, 1],
+      "initial_masks": 1073741824,
+      "reference_checks": 65536,
+      "first_substep_images": 3899127,
+      "images_by_comparisons_starting_at_one": [1428412, 2343076, 121144, 6495],
+      "max_comparisons": 4,
+      "witness_by_comparison": [
+        [[0, 0], [0, 5], [1, 2], [2, 0], [4, 2], [4, 4]],
+        [[0, 1], [0, 5], [2, 0], [3, 2]],
+        [[0, 5], [1, 0]],
+        [[0, 1], [1, 4]],
+        []
+      ]
+    }
+  ]
+}

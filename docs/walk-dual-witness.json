@@ -1,0 +1,690 @@
+{
+  "examples_scope": "d=7, five-slot physical WAIT with Z preparation/readout. Fault = [tick, gate, wires], X after gate on first wire. Hit IDs count both axes at input. Positions are co-moving [round, x, y]. Compare the factory rolling decoder and full-window matching. Both receive quiet continuation.",
+  "examples": {
+    "two_exits": {
+      "faults": [
+        {
+          "fault": [
+            298,
+            "CX",
+            [
+              363,
+              306
+            ]
+          ],
+          "hits": [
+            12029,
+            12033
+          ],
+          "positions": [
+            [
+              50,
+              2,
+              2
+            ],
+            [
+              50,
+              3,
+              3
+            ]
+          ],
+          "mask": 0
+        },
+        {
+          "fault": [
+            298,
+            "CX",
+            [
+              476,
+              419
+            ]
+          ],
+          "hits": [
+            12033,
+            12038
+          ],
+          "positions": [
+            [
+              50,
+              3,
+              3
+            ],
+            [
+              50,
+              4,
+              4
+            ]
+          ],
+          "mask": 0
+        },
+        {
+          "fault": [
+            298,
+            "CX",
+            [
+              589,
+              532
+            ]
+          ],
+          "hits": [
+            12038,
+            12042
+          ],
+          "positions": [
+            [
+              50,
+              4,
+              4
+            ],
+            [
+              50,
+              5,
+              5
+            ]
+          ],
+          "mask": 0
+        }
+      ],
+      "hits": [
+        12029,
+        12042
+      ],
+      "actual": 0,
+      "rolling": 1,
+      "matching": 0,
+      "trace": [
+        {
+          "round": 50,
+          "pending": [
+            12029,
+            12042
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 51,
+          "pending": [
+            12029,
+            12042
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 52,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        },
+        {
+          "round": 53,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        },
+        {
+          "round": 54,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        },
+        {
+          "round": 55,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        },
+        {
+          "round": 56,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        },
+        {
+          "round": 57,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        }
+      ]
+    },
+    "ignored_hint": {
+      "faults": [
+        {
+          "fault": [
+            278,
+            "CX",
+            [
+              533,
+              477
+            ]
+          ],
+          "hits": [
+            11326
+          ],
+          "positions": [
+            [
+              47,
+              6,
+              4
+            ]
+          ],
+          "mask": 0
+        },
+        {
+          "fault": [
+            283,
+            "R",
+            [
+              420
+            ]
+          ],
+          "hits": [
+            11321,
+            11561
+          ],
+          "positions": [
+            [
+              47,
+              5,
+              3
+            ],
+            [
+              48,
+              5,
+              3
+            ]
+          ],
+          "mask": 0
+        },
+        {
+          "fault": [
+            296,
+            "CX",
+            [
+              140,
+              195
+            ]
+          ],
+          "hits": [
+            11796,
+            12032
+          ],
+          "positions": [
+            [
+              49,
+              4,
+              0
+            ],
+            [
+              50,
+              3,
+              1
+            ]
+          ],
+          "mask": 0
+        }
+      ],
+      "hits": [
+        11321,
+        11326,
+        11561,
+        11796,
+        12032
+      ],
+      "actual": 0,
+      "rolling": 1,
+      "matching": 0,
+      "trace": [
+        {
+          "round": 47,
+          "pending": [
+            11321,
+            11326
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 48,
+          "pending": [
+            11321,
+            11326,
+            11561
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 49,
+          "pending": [
+            11561,
+            11796
+          ],
+          "hints": {
+            "11561": [
+              0
+            ]
+          },
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 50,
+          "pending": [
+            12032
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 51,
+          "pending": [
+            12032
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 52,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            12032
+          ],
+          "x0": 0
+        },
+        {
+          "round": 53,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            12032
+          ],
+          "x0": 0
+        },
+        {
+          "round": 54,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            12032
+          ],
+          "x0": 0
+        },
+        {
+          "round": 55,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            12032
+          ],
+          "x0": 0
+        },
+        {
+          "round": 56,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            12032
+          ],
+          "x0": 0
+        },
+        {
+          "round": 57,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        }
+      ]
+    },
+    "six_hits": {
+      "faults": [
+        {
+          "fault": [
+            435,
+            "CX",
+            [
+              430,
+              375
+            ]
+          ],
+          "hits": [
+            17310,
+            17553
+          ],
+          "positions": [
+            [
+              72,
+              2,
+              4
+            ],
+            [
+              73,
+              3,
+              3
+            ]
+          ],
+          "mask": 0
+        },
+        {
+          "fault": [
+            439,
+            "R",
+            [
+              320
+            ]
+          ],
+          "hits": [
+            17557,
+            17797
+          ],
+          "positions": [
+            [
+              73,
+              4,
+              2
+            ],
+            [
+              74,
+              4,
+              2
+            ]
+          ],
+          "mask": 0
+        },
+        {
+          "fault": [
+            441,
+            "CX",
+            [
+              654,
+              711
+            ]
+          ],
+          "hits": [
+            17550,
+            17791
+          ],
+          "positions": [
+            [
+              73,
+              2,
+              4
+            ],
+            [
+              74,
+              2,
+              6
+            ]
+          ],
+          "mask": 0
+        }
+      ],
+      "hits": [
+        17310,
+        17550,
+        17553,
+        17557,
+        17791,
+        17797
+      ],
+      "actual": 0,
+      "rolling": 1,
+      "matching": 0,
+      "trace": [
+        {
+          "round": 72,
+          "pending": [
+            17310
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 73,
+          "pending": [
+            17310,
+            17550,
+            17553,
+            17557
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 74,
+          "pending": [
+            17553,
+            17557,
+            17791,
+            17797
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 75,
+          "pending": [
+            17791,
+            17797
+          ],
+          "hints": {},
+          "promoted": [],
+          "x0": 0
+        },
+        {
+          "round": 76,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            17797
+          ],
+          "x0": 1
+        },
+        {
+          "round": 77,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            17797
+          ],
+          "x0": 1
+        },
+        {
+          "round": 78,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            17797
+          ],
+          "x0": 1
+        },
+        {
+          "round": 79,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            17797
+          ],
+          "x0": 1
+        },
+        {
+          "round": 80,
+          "pending": [],
+          "hints": {},
+          "promoted": [
+            17797
+          ],
+          "x0": 1
+        },
+        {
+          "round": 81,
+          "pending": [],
+          "hints": {},
+          "promoted": [],
+          "x0": 1
+        }
+      ]
+    }
+  },
+  "sample_scope": "Individual D0 CSS projections in a WAIT lap. First and last d rounds are noiseless. Gate probability .001, occupied idle probability .0001. Identical hits per trial. Pooled replaces only the upper rule with offline matching over all promotions. Matching sees all hits. Sectors sampled independently.",
+  "reduction": "After scoring, greedily delete sampled Stim projected edges in DEM order while retaining the wrong sign. Stop only when every single deletion repairs the failure. This gives no guarantee of global minimality or physical gate attribution. Histograms for size three describe the reduced input.",
+  "trials": [
+    {
+      "d": 5,
+      "bit": 0,
+      "readout": "Z",
+      "seed": 50000,
+      "shots": 25000,
+      "noisy_rounds": 74,
+      "detectors": 301252,
+      "promotions": 0,
+      "promoted_shots": 0,
+      "rolling_wrong": 160,
+      "matching_wrong": 67,
+      "pooled_wrong": 160,
+      "rolling_wrong_without_promotions": 160,
+      "pooled_rescues": 0,
+      "pooled_new_errors": 0,
+      "matching_rescues": 109,
+      "matching_new_errors": 16,
+      "reduced_edges": {
+        "3": 148,
+        "4": 12
+      },
+      "triple_hits": {
+        "1": 1,
+        "2": 9,
+        "3": 33,
+        "4": 43,
+        "5": 57,
+        "6": 5
+      },
+      "triple_promotions": {
+        "0": 148
+      }
+    },
+    {
+      "d": 5,
+      "bit": 5,
+      "readout": "X",
+      "seed": 50005,
+      "shots": 25000,
+      "noisy_rounds": 74,
+      "detectors": 302336,
+      "promotions": 0,
+      "promoted_shots": 0,
+      "rolling_wrong": 141,
+      "matching_wrong": 47,
+      "pooled_wrong": 141,
+      "rolling_wrong_without_promotions": 141,
+      "pooled_rescues": 0,
+      "pooled_new_errors": 0,
+      "matching_rescues": 104,
+      "matching_new_errors": 10,
+      "reduced_edges": {
+        "3": 138,
+        "4": 3
+      },
+      "triple_hits": {
+        "2": 7,
+        "3": 28,
+        "4": 42,
+        "5": 59,
+        "6": 2
+      },
+      "triple_promotions": {
+        "0": 138
+      }
+    },
+    {
+      "d": 7,
+      "bit": 0,
+      "readout": "Z",
+      "seed": 70000,
+      "shots": 25000,
+      "noisy_rounds": 98,
+      "detectors": 835600,
+      "promotions": 297,
+      "promoted_shots": 280,
+      "rolling_wrong": 225,
+      "matching_wrong": 5,
+      "pooled_wrong": 225,
+      "rolling_wrong_without_promotions": 105,
+      "pooled_rescues": 0,
+      "pooled_new_errors": 0,
+      "matching_rescues": 221,
+      "matching_new_errors": 1,
+      "reduced_edges": {
+        "3": 198,
+        "4": 23,
+        "5": 3,
+        "7": 1
+      },
+      "triple_hits": {
+        "2": 6,
+        "3": 20,
+        "4": 59,
+        "5": 86,
+        "6": 27
+      },
+      "triple_promotions": {
+        "0": 77,
+        "1": 121
+      }
+    },
+    {
+      "d": 7,
+      "bit": 5,
+      "readout": "X",
+      "seed": 70005,
+      "shots": 25000,
+      "noisy_rounds": 98,
+      "detectors": 833990,
+      "promotions": 318,
+      "promoted_shots": 300,
+      "rolling_wrong": 238,
+      "matching_wrong": 5,
+      "pooled_wrong": 238,
+      "rolling_wrong_without_promotions": 104,
+      "pooled_rescues": 0,
+      "pooled_new_errors": 0,
+      "matching_rescues": 234,
+      "matching_new_errors": 1,
+      "reduced_edges": {
+        "3": 213,
+        "4": 23,
+        "5": 2
+      },
+      "triple_hits": {
+        "2": 5,
+        "3": 24,
+        "4": 62,
+        "5": 82,
+        "6": 40
+      },
+      "triple_promotions": {
+        "0": 83,
+        "1": 130
+      }
+    }
+  ]
+}

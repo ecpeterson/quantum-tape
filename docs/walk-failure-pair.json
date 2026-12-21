@@ -1,0 +1,1546 @@
+[
+  {
+    "requests": {
+      "d": 5,
+      "shots": 1000,
+      "totals": {
+        "compared": 5122,
+        "diverged": 969,
+        "rolling_only_mismatch": 717,
+        "matching_only_mismatch": 252,
+        "both_mismatch": 576,
+        "via_incoming": 958,
+        "via_parity": 11
+      },
+      "at_check": {
+        "reached_check": 31,
+        "rolling_reject_only": 5,
+        "matching_reject_only": 1,
+        "both_reject": 24,
+        "both_accept": 1,
+        "different_release_frame": 1,
+        "same_branch_and_reply": 24
+      },
+      "t_requests": [
+        {
+          "lap": 7,
+          "compared": 1000,
+          "diverged": 89,
+          "rolling_only_mismatch": 69,
+          "matching_only_mismatch": 20,
+          "both_mismatch": 16,
+          "via_incoming": 87,
+          "via_parity": 2
+        },
+        {
+          "lap": 15,
+          "compared": 911,
+          "diverged": 164,
+          "rolling_only_mismatch": 123,
+          "matching_only_mismatch": 41,
+          "both_mismatch": 56,
+          "via_incoming": 161,
+          "via_parity": 3
+        },
+        {
+          "lap": 23,
+          "compared": 747,
+          "diverged": 171,
+          "rolling_only_mismatch": 140,
+          "matching_only_mismatch": 31,
+          "both_mismatch": 80,
+          "via_incoming": 170,
+          "via_parity": 1
+        },
+        {
+          "lap": 31,
+          "compared": 576,
+          "diverged": 131,
+          "rolling_only_mismatch": 100,
+          "matching_only_mismatch": 31,
+          "both_mismatch": 58,
+          "via_incoming": 131,
+          "via_parity": 0
+        },
+        {
+          "lap": 39,
+          "compared": 445,
+          "diverged": 88,
+          "rolling_only_mismatch": 68,
+          "matching_only_mismatch": 20,
+          "both_mismatch": 63,
+          "via_incoming": 87,
+          "via_parity": 1
+        },
+        {
+          "lap": 47,
+          "compared": 357,
+          "diverged": 82,
+          "rolling_only_mismatch": 58,
+          "matching_only_mismatch": 24,
+          "both_mismatch": 57,
+          "via_incoming": 81,
+          "via_parity": 1
+        },
+        {
+          "lap": 55,
+          "compared": 275,
+          "diverged": 70,
+          "rolling_only_mismatch": 54,
+          "matching_only_mismatch": 16,
+          "both_mismatch": 56,
+          "via_incoming": 70,
+          "via_parity": 0
+        },
+        {
+          "lap": 63,
+          "compared": 205,
+          "diverged": 42,
+          "rolling_only_mismatch": 30,
+          "matching_only_mismatch": 12,
+          "both_mismatch": 43,
+          "via_incoming": 42,
+          "via_parity": 0
+        },
+        {
+          "lap": 71,
+          "compared": 163,
+          "diverged": 40,
+          "rolling_only_mismatch": 24,
+          "matching_only_mismatch": 16,
+          "both_mismatch": 35,
+          "via_incoming": 40,
+          "via_parity": 0
+        },
+        {
+          "lap": 79,
+          "compared": 123,
+          "diverged": 27,
+          "rolling_only_mismatch": 14,
+          "matching_only_mismatch": 13,
+          "both_mismatch": 28,
+          "via_incoming": 27,
+          "via_parity": 0
+        },
+        {
+          "lap": 87,
+          "compared": 96,
+          "diverged": 20,
+          "rolling_only_mismatch": 12,
+          "matching_only_mismatch": 8,
+          "both_mismatch": 27,
+          "via_incoming": 18,
+          "via_parity": 2
+        },
+        {
+          "lap": 95,
+          "compared": 76,
+          "diverged": 11,
+          "rolling_only_mismatch": 6,
+          "matching_only_mismatch": 5,
+          "both_mismatch": 20,
+          "via_incoming": 11,
+          "via_parity": 0
+        },
+        {
+          "lap": 103,
+          "compared": 65,
+          "diverged": 19,
+          "rolling_only_mismatch": 12,
+          "matching_only_mismatch": 7,
+          "both_mismatch": 15,
+          "via_incoming": 18,
+          "via_parity": 1
+        },
+        {
+          "lap": 111,
+          "compared": 46,
+          "diverged": 9,
+          "rolling_only_mismatch": 3,
+          "matching_only_mismatch": 6,
+          "both_mismatch": 9,
+          "via_incoming": 9,
+          "via_parity": 0
+        },
+        {
+          "lap": 119,
+          "compared": 37,
+          "diverged": 6,
+          "rolling_only_mismatch": 4,
+          "matching_only_mismatch": 2,
+          "both_mismatch": 13,
+          "via_incoming": 6,
+          "via_parity": 0
+        }
+      ]
+    },
+    "walk": {
+      "d": 5,
+      "region": [
+        20,
+        71
+      ],
+      "shots": 1000,
+      "prefix": {
+        "compared_laps": 39939,
+        "diverged": 969,
+        "toggled_at_divergence": 503,
+        "toggled_here_no_earlier": 477,
+        "toggled_earlier": 49
+      },
+      "walking": {
+        "components": 722,
+        "with_hint": 106,
+        "with_double": 431,
+        "two_exits_only": 1
+      },
+      "laps": [
+        [
+          1,
+          "INIT",
+          0
+        ],
+        [
+          2,
+          "CX0",
+          15
+        ],
+        [
+          3,
+          "XC1",
+          22
+        ],
+        [
+          4,
+          "SWAP1",
+          12
+        ],
+        [
+          5,
+          "SWAP2",
+          16
+        ],
+        [
+          6,
+          "SWAP3",
+          18
+        ],
+        [
+          7,
+          "T",
+          26
+        ],
+        [
+          8,
+          "WAIT+Y",
+          25
+        ],
+        [
+          9,
+          "FIX",
+          15
+        ],
+        [
+          10,
+          "CX0",
+          19
+        ],
+        [
+          11,
+          "XC1",
+          10
+        ],
+        [
+          12,
+          "SWAP1",
+          21
+        ],
+        [
+          13,
+          "SWAP2",
+          17
+        ],
+        [
+          14,
+          "SWAP3",
+          25
+        ],
+        [
+          15,
+          "T",
+          9
+        ],
+        [
+          16,
+          "WAIT+Y",
+          13
+        ],
+        [
+          17,
+          "FIX",
+          7
+        ],
+        [
+          18,
+          "CX0",
+          13
+        ],
+        [
+          19,
+          "XC1",
+          16
+        ],
+        [
+          20,
+          "SWAP1",
+          20
+        ],
+        [
+          21,
+          "SWAP2",
+          13
+        ],
+        [
+          22,
+          "SWAP3",
+          17
+        ],
+        [
+          23,
+          "T",
+          19
+        ],
+        [
+          24,
+          "WAIT+Y",
+          4
+        ],
+        [
+          25,
+          "FIX",
+          15
+        ],
+        [
+          26,
+          "CX0",
+          12
+        ],
+        [
+          27,
+          "XC1",
+          10
+        ],
+        [
+          28,
+          "SWAP1",
+          9
+        ],
+        [
+          29,
+          "SWAP2",
+          5
+        ],
+        [
+          30,
+          "SWAP3",
+          11
+        ],
+        [
+          31,
+          "T",
+          8
+        ],
+        [
+          32,
+          "WAIT+Y",
+          8
+        ],
+        [
+          33,
+          "FIX",
+          5
+        ],
+        [
+          34,
+          "CX0",
+          5
+        ],
+        [
+          35,
+          "XC1",
+          9
+        ],
+        [
+          36,
+          "SWAP1",
+          13
+        ],
+        [
+          37,
+          "SWAP2",
+          6
+        ],
+        [
+          38,
+          "SWAP3",
+          16
+        ],
+        [
+          39,
+          "T",
+          10
+        ],
+        [
+          40,
+          "WAIT+Y",
+          5
+        ],
+        [
+          41,
+          "FIX",
+          6
+        ],
+        [
+          42,
+          "CX0",
+          3
+        ],
+        [
+          43,
+          "XC1",
+          5
+        ],
+        [
+          44,
+          "SWAP1",
+          5
+        ],
+        [
+          45,
+          "SWAP2",
+          8
+        ],
+        [
+          46,
+          "SWAP3",
+          6
+        ],
+        [
+          47,
+          "T",
+          3
+        ],
+        [
+          48,
+          "WAIT+Y",
+          7
+        ],
+        [
+          49,
+          "FIX",
+          8
+        ],
+        [
+          50,
+          "CX0",
+          4
+        ],
+        [
+          51,
+          "XC1",
+          3
+        ],
+        [
+          52,
+          "SWAP1",
+          4
+        ],
+        [
+          53,
+          "SWAP2",
+          8
+        ],
+        [
+          54,
+          "SWAP3",
+          7
+        ],
+        [
+          55,
+          "T",
+          4
+        ],
+        [
+          56,
+          "WAIT+Y",
+          3
+        ],
+        [
+          57,
+          "FIX",
+          4
+        ],
+        [
+          58,
+          "CX0",
+          5
+        ],
+        [
+          59,
+          "XC1",
+          2
+        ],
+        [
+          60,
+          "SWAP1",
+          6
+        ],
+        [
+          61,
+          "SWAP2",
+          2
+        ],
+        [
+          62,
+          "SWAP3",
+          5
+        ],
+        [
+          63,
+          "T",
+          6
+        ],
+        [
+          64,
+          "WAIT+Y",
+          7
+        ],
+        [
+          65,
+          "FIX",
+          5
+        ],
+        [
+          66,
+          "CX0",
+          2
+        ],
+        [
+          67,
+          "XC1",
+          2
+        ],
+        [
+          68,
+          "SWAP1",
+          4
+        ],
+        [
+          69,
+          "SWAP2",
+          3
+        ],
+        [
+          70,
+          "SWAP3",
+          4
+        ],
+        [
+          71,
+          "T",
+          3
+        ],
+        [
+          72,
+          "WAIT+Y",
+          2
+        ],
+        [
+          73,
+          "FIX",
+          1
+        ],
+        [
+          74,
+          "CX0",
+          1
+        ],
+        [
+          75,
+          "XC1",
+          1
+        ],
+        [
+          76,
+          "SWAP1",
+          1
+        ],
+        [
+          77,
+          "SWAP2",
+          2
+        ],
+        [
+          78,
+          "SWAP3",
+          2
+        ],
+        [
+          79,
+          "T",
+          3
+        ],
+        [
+          80,
+          "WAIT+Y",
+          2
+        ],
+        [
+          81,
+          "FIX",
+          0
+        ],
+        [
+          82,
+          "CX0",
+          3
+        ],
+        [
+          83,
+          "XC1",
+          1
+        ],
+        [
+          84,
+          "SWAP1",
+          2
+        ],
+        [
+          85,
+          "SWAP2",
+          1
+        ],
+        [
+          86,
+          "SWAP3",
+          2
+        ],
+        [
+          87,
+          "T",
+          2
+        ],
+        [
+          88,
+          "WAIT+Y",
+          0
+        ],
+        [
+          89,
+          "FIX",
+          2
+        ],
+        [
+          90,
+          "CX0",
+          1
+        ],
+        [
+          91,
+          "XC1",
+          4
+        ],
+        [
+          92,
+          "SWAP1",
+          1
+        ],
+        [
+          93,
+          "SWAP2",
+          3
+        ],
+        [
+          94,
+          "SWAP3",
+          1
+        ],
+        [
+          95,
+          "T",
+          0
+        ],
+        [
+          96,
+          "WAIT+Y",
+          0
+        ],
+        [
+          97,
+          "FIX",
+          2
+        ],
+        [
+          98,
+          "CX0",
+          1
+        ],
+        [
+          99,
+          "XC1",
+          1
+        ],
+        [
+          100,
+          "SWAP1",
+          1
+        ],
+        [
+          101,
+          "SWAP2",
+          0
+        ],
+        [
+          102,
+          "SWAP3",
+          1
+        ],
+        [
+          103,
+          "T",
+          0
+        ],
+        [
+          104,
+          "WAIT+Y",
+          2
+        ],
+        [
+          105,
+          "FIX",
+          3
+        ],
+        [
+          106,
+          "CX0",
+          1
+        ],
+        [
+          107,
+          "XC1",
+          2
+        ],
+        [
+          108,
+          "SWAP1",
+          0
+        ],
+        [
+          109,
+          "SWAP2",
+          1
+        ],
+        [
+          110,
+          "SWAP3",
+          0
+        ],
+        [
+          111,
+          "T",
+          1
+        ],
+        [
+          112,
+          "WAIT+Y",
+          0
+        ],
+        [
+          113,
+          "FIX",
+          0
+        ],
+        [
+          114,
+          "CX0",
+          1
+        ],
+        [
+          115,
+          "XC1",
+          0
+        ],
+        [
+          116,
+          "SWAP1",
+          0
+        ],
+        [
+          117,
+          "SWAP2",
+          0
+        ],
+        [
+          118,
+          "SWAP3",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "requests": {
+      "d": 7,
+      "shots": 500,
+      "totals": {
+        "compared": 1875,
+        "diverged": 500,
+        "rolling_only_mismatch": 453,
+        "matching_only_mismatch": 47,
+        "both_mismatch": 44,
+        "via_incoming": 485,
+        "via_parity": 15
+      },
+      "at_check": {
+        "reached_check": 0,
+        "rolling_reject_only": 0,
+        "matching_reject_only": 0,
+        "both_reject": 0,
+        "both_accept": 0,
+        "different_release_frame": 0,
+        "same_branch_and_reply": 0
+      },
+      "t_requests": [
+        {
+          "lap": 7,
+          "compared": 500,
+          "diverged": 68,
+          "rolling_only_mismatch": 49,
+          "matching_only_mismatch": 19,
+          "both_mismatch": 7,
+          "via_incoming": 67,
+          "via_parity": 1
+        },
+        {
+          "lap": 15,
+          "compared": 432,
+          "diverged": 115,
+          "rolling_only_mismatch": 106,
+          "matching_only_mismatch": 9,
+          "both_mismatch": 4,
+          "via_incoming": 110,
+          "via_parity": 5
+        },
+        {
+          "lap": 23,
+          "compared": 317,
+          "diverged": 94,
+          "rolling_only_mismatch": 88,
+          "matching_only_mismatch": 6,
+          "both_mismatch": 5,
+          "via_incoming": 92,
+          "via_parity": 2
+        },
+        {
+          "lap": 31,
+          "compared": 223,
+          "diverged": 82,
+          "rolling_only_mismatch": 80,
+          "matching_only_mismatch": 2,
+          "both_mismatch": 5,
+          "via_incoming": 79,
+          "via_parity": 3
+        },
+        {
+          "lap": 39,
+          "compared": 141,
+          "diverged": 48,
+          "rolling_only_mismatch": 39,
+          "matching_only_mismatch": 9,
+          "both_mismatch": 6,
+          "via_incoming": 45,
+          "via_parity": 3
+        },
+        {
+          "lap": 47,
+          "compared": 93,
+          "diverged": 31,
+          "rolling_only_mismatch": 31,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 6,
+          "via_incoming": 31,
+          "via_parity": 0
+        },
+        {
+          "lap": 55,
+          "compared": 62,
+          "diverged": 21,
+          "rolling_only_mismatch": 20,
+          "matching_only_mismatch": 1,
+          "both_mismatch": 4,
+          "via_incoming": 21,
+          "via_parity": 0
+        },
+        {
+          "lap": 63,
+          "compared": 41,
+          "diverged": 17,
+          "rolling_only_mismatch": 16,
+          "matching_only_mismatch": 1,
+          "both_mismatch": 2,
+          "via_incoming": 17,
+          "via_parity": 0
+        },
+        {
+          "lap": 71,
+          "compared": 24,
+          "diverged": 11,
+          "rolling_only_mismatch": 11,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 2,
+          "via_incoming": 10,
+          "via_parity": 1
+        },
+        {
+          "lap": 79,
+          "compared": 13,
+          "diverged": 3,
+          "rolling_only_mismatch": 3,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 1,
+          "via_incoming": 3,
+          "via_parity": 0
+        },
+        {
+          "lap": 87,
+          "compared": 10,
+          "diverged": 1,
+          "rolling_only_mismatch": 1,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 2,
+          "via_incoming": 1,
+          "via_parity": 0
+        },
+        {
+          "lap": 95,
+          "compared": 9,
+          "diverged": 3,
+          "rolling_only_mismatch": 3,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 0,
+          "via_incoming": 3,
+          "via_parity": 0
+        },
+        {
+          "lap": 103,
+          "compared": 6,
+          "diverged": 2,
+          "rolling_only_mismatch": 2,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 0,
+          "via_incoming": 2,
+          "via_parity": 0
+        },
+        {
+          "lap": 111,
+          "compared": 4,
+          "diverged": 4,
+          "rolling_only_mismatch": 4,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 0,
+          "via_incoming": 4,
+          "via_parity": 0
+        },
+        {
+          "lap": 119,
+          "compared": 0,
+          "diverged": 0,
+          "rolling_only_mismatch": 0,
+          "matching_only_mismatch": 0,
+          "both_mismatch": 0,
+          "via_incoming": 0,
+          "via_parity": 0
+        }
+      ]
+    },
+    "walk": {
+      "d": 7,
+      "region": [
+        28,
+        95
+      ],
+      "shots": 500,
+      "prefix": {
+        "compared_laps": 14500,
+        "diverged": 500,
+        "toggled_at_divergence": 250,
+        "toggled_here_no_earlier": 222,
+        "toggled_earlier": 47
+      },
+      "walking": {
+        "components": 479,
+        "with_double": 266,
+        "with_promotion": 263,
+        "with_hint": 50,
+        "two_exits_only": 3
+      },
+      "laps": [
+        [
+          1,
+          "INIT",
+          0
+        ],
+        [
+          2,
+          "CX0",
+          16
+        ],
+        [
+          3,
+          "XC1",
+          16
+        ],
+        [
+          4,
+          "SWAP1",
+          21
+        ],
+        [
+          5,
+          "SWAP2",
+          15
+        ],
+        [
+          6,
+          "SWAP3",
+          18
+        ],
+        [
+          7,
+          "T",
+          11
+        ],
+        [
+          8,
+          "WAIT+Y",
+          18
+        ],
+        [
+          9,
+          "FIX",
+          11
+        ],
+        [
+          10,
+          "CX0",
+          10
+        ],
+        [
+          11,
+          "XC1",
+          9
+        ],
+        [
+          12,
+          "SWAP1",
+          8
+        ],
+        [
+          13,
+          "SWAP2",
+          15
+        ],
+        [
+          14,
+          "SWAP3",
+          17
+        ],
+        [
+          15,
+          "T",
+          20
+        ],
+        [
+          16,
+          "WAIT+Y",
+          10
+        ],
+        [
+          17,
+          "FIX",
+          10
+        ],
+        [
+          18,
+          "CX0",
+          9
+        ],
+        [
+          19,
+          "XC1",
+          11
+        ],
+        [
+          20,
+          "SWAP1",
+          15
+        ],
+        [
+          21,
+          "SWAP2",
+          11
+        ],
+        [
+          22,
+          "SWAP3",
+          12
+        ],
+        [
+          23,
+          "T",
+          9
+        ],
+        [
+          24,
+          "WAIT+Y",
+          9
+        ],
+        [
+          25,
+          "FIX",
+          8
+        ],
+        [
+          26,
+          "CX0",
+          10
+        ],
+        [
+          27,
+          "XC1",
+          10
+        ],
+        [
+          28,
+          "SWAP1",
+          7
+        ],
+        [
+          29,
+          "SWAP2",
+          3
+        ],
+        [
+          30,
+          "SWAP3",
+          3
+        ],
+        [
+          31,
+          "T",
+          9
+        ],
+        [
+          32,
+          "WAIT+Y",
+          8
+        ],
+        [
+          33,
+          "FIX",
+          5
+        ],
+        [
+          34,
+          "CX0",
+          4
+        ],
+        [
+          35,
+          "XC1",
+          5
+        ],
+        [
+          36,
+          "SWAP1",
+          5
+        ],
+        [
+          37,
+          "SWAP2",
+          7
+        ],
+        [
+          38,
+          "SWAP3",
+          2
+        ],
+        [
+          39,
+          "T",
+          6
+        ],
+        [
+          40,
+          "WAIT+Y",
+          4
+        ],
+        [
+          41,
+          "FIX",
+          3
+        ],
+        [
+          42,
+          "CX0",
+          2
+        ],
+        [
+          43,
+          "XC1",
+          3
+        ],
+        [
+          44,
+          "SWAP1",
+          6
+        ],
+        [
+          45,
+          "SWAP2",
+          4
+        ],
+        [
+          46,
+          "SWAP3",
+          6
+        ],
+        [
+          47,
+          "T",
+          0
+        ],
+        [
+          48,
+          "WAIT+Y",
+          3
+        ],
+        [
+          49,
+          "FIX",
+          6
+        ],
+        [
+          50,
+          "CX0",
+          0
+        ],
+        [
+          51,
+          "XC1",
+          2
+        ],
+        [
+          52,
+          "SWAP1",
+          4
+        ],
+        [
+          53,
+          "SWAP2",
+          4
+        ],
+        [
+          54,
+          "SWAP3",
+          2
+        ],
+        [
+          55,
+          "T",
+          2
+        ],
+        [
+          56,
+          "WAIT+Y",
+          1
+        ],
+        [
+          57,
+          "FIX",
+          2
+        ],
+        [
+          58,
+          "CX0",
+          2
+        ],
+        [
+          59,
+          "XC1",
+          2
+        ],
+        [
+          60,
+          "SWAP1",
+          0
+        ],
+        [
+          61,
+          "SWAP2",
+          1
+        ],
+        [
+          62,
+          "SWAP3",
+          2
+        ],
+        [
+          63,
+          "T",
+          1
+        ],
+        [
+          64,
+          "WAIT+Y",
+          1
+        ],
+        [
+          65,
+          "FIX",
+          0
+        ],
+        [
+          66,
+          "CX0",
+          0
+        ],
+        [
+          67,
+          "XC1",
+          0
+        ],
+        [
+          68,
+          "SWAP1",
+          2
+        ],
+        [
+          69,
+          "SWAP2",
+          0
+        ],
+        [
+          70,
+          "SWAP3",
+          1
+        ],
+        [
+          71,
+          "T",
+          2
+        ],
+        [
+          72,
+          "WAIT+Y",
+          2
+        ],
+        [
+          73,
+          "FIX",
+          0
+        ],
+        [
+          74,
+          "CX0",
+          2
+        ],
+        [
+          75,
+          "XC1",
+          0
+        ],
+        [
+          76,
+          "SWAP1",
+          0
+        ],
+        [
+          77,
+          "SWAP2",
+          1
+        ],
+        [
+          78,
+          "SWAP3",
+          1
+        ],
+        [
+          79,
+          "T",
+          0
+        ],
+        [
+          80,
+          "WAIT+Y",
+          0
+        ],
+        [
+          81,
+          "FIX",
+          1
+        ],
+        [
+          82,
+          "CX0",
+          0
+        ],
+        [
+          83,
+          "XC1",
+          1
+        ],
+        [
+          84,
+          "SWAP1",
+          0
+        ],
+        [
+          85,
+          "SWAP2",
+          0
+        ],
+        [
+          86,
+          "SWAP3",
+          0
+        ],
+        [
+          87,
+          "T",
+          0
+        ],
+        [
+          88,
+          "WAIT+Y",
+          0
+        ],
+        [
+          89,
+          "FIX",
+          0
+        ],
+        [
+          90,
+          "CX0",
+          0
+        ],
+        [
+          91,
+          "XC1",
+          0
+        ],
+        [
+          92,
+          "SWAP1",
+          0
+        ],
+        [
+          93,
+          "SWAP2",
+          0
+        ],
+        [
+          94,
+          "SWAP3",
+          0
+        ],
+        [
+          95,
+          "T",
+          0
+        ],
+        [
+          96,
+          "WAIT+Y",
+          0
+        ],
+        [
+          97,
+          "FIX",
+          0
+        ],
+        [
+          98,
+          "CX0",
+          1
+        ],
+        [
+          99,
+          "XC1",
+          0
+        ],
+        [
+          100,
+          "SWAP1",
+          0
+        ],
+        [
+          101,
+          "SWAP2",
+          0
+        ],
+        [
+          102,
+          "SWAP3",
+          1
+        ],
+        [
+          103,
+          "T",
+          0
+        ],
+        [
+          104,
+          "WAIT+Y",
+          1
+        ],
+        [
+          105,
+          "FIX",
+          0
+        ],
+        [
+          106,
+          "CX0",
+          1
+        ],
+        [
+          107,
+          "XC1",
+          0
+        ],
+        [
+          108,
+          "SWAP1",
+          0
+        ],
+        [
+          109,
+          "SWAP2",
+          0
+        ],
+        [
+          110,
+          "SWAP3",
+          1
+        ],
+        [
+          111,
+          "T",
+          0
+        ]
+      ]
+    }
+  }
+]

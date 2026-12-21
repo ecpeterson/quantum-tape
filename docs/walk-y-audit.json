@@ -1,0 +1,145 @@
+[
+  {
+    "d": 5,
+    "negative_gates": 12
+  },
+  {
+    "d": 7,
+    "negative_gates": 16
+  },
+  {
+    "d": 9,
+    "negative_gates": 20
+  },
+  {
+    "d": 11,
+    "negative_gates": 24
+  },
+  {
+    "d": 13,
+    "negative_gates": 28
+  },
+  {
+    "d": 15,
+    "negative_gates": 32
+  },
+  {
+    "d": 17,
+    "negative_gates": 36,
+    "reports": 358,
+    "outgoing_data": 324,
+    "incoming_data": 323
+  },
+  {
+    "d": 19,
+    "negative_gates": 40,
+    "reports": 439,
+    "outgoing_data": 400,
+    "incoming_data": 399
+  },
+  {
+    "d": 21,
+    "negative_gates": 44,
+    "reports": 526,
+    "outgoing_data": 506,
+    "incoming_data": 505
+  },
+  {
+    "d": 23,
+    "negative_gates": 48,
+    "reports": 648,
+    "outgoing_data": 576,
+    "incoming_data": 575
+  },
+  {
+    "d": 25,
+    "negative_gates": 52,
+    "reports": 754,
+    "outgoing_data": 676,
+    "incoming_data": 675
+  },
+  {
+    "d": 27,
+    "negative_gates": 56,
+    "reports": 838,
+    "outgoing_data": 812,
+    "incoming_data": 811
+  },
+  {
+    "d": 29,
+    "negative_gates": 60,
+    "reports": 990,
+    "outgoing_data": 930,
+    "incoming_data": 929
+  },
+  {
+    "d": 31,
+    "negative_gates": 64,
+    "reports": 1120,
+    "outgoing_data": 1056,
+    "incoming_data": 1055
+  },
+  {
+    "d": 33,
+    "negative_gates": 68,
+    "reports": 1258,
+    "outgoing_data": 1260,
+    "incoming_data": 1259
+  },
+  {
+    "d": 35,
+    "negative_gates": 72,
+    "reports": 1404,
+    "outgoing_data": 1406,
+    "incoming_data": 1405
+  },
+  {
+    "d": 37,
+    "negative_gates": 76,
+    "reports": 1598,
+    "outgoing_data": 1560,
+    "incoming_data": 1559
+  },
+  {
+    "d": 39,
+    "negative_gates": 80,
+    "reports": 1720,
+    "outgoing_data": 1764,
+    "incoming_data": 1763
+  },
+  {
+    "d": 41,
+    "negative_gates": 84,
+    "reports": 1890,
+    "outgoing_data": 1936,
+    "incoming_data": 1935
+  },
+  {
+    "d": 63,
+    "negative_gates": 128,
+    "reports": 4554,
+    "outgoing_data": 4422,
+    "incoming_data": 4421
+  },
+  {
+    "d": 65,
+    "negative_gates": 132,
+    "reports": 4828,
+    "outgoing_data": 4830,
+    "incoming_data": 4829
+  },
+  {
+    "d": 81,
+    "negative_gates": 164,
+    "reports": 7566,
+    "outgoing_data": 7396,
+    "incoming_data": 7395
+  },
+  {
+    "d": 101,
+    "negative_gates": 204,
+    "reports": 11662,
+    "outgoing_data": 11556,
+    "incoming_data": 11555
+  }
+]

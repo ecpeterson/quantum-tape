@@ -1,0 +1,1705 @@
+{
+  "stim": "1.16.0",
+  "seed": 371149,
+  "shots": 64,
+  "p": 0.0001,
+  "idle": 1e-05,
+  "cases": [
+    {
+      "d": 7,
+      "shot": 11,
+      "sample_truth": 41,
+      "sample_hits": 4403,
+      "window_start": 6105,
+      "window_stop": 6111,
+      "sampled_channels_in_window": 5,
+      "faults": [
+        {
+          "tick": 6107,
+          "layer": 4,
+          "instruction": 797,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            397,
+            453
+          ],
+          "pauli": "YI",
+          "stim_detectors": [
+            1794227,
+            1794228,
+            1794233,
+            1794234
+          ],
+          "hits": [
+            [
+              6108,
+              0,
+              1,
+              3,
+              2
+            ],
+            [
+              6108,
+              0,
+              0,
+              4,
+              2
+            ],
+            [
+              6108,
+              0,
+              0,
+              5,
+              1
+            ],
+            [
+              6108,
+              0,
+              1,
+              4,
+              2
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 6108,
+          "layer": 0,
+          "instruction": 1171,
+          "channel": "DEPOLARIZE1",
+          "qubits": [
+            619
+          ],
+          "pauli": "Y",
+          "stim_detectors": [
+            1794221,
+            1794222,
+            1794229,
+            1794230
+          ],
+          "hits": [
+            [
+              6108,
+              0,
+              0,
+              3,
+              2
+            ],
+            [
+              6108,
+              0,
+              1,
+              6,
+              1
+            ],
+            [
+              6108,
+              0,
+              1,
+              5,
+              2
+            ],
+            [
+              6108,
+              0,
+              0,
+              4,
+              3
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 6108,
+          "layer": 1,
+          "instruction": 1174,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            730,
+            674
+          ],
+          "pauli": "IZ",
+          "stim_detectors": [
+            1794222
+          ],
+          "hits": [
+            [
+              6108,
+              0,
+              1,
+              6,
+              1
+            ]
+          ],
+          "truth": 0
+        }
+      ],
+      "hits": [
+        [
+          6108,
+          0,
+          0,
+          3,
+          2
+        ],
+        [
+          6108,
+          0,
+          0,
+          4,
+          2
+        ],
+        [
+          6108,
+          0,
+          0,
+          4,
+          3
+        ],
+        [
+          6108,
+          0,
+          0,
+          5,
+          1
+        ],
+        [
+          6108,
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          6108,
+          0,
+          1,
+          4,
+          2
+        ],
+        [
+          6108,
+          0,
+          1,
+          5,
+          2
+        ]
+      ],
+      "truth": 0,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "shot": 23,
+      "sample_truth": 263,
+      "sample_hits": 4077,
+      "window_start": 6663,
+      "window_stop": 6669,
+      "sampled_channels_in_window": 4,
+      "faults": [
+        {
+          "tick": 6665,
+          "layer": 1,
+          "instruction": 561,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            404,
+            349
+          ],
+          "pauli": "YZ",
+          "stim_detectors": [
+            1980098,
+            1980099,
+            1980104,
+            1980105
+          ],
+          "hits": [
+            [
+              6665,
+              6,
+              0,
+              4,
+              1
+            ],
+            [
+              6665,
+              6,
+              1,
+              3,
+              2
+            ],
+            [
+              6665,
+              6,
+              1,
+              2,
+              2
+            ],
+            [
+              6665,
+              6,
+              0,
+              5,
+              1
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 6666,
+          "layer": 5,
+          "instruction": 853,
+          "channel": "MX",
+          "qubits": [
+            69
+          ],
+          "pauli": "Z",
+          "stim_detectors": [
+            1980351
+          ],
+          "hits": [
+            [
+              6666,
+              6,
+              1,
+              1,
+              3
+            ]
+          ],
+          "truth": 64
+        },
+        {
+          "tick": 6667,
+          "layer": 1,
+          "instruction": 1115,
+          "channel": "DEPOLARIZE1",
+          "qubits": [
+            797
+          ],
+          "pauli": "Z",
+          "stim_detectors": [
+            1980588
+          ],
+          "hits": [
+            [
+              6667,
+              6,
+              1,
+              6,
+              2
+            ]
+          ],
+          "truth": 0
+        }
+      ],
+      "hits": [
+        [
+          6665,
+          6,
+          0,
+          4,
+          1
+        ],
+        [
+          6665,
+          6,
+          0,
+          5,
+          1
+        ],
+        [
+          6665,
+          6,
+          1,
+          2,
+          2
+        ],
+        [
+          6665,
+          6,
+          1,
+          3,
+          2
+        ],
+        [
+          6666,
+          6,
+          1,
+          1,
+          3
+        ],
+        [
+          6667,
+          6,
+          1,
+          6,
+          2
+        ]
+      ],
+      "truth": 64,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 7,
+      "shot": 59,
+      "sample_truth": 27,
+      "sample_hits": 4035,
+      "window_start": 6219,
+      "window_stop": 6233,
+      "sampled_channels_in_window": 7,
+      "faults": [
+        {
+          "tick": 6220,
+          "layer": 4,
+          "instruction": 409,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            981,
+            1038
+          ],
+          "pauli": "ZX",
+          "stim_detectors": [
+            1833916,
+            1834253,
+            1834267
+          ],
+          "hits": [
+            [
+              6220,
+              9,
+              1,
+              1,
+              3
+            ],
+            [
+              6221,
+              9,
+              0,
+              5,
+              0
+            ],
+            [
+              6221,
+              9,
+              0,
+              6,
+              0
+            ]
+          ],
+          "truth": 512
+        },
+        {
+          "tick": 6224,
+          "layer": 3,
+          "instruction": 1959,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            1151,
+            1206
+          ],
+          "pauli": "YY",
+          "stim_detectors": [
+            1835333,
+            1835678
+          ],
+          "hits": [
+            [
+              6224,
+              9,
+              1,
+              2,
+              3
+            ],
+            [
+              6225,
+              9,
+              1,
+              3,
+              3
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 6229,
+          "layer": 5,
+          "instruction": 3908,
+          "channel": "MX",
+          "qubits": [
+            1707
+          ],
+          "pauli": "Z",
+          "stim_detectors": [
+            1837046
+          ],
+          "hits": [
+            [
+              6229,
+              9,
+              1,
+              6,
+              1
+            ]
+          ],
+          "truth": 0
+        }
+      ],
+      "hits": [
+        [
+          6220,
+          9,
+          1,
+          1,
+          3
+        ],
+        [
+          6221,
+          9,
+          0,
+          5,
+          0
+        ],
+        [
+          6221,
+          9,
+          0,
+          6,
+          0
+        ],
+        [
+          6224,
+          9,
+          1,
+          2,
+          3
+        ],
+        [
+          6225,
+          9,
+          1,
+          3,
+          3
+        ],
+        [
+          6229,
+          9,
+          1,
+          6,
+          1
+        ]
+      ],
+      "truth": 512,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 512,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 512,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 512,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 512,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 9,
+      "shot": 30,
+      "sample_truth": 462,
+      "sample_hits": 7026,
+      "window_start": 623,
+      "window_stop": 637,
+      "sampled_channels_in_window": 9,
+      "faults": [
+        {
+          "tick": 624,
+          "layer": 3,
+          "instruction": 534,
+          "channel": "DEPOLARIZE1",
+          "qubits": [
+            96
+          ],
+          "pauli": "Y",
+          "stim_detectors": [
+            273218,
+            273689,
+            273690
+          ],
+          "hits": [
+            [
+              624,
+              2,
+              0,
+              7,
+              0
+            ],
+            [
+              625,
+              2,
+              0,
+              6,
+              0
+            ],
+            [
+              625,
+              2,
+              1,
+              1,
+              3
+            ]
+          ],
+          "truth": 64
+        },
+        {
+          "tick": 628,
+          "layer": 4,
+          "instruction": 2603,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            377,
+            448
+          ],
+          "pauli": "YI",
+          "stim_detectors": [
+            275150,
+            275619
+          ],
+          "hits": [
+            [
+              628,
+              2,
+              1,
+              3,
+              4
+            ],
+            [
+              629,
+              2,
+              1,
+              2,
+              3
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 634,
+          "layer": 1,
+          "instruction": 5690,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            1214,
+            1144
+          ],
+          "pauli": "ZI",
+          "stim_detectors": [
+            278007
+          ],
+          "hits": [
+            [
+              634,
+              2,
+              1,
+              8,
+              2
+            ]
+          ],
+          "truth": 0
+        }
+      ],
+      "hits": [
+        [
+          624,
+          2,
+          0,
+          7,
+          0
+        ],
+        [
+          625,
+          2,
+          0,
+          6,
+          0
+        ],
+        [
+          625,
+          2,
+          1,
+          1,
+          3
+        ],
+        [
+          628,
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          629,
+          2,
+          1,
+          2,
+          3
+        ],
+        [
+          634,
+          2,
+          1,
+          8,
+          2
+        ]
+      ],
+      "truth": 64,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 1,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 9,
+      "shot": 38,
+      "sample_truth": 60,
+      "sample_hits": 7073,
+      "window_start": 1719,
+      "window_stop": 1727,
+      "sampled_channels_in_window": 5,
+      "faults": [
+        {
+          "tick": 1720,
+          "layer": 1,
+          "instruction": 525,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            253,
+            183
+          ],
+          "pauli": "YZ",
+          "stim_detectors": [
+            802703,
+            803172
+          ],
+          "hits": [
+            [
+              1720,
+              4,
+              0,
+              4,
+              1
+            ],
+            [
+              1721,
+              4,
+              0,
+              3,
+              0
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 1720,
+          "layer": 4,
+          "instruction": 537,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            675,
+            746
+          ],
+          "pauli": "ZX",
+          "stim_detectors": [
+            802724,
+            803193,
+            803194,
+            803203
+          ],
+          "hits": [
+            [
+              1720,
+              4,
+              1,
+              5,
+              3
+            ],
+            [
+              1721,
+              4,
+              1,
+              4,
+              2
+            ],
+            [
+              1721,
+              4,
+              0,
+              5,
+              2
+            ],
+            [
+              1721,
+              4,
+              0,
+              6,
+              2
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 1721,
+          "layer": 3,
+          "instruction": 1049,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            393,
+            323
+          ],
+          "pauli": "IX",
+          "stim_detectors": [
+            803172,
+            803645
+          ],
+          "hits": [
+            [
+              1721,
+              4,
+              0,
+              3,
+              0
+            ],
+            [
+              1722,
+              4,
+              0,
+              2,
+              1
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 1724,
+          "layer": 5,
+          "instruction": 2607,
+          "channel": "M",
+          "qubits": [
+            390
+          ],
+          "pauli": "X",
+          "stim_detectors": [
+            804596
+          ],
+          "hits": [
+            [
+              1724,
+              4,
+              0,
+              1,
+              1
+            ]
+          ],
+          "truth": 8
+        }
+      ],
+      "hits": [
+        [
+          1720,
+          4,
+          0,
+          4,
+          1
+        ],
+        [
+          1720,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          1721,
+          4,
+          0,
+          5,
+          2
+        ],
+        [
+          1721,
+          4,
+          0,
+          6,
+          2
+        ],
+        [
+          1721,
+          4,
+          1,
+          4,
+          2
+        ],
+        [
+          1722,
+          4,
+          0,
+          2,
+          1
+        ],
+        [
+          1724,
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "truth": 8,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 14,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 14,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 11,
+      "shot": 25,
+      "sample_truth": 108,
+      "sample_hits": 10476,
+      "window_start": 7939,
+      "window_stop": 7945,
+      "sampled_channels_in_window": 6,
+      "faults": [
+        {
+          "tick": 7940,
+          "layer": 3,
+          "instruction": 653,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            1606,
+            1690
+          ],
+          "pauli": "XI",
+          "stim_detectors": [
+            5941470
+          ],
+          "hits": [
+            [
+              7941,
+              0,
+              0,
+              10,
+              5
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 7941,
+          "layer": 2,
+          "instruction": 1285,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            1769,
+            1854
+          ],
+          "pauli": "ZX",
+          "stim_detectors": [
+            5941414,
+            5941426,
+            5942014,
+            5942015
+          ],
+          "hits": [
+            [
+              7941,
+              0,
+              1,
+              10,
+              2
+            ],
+            [
+              7941,
+              0,
+              0,
+              6,
+              5
+            ],
+            [
+              7942,
+              0,
+              1,
+              10,
+              2
+            ],
+            [
+              7942,
+              0,
+              0,
+              5,
+              5
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 7943,
+          "layer": 5,
+          "instruction": 2570,
+          "channel": "M",
+          "qubits": [
+            1937
+          ],
+          "pauli": "X",
+          "stim_detectors": [
+            5942615,
+            5943215
+          ],
+          "hits": [
+            [
+              7943,
+              0,
+              0,
+              5,
+              5
+            ],
+            [
+              7944,
+              0,
+              0,
+              5,
+              5
+            ]
+          ],
+          "truth": 0
+        }
+      ],
+      "hits": [
+        [
+          7941,
+          0,
+          0,
+          6,
+          5
+        ],
+        [
+          7941,
+          0,
+          0,
+          10,
+          5
+        ],
+        [
+          7941,
+          0,
+          1,
+          10,
+          2
+        ],
+        [
+          7942,
+          0,
+          0,
+          5,
+          5
+        ],
+        [
+          7942,
+          0,
+          1,
+          10,
+          2
+        ],
+        [
+          7943,
+          0,
+          0,
+          5,
+          5
+        ],
+        [
+          7944,
+          0,
+          0,
+          5,
+          5
+        ]
+      ],
+      "truth": 0,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 1,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 1,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 1,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 1,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 1,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 1,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    },
+    {
+      "d": 11,
+      "shot": 41,
+      "sample_truth": 277,
+      "sample_hits": 10661,
+      "window_start": 189,
+      "window_stop": 199,
+      "sampled_channels_in_window": 6,
+      "faults": [
+        {
+          "tick": 192,
+          "layer": 4,
+          "instruction": 1930,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            111,
+            196
+          ],
+          "pauli": "YI",
+          "stim_detectors": [
+            115479
+          ],
+          "hits": [
+            [
+              192,
+              2,
+              1,
+              1,
+              2
+            ]
+          ],
+          "truth": 64
+        },
+        {
+          "tick": 193,
+          "layer": 2,
+          "instruction": 2558,
+          "channel": "DEPOLARIZE2",
+          "qubits": [
+            867,
+            951
+          ],
+          "pauli": "XZ",
+          "stim_detectors": [
+            116060,
+            116083,
+            116661,
+            116671
+          ],
+          "hits": [
+            [
+              193,
+              2,
+              0,
+              2,
+              2
+            ],
+            [
+              193,
+              2,
+              1,
+              5,
+              2
+            ],
+            [
+              194,
+              2,
+              1,
+              5,
+              1
+            ],
+            [
+              194,
+              2,
+              0,
+              3,
+              2
+            ]
+          ],
+          "truth": 0
+        },
+        {
+          "tick": 195,
+          "layer": 5,
+          "instruction": 3842,
+          "channel": "MX",
+          "qubits": [
+            1034
+          ],
+          "pauli": "Z",
+          "stim_detectors": [
+            117261,
+            117850
+          ],
+          "hits": [
+            [
+              195,
+              2,
+              1,
+              5,
+              1
+            ],
+            [
+              196,
+              2,
+              1,
+              6,
+              0
+            ]
+          ],
+          "truth": 0
+        }
+      ],
+      "hits": [
+        [
+          192,
+          2,
+          1,
+          1,
+          2
+        ],
+        [
+          193,
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          193,
+          2,
+          1,
+          5,
+          2
+        ],
+        [
+          194,
+          2,
+          0,
+          3,
+          2
+        ],
+        [
+          194,
+          2,
+          1,
+          5,
+          1
+        ],
+        [
+          195,
+          2,
+          1,
+          5,
+          1
+        ],
+        [
+          196,
+          2,
+          1,
+          6,
+          0
+        ]
+      ],
+      "truth": 64,
+      "fixed": {
+        "timers": [
+          7,
+          12,
+          36,
+          108
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          }
+        ]
+      },
+      "rotated": {
+        "timers": [
+          7,
+          12,
+          37,
+          107
+        ],
+        "nonempty_proper_subsets": 6,
+        "phases": [
+          {
+            "phase": 0,
+            "output": 64,
+            "wrong_accepted": false,
+            "rejected": true,
+            "received": true,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 1,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 3,
+            "proper_subset_failures": 0
+          },
+          {
+            "phase": 2,
+            "output": 0,
+            "wrong_accepted": true,
+            "rejected": false,
+            "received": false,
+            "deepest_level": 2,
+            "proper_subset_failures": 0
+          }
+        ]
+      }
+    }
+  ]
+}

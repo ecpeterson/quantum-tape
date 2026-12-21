@@ -1,0 +1,404 @@
+// Clocked sparse implementation of Reconsider (bounded weights, six).
+// Occupancy persists across every physical row. At each age-D deadline
+// compute the directed closure of the expiring hits under the first eight
+// occupied ports. This contains their entire reciprocal components, even
+// if some endpoints truncate different links. Discard provisional mates
+// after committing only the paths touching that row.
+//
+// Inputs are a comparison row, measured operation and the master's held
+// instruction at its arrival. Prior to dispatch the latter is ignored.
+// A capacity violation invalidates the job; no silent hit shedding.
+module walk_reconsider #(
+    parameter integer CAP=64
+)(
+    input wire fast, rst, start,
+    input wire [5:0] op, following,
+    input wire [7:0] row,
+    input wire [12*(@D@*@D@-1)-1:0] hits,
+    output logic busy, valid, failed,
+    output logic [13:0] correction
+);
+    localparam integer D=@D@, W=7*(2*D+2), L=@LANES@, S=512, N=S*(D+1);
+    localparam integer B=$clog2(CAP+1);
+    localparam [B-1:0] NONE=CAP;
+    localparam [5:0] IDLE=0, ROOTS=1, BASE=2, SITE=3, FETCH=4, SCAN=5,
+        INSERT=6, LINK=7, STEP=8, VOTE=9, PAIR=10, CLEAR=11, SWEEP=12,
+        UPDATE=13, GROUP=14, VISIT=15, MATRIX=16, SOLVE=17, RESULT=18,
+        CHARGE=19, FINISH=20, STOP=21;
+    logic [5:0] phase;
+    // Graph ROM. One line supplies 16 candidates in port priority order.
+    logic [19:0] rows [0:@ROWS@-1];
+    logic [59:0] sites [0:@SITES@-1];
+    logic [53*L-1:0] routes [0:@LINES@-1];
+    initial begin
+        $readmemh("rows.hex",rows);
+        $readmemh("sites.hex",sites);
+        $readmemh("routes.hex",routes);
+    end
+    logic [5:0] previous;
+    wire tail = row<D && op!=14;
+    wire [5:0] src = tail ? previous : op;
+    wire [5:0] dest = tail ? op : following;
+    wire early = !tail && row<W/2-6;
+    logic [11:0] chart;
+    always @* begin
+        chart=12'hfff;
+        case(src)
+@CHART@
+            default: chart=12'hfff;
+        endcase
+    end
+
+    // Absolute slot zero is the oldest possible hit. Numbering slots
+    // lexicographically by (arrival, column) preserves every native tie.
+    logic [N-1:0] occupied, known;
+    wire [575:0] padded=hits;
+    logic [S-1:0] roots;
+    logic [B-1:0] owner [0:N-1];
+    logic [11:0] slot [0:CAP-1];
+    logic [27:0] packet, boundary [0:CAP-1];
+    logic rotate;
+    logic [11:0] page;
+    logic [19:0] address;
+    logic [23:0] pc;
+    logic [7:0] left;
+    logic [53*L-1:0] line;
+    logic [L-1:0] present;
+    logic [B-1:0] n, expiring, v;
+    logic [3:0] lane, pass;
+    logic [3:0] degree [0:CAP-1];
+    logic [B-1:0] peer [0:CAP*8-1];
+    logic [11:0] gain [0:CAP*8-1];
+    logic [27:0] label_bits [0:CAP*8-1];
+    logic [2:0] back [0:CAP*8-1];
+    logic [7:0] mutual [0:CAP-1];
+    logic [11:0] msg0 [0:CAP*8-1],msg1 [0:CAP*8-1];
+    logic [B-1:0] mate [0:CAP], choice [0:CAP];
+    logic mixed;
+    logic [48:0] best [0:CAP];
+    logic [B-1:0] first [0:CAP-1],second [0:CAP-1],replace_by [0:CAP-1];
+    logic again;
+    logic [CAP-1:0] checked;
+    logic [B-1:0] group_id [0:5];
+    logic [2:0] member, size;
+    logic [179:0] weights;
+    logic [44:0] order_bits;
+    logic [17:0] initial_mates;
+    wire [17:0] solved;
+    wire exact_busy, exact_done;
+    walk_six exact(.clk(fast),.rst(rst),.start(phase==SOLVE),
+        .gains(weights),.ports(order_bits),.initial_mates(initial_mates),
+        .mates(solved),.busy(exact_busy),.done(exact_done));
+
+    function automatic [3:0] arc(input [B-1:0] a,b);
+        integer k;
+        begin
+            arc=8;
+            if(a!=NONE && b!=NONE)
+                for(k=0;k<8;k=k+1)
+                    if(mutual[a][k] && peer[8*a+k]==b) arc=k;
+        end
+    endfunction
+    function automatic [11:0] value(input [B-1:0] a,b);
+        reg [3:0] k;
+        begin
+            k=arc(a,b);
+            value=k[3] ? 0 : gain[8*a+k];
+        end
+    endfunction
+    function automatic [2:0] local_id(input [B-1:0] a);
+        integer k;
+        begin
+            local_id=7;
+            for(k=0;k<6;k=k+1)
+                if(k<size && group_id[k]==a) local_id=k;
+        end
+    endfunction
+    // Two-stage priority encoder on the old detector row.
+    function automatic [8:0] lowest(input [511:0] bits);
+        integer k;
+        reg [4:0] lo;
+        reg [3:0] hi;
+        begin
+            hi=0; lo=0;
+            for(k=15;k>=0;k=k-1)
+                if(|bits[32*k+:32]) hi=k;
+            for(k=31;k>=0;k=k-1)
+                if(bits[32*hi+k]) lo=k;
+            lowest={hi,lo};
+        end
+    endfunction
+    task automatic nominate(input [B-1:0] x, replacement, a, b, input [48:0] score);
+        begin
+            if(x!=NONE && score>best[x]) begin
+                best[x]<=score;
+                first[x]<=a;
+                second[x]<=b;
+                replace_by[x]<=replacement;
+            end
+        end
+    endtask
+
+    always_ff @(posedge fast) begin : engine
+        integer i,j,k,h,e,z,addr,largest,runner,winning,r,old_cost,new_cost;
+        reg [11:0] offer;
+        reg [12:0] sum,delta;
+        reg [B-1:0] a,b,p,q,other;
+        reg [48:0] score;
+        reg [7:0] reciprocal;
+        reg [L-1:0] selected;
+        reg [52:0] route;
+        reg [3:0] port_id;
+        reg [8:0] bit_id;
+        reg [59:0] descriptor;
+        if(rst) begin
+            phase<=IDLE; busy<=0; failed<=0; valid<=0; correction<=0;
+            packet<=0; occupied<=0; previous<=63;
+            mate[CAP]<=NONE; choice[CAP]<=NONE; best[CAP]<=0;
+        end else begin
+            valid<=0;
+            if(start && busy) failed<=1;
+            case(phase)
+            IDLE: if(start) begin
+                busy<=1;
+                occupied<={padded[S-1:0],occupied[N-1:S]};
+                roots<=occupied[S+:S];
+                n<=0; v<=0; known<=0; mixed<=0; checked<=0;
+                rotate<=tail && row==D-1;
+                if(row==W-1) previous<=op;
+                page<=chart+row+(tail ? W : 0)-D;
+                if(chart==12'hfff || row>=W || (|padded[575:S])) phase<=STOP;
+                else if(|occupied[S+:S]) phase<=ROOTS;
+                else phase<=FINISH;
+            end
+            ROOTS: begin
+                bit_id=lowest(roots);
+                if(n==NONE) phase<=STOP;
+                else begin
+                    slot[n]<=bit_id; known[bit_id]<=1; owner[bit_id]<=n;
+                    n<=n+1'b1;
+                    roots[bit_id]<=0;
+                    if((roots&(roots-1'b1))==0) begin
+                        expiring<=n+1'b1;
+                        phase<=BASE;
+                    end
+                end
+            end
+            BASE: begin
+                address<=rows[page+slot[v][11:9]]+slot[v][8:0];
+                phase<=SITE;
+            end
+            SITE: begin
+                descriptor=sites[address];
+                boundary[v]<=descriptor[59:32];
+                pc<=descriptor[23:0]; left<=descriptor[31:24]; lane<=0;
+                phase<=descriptor[31:24]==0 ? LINK : FETCH;
+            end
+            FETCH: begin
+                line<=routes[pc]; pc<=pc+1'b1; phase<=SCAN;
+            end
+            SCAN: begin
+                selected=0;
+                for(k=0;k<L;k=k+1) begin
+                    route=line[53*k+:53];
+                    addr=(slot[v][11:9]*S+route[12:0]) & 8191;
+                    if(k<left && addr<N && occupied[addr]) selected[k]=1;
+                end
+                present<=selected;
+                left<=left>L ? left-L : 0;
+                phase<=|selected ? INSERT : (left>L ? FETCH : LINK);
+            end
+            INSERT: begin
+                j=0;
+                for(k=L-1;k>=0;k=k-1) if(present[k]) j=k;
+                route=line[j*53+:53];
+                addr=(slot[v][11:9]*S+route[12:0]) & 8191;
+                e=8*v+lane;
+                if(!known[addr] && n==NONE) phase<=STOP;
+                else begin
+                    if(!known[addr]) begin
+                        slot[n]<=addr; known[addr]<=1; owner[addr]<=n; n<=n+1'b1;
+                    end
+                    peer[e]<=known[addr] ? owner[addr] : n;
+                    gain[e]<=route[24:13]; msg0[e]<=route[24:13];
+                    label_bits[e]<=route[52:25];
+                    lane<=lane+1'b1;
+                    present[j]<=0;
+                    if(lane==7) phase<=LINK;
+                    else if((present&(present-1'b1))==0) phase<=left!=0 ? FETCH : LINK;
+                end
+            end
+            LINK: begin
+                degree[v]<=lane;
+                if(v+1==n) begin v<=0; phase<=STEP; pass<=0; end
+                else begin v<=v+1'b1; phase<=BASE; end
+            end
+            STEP: begin
+                // Pass zero builds reciprocal ports. Then eight synchronous
+                // updates ping-pong between two banks, one vertex per clock.
+                if(pass==0) begin
+                    reciprocal=0;
+                    for(k=0;k<8;k=k+1) if(k<degree[v]) begin
+                        b=peer[8*v+k];
+                        for(h=0;h<8;h=h+1)
+                            if(h<degree[b] && peer[8*b+h]==v) begin
+                                back[8*v+k]<=h; reciprocal[k]=1;
+                            end
+                    end
+                    mutual[v]<=reciprocal;
+                    if((reciprocal&(reciprocal-1'b1))!=0) mixed<=1;
+                    mate[v]<=NONE;
+                end else begin
+                    largest=0; runner=0; winning=8;
+                    for(k=0;k<8;k=k+1) if(mutual[v][k]) begin
+                        e=8*v+k;
+                        j=8*peer[e]+back[e];
+                        r=pass[0] ? msg0[j] : msg1[j];
+                        if(r>largest) begin runner=largest; largest=r; winning=k; end
+                        else if(r>runner) runner=r;
+                    end
+                    for(k=0;k<8;k=k+1) if(mutual[v][k]) begin
+                        e=8*v+k;
+                        r=winning==k ? runner : largest;
+                        offer=gain[e]>r ? gain[e]-r : 0;
+                        sum=offer+(pass[0] ? msg0[e] : msg1[e]);
+                        if(pass[0]) msg1[e]<=sum[12:1]; else msg0[e]<=sum[12:1];
+                    end
+                end
+                if(v+1==n) begin
+                    v<=0;
+                    if(pass==8 || (pass==0 && !mixed && (reciprocal&(reciprocal-1'b1))==0)) begin
+                        phase<=VOTE; pass<=0;
+                    end else pass<=pass+1'b1;
+                end else v<=v+1'b1;
+            end
+            VOTE: begin
+                largest=-1; a=NONE;
+                if(mate[v]==NONE)
+                    for(k=0;k<8;k=k+1) if(mutual[v][k]) begin
+                        e=8*v+k; b=peer[e];
+                        r=msg0[8*b+back[e]];
+                        if(mate[b]==NONE && r>largest) begin largest=r; a=b; end
+                    end
+                choice[v]<=a;
+                if(v+1==n) begin v<=0; phase<=PAIR; end
+                else v<=v+1'b1;
+            end
+            PAIR: begin
+                a=choice[v];
+                if(a!=NONE && choice[a]==v) mate[v]<=a;
+                if(v+1==n) begin
+                    v<=0;
+                    if(!mixed) phase<=CHARGE;
+                    else if(pass==2) begin phase<=CLEAR; again<=1; end
+                    else begin pass<=pass+1'b1; phase<=VOTE; end
+                end else v<=v+1'b1;
+            end
+            // Two disjoint exchange sweeps. Rank is shared between a
+            // vertex and its old mate. Apply only mutual winning moves.
+            CLEAR: begin
+                best[v]<=0;
+                if(v+1==n) begin v<=0; lane<=0; phase<=SWEEP; end
+                else v<=v+1'b1;
+            end
+            SWEEP: begin
+                e=8*v+lane; b=peer[e]; p=mate[v];
+                if(mutual[v][lane] && slot[v]<slot[b] && b!=p) begin
+                    q=mate[b];
+                    old_cost=value(v,p)+value(b,q);
+                    r=value(p,q);
+                    new_cost=gain[e]+r;
+                    if(new_cost>old_cost) begin
+                        delta=new_cost-old_cost;
+                        score={delta,gain[e],~slot[v],~slot[b]};
+                        nominate(v,b,v,b,score);
+                        nominate(b,v,v,b,score);
+                        nominate(p,r!=0 ? q : NONE,v,b,score);
+                        nominate(q,r!=0 ? p : NONE,v,b,score);
+                    end
+                end
+                if(lane+1>=degree[v]) begin
+                    lane<=0;
+                    if(v+1==n) begin v<=0; phase<=UPDATE; end
+                    else v<=v+1'b1;
+                end else lane<=lane+1'b1;
+            end
+            UPDATE: begin
+                if(best[v]!=0 && best[v]==best[first[v]] && best[v]==best[second[v]])
+                    mate[v]<=replace_by[v];
+                if(v+1==n) begin
+                    v<=0; again<=0;
+                    phase<=again ? CLEAR : GROUP;
+                end else v<=v+1'b1;
+            end
+
+            // Start from each expiring vertex, in detector order. A
+            // reciprocal group uses BFS order, independent of the order
+            // in which the directed closure was provisioned.
+            GROUP: begin
+                if(v==expiring) begin v<=0; phase<=CHARGE; end
+                else if(checked[v] || mutual[v]==0) v<=v+1'b1;
+                else begin
+                    group_id[0]<=v; size<=1; member<=0; lane<=0;
+                    phase<=VISIT;
+                end
+            end
+            VISIT: begin
+                a=group_id[member];
+                b=peer[8*a+lane];
+                if(lane>=degree[a]) begin
+                    lane<=0;
+                    if(member+1<size) member<=member+1'b1;
+                    else if(size<=2) begin v<=v+1'b1; phase<=GROUP; end
+                    else begin
+                        member<=0; weights<=0; order_bits<=0; initial_mates<='1;
+                        phase<=MATRIX;
+                    end
+                end else if(mutual[a][lane] && local_id(b)==7) begin
+                    if(size==6 || b<v) begin v<=v+1'b1; phase<=GROUP; end
+                    else begin group_id[size]<=b; size<=size+1'b1; lane<=lane+1'b1; end
+                end else lane<=lane+1'b1;
+            end
+            MATRIX: begin
+                a=group_id[member]; checked[a]<=1;
+                initial_mates[3*member+:3]<=local_id(mate[a]);
+                for(k=1;k<6;k=k+1) if(k<size && member<k) begin
+                    e=6*member-member*(member+1)/2+k-member-1;
+                    port_id=arc(a,group_id[k]);
+                    if(!port_id[3]) begin
+                        weights[12*e+:12]<=gain[8*a+port_id];
+                        order_bits[3*e+:3]<=port_id[2:0];
+                    end
+                end
+                if(member+1==size) phase<=SOLVE;
+                else member<=member+1'b1;
+            end
+            SOLVE: phase<=RESULT;
+            RESULT: if(exact_done) begin
+                for(k=0;k<6;k=k+1) if(k<size)
+                    mate[group_id[k]]<=solved[3*k+:3]==7 ? NONE : group_id[solved[3*k+:3]];
+                v<=v+1'b1; phase<=GROUP;
+            end
+            CHARGE: begin
+                a=mate[v];
+                if(a==NONE) packet<=packet^boundary[v];
+                else if(v<a) begin
+                    port_id=arc(v,a);
+                    if(port_id[3] || mate[a]!=v) failed<=1;
+                    packet<=packet^label_bits[8*v+port_id];
+                    if(a>=expiring) occupied[slot[a]]<=0;
+                end
+                if(v+1==expiring) phase<=FINISH;
+                else v<=v+1'b1;
+            end
+            FINISH: begin
+                if(rotate) begin
+                    correction<=packet[13:0]; valid<=1; packet<=packet>>14;
+                end
+                busy<=0; phase<=IDLE;
+            end
+            default: begin busy<=0; failed<=1; phase<=STOP; end
+            endcase
+        end
+    end
+endmodule

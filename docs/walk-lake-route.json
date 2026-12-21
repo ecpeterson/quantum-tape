@@ -1,0 +1,2277 @@
+{
+  "distance": 7,
+  "stim": "1.16.0",
+  "packed": {
+    "detectors": 30960,
+    "components": 6,
+    "colors": 11,
+    "witness": {
+      "hits": [
+        2352,
+        3240
+      ],
+      "positions": [
+        [
+          8,
+          4,
+          0
+        ],
+        [
+          11,
+          4,
+          0
+        ]
+      ],
+      "mask": 0
+    },
+    "reset_strings": {
+      "direct": [
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 0,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 1,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 2,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 3,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 4,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 16,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 5,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                4,
+                6,
+                0
+              ],
+              [
+                7,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 8,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 6,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                4,
+                6,
+                0
+              ],
+              [
+                7,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 7,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 8,
+          "witness_wrong": false
+        },
+        {
+          "trials": 840,
+          "wrong": 0,
+          "pending": 0,
+          "level_0": 840,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 9,
+          "witness_wrong": false
+        }
+      ],
+      "one_row": [
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 0,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 1,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 2,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 3,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 4,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 5,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 6,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 7,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 8,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        },
+        {
+          "trials": 840,
+          "wrong": 32,
+          "pending": 0,
+          "level_0": 625,
+          "level_1": 0,
+          "level_2": 0,
+          "phase": 9,
+          "witness_wrong": false,
+          "example": {
+            "positions": [
+              [
+                5,
+                6,
+                0
+              ],
+              [
+                8,
+                6,
+                0
+              ]
+            ],
+            "mask": 16
+          }
+        }
+      ]
+    },
+    "single_phase": 0,
+    "single_sizes": {
+      "3": 101080,
+      "2": 151982,
+      "1": 10245,
+      "4": 307506
+    },
+    "singles": {
+      "direct": {
+        "trials": 570813,
+        "wrong": 4015,
+        "pending": 0,
+        "level_0": 570378,
+        "level_1": 13433,
+        "level_2": 96
+      },
+      "one_row": {
+        "trials": 570813,
+        "wrong": 0,
+        "pending": 0,
+        "level_0": 0,
+        "level_1": 0,
+        "level_2": 0
+      }
+    }
+  },
+  "isolated": [
+    {
+      "hold": 140,
+      "timers": [
+        10,
+        20,
+        40
+      ],
+      "multiplier": 2,
+      "early_per_phase": 248,
+      "projected_singles_per_phase": 43727,
+      "trace": {
+        "phase": 5,
+        "positions": [
+          [
+            4,
+            6,
+            0
+          ],
+          [
+            7,
+            6,
+            0
+          ]
+        ],
+        "mask": 1
+      },
+      "results": {
+        "simultaneous": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              147,
+              2,
+              "split",
+              "new"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 98,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 64,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        },
+        "early_join": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              177,
+              2,
+              "split",
+              "new"
+            ]
+          ]
+        },
+        "no_cap": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              17,
+              1,
+              "arrival",
+              "old"
+            ]
+          ]
+        },
+        "staged": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              17,
+              1,
+              "arrival",
+              "old"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "hold": 42,
+      "timers": [
+        3,
+        6,
+        12
+      ],
+      "multiplier": 2,
+      "early_per_phase": 248,
+      "projected_singles_per_phase": 15503,
+      "trace": {
+        "phase": 5,
+        "positions": [
+          [
+            4,
+            6,
+            0
+          ],
+          [
+            7,
+            6,
+            0
+          ]
+        ],
+        "mask": 1
+      },
+      "results": {
+        "simultaneous": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              49,
+              2,
+              "split",
+              "new"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 98,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 79,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 79,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 79,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 79,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 64,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 66,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 80,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 82,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 96,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        },
+        "early_join": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              58,
+              2,
+              "split",
+              "new"
+            ]
+          ]
+        },
+        "no_cap": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              16,
+              2,
+              "arrival",
+              "old"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 3,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 3,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 7,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 7,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        },
+        "staged": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              16,
+              2,
+              "arrival",
+              "old"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 3
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 3
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 7
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 7
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "hold": 28,
+      "timers": [
+        2,
+        4,
+        8
+      ],
+      "multiplier": 2,
+      "early_per_phase": 248,
+      "projected_singles_per_phase": 11471,
+      "trace": {
+        "phase": 5,
+        "positions": [
+          [
+            4,
+            6,
+            0
+          ],
+          [
+            7,
+            6,
+            0
+          ]
+        ],
+        "mask": 1
+      },
+      "results": {
+        "simultaneous": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              35,
+              2,
+              "split",
+              "new"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 98,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 70,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        },
+        "early_join": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              41,
+              2,
+              "split",
+              "new"
+            ]
+          ]
+        },
+        "no_cap": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              16,
+              2,
+              "drift",
+              "old"
+            ]
+          ]
+        },
+        "staged": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 16
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 24
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              0,
+              "drift",
+              "old"
+            ],
+            [
+              16,
+              2,
+              "drift",
+              "old"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 21,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 21,
+              "cap": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "hold": 7,
+      "timers": [
+        1,
+        2,
+        4
+      ],
+      "multiplier": 1,
+      "early_per_phase": 248,
+      "projected_singles_per_phase": 5423,
+      "trace": {
+        "phase": 5,
+        "positions": [
+          [
+            4,
+            6,
+            0
+          ],
+          [
+            7,
+            6,
+            0
+          ]
+        ],
+        "mask": 1
+      },
+      "results": {
+        "simultaneous": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              1,
+              "drift",
+              "old"
+            ],
+            [
+              16,
+              2,
+              "drift",
+              "new"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 98,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 84,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ]
+        },
+        "early_join": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              1,
+              "drift",
+              "old"
+            ],
+            [
+              17,
+              2,
+              "split",
+              "new"
+            ]
+          ]
+        },
+        "no_cap": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              1,
+              "drift",
+              "old"
+            ],
+            [
+              17,
+              2,
+              "split",
+              "new"
+            ]
+          ]
+        },
+        "staged": {
+          "early": [
+            {
+              "phase": 0,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 1,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 2,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 3,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 4,
+              "wrong_accepted": 24,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 16,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 6,
+              "wrong_accepted": 8,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 7,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 8,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            },
+            {
+              "phase": 9,
+              "wrong_accepted": 0,
+              "pending": 0,
+              "rejected": 0,
+              "cap": 0
+            }
+          ],
+          "trace": [
+            [
+              6,
+              1,
+              "drift",
+              "old"
+            ],
+            [
+              17,
+              2,
+              "split",
+              "new"
+            ]
+          ],
+          "singles": [
+            {
+              "phase": 0,
+              "wrong_accepted": 31,
+              "pending": 0,
+              "rejected": 102,
+              "cap": 16
+            },
+            {
+              "phase": 5,
+              "wrong_accepted": 52,
+              "pending": 0,
+              "rejected": 76,
+              "cap": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

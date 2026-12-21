@@ -1,0 +1,467 @@
+[
+  {
+    "d": 7,
+    "decoder": "hierarchy",
+    "p": 0.0001,
+    "idle": 1e-05,
+    "raw_p": 0.001,
+    "shots": 96,
+    "seed": 41071,
+    "slack": 1,
+    "raw_records": true,
+    "raw_faults": 2,
+    "events": 188395,
+    "used_s": 706,
+    "wrong_s": 8,
+    "shots_wrong_s": 1,
+    "accepted_after_wrong_s": 1,
+    "accepted": 92,
+    "perfect": 92,
+    "orthogonal": 0,
+    "infidelity": 0.0,
+    "acceptance": 0.9583333333333334,
+    "laps": 50,
+    "resources": {
+      "hits": 188395,
+      "rows": 538336,
+      "packets": 4800,
+      "pending_packets": 422,
+      "live_hits": 3205,
+      "live_promotions": 0,
+      "straddling_pairs": 522,
+      "promotions": 10,
+      "unique": 1,
+      "entered_0": 9,
+      "live_at_commit": 4,
+      "entered_1": 9,
+      "right_exits": 4,
+      "chart_transfers": 3,
+      "retagged": 1,
+      "entered_2": 1
+    },
+    "macro": "NARROW",
+    "atlas_vertices": 30720,
+    "atlas_handoffs": [
+      {
+        "first": "INIT",
+        "second": "NARROW",
+        "data": {
+          "common": 385,
+          "changed": 385,
+          "bad_before": 77,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 385,
+              "intersect": 385,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "S+NARROW",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 154,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 44,
+          "changed": 127,
+          "bad_before": 44,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 78,
+              "intersect": 45,
+              "disjoint": 33
+            },
+            "different_nonzero": {
+              "edges": 49,
+              "intersect": 49,
+              "disjoint": 0
+            }
+          },
+          "controller_on_disjoint": {
+            "intersect": 33,
+            "disjoint": 0,
+            "patterns": [
+              {
+                "transferred": [
+                  256
+                ],
+                "receiver": [
+                  0,
+                  1024
+                ],
+                "normalized_transferred": [
+                  256
+                ],
+                "normalized_receiver": [
+                  0,
+                  256
+                ],
+                "intersection": [
+                  256
+                ],
+                "edges": 33
+              }
+            ]
+          },
+          "first_disjoint": {
+            "old_vertex": 27057,
+            "incoming_vertex": 243,
+            "edge": 8192,
+            "old_chart": [
+              0,
+              0,
+              null
+            ],
+            "incoming_chart": [
+              0,
+              1024,
+              [
+                6,
+                0
+              ]
+            ],
+            "transferred": [
+              256
+            ],
+            "receiver": [
+              0,
+              1024
+            ]
+          }
+        }
+      },
+      {
+        "first": "S+NARROW",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "DUMP+NARROW",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 154,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 0,
+          "changed": 171,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 93,
+              "intersect": 93,
+              "disjoint": 0
+            },
+            "single_to_single": {
+              "edges": 78,
+              "intersect": 78,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "DUMP+NARROW",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "NARROW",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      }
+    ],
+    "first_shot": {
+      "accepted": true,
+      "fidelity": 1.0,
+      "verified_laps": 50,
+      "final_word": {
+        "template": "ACCEPT",
+        "code": 18,
+        "dispatch": 5538,
+        "packet": 1,
+        "branch": null,
+        "frame": [
+          1,
+          0
+        ],
+        "syndrome": 0
+      }
+    },
+    "hierarchy_log": {
+      "inputs": 10,
+      "transfers": 3,
+      "route_transfers": 1,
+      "route_retagged": 1,
+      "example": {
+        "t": 2466,
+        "kind": "transfer",
+        "old": 512,
+        "new": 256,
+        "op": "DUMP+NARROW"
+      },
+      "parents": 10
+    },
+    "overlap": true,
+    "shared_laps": 14
+  },
+  {
+    "d": 7,
+    "decoder": "hierarchy",
+    "p": 0.001,
+    "idle": 0.0001,
+    "raw_p": 0.001,
+    "shots": 96,
+    "seed": 41271,
+    "slack": 1,
+    "raw_records": true,
+    "raw_faults": 0,
+    "events": 1856340,
+    "used_s": 711,
+    "wrong_s": 493,
+    "shots_wrong_s": 84,
+    "accepted_after_wrong_s": 5,
+    "accepted": 5,
+    "perfect": 1,
+    "orthogonal": 3,
+    "infidelity": 0.7000000000000001,
+    "acceptance": 0.052083333333333336,
+    "laps": 50,
+    "resources": {
+      "hits": 1856340,
+      "rows": 537640,
+      "packets": 4800,
+      "pending_packets": 2819,
+      "live_hits": 32198,
+      "live_promotions": 0,
+      "promotions": 1869,
+      "unique": 41,
+      "straddling_pairs": 5267,
+      "entered_0": 1798,
+      "chart_transfers": 554,
+      "retagged": 187,
+      "entered_1": 1576,
+      "live_at_commit": 480,
+      "entered_2": 542,
+      "right_exits": 842,
+      "parity_exits": 21
+    },
+    "macro": "NARROW",
+    "atlas_vertices": 30720,
+    "atlas_handoffs": [
+      {
+        "first": "INIT",
+        "second": "NARROW",
+        "data": {
+          "common": 385,
+          "changed": 385,
+          "bad_before": 77,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 385,
+              "intersect": 385,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "S+NARROW",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 154,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 44,
+          "changed": 127,
+          "bad_before": 44,
+          "bad_after": 0,
+          "categories": {
+            "single_to_binary": {
+              "edges": 78,
+              "intersect": 45,
+              "disjoint": 33
+            },
+            "different_nonzero": {
+              "edges": 49,
+              "intersect": 49,
+              "disjoint": 0
+            }
+          },
+          "controller_on_disjoint": {
+            "intersect": 33,
+            "disjoint": 0,
+            "patterns": [
+              {
+                "transferred": [
+                  256
+                ],
+                "receiver": [
+                  0,
+                  1024
+                ],
+                "normalized_transferred": [
+                  256
+                ],
+                "normalized_receiver": [
+                  0,
+                  256
+                ],
+                "intersection": [
+                  256
+                ],
+                "edges": 33
+              }
+            ]
+          },
+          "first_disjoint": {
+            "old_vertex": 27057,
+            "incoming_vertex": 243,
+            "edge": 8192,
+            "old_chart": [
+              0,
+              0,
+              null
+            ],
+            "incoming_chart": [
+              0,
+              1024,
+              [
+                6,
+                0
+              ]
+            ],
+            "transferred": [
+              256
+            ],
+            "receiver": [
+              0,
+              1024
+            ]
+          }
+        }
+      },
+      {
+        "first": "S+NARROW",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "WAIT+Y",
+        "second": "DUMP+NARROW",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 154,
+          "bad_after": 0
+        },
+        "dock": {
+          "common": 0,
+          "changed": 171,
+          "bad_before": 0,
+          "bad_after": 0,
+          "categories": {
+            "erased_to_single": {
+              "edges": 93,
+              "intersect": 93,
+              "disjoint": 0
+            },
+            "single_to_single": {
+              "edges": 78,
+              "intersect": 78,
+              "disjoint": 0
+            }
+          }
+        }
+      },
+      {
+        "first": "DUMP+NARROW",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      },
+      {
+        "first": "NARROW",
+        "second": "T",
+        "data": {
+          "common": 770,
+          "changed": 0,
+          "bad_before": 77,
+          "bad_after": 0
+        }
+      }
+    ],
+    "first_shot": {
+      "accepted": false,
+      "fidelity": null,
+      "verified_laps": 50,
+      "final_word": {
+        "template": "REJECT",
+        "code": 19,
+        "dispatch": 5538,
+        "packet": 1024,
+        "branch": null,
+        "frame": [
+          0,
+          0
+        ],
+        "syndrome": 14
+      }
+    },
+    "hierarchy_log": {
+      "inputs": 1869,
+      "transfers": 554,
+      "route_transfers": 181,
+      "route_retagged": 164,
+      "example": {
+        "t": 114,
+        "kind": "transfer",
+        "old": 128,
+        "new": 64,
+        "op": "NARROW"
+      },
+      "parents": 2118
+    },
+    "overlap": true,
+    "shared_laps": 14
+  }
+]

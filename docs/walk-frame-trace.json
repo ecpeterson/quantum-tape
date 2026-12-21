@@ -1,0 +1,114 @@
+[
+  {
+    "d": 5,
+    "slack": 1,
+    "seed": 821,
+    "p": 0.0001,
+    "idle": 1e-05,
+    "raw_p": 0,
+    "decoder": "dual",
+    "laps": 124,
+    "templates": {
+      "INIT": 1,
+      "CX0": 15,
+      "XC1": 15,
+      "SWAP1": 15,
+      "SWAP2": 15,
+      "SWAP3": 15,
+      "T": 15,
+      "WAIT+Y": 15,
+      "S": 9,
+      "DUMP": 6,
+      "CHECK": 1,
+      "WAIT_OUT": 1,
+      "ACCEPT": 1
+    },
+    "din": "1",
+    "reply": "1111",
+    "checks": 0,
+    "corrections": {
+      "x": 56,
+      "z": 58,
+      "other": 1,
+      "pair_x": 36,
+      "pair_z": 34,
+      "pair_other": 0
+    },
+    "detectors": 1272942,
+    "events": 1800,
+    "slices": 10421,
+    "clocks": 10588,
+    "reports_sha256": "84ef3db147e95ffd318c4f41d56f34dc5d9a6732d567c870c81b3d6b90bdc7ff",
+    "stream": {
+      "rows": 10421,
+      "hits": 1800,
+      "packets": 124,
+      "pending_packets": 4,
+      "live_hits": 55,
+      "live_promotions": 0,
+      "straddling_pairs": 6
+    },
+    "mapped": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 18921,
+      "flip_flops": 870,
+      "longest_lut_path": 12
+    }
+  },
+  {
+    "d": 5,
+    "slack": 1,
+    "seed": 822,
+    "p": 0.0001,
+    "idle": 1e-05,
+    "raw_p": 0.1,
+    "decoder": "dual",
+    "laps": 124,
+    "templates": {
+      "INIT": 1,
+      "CX0": 15,
+      "XC1": 15,
+      "SWAP1": 15,
+      "SWAP2": 15,
+      "SWAP3": 15,
+      "T": 15,
+      "WAIT+Y": 15,
+      "S": 10,
+      "DUMP": 5,
+      "CHECK": 1,
+      "WAIT_OUT": 1,
+      "REJECT": 1
+    },
+    "din": "1",
+    "reply": "1000",
+    "checks": 1,
+    "corrections": {
+      "x": 49,
+      "z": 60,
+      "other": 0,
+      "pair_x": 29,
+      "pair_z": 37,
+      "pair_other": 0
+    },
+    "detectors": 1270962,
+    "events": 1749,
+    "slices": 10416,
+    "clocks": 10588,
+    "reports_sha256": "eb2ac0c97a92943ba4e24be99970bc663c3d962347cc8a35a4b2e5ac886870f0",
+    "stream": {
+      "rows": 10416,
+      "hits": 1749,
+      "packets": 124,
+      "pending_packets": 8,
+      "live_hits": 54,
+      "live_promotions": 0,
+      "straddling_pairs": 7
+    },
+    "mapped": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 18921,
+      "flip_flops": 870,
+      "longest_lut_path": 12
+    }
+  }
+]

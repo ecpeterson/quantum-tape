@@ -1,0 +1,1958 @@
+{
+  "stim": "1.16.0",
+  "runs": [
+    {
+      "d": 7,
+      "timers": [
+        7,
+        12,
+        36,
+        108
+      ],
+      "drain": 163,
+      "slot": 328,
+      "rounds": 9632,
+      "revolutions": 86,
+      "changes": [
+        0,
+        388,
+        716,
+        1044,
+        2028,
+        2356,
+        2684,
+        3012,
+        3340,
+        3668,
+        4324,
+        4652,
+        4980,
+        5308,
+        5636,
+        5964,
+        6292,
+        6620,
+        6948,
+        7276,
+        7604,
+        7932,
+        8260,
+        8588,
+        8916,
+        9244,
+        9632
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          716,
+          1044,
+          1,
+          8,
+          "X"
+        ],
+        [
+          2028,
+          2356,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          3340,
+          3668,
+          1,
+          8,
+          "X"
+        ],
+        [
+          4652,
+          4980,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          4652,
+          4980,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          5964,
+          6292,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          5964,
+          6292,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          7276,
+          7604,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          7276,
+          7604,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          8588,
+          8916,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 2841888,
+          "physical_layers": 57792,
+          "hits": {
+            "X": 13030,
+            "Z": 13223
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 2841888,
+          "physical_layers": 57792,
+          "hits": {
+            "Z": 131311,
+            "X": 130661
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 1,
+              "rejected": 0,
+              "failed": 1,
+              "reached": [
+                64,
+                64,
+                1,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 1,
+              "failed": 1,
+              "reached": [
+                64,
+                64,
+                1,
+                1
+              ],
+              "receiver": 1,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 1,
+              "rejected": 1,
+              "failed": 2,
+              "reached": [
+                64,
+                64,
+                2,
+                1
+              ],
+              "receiver": 1,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "d": 9,
+      "timers": [
+        7,
+        12,
+        36,
+        108
+      ],
+      "drain": 163,
+      "slot": 328,
+      "rounds": 9520,
+      "revolutions": 68,
+      "changes": [
+        0,
+        332,
+        660,
+        988,
+        1972,
+        2300,
+        2628,
+        2956,
+        3284,
+        3612,
+        4268,
+        4596,
+        4924,
+        5252,
+        5580,
+        5908,
+        6236,
+        6564,
+        6892,
+        7220,
+        7548,
+        7876,
+        8204,
+        8532,
+        8860,
+        9188,
+        9520
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          660,
+          988,
+          1,
+          8,
+          "X"
+        ],
+        [
+          1972,
+          2300,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          3284,
+          3612,
+          1,
+          8,
+          "X"
+        ],
+        [
+          4596,
+          4924,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          4596,
+          4924,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          5908,
+          6236,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          5908,
+          6236,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          7220,
+          7548,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          7220,
+          7548,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          8532,
+          8860,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 4680780,
+          "physical_layers": 57120,
+          "hits": {
+            "Z": 22058,
+            "X": 21846
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 4680780,
+          "physical_layers": 57120,
+          "hits": {
+            "Z": 223130,
+            "X": 221961
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 1,
+              "failed": 1,
+              "reached": [
+                64,
+                64,
+                1,
+                1
+              ],
+              "receiver": 1,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 1,
+              "rejected": 0,
+              "failed": 1,
+              "reached": [
+                64,
+                64,
+                2,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 1,
+              "rejected": 1,
+              "failed": 2,
+              "reached": [
+                64,
+                64,
+                1,
+                1
+              ],
+              "receiver": 1,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "d": 11,
+      "timers": [
+        7,
+        12,
+        36,
+        108
+      ],
+      "drain": 163,
+      "slot": 328,
+      "rounds": 9576,
+      "revolutions": 57,
+      "changes": [
+        0,
+        360,
+        688,
+        1016,
+        2000,
+        2328,
+        2656,
+        2984,
+        3312,
+        3640,
+        4296,
+        4624,
+        4952,
+        5280,
+        5608,
+        5936,
+        6264,
+        6592,
+        6920,
+        7248,
+        7576,
+        7904,
+        8232,
+        8560,
+        8888,
+        9216,
+        9576
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          688,
+          1016,
+          1,
+          8,
+          "X"
+        ],
+        [
+          2000,
+          2328,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          3312,
+          3640,
+          1,
+          8,
+          "X"
+        ],
+        [
+          4624,
+          4952,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          4624,
+          4952,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          5936,
+          6264,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          5936,
+          6264,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          7248,
+          7576,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          7248,
+          7576,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          8560,
+          8888,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 7044960,
+          "physical_layers": 57456,
+          "hits": {
+            "X": 33946,
+            "Z": 34173
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 7044960,
+          "physical_layers": 57456,
+          "hits": {
+            "X": 338647,
+            "Z": 340609
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 1,
+              "rejected": 1,
+              "failed": 2,
+              "reached": [
+                64,
+                64,
+                2,
+                1
+              ],
+              "receiver": 1,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 1,
+              "rejected": 1,
+              "failed": 2,
+              "reached": [
+                64,
+                64,
+                2,
+                1
+              ],
+              "receiver": 1,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 2,
+              "rejected": 0,
+              "failed": 2,
+              "reached": [
+                64,
+                64,
+                2,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "d": 13,
+      "timers": [
+        7,
+        12,
+        36,
+        108
+      ],
+      "drain": 163,
+      "slot": 328,
+      "rounds": 9800,
+      "revolutions": 50,
+      "changes": [
+        0,
+        472,
+        800,
+        1128,
+        2112,
+        2440,
+        2768,
+        3096,
+        3424,
+        3752,
+        4408,
+        4736,
+        5064,
+        5392,
+        5720,
+        6048,
+        6376,
+        6704,
+        7032,
+        7360,
+        7688,
+        8016,
+        8344,
+        8672,
+        9000,
+        9328,
+        9800
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          800,
+          1128,
+          1,
+          8,
+          "X"
+        ],
+        [
+          2112,
+          2440,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          3424,
+          3752,
+          1,
+          8,
+          "X"
+        ],
+        [
+          4736,
+          5064,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          4736,
+          5064,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          6048,
+          6376,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          6048,
+          6376,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          7360,
+          7688,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          7360,
+          7688,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          8672,
+          9000,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 10041948,
+          "physical_layers": 58800,
+          "hits": {
+            "Z": 48473,
+            "X": 48848
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 10041948,
+          "physical_layers": 58800,
+          "hits": {
+            "Z": 487866,
+            "X": 488173
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                3,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                2,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                2,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "d": 15,
+      "timers": [
+        7,
+        12,
+        36,
+        108
+      ],
+      "drain": 163,
+      "slot": 328,
+      "rounds": 9856,
+      "revolutions": 44,
+      "changes": [
+        0,
+        500,
+        828,
+        1156,
+        2140,
+        2468,
+        2796,
+        3124,
+        3452,
+        3780,
+        4436,
+        4764,
+        5092,
+        5420,
+        5748,
+        6076,
+        6404,
+        6732,
+        7060,
+        7388,
+        7716,
+        8044,
+        8372,
+        8700,
+        9028,
+        9356,
+        9856
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          828,
+          1156,
+          1,
+          8,
+          "X"
+        ],
+        [
+          2140,
+          2468,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          3452,
+          3780,
+          1,
+          8,
+          "X"
+        ],
+        [
+          4764,
+          5092,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          4764,
+          5092,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          6076,
+          6404,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          6076,
+          6404,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          7388,
+          7716,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          7388,
+          7716,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          8700,
+          9028,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 13443264,
+          "physical_layers": 59136,
+          "hits": {
+            "X": 66334,
+            "Z": 65831
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 13443264,
+          "physical_layers": 59136,
+          "hits": {
+            "Z": 660690,
+            "X": 659574
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "d": 17,
+      "timers": [
+        7,
+        12,
+        36,
+        108
+      ],
+      "drain": 163,
+      "slot": 328,
+      "rounds": 9576,
+      "revolutions": 38,
+      "changes": [
+        0,
+        360,
+        688,
+        1016,
+        2000,
+        2328,
+        2656,
+        2984,
+        3312,
+        3640,
+        4296,
+        4624,
+        4952,
+        5280,
+        5608,
+        5936,
+        6264,
+        6592,
+        6920,
+        7248,
+        7576,
+        7904,
+        8232,
+        8560,
+        8888,
+        9216,
+        9576
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          688,
+          1016,
+          1,
+          8,
+          "X"
+        ],
+        [
+          2000,
+          2328,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          3312,
+          3640,
+          1,
+          8,
+          "X"
+        ],
+        [
+          4624,
+          4952,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          4624,
+          4952,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          5936,
+          6264,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          5936,
+          6264,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          7248,
+          7576,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          7248,
+          7576,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          8560,
+          8888,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 16872588,
+          "physical_layers": 57456,
+          "hits": {
+            "Z": 83726,
+            "X": 83685
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 16872588,
+          "physical_layers": 57456,
+          "hits": {
+            "Z": 835410,
+            "X": 832535
+          },
+          "nonzero_truth": 64,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                3,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                3,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 64,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                64,
+                64,
+                3,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "d": 19,
+      "timers": [
+        7,
+        12,
+        36,
+        108,
+        324
+      ],
+      "drain": 487,
+      "slot": 976,
+      "rounds": 28840,
+      "revolutions": 103,
+      "changes": [
+        0,
+        1244,
+        2220,
+        3196,
+        6124,
+        7100,
+        8076,
+        9052,
+        10028,
+        11004,
+        12956,
+        13932,
+        14908,
+        15884,
+        16860,
+        17836,
+        18812,
+        19788,
+        20764,
+        21740,
+        22716,
+        23692,
+        24668,
+        25644,
+        26620,
+        27596,
+        28840
+      ],
+      "signs": {
+        "a": 576,
+        "b": 16,
+        "c": 32,
+        "d": 64,
+        "e": 18,
+        "g": 16,
+        "f": 64,
+        "h": 512,
+        "i": 4,
+        "k": 16,
+        "j": 128,
+        "l": 512,
+        "m": 8,
+        "o": 16,
+        "n": 256,
+        "p": 512,
+        "q": 512,
+        "r": 16
+      },
+      "contacts": [
+        [
+          2220,
+          3196,
+          1,
+          8,
+          "X"
+        ],
+        [
+          6124,
+          7100,
+          0,
+          1,
+          "Z"
+        ],
+        [
+          10028,
+          11004,
+          1,
+          8,
+          "X"
+        ],
+        [
+          13932,
+          14908,
+          1,
+          2,
+          "Z"
+        ],
+        [
+          13932,
+          14908,
+          8,
+          9,
+          "Z"
+        ],
+        [
+          17836,
+          18812,
+          2,
+          3,
+          "Z"
+        ],
+        [
+          17836,
+          18812,
+          9,
+          10,
+          "Z"
+        ],
+        [
+          21740,
+          22716,
+          3,
+          4,
+          "Z"
+        ],
+        [
+          21740,
+          22716,
+          10,
+          11,
+          "Z"
+        ],
+        [
+          25644,
+          26620,
+          4,
+          11,
+          "X"
+        ]
+      ],
+      "noise": [
+        {
+          "p": 1e-05,
+          "idle": 1.0000000000000002e-06,
+          "seed": 371149,
+          "detectors": 63352320,
+          "physical_layers": 173040,
+          "hits": {
+            "X": 78906,
+            "Z": 79135
+          },
+          "nonzero_truth": 16,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 16,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                16,
+                16,
+                0,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 16,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                16,
+                16,
+                0,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 16,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                16,
+                16,
+                0,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        },
+        {
+          "p": 0.0001,
+          "idle": 1e-05,
+          "seed": 371149,
+          "detectors": 63352320,
+          "physical_layers": 173040,
+          "hits": {
+            "X": 786006,
+            "Z": 787289
+          },
+          "nonzero_truth": 16,
+          "phases": [
+            {
+              "phase": 0,
+              "shots": 16,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                16,
+                16,
+                0,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 1,
+              "shots": 16,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                16,
+                16,
+                0,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            },
+            {
+              "phase": 2,
+              "shots": 16,
+              "wrong_accepted": 0,
+              "rejected": 0,
+              "failed": 0,
+              "reached": [
+                16,
+                16,
+                0,
+                0,
+                0
+              ],
+              "receiver": 0,
+              "receiver_seam": 0,
+              "receiver_prep": 0,
+              "receiver_read": 0,
+              "charges": 0,
+              "messages": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

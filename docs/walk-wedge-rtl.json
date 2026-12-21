@@ -1,0 +1,137 @@
+[
+  {
+    "d": 3,
+    "template": "T+Y",
+    "mapped": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 50,
+      "flip_flops": 27,
+      "longest_lut_path": 4,
+      "replay_shots": 27
+    },
+    "seed_wire": 50,
+    "first_detectors": 3,
+    "parked_checks": 8,
+    "comparisons_per_shot": 35,
+    "shots": 27,
+    "noisy_shots": 15,
+    "readout_probe_shots": 8,
+    "readout_probe_hits": 19,
+    "stationary_rounds": 4,
+    "moving_handoff": 4,
+    "phase_packet": 512,
+    "legacy_silent_columns": [
+      0,
+      1,
+      2
+    ],
+    "revised_top_z_ids": [
+      [],
+      [
+        41
+      ],
+      [
+        41
+      ]
+    ],
+    "noisy_station_hits": 3
+  },
+  {
+    "d": 5,
+    "template": "T+Y",
+    "mapped": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 75,
+      "flip_flops": 59,
+      "longest_lut_path": 4,
+      "replay_shots": 45
+    },
+    "seed_wire": 75,
+    "first_detectors": 10,
+    "parked_checks": 24,
+    "comparisons_per_shot": 154,
+    "shots": 45,
+    "noisy_shots": 15,
+    "readout_probe_shots": 24,
+    "readout_probe_hits": 58,
+    "stationary_rounds": 6,
+    "moving_handoff": 6,
+    "phase_packet": 512,
+    "legacy_silent_columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "revised_top_z_ids": [
+      [],
+      [
+        122
+      ],
+      [
+        122
+      ],
+      [
+        126
+      ],
+      [
+        126
+      ]
+    ],
+    "noisy_station_hits": 37
+  },
+  {
+    "d": 7,
+    "template": "T+Y",
+    "mapped": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 115,
+      "flip_flops": 108,
+      "longest_lut_path": 4,
+      "replay_shots": 71
+    },
+    "seed_wire": 100,
+    "first_detectors": 21,
+    "parked_checks": 48,
+    "comparisons_per_shot": 405,
+    "shots": 71,
+    "noisy_shots": 15,
+    "readout_probe_shots": 48,
+    "readout_probe_hits": 117,
+    "stationary_rounds": 8,
+    "moving_handoff": 8,
+    "phase_packet": 512,
+    "legacy_silent_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "revised_top_z_ids": [
+      [],
+      [
+        243
+      ],
+      [
+        243
+      ],
+      [
+        249
+      ],
+      [
+        249
+      ],
+      [
+        255
+      ],
+      [
+        255
+      ]
+    ],
+    "noisy_station_hits": 66
+  }
+]

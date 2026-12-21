@@ -1,0 +1,302 @@
+[
+  {
+    "d": 7,
+    "p": 0.003,
+    "shots": 1000000,
+    "seed": 710191,
+    "scores": {
+      "narrow": {
+        "wrong": 147,
+        "residual": 225,
+        "failed": 372,
+        "ci": [
+          0.0003360752805019834,
+          0.00041176330552757795
+        ]
+      },
+      "omit_right": {
+        "wrong": 142,
+        "residual": 221,
+        "failed": 363,
+        "ci": [
+          0.00032753454685606297,
+          0.0004023041083194915
+        ]
+      },
+      "omit_left": {
+        "wrong": 146,
+        "residual": 229,
+        "failed": 375,
+        "ci": [
+          0.00033892342694883515,
+          0.00041491513603206183
+        ]
+      },
+      "diagonal": {
+        "wrong": 1078,
+        "residual": 1124,
+        "failed": 2202,
+        "ci": [
+          0.002112021620721983,
+          0.002295802905622304
+        ]
+      },
+      "rotated": {
+        "wrong": 1754,
+        "residual": 1693,
+        "failed": 3447,
+        "ci": [
+          0.003334018608763706,
+          0.0035637963523848623
+        ]
+      }
+    },
+    "paired": {
+      "narrow/omit_right": {
+        "lost": 1,
+        "gained": 10
+      },
+      "narrow/omit_left": {
+        "lost": 145,
+        "gained": 142
+      },
+      "omit_right/diagonal": {
+        "lost": 1913,
+        "gained": 74
+      },
+      "omit_left/diagonal": {
+        "lost": 1894,
+        "gained": 67
+      },
+      "diagonal/rotated": {
+        "lost": 1346,
+        "gained": 101
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "shots": 1000000,
+    "seed": 708191,
+    "scores": {
+      "narrow": {
+        "wrong": 4,
+        "residual": 9,
+        "failed": 13,
+        "ci": [
+          7.597619115319901e-06,
+          2.2243725071079373e-05
+        ]
+      },
+      "omit_right": {
+        "wrong": 4,
+        "residual": 9,
+        "failed": 13,
+        "ci": [
+          7.597619115319901e-06,
+          2.2243725071079373e-05
+        ]
+      },
+      "omit_left": {
+        "wrong": 4,
+        "residual": 9,
+        "failed": 13,
+        "ci": [
+          7.597619115319901e-06,
+          2.2243725071079373e-05
+        ]
+      },
+      "diagonal": {
+        "wrong": 64,
+        "residual": 98,
+        "failed": 162,
+        "ci": [
+          0.0001389021080634616,
+          0.00018893809137260662
+        ]
+      },
+      "rotated": {
+        "wrong": 106,
+        "residual": 166,
+        "failed": 272,
+        "ci": [
+          0.00024154262138830358,
+          0.0003062967329300706
+        ]
+      }
+    },
+    "paired": {
+      "narrow/omit_right": {
+        "lost": 0,
+        "gained": 0
+      },
+      "narrow/omit_left": {
+        "lost": 5,
+        "gained": 5
+      },
+      "omit_right/diagonal": {
+        "lost": 152,
+        "gained": 3
+      },
+      "omit_left/diagonal": {
+        "lost": 153,
+        "gained": 4
+      },
+      "diagonal/rotated": {
+        "lost": 113,
+        "gained": 3
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.003,
+    "shots": 200000,
+    "seed": 1310191,
+    "scores": {
+      "narrow": {
+        "wrong": 6,
+        "residual": 1,
+        "failed": 7,
+        "ci": [
+          1.695441904923182e-05,
+          7.22511616564145e-05
+        ]
+      },
+      "omit_right": {
+        "wrong": 5,
+        "residual": 1,
+        "failed": 6,
+        "ci": [
+          1.37493393106963e-05,
+          6.545643346420193e-05
+        ]
+      },
+      "omit_left": {
+        "wrong": 9,
+        "residual": 3,
+        "failed": 12,
+        "ci": [
+          3.4324119646717676e-05,
+          0.00010488050071266912
+        ]
+      },
+      "diagonal": {
+        "wrong": 135,
+        "residual": 51,
+        "failed": 186,
+        "ci": [
+          0.0008056538560169108,
+          0.0010735173442926447
+        ]
+      },
+      "rotated": {
+        "wrong": 196,
+        "residual": 74,
+        "failed": 270,
+        "ci": [
+          0.001198375568217928,
+          0.0015207794982744678
+        ]
+      }
+    },
+    "paired": {
+      "narrow/omit_right": {
+        "lost": 0,
+        "gained": 1
+      },
+      "narrow/omit_left": {
+        "lost": 8,
+        "gained": 3
+      },
+      "omit_right/diagonal": {
+        "lost": 182,
+        "gained": 2
+      },
+      "omit_left/diagonal": {
+        "lost": 181,
+        "gained": 7
+      },
+      "diagonal/rotated": {
+        "lost": 88,
+        "gained": 4
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.006,
+    "shots": 100000,
+    "seed": 1313191,
+    "scores": {
+      "narrow": {
+        "wrong": 55,
+        "residual": 15,
+        "failed": 70,
+        "ci": [
+          0.0005541396234459808,
+          0.0008842197107794426
+        ]
+      },
+      "omit_right": {
+        "wrong": 51,
+        "residual": 13,
+        "failed": 64,
+        "ci": [
+          0.0005012686852887978,
+          0.0008170952585101356
+        ]
+      },
+      "omit_left": {
+        "wrong": 44,
+        "residual": 19,
+        "failed": 63,
+        "ci": [
+          0.0004924884584282444,
+          0.0008058762536329406
+        ]
+      },
+      "diagonal": {
+        "wrong": 887,
+        "residual": 274,
+        "failed": 1161,
+        "ci": [
+          0.010964569032125324,
+          0.01229295212798354
+        ]
+      },
+      "rotated": {
+        "wrong": 1157,
+        "residual": 351,
+        "failed": 1508,
+        "ci": [
+          0.014343060396125602,
+          0.015854194176981935
+        ]
+      }
+    },
+    "paired": {
+      "narrow/omit_right": {
+        "lost": 0,
+        "gained": 6
+      },
+      "narrow/omit_left": {
+        "lost": 39,
+        "gained": 46
+      },
+      "omit_right/diagonal": {
+        "lost": 1129,
+        "gained": 32
+      },
+      "omit_left/diagonal": {
+        "lost": 1132,
+        "gained": 34
+      },
+      "diagonal/rotated": {
+        "lost": 465,
+        "gained": 118
+      }
+    }
+  }
+]

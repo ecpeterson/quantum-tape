@@ -1,0 +1,2678 @@
+[
+  {
+    "d": 3,
+    "p": 0.0001,
+    "idle": 1e-05,
+    "root_hops": 28,
+    "maxima": {
+      "vertices": 2520,
+      "edges": 7503,
+      "boundary_edges": 2515,
+      "vertices_per_site": 21,
+      "max_degree": 12,
+      "max_hops": 4,
+      "max_rounds": 2,
+      "max_packet_bits": 2,
+      "max_carry_bits": 2,
+      "carry_hops": 4,
+      "carry_rounds": 1,
+      "meter_hops": 2,
+      "meter_rounds": 2,
+      "transport": {
+        "1": {
+          "lanes": 7,
+          "clocks": 61
+        },
+        "8": {
+          "lanes": 22,
+          "clocks": 11
+        },
+        "all": {
+          "lanes": 58,
+          "clocks": 4
+        }
+      },
+      "carry_transport": {
+        "lanes": 3,
+        "clocks": 4
+      }
+    },
+    "windows": [
+      {
+        "window": [
+          "INIT",
+          "CX0"
+        ],
+        "vertices": 2368,
+        "edges": 7016,
+        "boundary_edges": 2367,
+        "vertices_per_site": 17,
+        "max_degree": 11,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 54,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "CX0",
+          "XC1"
+        ],
+        "vertices": 2484,
+        "edges": 7405,
+        "boundary_edges": 2480,
+        "vertices_per_site": 18,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 57,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "XC1",
+          "SWAP1"
+        ],
+        "vertices": 2488,
+        "edges": 7421,
+        "boundary_edges": 2483,
+        "vertices_per_site": 18,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 57,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP1",
+          "SWAP2"
+        ],
+        "vertices": 2520,
+        "edges": 7503,
+        "boundary_edges": 2515,
+        "vertices_per_site": 18,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 58,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP2",
+          "SWAP3"
+        ],
+        "vertices": 2520,
+        "edges": 7503,
+        "boundary_edges": 2515,
+        "vertices_per_site": 18,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 58,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP3",
+          "T"
+        ],
+        "vertices": 2506,
+        "edges": 7439,
+        "boundary_edges": 2502,
+        "vertices_per_site": 18,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 11
+          },
+          "all": {
+            "lanes": 57,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "T",
+          "WAIT+Y"
+        ],
+        "vertices": 2422,
+        "edges": 7186,
+        "boundary_edges": 2420,
+        "vertices_per_site": 21,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 22,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 56,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT+Y",
+          "S"
+        ],
+        "vertices": 2417,
+        "edges": 7175,
+        "boundary_edges": 2412,
+        "vertices_per_site": 20,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 2,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 4,
+        "carry_rounds": 1,
+        "meter_hops": 2,
+        "meter_rounds": 2,
+        "transport": {
+          "1": {
+            "lanes": 7,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 11
+          },
+          "all": {
+            "lanes": 55,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 3,
+          "clocks": 4
+        }
+      },
+      {
+        "window": [
+          "WAIT+Y",
+          "DUMP"
+        ],
+        "vertices": 2409,
+        "edges": 7130,
+        "boundary_edges": 2405,
+        "vertices_per_site": 19,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 2,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 4,
+        "carry_rounds": 1,
+        "meter_hops": 2,
+        "meter_rounds": 2,
+        "transport": {
+          "1": {
+            "lanes": 7,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 11
+          },
+          "all": {
+            "lanes": 55,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 3,
+          "clocks": 4
+        }
+      },
+      {
+        "window": [
+          "S",
+          "CX0"
+        ],
+        "vertices": 2424,
+        "edges": 7193,
+        "boundary_edges": 2421,
+        "vertices_per_site": 17,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 55,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "DUMP",
+          "CX0"
+        ],
+        "vertices": 2416,
+        "edges": 7142,
+        "boundary_edges": 2415,
+        "vertices_per_site": 17,
+        "max_degree": 11,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 55,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "S",
+          "CHECK"
+        ],
+        "vertices": 2412,
+        "edges": 7155,
+        "boundary_edges": 2410,
+        "vertices_per_site": 17,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 55,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "DUMP",
+          "CHECK"
+        ],
+        "vertices": 2404,
+        "edges": 7104,
+        "boundary_edges": 2404,
+        "vertices_per_site": 17,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 55,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "CHECK",
+          "WAIT_OUT"
+        ],
+        "vertices": 584,
+        "edges": 1662,
+        "boundary_edges": 584,
+        "vertices_per_site": 5,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 13,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 16,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "ACCEPT"
+        ],
+        "vertices": 472,
+        "edges": 1398,
+        "boundary_edges": 472,
+        "vertices_per_site": 5,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 10,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 14,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "REJECT"
+        ],
+        "vertices": 476,
+        "edges": 1410,
+        "boundary_edges": 476,
+        "vertices_per_site": 5,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 10,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 16,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "ACCEPT",
+          "PARK"
+        ],
+        "vertices": 472,
+        "edges": 1398,
+        "boundary_edges": 472,
+        "vertices_per_site": 6,
+        "max_degree": 9,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 61
+          },
+          "8": {
+            "lanes": 10,
+            "clocks": 11
+          },
+          "all": {
+            "lanes": 15,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "REJECT",
+          null
+        ],
+        "vertices": 28,
+        "edges": 66,
+        "boundary_edges": 28,
+        "vertices_per_site": 2,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 0,
+        "carry_hops": 0,
+        "carry_rounds": 0,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 5,
+            "clocks": 5
+          },
+          "8": {
+            "lanes": 7,
+            "clocks": 3
+          },
+          "all": {
+            "lanes": 7,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 0,
+          "clocks": 0
+        }
+      },
+      {
+        "window": [
+          "T",
+          "WAIT"
+        ],
+        "vertices": 2422,
+        "edges": 7186,
+        "boundary_edges": 2420,
+        "vertices_per_site": 21,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 22,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 56,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT",
+          "WAIT"
+        ],
+        "vertices": 2360,
+        "edges": 6990,
+        "boundary_edges": 2360,
+        "vertices_per_site": 17,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 54,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT",
+          "WAIT+Y"
+        ],
+        "vertices": 2360,
+        "edges": 6990,
+        "boundary_edges": 2360,
+        "vertices_per_site": 17,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 15,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 54,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "WAIT_OUT"
+        ],
+        "vertices": 472,
+        "edges": 1398,
+        "boundary_edges": 472,
+        "vertices_per_site": 5,
+        "max_degree": 9,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 60
+          },
+          "8": {
+            "lanes": 10,
+            "clocks": 10
+          },
+          "all": {
+            "lanes": 14,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "PARK",
+          null
+        ],
+        "vertices": 32,
+        "edges": 78,
+        "boundary_edges": 32,
+        "vertices_per_site": 4,
+        "max_degree": 8,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 0,
+        "carry_hops": 0,
+        "carry_rounds": 0,
+        "meter_hops": 0,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 4,
+            "clocks": 6
+          },
+          "8": {
+            "lanes": 10,
+            "clocks": 4
+          },
+          "all": {
+            "lanes": 10,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 0,
+          "clocks": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 5,
+    "p": 0.0001,
+    "idle": 1e-05,
+    "root_hops": 42,
+    "maxima": {
+      "vertices": 11400,
+      "edges": 47260,
+      "boundary_edges": 5757,
+      "vertices_per_site": 34,
+      "max_degree": 16,
+      "max_hops": 4,
+      "max_rounds": 2,
+      "max_packet_bits": 2,
+      "max_carry_bits": 2,
+      "carry_hops": 4,
+      "carry_rounds": 1,
+      "meter_hops": 2,
+      "meter_rounds": 2,
+      "transport": {
+        "1": {
+          "lanes": 8,
+          "clocks": 91
+        },
+        "8": {
+          "lanes": 31,
+          "clocks": 14
+        },
+        "all": {
+          "lanes": 117,
+          "clocks": 4
+        }
+      },
+      "carry_transport": {
+        "lanes": 4,
+        "clocks": 4
+      }
+    },
+    "windows": [
+      {
+        "window": [
+          "INIT",
+          "CX0"
+        ],
+        "vertices": 10752,
+        "edges": 44461,
+        "boundary_edges": 5471,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "CX0",
+          "XC1"
+        ],
+        "vertices": 11244,
+        "edges": 46654,
+        "boundary_edges": 5672,
+        "vertices_per_site": 29,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 23,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 105,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "XC1",
+          "SWAP1"
+        ],
+        "vertices": 11256,
+        "edges": 46712,
+        "boundary_edges": 5672,
+        "vertices_per_site": 29,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 23,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 105,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP1",
+          "SWAP2"
+        ],
+        "vertices": 11400,
+        "edges": 47260,
+        "boundary_edges": 5756,
+        "vertices_per_site": 29,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 23,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 107,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP2",
+          "SWAP3"
+        ],
+        "vertices": 11400,
+        "edges": 47260,
+        "boundary_edges": 5756,
+        "vertices_per_site": 29,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 23,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 107,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP3",
+          "T"
+        ],
+        "vertices": 11360,
+        "edges": 47009,
+        "boundary_edges": 5757,
+        "vertices_per_site": 30,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 23,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 105,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "T",
+          "WAIT+Y"
+        ],
+        "vertices": 10964,
+        "edges": 45363,
+        "boundary_edges": 5543,
+        "vertices_per_site": 34,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 31,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 117,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT+Y",
+          "S"
+        ],
+        "vertices": 10922,
+        "edges": 45191,
+        "boundary_edges": 5518,
+        "vertices_per_site": 32,
+        "max_degree": 16,
+        "max_hops": 4,
+        "max_rounds": 2,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 4,
+        "carry_rounds": 1,
+        "meter_hops": 2,
+        "meter_rounds": 2,
+        "transport": {
+          "1": {
+            "lanes": 8,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 113,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 4,
+          "clocks": 4
+        }
+      },
+      {
+        "window": [
+          "WAIT+Y",
+          "DUMP"
+        ],
+        "vertices": 10898,
+        "edges": 45008,
+        "boundary_edges": 5516,
+        "vertices_per_site": 32,
+        "max_degree": 16,
+        "max_hops": 4,
+        "max_rounds": 2,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 4,
+        "carry_rounds": 1,
+        "meter_hops": 2,
+        "meter_rounds": 2,
+        "transport": {
+          "1": {
+            "lanes": 8,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 113,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 4,
+          "clocks": 4
+        }
+      },
+      {
+        "window": [
+          "S",
+          "CX0"
+        ],
+        "vertices": 10968,
+        "edges": 45387,
+        "boundary_edges": 5541,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 22,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "DUMP",
+          "CX0"
+        ],
+        "vertices": 10944,
+        "edges": 45191,
+        "boundary_edges": 5543,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "S",
+          "CHECK"
+        ],
+        "vertices": 10884,
+        "edges": 45026,
+        "boundary_edges": 5470,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 22,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "DUMP",
+          "CHECK"
+        ],
+        "vertices": 10860,
+        "edges": 44830,
+        "boundary_edges": 5472,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "CHECK",
+          "WAIT_OUT"
+        ],
+        "vertices": 2664,
+        "edges": 10750,
+        "boundary_edges": 1368,
+        "vertices_per_site": 8,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 20,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 27,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "ACCEPT"
+        ],
+        "vertices": 2136,
+        "edges": 8830,
+        "boundary_edges": 1080,
+        "vertices_per_site": 8,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 27,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "REJECT"
+        ],
+        "vertices": 2148,
+        "edges": 8880,
+        "boundary_edges": 1080,
+        "vertices_per_site": 8,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 27,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "ACCEPT",
+          "PARK"
+        ],
+        "vertices": 2136,
+        "edges": 8830,
+        "boundary_edges": 1080,
+        "vertices_per_site": 10,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 91
+          },
+          "8": {
+            "lanes": 25,
+            "clocks": 14
+          },
+          "all": {
+            "lanes": 31,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "REJECT",
+          null
+        ],
+        "vertices": 132,
+        "edges": 480,
+        "boundary_edges": 72,
+        "vertices_per_site": 3,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 0,
+        "carry_hops": 0,
+        "carry_rounds": 0,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 7
+          },
+          "8": {
+            "lanes": 9,
+            "clocks": 3
+          },
+          "all": {
+            "lanes": 9,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 0,
+          "clocks": 0
+        }
+      },
+      {
+        "window": [
+          "T",
+          "WAIT"
+        ],
+        "vertices": 10964,
+        "edges": 45363,
+        "boundary_edges": 5543,
+        "vertices_per_site": 34,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 31,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 117,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT",
+          "WAIT"
+        ],
+        "vertices": 10680,
+        "edges": 44150,
+        "boundary_edges": 5400,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT",
+          "WAIT+Y"
+        ],
+        "vertices": 10680,
+        "edges": 44150,
+        "boundary_edges": 5400,
+        "vertices_per_site": 28,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 99,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "WAIT_OUT"
+        ],
+        "vertices": 2136,
+        "edges": 8830,
+        "boundary_edges": 1080,
+        "vertices_per_site": 8,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 90
+          },
+          "8": {
+            "lanes": 17,
+            "clocks": 13
+          },
+          "all": {
+            "lanes": 27,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "PARK",
+          null
+        ],
+        "vertices": 144,
+        "edges": 530,
+        "boundary_edges": 72,
+        "vertices_per_site": 6,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 0,
+        "carry_hops": 0,
+        "carry_rounds": 0,
+        "meter_hops": 0,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 4,
+            "clocks": 8
+          },
+          "8": {
+            "lanes": 16,
+            "clocks": 4
+          },
+          "all": {
+            "lanes": 16,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 0,
+          "clocks": 0
+        }
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "p": 0.0001,
+    "idle": 1e-05,
+    "root_hops": 56,
+    "maxima": {
+      "vertices": 30480,
+      "edges": 141697,
+      "boundary_edges": 10344,
+      "vertices_per_site": 47,
+      "max_degree": 16,
+      "max_hops": 4,
+      "max_rounds": 2,
+      "max_packet_bits": 2,
+      "max_carry_bits": 2,
+      "carry_hops": 4,
+      "carry_rounds": 1,
+      "meter_hops": 2,
+      "meter_rounds": 2,
+      "transport": {
+        "1": {
+          "lanes": 8,
+          "clocks": 121
+        },
+        "8": {
+          "lanes": 37,
+          "clocks": 18
+        },
+        "all": {
+          "lanes": 168,
+          "clocks": 4
+        }
+      },
+      "carry_transport": {
+        "lanes": 4,
+        "clocks": 4
+      }
+    },
+    "windows": [
+      {
+        "window": [
+          "INIT",
+          "CX0"
+        ],
+        "vertices": 28800,
+        "edges": 133658,
+        "boundary_edges": 9855,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 142,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "CX0",
+          "XC1"
+        ],
+        "vertices": 30072,
+        "edges": 139895,
+        "boundary_edges": 10164,
+        "vertices_per_site": 40,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 150,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "XC1",
+          "SWAP1"
+        ],
+        "vertices": 30096,
+        "edges": 140019,
+        "boundary_edges": 10157,
+        "vertices_per_site": 40,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 150,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP1",
+          "SWAP2"
+        ],
+        "vertices": 30480,
+        "edges": 141697,
+        "boundary_edges": 10317,
+        "vertices_per_site": 40,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 150,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP2",
+          "SWAP3"
+        ],
+        "vertices": 30480,
+        "edges": 141697,
+        "boundary_edges": 10317,
+        "vertices_per_site": 40,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 150,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "SWAP3",
+          "T"
+        ],
+        "vertices": 30402,
+        "edges": 141147,
+        "boundary_edges": 10344,
+        "vertices_per_site": 42,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 18
+          },
+          "all": {
+            "lanes": 150,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "T",
+          "WAIT+Y"
+        ],
+        "vertices": 29322,
+        "edges": 136124,
+        "boundary_edges": 9938,
+        "vertices_per_site": 47,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 37,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 168,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT+Y",
+          "S"
+        ],
+        "vertices": 29187,
+        "edges": 135491,
+        "boundary_edges": 9892,
+        "vertices_per_site": 44,
+        "max_degree": 16,
+        "max_hops": 4,
+        "max_rounds": 2,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 4,
+        "carry_rounds": 1,
+        "meter_hops": 2,
+        "meter_rounds": 2,
+        "transport": {
+          "1": {
+            "lanes": 8,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 30,
+            "clocks": 18
+          },
+          "all": {
+            "lanes": 162,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 4,
+          "clocks": 4
+        }
+      },
+      {
+        "window": [
+          "WAIT+Y",
+          "DUMP"
+        ],
+        "vertices": 29139,
+        "edges": 135082,
+        "boundary_edges": 9903,
+        "vertices_per_site": 44,
+        "max_degree": 16,
+        "max_hops": 4,
+        "max_rounds": 2,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 4,
+        "carry_rounds": 1,
+        "meter_hops": 2,
+        "meter_rounds": 2,
+        "transport": {
+          "1": {
+            "lanes": 8,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 30,
+            "clocks": 18
+          },
+          "all": {
+            "lanes": 162,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 4,
+          "clocks": 4
+        }
+      },
+      {
+        "window": [
+          "S",
+          "CX0"
+        ],
+        "vertices": 29328,
+        "edges": 136173,
+        "boundary_edges": 9933,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 144,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "DUMP",
+          "CX0"
+        ],
+        "vertices": 29280,
+        "edges": 135744,
+        "boundary_edges": 9951,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 144,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "S",
+          "CHECK"
+        ],
+        "vertices": 29064,
+        "edges": 134913,
+        "boundary_edges": 9766,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 24,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 144,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "DUMP",
+          "CHECK"
+        ],
+        "vertices": 29016,
+        "edges": 134484,
+        "boundary_edges": 9784,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 144,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "CHECK",
+          "WAIT_OUT"
+        ],
+        "vertices": 7152,
+        "edges": 32606,
+        "boundary_edges": 2480,
+        "vertices_per_site": 11,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 40,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "ACCEPT"
+        ],
+        "vertices": 5712,
+        "edges": 26502,
+        "boundary_edges": 1936,
+        "vertices_per_site": 11,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 40,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "REJECT"
+        ],
+        "vertices": 5736,
+        "edges": 26614,
+        "boundary_edges": 1928,
+        "vertices_per_site": 11,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 40,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "ACCEPT",
+          "PARK"
+        ],
+        "vertices": 5712,
+        "edges": 26502,
+        "boundary_edges": 1936,
+        "vertices_per_site": 14,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 121
+          },
+          "8": {
+            "lanes": 29,
+            "clocks": 18
+          },
+          "all": {
+            "lanes": 45,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "REJECT",
+          null
+        ],
+        "vertices": 360,
+        "edges": 1526,
+        "boundary_edges": 136,
+        "vertices_per_site": 4,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 0,
+        "carry_hops": 0,
+        "carry_rounds": 0,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 9
+          },
+          "8": {
+            "lanes": 14,
+            "clocks": 3
+          },
+          "all": {
+            "lanes": 14,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 0,
+          "clocks": 0
+        }
+      },
+      {
+        "window": [
+          "T",
+          "WAIT"
+        ],
+        "vertices": 29322,
+        "edges": 136124,
+        "boundary_edges": 9938,
+        "vertices_per_site": 47,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 2,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 37,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 168,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT",
+          "WAIT"
+        ],
+        "vertices": 28560,
+        "edges": 132510,
+        "boundary_edges": 9680,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 144,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT",
+          "WAIT+Y"
+        ],
+        "vertices": 28560,
+        "edges": 132510,
+        "boundary_edges": 9680,
+        "vertices_per_site": 39,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 144,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "WAIT_OUT",
+          "WAIT_OUT"
+        ],
+        "vertices": 5712,
+        "edges": 26502,
+        "boundary_edges": 1936,
+        "vertices_per_site": 11,
+        "max_degree": 12,
+        "max_hops": 3,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 2,
+        "carry_hops": 3,
+        "carry_rounds": 1,
+        "meter_hops": 1,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 6,
+            "clocks": 120
+          },
+          "8": {
+            "lanes": 21,
+            "clocks": 17
+          },
+          "all": {
+            "lanes": 40,
+            "clocks": 3
+          }
+        },
+        "carry_transport": {
+          "lanes": 2,
+          "clocks": 3
+        }
+      },
+      {
+        "window": [
+          "PARK",
+          null
+        ],
+        "vertices": 384,
+        "edges": 1638,
+        "boundary_edges": 128,
+        "vertices_per_site": 8,
+        "max_degree": 12,
+        "max_hops": 4,
+        "max_rounds": 1,
+        "max_packet_bits": 1,
+        "max_carry_bits": 0,
+        "carry_hops": 0,
+        "carry_rounds": 0,
+        "meter_hops": 0,
+        "meter_rounds": 1,
+        "transport": {
+          "1": {
+            "lanes": 4,
+            "clocks": 10
+          },
+          "8": {
+            "lanes": 22,
+            "clocks": 4
+          },
+          "all": {
+            "lanes": 22,
+            "clocks": 4
+          }
+        },
+        "carry_transport": {
+          "lanes": 0,
+          "clocks": 0
+        }
+      }
+    ]
+  }
+]

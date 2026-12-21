@@ -1,0 +1,68 @@
+{
+  "trace7": {
+    "map": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 71373,
+      "flip_flops": 14041,
+      "longest_lut_path": 36
+    },
+    "replay": {
+      "d": 7,
+      "starts": [
+        16,
+        32,
+        48
+      ],
+      "results": [
+        {
+          "retirements": 90,
+          "promoting_rounds": 1,
+          "occupied_rounds": 30,
+          "emitted": [
+            [
+              49,
+              1
+            ],
+            [
+              65,
+              1
+            ],
+            [
+              81,
+              1
+            ]
+          ],
+          "pending": 0,
+          "terminal_z_bit_mask": 2
+        },
+        {
+          "retirements": 90,
+          "promoting_rounds": 0,
+          "occupied_rounds": 0,
+          "emitted": [
+            [
+              49,
+              1
+            ],
+            [
+              65,
+              1
+            ],
+            [
+              81,
+              1
+            ]
+          ],
+          "pending": 0,
+          "terminal_z_bit_mask": 5
+        }
+      ],
+      "mapped": true,
+      "seed": 1041,
+      "reports": 177,
+      "slots": 3,
+      "enabled_clocks_per_round": 81,
+      "enabled_clocks_per_extra_drain": 14
+    }
+  }
+}

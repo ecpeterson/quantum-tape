@@ -1,0 +1,3866 @@
+{
+  "stim": "1.16.0",
+  "witness": {
+    "path": [
+      8787,
+      8800,
+      8813,
+      8826,
+      8839,
+      8852
+    ],
+    "hits": [
+      8787,
+      8852
+    ],
+    "truth": 0,
+    "faults": [
+      {
+        "hits": [
+          8787,
+          8800
+        ],
+        "mask": 0,
+        "tick": 62,
+        "gate": "DEPOLARIZE2",
+        "targets": [
+          1311,
+          1213
+        ],
+        "paulis": [
+          "X1311",
+          "X1213"
+        ],
+        "record": null,
+        "stack": [
+          [
+            283,
+            0
+          ]
+        ],
+        "offset": 722
+      },
+      {
+        "hits": [
+          8800,
+          8813
+        ],
+        "mask": 0,
+        "tick": 63,
+        "gate": "DEPOLARIZE2",
+        "targets": [
+          1214,
+          1116
+        ],
+        "paulis": [
+          "X1214",
+          "X1116"
+        ],
+        "record": null,
+        "stack": [
+          [
+            287,
+            0
+          ]
+        ],
+        "offset": 746
+      },
+      {
+        "hits": [
+          8813,
+          8826
+        ],
+        "mask": 0,
+        "tick": 62,
+        "gate": "DEPOLARIZE2",
+        "targets": [
+          1313,
+          1215
+        ],
+        "paulis": [
+          "X1313",
+          "X1215"
+        ],
+        "record": null,
+        "stack": [
+          [
+            283,
+            0
+          ]
+        ],
+        "offset": 772
+      },
+      {
+        "hits": [
+          8826,
+          8839
+        ],
+        "mask": 0,
+        "tick": 63,
+        "gate": "DEPOLARIZE2",
+        "targets": [
+          1216,
+          1118
+        ],
+        "paulis": [
+          "X1216",
+          "X1118"
+        ],
+        "record": null,
+        "stack": [
+          [
+            287,
+            0
+          ]
+        ],
+        "offset": 796
+      },
+      {
+        "hits": [
+          8839,
+          8852
+        ],
+        "mask": 0,
+        "tick": 62,
+        "gate": "DEPOLARIZE2",
+        "targets": [
+          1315,
+          1217
+        ],
+        "paulis": [
+          "X1315",
+          "X1217"
+        ],
+        "record": null,
+        "stack": [
+          [
+            283,
+            0
+          ]
+        ],
+        "offset": 822
+      }
+    ],
+    "guarded": [
+      {
+        "prediction": 18,
+        "rejected": false,
+        "pending": false,
+        "subset_failures": 1
+      },
+      {
+        "prediction": 18,
+        "rejected": false,
+        "pending": false,
+        "subset_failures": 1
+      }
+    ],
+    "without_middle": {
+      "hits": [
+        8787,
+        8813,
+        8826,
+        8852
+      ],
+      "truth": 0,
+      "faults": [
+        {
+          "hits": [
+            8787,
+            8800
+          ],
+          "mask": 0,
+          "tick": 62,
+          "gate": "DEPOLARIZE2",
+          "targets": [
+            1311,
+            1213
+          ],
+          "paulis": [
+            "X1311",
+            "X1213"
+          ],
+          "record": null,
+          "stack": [
+            [
+              283,
+              0
+            ]
+          ],
+          "offset": 722
+        },
+        {
+          "hits": [
+            8800,
+            8813
+          ],
+          "mask": 0,
+          "tick": 63,
+          "gate": "DEPOLARIZE2",
+          "targets": [
+            1214,
+            1116
+          ],
+          "paulis": [
+            "X1214",
+            "X1116"
+          ],
+          "record": null,
+          "stack": [
+            [
+              287,
+              0
+            ]
+          ],
+          "offset": 746
+        },
+        {
+          "hits": [
+            8826,
+            8839
+          ],
+          "mask": 0,
+          "tick": 63,
+          "gate": "DEPOLARIZE2",
+          "targets": [
+            1216,
+            1118
+          ],
+          "paulis": [
+            "X1216",
+            "X1118"
+          ],
+          "record": null,
+          "stack": [
+            [
+              287,
+              0
+            ]
+          ],
+          "offset": 796
+        },
+        {
+          "hits": [
+            8839,
+            8852
+          ],
+          "mask": 0,
+          "tick": 62,
+          "gate": "DEPOLARIZE2",
+          "targets": [
+            1315,
+            1217
+          ],
+          "paulis": [
+            "X1315",
+            "X1217"
+          ],
+          "record": null,
+          "stack": [
+            [
+              283,
+              0
+            ]
+          ],
+          "offset": 822
+        }
+      ],
+      "guarded": [
+        {
+          "prediction": 18,
+          "rejected": false,
+          "pending": false,
+          "subset_failures": 0
+        },
+        {
+          "prediction": 18,
+          "rejected": false,
+          "pending": false,
+          "subset_failures": 0
+        }
+      ]
+    }
+  },
+  "idle_witnesses": [
+    {
+      "distance": 7,
+      "round": 1,
+      "idle_qubits": [
+        62,
+        69,
+        84,
+        92
+      ],
+      "hits": [
+        29,
+        43,
+        50,
+        64
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 9,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 8,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 7,
+      "round": 2,
+      "idle_qubits": [
+        16,
+        23,
+        37,
+        44
+      ],
+      "hits": [
+        77,
+        91,
+        98,
+        112
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 9,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 8,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 9,
+      "round": 1,
+      "idle_qubits": [
+        108,
+        118,
+        137,
+        146
+      ],
+      "hits": [
+        57,
+        75,
+        84,
+        102
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 11,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 10,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 9,
+      "round": 2,
+      "idle_qubits": [
+        31,
+        40,
+        58,
+        67
+      ],
+      "hits": [
+        137,
+        155,
+        164,
+        182
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 11,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 10,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 11,
+      "round": 1,
+      "idle_qubits": [
+        165,
+        176,
+        199,
+        211
+      ],
+      "hits": [
+        91,
+        113,
+        124,
+        146
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 13,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 12,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 11,
+      "round": 2,
+      "idle_qubits": [
+        48,
+        59,
+        81,
+        92
+      ],
+      "hits": [
+        211,
+        233,
+        244,
+        266
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 13,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 12,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 13,
+      "round": 1,
+      "idle_qubits": [
+        235,
+        249,
+        276,
+        289
+      ],
+      "hits": [
+        135,
+        161,
+        174,
+        200
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 15,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 14,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 13,
+      "round": 2,
+      "idle_qubits": [
+        71,
+        84,
+        110,
+        123
+      ],
+      "hits": [
+        303,
+        329,
+        342,
+        368
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 15,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 14,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 17,
+      "round": 1,
+      "idle_qubits": [
+        410,
+        428,
+        463,
+        480
+      ],
+      "hits": [
+        245,
+        279,
+        296,
+        330
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 19,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 18,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 17,
+      "round": 2,
+      "idle_qubits": [
+        127,
+        144,
+        178,
+        195
+      ],
+      "hits": [
+        533,
+        567,
+        584,
+        618
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 19,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 18,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 21,
+      "round": 1,
+      "idle_qubits": [
+        633,
+        655,
+        698,
+        719
+      ],
+      "hits": [
+        387,
+        429,
+        450,
+        492
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 23,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 22,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 21,
+      "round": 2,
+      "idle_qubits": [
+        199,
+        220,
+        262,
+        283
+      ],
+      "hits": [
+        827,
+        869,
+        890,
+        932
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 23,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 22,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 33,
+      "round": 1,
+      "idle_qubits": [
+        1590,
+        1624,
+        1691,
+        1724
+      ],
+      "hits": [
+        1005,
+        1071,
+        1104,
+        1170
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 35,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 34,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 33,
+      "round": 2,
+      "idle_qubits": [
+        511,
+        544,
+        610,
+        643
+      ],
+      "hits": [
+        2093,
+        2159,
+        2192,
+        2258
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 35,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 34,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 49,
+      "round": 1,
+      "idle_qubits": [
+        3538,
+        3588,
+        3687,
+        3736
+      ],
+      "hits": [
+        2277,
+        2375,
+        2424,
+        2522
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 51,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 50,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": 49,
+      "round": 2,
+      "idle_qubits": [
+        1151,
+        1200,
+        1298,
+        1347
+      ],
+      "hits": [
+        4677,
+        4775,
+        4824,
+        4922
+      ],
+      "truth": 0,
+      "results": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 51,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 50,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 7,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 2,
+              "t": 13,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "full_memory": {
+    "13": [
+      {
+        "phase": 0,
+        "status": "opposite_exits",
+        "tick": 15,
+        "exit_parities": [
+          1,
+          1
+        ],
+        "entries": [
+          {
+            "level": 0,
+            "t": 0,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 1,
+            "t": 7,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 2,
+            "t": 13,
+            "x": [
+              -5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "status": "opposite_exits",
+        "tick": 14,
+        "exit_parities": [
+          1,
+          1
+        ],
+        "entries": [
+          {
+            "level": 0,
+            "t": 0,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 1,
+            "t": 7,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 2,
+            "t": 13,
+            "x": [
+              -5,
+              6
+            ]
+          }
+        ]
+      }
+    ],
+    "21": [
+      {
+        "phase": 0,
+        "status": "opposite_exits",
+        "tick": 23,
+        "exit_parities": [
+          1,
+          1
+        ],
+        "entries": [
+          {
+            "level": 0,
+            "t": 0,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 1,
+            "t": 7,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 2,
+            "t": 13,
+            "x": [
+              -5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "status": "opposite_exits",
+        "tick": 22,
+        "exit_parities": [
+          1,
+          1
+        ],
+        "entries": [
+          {
+            "level": 0,
+            "t": 0,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 1,
+            "t": 7,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 2,
+            "t": 13,
+            "x": [
+              -5,
+              6
+            ]
+          }
+        ]
+      }
+    ],
+    "33": [
+      {
+        "phase": 0,
+        "status": "opposite_exits",
+        "tick": 35,
+        "exit_parities": [
+          1,
+          1
+        ],
+        "entries": [
+          {
+            "level": 0,
+            "t": 0,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 1,
+            "t": 7,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 2,
+            "t": 13,
+            "x": [
+              -5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "status": "opposite_exits",
+        "tick": 34,
+        "exit_parities": [
+          1,
+          1
+        ],
+        "entries": [
+          {
+            "level": 0,
+            "t": 0,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 1,
+            "t": 7,
+            "x": [
+              -2,
+              3
+            ]
+          },
+          {
+            "level": 2,
+            "t": 13,
+            "x": [
+              -5,
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "post_fine": {
+    "distance": 257,
+    "period": 2,
+    "dx": 5,
+    "growth": [
+      {
+        "factor": 2,
+        "timers": [
+          6,
+          12,
+          24,
+          48
+        ],
+        "budget": {
+          "sufficient": false,
+          "distance": 97,
+          "stages": [
+            {
+              "timer": 6,
+              "a": 2,
+              "max_b": 3,
+              "contact_bound": 11,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 12,
+              "a": 5,
+              "max_b": 6,
+              "contact_bound": 23,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 24,
+              "a": 11,
+              "max_b": 12,
+              "contact_bound": 47,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 48,
+              "a": 23,
+              "max_b": 24,
+              "contact_bound": 95,
+              "required_moves_if_surviving": 0
+            }
+          ]
+        },
+        "results": [
+          {
+            "phase": 0,
+            "status": "opposite_exits",
+            "tick": 251,
+            "exit_parities": [
+              1,
+              1
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 18,
+                "x": [
+                  -11,
+                  12
+                ]
+              },
+              {
+                "level": 3,
+                "t": 42,
+                "x": [
+                  -23,
+                  24
+                ]
+              },
+              {
+                "level": 4,
+                "t": 90,
+                "x": [
+                  -47,
+                  48
+                ]
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "status": "opposite_exits",
+            "tick": 252,
+            "exit_parities": [
+              1,
+              1
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 18,
+                "x": [
+                  -11,
+                  12
+                ]
+              },
+              {
+                "level": 3,
+                "t": 42,
+                "x": [
+                  -23,
+                  24
+                ]
+              },
+              {
+                "level": 4,
+                "t": 90,
+                "x": [
+                  -47,
+                  48
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "factor": 3,
+        "timers": [
+          6,
+          18,
+          54,
+          162
+        ],
+        "budget": {
+          "sufficient": false,
+          "distance": 247,
+          "stages": [
+            {
+              "timer": 6,
+              "a": 2,
+              "max_b": 3,
+              "contact_bound": 11,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 18,
+              "a": 5,
+              "max_b": 6,
+              "contact_bound": 23,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 54,
+              "a": 14,
+              "max_b": 15,
+              "contact_bound": 59,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 162,
+              "a": 41,
+              "max_b": 42,
+              "contact_bound": 167,
+              "required_moves_if_surviving": 0
+            }
+          ]
+        },
+        "results": [
+          {
+            "phase": 0,
+            "status": "opposite_exits",
+            "tick": 251,
+            "exit_parities": [
+              1,
+              1
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 24,
+                "x": [
+                  -14,
+                  15
+                ]
+              },
+              {
+                "level": 3,
+                "t": 78,
+                "x": [
+                  -41,
+                  42
+                ]
+              },
+              {
+                "level": 4,
+                "t": 240,
+                "x": [
+                  -122,
+                  123
+                ]
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "status": "opposite_exits",
+            "tick": 252,
+            "exit_parities": [
+              1,
+              1
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 24,
+                "x": [
+                  -14,
+                  15
+                ]
+              },
+              {
+                "level": 3,
+                "t": 78,
+                "x": [
+                  -41,
+                  42
+                ]
+              },
+              {
+                "level": 4,
+                "t": 240,
+                "x": [
+                  -122,
+                  123
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "factor": 4,
+        "timers": [
+          6,
+          24,
+          96,
+          384
+        ],
+        "budget": {
+          "sufficient": true,
+          "distance": 517,
+          "stages": [
+            {
+              "timer": 6,
+              "a": 2,
+              "max_b": 3,
+              "contact_bound": 11,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 24,
+              "a": 5,
+              "max_b": 6,
+              "contact_bound": 23,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 96,
+              "a": 17,
+              "max_b": 18,
+              "contact_bound": 71,
+              "required_moves_if_surviving": 69
+            },
+            {
+              "timer": 384,
+              "a": 65,
+              "max_b": -3,
+              "contact_bound": 197,
+              "required_moves_if_surviving": 555
+            }
+          ]
+        },
+        "results": [
+          {
+            "phase": 0,
+            "status": "neutral",
+            "tick": 133,
+            "exit_parities": [
+              0,
+              0
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 30,
+                "x": [
+                  -17,
+                  11
+                ]
+              },
+              {
+                "level": 3,
+                "t": 126,
+                "x": [
+                  -65,
+                  -59
+                ]
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "status": "neutral",
+            "tick": 113,
+            "exit_parities": [
+              0,
+              0
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 30,
+                "x": [
+                  -17,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "factor": 5,
+        "timers": [
+          6,
+          30,
+          150,
+          750
+        ],
+        "budget": {
+          "sufficient": true,
+          "distance": 193,
+          "stages": [
+            {
+              "timer": 6,
+              "a": 2,
+              "max_b": 3,
+              "contact_bound": 11,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 30,
+              "a": 5,
+              "max_b": 6,
+              "contact_bound": 23,
+              "required_moves_if_surviving": 15
+            },
+            {
+              "timer": 150,
+              "a": 20,
+              "max_b": 6,
+              "contact_bound": 68,
+              "required_moves_if_surviving": 240
+            }
+          ]
+        },
+        "results": [
+          {
+            "phase": 0,
+            "status": "neutral",
+            "tick": 53,
+            "exit_parities": [
+              0,
+              0
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 36,
+                "x": [
+                  -20,
+                  -6
+                ]
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "status": "neutral",
+            "tick": 40,
+            "exit_parities": [
+              0,
+              0
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              },
+              {
+                "level": 2,
+                "t": 36,
+                "x": [
+                  -20,
+                  -16
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "factor": 6,
+        "timers": [
+          6,
+          36,
+          216,
+          1296
+        ],
+        "budget": {
+          "sufficient": true,
+          "distance": 265,
+          "stages": [
+            {
+              "timer": 6,
+              "a": 2,
+              "max_b": 3,
+              "contact_bound": 11,
+              "required_moves_if_surviving": 0
+            },
+            {
+              "timer": 36,
+              "a": 5,
+              "max_b": 6,
+              "contact_bound": 23,
+              "required_moves_if_surviving": 33
+            },
+            {
+              "timer": 216,
+              "a": 23,
+              "max_b": -9,
+              "contact_bound": 71,
+              "required_moves_if_surviving": 429
+            }
+          ]
+        },
+        "results": [
+          {
+            "phase": 0,
+            "status": "neutral",
+            "tick": 40,
+            "exit_parities": [
+              0,
+              0
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "phase": 1,
+            "status": "neutral",
+            "tick": 36,
+            "exit_parities": [
+              0,
+              0
+            ],
+            "entries": [
+              {
+                "level": 0,
+                "t": 0,
+                "x": [
+                  -2,
+                  3
+                ]
+              },
+              {
+                "level": 1,
+                "t": 6,
+                "x": [
+                  -5,
+                  6
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "period_controls": {
+      "2": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 251,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 252,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "3": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 376,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 381,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "status": "opposite_exits",
+          "tick": 377,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "4": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 501,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "status": "neutral",
+          "tick": 23,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "status": "opposite_exits",
+          "tick": 502,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "5": [
+        {
+          "phase": 0,
+          "status": "neutral",
+          "tick": 26,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "status": "neutral",
+          "tick": 19,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 4,
+          "status": "neutral",
+          "tick": 27,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "6": [
+        {
+          "phase": 0,
+          "status": "neutral",
+          "tick": 24,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 4,
+          "status": "neutral",
+          "tick": 15,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 5,
+          "status": "neutral",
+          "tick": 20,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "10": [
+        {
+          "phase": 0,
+          "status": "neutral",
+          "tick": 18,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 4,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 5,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 6,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 7,
+          "status": "neutral",
+          "tick": 9,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 8,
+          "status": "neutral",
+          "tick": 13,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 9,
+          "status": "neutral",
+          "tick": 17,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -3,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "separation_controls": {
+      "1": [
+        {
+          "phase": 0,
+          "status": "neutral",
+          "tick": 0,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": []
+        },
+        {
+          "phase": 1,
+          "status": "neutral",
+          "tick": 0,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": []
+        }
+      ],
+      "3": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 255,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -1,
+                2
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "neutral",
+          "tick": 5,
+          "exit_parities": [
+            0,
+            0
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "5": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 251,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 252,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -2,
+                3
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -5,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "7": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 249,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -3,
+                4
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 250,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -3,
+                4
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -6,
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "9": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 247,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -4,
+                5
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 248,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -4,
+                5
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -7,
+                8
+              ]
+            }
+          ]
+        }
+      ],
+      "11": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 245,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -5,
+                6
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 246,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -5,
+                6
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -8,
+                9
+              ]
+            }
+          ]
+        }
+      ],
+      "13": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 243,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -6,
+                7
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -9,
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 244,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -6,
+                7
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -9,
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "15": [
+        {
+          "phase": 0,
+          "status": "opposite_exits",
+          "tick": 241,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -7,
+                8
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -10,
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "status": "opposite_exits",
+          "tick": 242,
+          "exit_parities": [
+            1,
+            1
+          ],
+          "entries": [
+            {
+              "level": 0,
+              "t": 0,
+              "x": [
+                -7,
+                8
+              ]
+            },
+            {
+              "level": 1,
+              "t": 6,
+              "x": [
+                -10,
+                11
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bound_checks": [
+    {
+      "a": 1,
+      "d": 19,
+      "blocked": 2,
+      "sufficient": 13,
+      "collision_ticks": [
+        8,
+        5
+      ]
+    },
+    {
+      "a": 2,
+      "d": 27,
+      "blocked": 6,
+      "sufficient": 20,
+      "collision_ticks": [
+        14,
+        11
+      ]
+    },
+    {
+      "a": 3,
+      "d": 37,
+      "blocked": 10,
+      "sufficient": 27,
+      "collision_ticks": [
+        21,
+        18
+      ]
+    },
+    {
+      "a": 4,
+      "d": 45,
+      "blocked": 14,
+      "sufficient": 34,
+      "collision_ticks": [
+        27,
+        24
+      ]
+    },
+    {
+      "a": 5,
+      "d": 55,
+      "blocked": 18,
+      "sufficient": 41,
+      "collision_ticks": [
+        34,
+        30
+      ]
+    },
+    {
+      "a": 6,
+      "d": 63,
+      "blocked": 22,
+      "sufficient": 48,
+      "collision_ticks": [
+        40,
+        37
+      ]
+    },
+    {
+      "a": 7,
+      "d": 73,
+      "blocked": 26,
+      "sufficient": 55,
+      "collision_ticks": [
+        46,
+        43
+      ]
+    },
+    {
+      "a": 8,
+      "d": 81,
+      "blocked": 30,
+      "sufficient": 62,
+      "collision_ticks": [
+        53,
+        50
+      ]
+    },
+    {
+      "a": 9,
+      "d": 91,
+      "blocked": 34,
+      "sufficient": 69,
+      "collision_ticks": [
+        59,
+        56
+      ]
+    },
+    {
+      "a": 10,
+      "d": 99,
+      "blocked": 38,
+      "sufficient": 76,
+      "collision_ticks": [
+        66,
+        62
+      ]
+    },
+    {
+      "a": 11,
+      "d": 109,
+      "blocked": 42,
+      "sufficient": 83,
+      "collision_ticks": [
+        72,
+        69
+      ]
+    },
+    {
+      "a": 12,
+      "d": 117,
+      "blocked": 46,
+      "sufficient": 90,
+      "collision_ticks": [
+        78,
+        75
+      ]
+    },
+    {
+      "a": 13,
+      "d": 127,
+      "blocked": 50,
+      "sufficient": 97,
+      "collision_ticks": [
+        85,
+        82
+      ]
+    },
+    {
+      "a": 14,
+      "d": 135,
+      "blocked": 54,
+      "sufficient": 104,
+      "collision_ticks": [
+        91,
+        88
+      ]
+    },
+    {
+      "a": 15,
+      "d": 145,
+      "blocked": 58,
+      "sufficient": 111,
+      "collision_ticks": [
+        98,
+        94
+      ]
+    },
+    {
+      "a": 16,
+      "d": 153,
+      "blocked": 62,
+      "sufficient": 118,
+      "collision_ticks": [
+        104,
+        101
+      ]
+    }
+  ]
+}

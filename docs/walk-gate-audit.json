@@ -1,0 +1,3031 @@
+{
+  "unit": "Minimum physical faults flipping each indicated sign with every detector quiet. Other signs unrestricted. Output slot order.",
+  "trials": "Common basis preparation and measurement. Z scores X frame, X scores Z frame. All CX, R/M, occupied idle channels included.",
+  "tiles": "Two walking rounds on each side. Left slot wraps around the seven-pitch cylinder. Exchanged swaps middle CX layers during all three windows. Protected omits active faults on just those layers after the exchange.",
+  "signed_flows": "Open bare tile checks all 15 nonidentity logical Paulis. Open route checks X,Y,Z on each output using accumulated factory packets and the ideal inverse Clifford.",
+  "route": [
+    "CX0",
+    "XC1",
+    "SWAP1",
+    "SWAP2",
+    "SWAP3"
+  ],
+  "witnesses": "At d=5 retain examples as [tick, gate, physical wires, Pauli]. Little-endian output mask. Every distance includes physical witness replay.",
+  "gate_trials": [
+    {
+      "d": 3,
+      "kind": "CX",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 642,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 642,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 523,
+          "locations": 3084
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 640,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 622,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 527,
+          "locations": 3084
+        }
+      }
+    },
+    {
+      "d": 3,
+      "kind": "CX",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 642,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 642,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 527,
+          "locations": 3084
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 640,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 619,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 529,
+          "locations": 3084
+        }
+      }
+    },
+    {
+      "d": 3,
+      "kind": "XC",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 642,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 641,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 523,
+          "locations": 3084
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 640,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 622,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 527,
+          "locations": 3084
+        }
+      }
+    },
+    {
+      "d": 3,
+      "kind": "XC",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 642,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 641,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 527,
+          "locations": 3084
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 640,
+          "locations": 3480
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 619,
+          "locations": 3480
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 529,
+          "locations": 3084
+        }
+      }
+    },
+    {
+      "d": 3,
+      "kind": "SWAP",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 698,
+          "locations": 3822
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 696,
+          "locations": 3822
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 570,
+          "locations": 3366
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 698,
+          "locations": 3822
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 675,
+          "locations": 3822
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 572,
+          "locations": 3366
+        }
+      }
+    },
+    {
+      "d": 3,
+      "kind": "SWAP",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 698,
+          "locations": 3822
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 696,
+          "locations": 3822
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 576,
+          "locations": 3366
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 698,
+          "locations": 3822
+        },
+        "exchanged": {
+          "distances": [
+            2,
+            2
+          ],
+          "signatures": 675,
+          "locations": 3822
+        },
+        "protected": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 574,
+          "locations": 3366
+        }
+      }
+    },
+    {
+      "d": 5,
+      "kind": "CX",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3249,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 5,
+              "mask": 1,
+              "faults": [
+                [
+                  109,
+                  "R",
+                  [
+                    78
+                  ],
+                  "X"
+                ],
+                [
+                  109,
+                  "R",
+                  [
+                    215
+                  ],
+                  "X"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    228,
+                    214
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    73,
+                    19
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    185,
+                    114
+                  ],
+                  "XI"
+                ]
+              ]
+            },
+            {
+              "distance": 5,
+              "mask": 2,
+              "faults": [
+                [
+                  109,
+                  "R",
+                  [
+                    315
+                  ],
+                  "X"
+                ],
+                [
+                  109,
+                  "R",
+                  [
+                    363
+                  ],
+                  "X"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    374,
+                    362
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    289,
+                    277
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    339,
+                    327
+                  ],
+                  "XI"
+                ]
+              ]
+            }
+          ]
+        },
+        "exchanged": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 3249,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 3,
+              "mask": 1,
+              "faults": [
+                [
+                  93,
+                  "CX",
+                  [
+                    113,
+                    76
+                  ],
+                  "XI"
+                ],
+                [
+                  99,
+                  "CX",
+                  [
+                    71,
+                    18
+                  ],
+                  "XI"
+                ],
+                [
+                  100,
+                  "CX",
+                  [
+                    66,
+                    18
+                  ],
+                  "XI"
+                ]
+              ]
+            },
+            {
+              "distance": 3,
+              "mask": 2,
+              "faults": [
+                [
+                  93,
+                  "CX",
+                  [
+                    326,
+                    313
+                  ],
+                  "XI"
+                ],
+                [
+                  99,
+                  "CX",
+                  [
+                    287,
+                    276
+                  ],
+                  "XI"
+                ],
+                [
+                  100,
+                  "CX",
+                  [
+                    265,
+                    276
+                  ],
+                  "XI"
+                ]
+              ]
+            }
+          ]
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2468,
+          "locations": 11177
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3235,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 5,
+              "mask": 1,
+              "faults": [
+                [
+                  109,
+                  "RX",
+                  [
+                    238
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    240
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    242
+                  ],
+                  "Z"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    225,
+                    239
+                  ],
+                  "IZ"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    227,
+                    241
+                  ],
+                  "IZ"
+                ]
+              ]
+            },
+            {
+              "distance": 5,
+              "mask": 2,
+              "faults": [
+                [
+                  109,
+                  "RX",
+                  [
+                    376
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    378
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    380
+                  ],
+                  "Z"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    371,
+                    377
+                  ],
+                  "IZ"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    373,
+                    379
+                  ],
+                  "IZ"
+                ]
+              ]
+            }
+          ]
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 3171,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 4,
+              "mask": 1,
+              "faults": [
+                [
+                  99,
+                  "CX",
+                  [
+                    199,
+                    184
+                  ],
+                  "IZ"
+                ],
+                [
+                  105,
+                  "CX",
+                  [
+                    112,
+                    183
+                  ],
+                  "IZ"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    74,
+                    111
+                  ],
+                  "IZ"
+                ],
+                [
+                  111,
+                  "CX",
+                  [
+                    74,
+                    110
+                  ],
+                  "IZ"
+                ]
+              ]
+            },
+            {
+              "distance": 4,
+              "mask": 2,
+              "faults": [
+                [
+                  69,
+                  "CX",
+                  [
+                    218,
+                    203
+                  ],
+                  "IZ"
+                ],
+                [
+                  73,
+                  "RX",
+                  [
+                    218
+                  ],
+                  "Z"
+                ],
+                [
+                  81,
+                  "CX",
+                  [
+                    247,
+                    233
+                  ],
+                  "IZ"
+                ],
+                [
+                  82,
+                  "CX",
+                  [
+                    247,
+                    260
+                  ],
+                  "IZ"
+                ]
+              ]
+            }
+          ]
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2474,
+          "locations": 11177
+        }
+      }
+    },
+    {
+      "d": 5,
+      "kind": "CX",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3249,
+          "locations": 13187
+        },
+        "exchanged": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 3249,
+          "locations": 13187
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2472,
+          "locations": 11177
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3235,
+          "locations": 13187
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 3165,
+          "locations": 13187
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2476,
+          "locations": 11177
+        }
+      }
+    },
+    {
+      "d": 5,
+      "kind": "XC",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3249,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 5,
+              "mask": 1,
+              "faults": [
+                [
+                  109,
+                  "R",
+                  [
+                    78
+                  ],
+                  "X"
+                ],
+                [
+                  109,
+                  "R",
+                  [
+                    221
+                  ],
+                  "X"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    232,
+                    220
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    73,
+                    19
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    137,
+                    114
+                  ],
+                  "XI"
+                ]
+              ]
+            },
+            {
+              "distance": 5,
+              "mask": 2,
+              "faults": [
+                [
+                  109,
+                  "R",
+                  [
+                    319
+                  ],
+                  "X"
+                ],
+                [
+                  109,
+                  "R",
+                  [
+                    367
+                  ],
+                  "X"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    373,
+                    366
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    294,
+                    282
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    343,
+                    331
+                  ],
+                  "XI"
+                ]
+              ]
+            }
+          ]
+        },
+        "exchanged": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 3247,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 3,
+              "mask": 1,
+              "faults": [
+                [
+                  93,
+                  "CX",
+                  [
+                    113,
+                    76
+                  ],
+                  "XI"
+                ],
+                [
+                  99,
+                  "CX",
+                  [
+                    71,
+                    18
+                  ],
+                  "XI"
+                ],
+                [
+                  100,
+                  "CX",
+                  [
+                    66,
+                    18
+                  ],
+                  "XI"
+                ]
+              ]
+            },
+            {
+              "distance": 3,
+              "mask": 2,
+              "faults": [
+                [
+                  93,
+                  "CX",
+                  [
+                    330,
+                    317
+                  ],
+                  "XI"
+                ],
+                [
+                  99,
+                  "CX",
+                  [
+                    292,
+                    281
+                  ],
+                  "XI"
+                ],
+                [
+                  100,
+                  "CX",
+                  [
+                    269,
+                    281
+                  ],
+                  "XI"
+                ]
+              ]
+            }
+          ]
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2468,
+          "locations": 11177
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3235,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 5,
+              "mask": 1,
+              "faults": [
+                [
+                  109,
+                  "RX",
+                  [
+                    243
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    245
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    247
+                  ],
+                  "Z"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    229,
+                    244
+                  ],
+                  "IZ"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    231,
+                    246
+                  ],
+                  "IZ"
+                ]
+              ]
+            },
+            {
+              "distance": 5,
+              "mask": 2,
+              "faults": [
+                [
+                  109,
+                  "RX",
+                  [
+                    375
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    377
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    379
+                  ],
+                  "Z"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    370,
+                    376
+                  ],
+                  "IZ"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    372,
+                    378
+                  ],
+                  "IZ"
+                ]
+              ]
+            }
+          ]
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 3171,
+          "locations": 13187,
+          "witnesses": [
+            {
+              "distance": 4,
+              "mask": 1,
+              "faults": [
+                [
+                  69,
+                  "CX",
+                  [
+                    212,
+                    196
+                  ],
+                  "IZ"
+                ],
+                [
+                  73,
+                  "RX",
+                  [
+                    212
+                  ],
+                  "Z"
+                ],
+                [
+                  81,
+                  "CX",
+                  [
+                    240,
+                    225
+                  ],
+                  "IZ"
+                ],
+                [
+                  82,
+                  "CX",
+                  [
+                    240,
+                    253
+                  ],
+                  "IZ"
+                ]
+              ]
+            },
+            {
+              "distance": 4,
+              "mask": 2,
+              "faults": [
+                [
+                  99,
+                  "CX",
+                  [
+                    354,
+                    342
+                  ],
+                  "IZ"
+                ],
+                [
+                  105,
+                  "CX",
+                  [
+                    329,
+                    341
+                  ],
+                  "IZ"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    315,
+                    328
+                  ],
+                  "IZ"
+                ],
+                [
+                  111,
+                  "CX",
+                  [
+                    315,
+                    327
+                  ],
+                  "IZ"
+                ]
+              ]
+            }
+          ]
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2474,
+          "locations": 11177
+        }
+      }
+    },
+    {
+      "d": 5,
+      "kind": "XC",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3249,
+          "locations": 13187
+        },
+        "exchanged": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 3247,
+          "locations": 13187
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2472,
+          "locations": 11177
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3235,
+          "locations": 13187
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 3165,
+          "locations": 13187
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2476,
+          "locations": 11177
+        }
+      }
+    },
+    {
+      "d": 5,
+      "kind": "SWAP",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3558,
+          "locations": 14522,
+          "witnesses": [
+            {
+              "distance": 5,
+              "mask": 1,
+              "faults": [
+                [
+                  109,
+                  "R",
+                  [
+                    78
+                  ],
+                  "X"
+                ],
+                [
+                  109,
+                  "R",
+                  [
+                    221
+                  ],
+                  "X"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    232,
+                    220
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    73,
+                    19
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    137,
+                    114
+                  ],
+                  "XI"
+                ]
+              ]
+            },
+            {
+              "distance": 5,
+              "mask": 2,
+              "faults": [
+                [
+                  109,
+                  "R",
+                  [
+                    387
+                  ],
+                  "X"
+                ],
+                [
+                  109,
+                  "R",
+                  [
+                    435
+                  ],
+                  "X"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    446,
+                    434
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    361,
+                    346
+                  ],
+                  "XI"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    411,
+                    399
+                  ],
+                  "XI"
+                ]
+              ]
+            }
+          ]
+        },
+        "exchanged": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 3554,
+          "locations": 14522,
+          "witnesses": [
+            {
+              "distance": 3,
+              "mask": 1,
+              "faults": [
+                [
+                  93,
+                  "CX",
+                  [
+                    113,
+                    76
+                  ],
+                  "XI"
+                ],
+                [
+                  99,
+                  "CX",
+                  [
+                    71,
+                    18
+                  ],
+                  "XI"
+                ],
+                [
+                  100,
+                  "CX",
+                  [
+                    66,
+                    18
+                  ],
+                  "XI"
+                ]
+              ]
+            },
+            {
+              "distance": 3,
+              "mask": 2,
+              "faults": [
+                [
+                  93,
+                  "CX",
+                  [
+                    398,
+                    385
+                  ],
+                  "XI"
+                ],
+                [
+                  99,
+                  "CX",
+                  [
+                    359,
+                    345
+                  ],
+                  "XI"
+                ],
+                [
+                  100,
+                  "CX",
+                  [
+                    330,
+                    345
+                  ],
+                  "XI"
+                ]
+              ]
+            }
+          ]
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2708,
+          "locations": 12242
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3558,
+          "locations": 14522,
+          "witnesses": [
+            {
+              "distance": 5,
+              "mask": 1,
+              "faults": [
+                [
+                  109,
+                  "RX",
+                  [
+                    243
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    245
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    247
+                  ],
+                  "Z"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    229,
+                    244
+                  ],
+                  "IZ"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    231,
+                    246
+                  ],
+                  "IZ"
+                ]
+              ]
+            },
+            {
+              "distance": 5,
+              "mask": 2,
+              "faults": [
+                [
+                  109,
+                  "RX",
+                  [
+                    448
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    450
+                  ],
+                  "Z"
+                ],
+                [
+                  109,
+                  "RX",
+                  [
+                    452
+                  ],
+                  "Z"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    443,
+                    449
+                  ],
+                  "IZ"
+                ],
+                [
+                  113,
+                  "CX",
+                  [
+                    445,
+                    451
+                  ],
+                  "IZ"
+                ]
+              ]
+            }
+          ]
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 3480,
+          "locations": 14522,
+          "witnesses": [
+            {
+              "distance": 4,
+              "mask": 1,
+              "faults": [
+                [
+                  99,
+                  "CX",
+                  [
+                    205,
+                    136
+                  ],
+                  "IZ"
+                ],
+                [
+                  105,
+                  "CX",
+                  [
+                    112,
+                    135
+                  ],
+                  "IZ"
+                ],
+                [
+                  110,
+                  "CX",
+                  [
+                    74,
+                    111
+                  ],
+                  "IZ"
+                ],
+                [
+                  111,
+                  "CX",
+                  [
+                    74,
+                    110
+                  ],
+                  "IZ"
+                ]
+              ]
+            },
+            {
+              "distance": 4,
+              "mask": 2,
+              "faults": [
+                [
+                  69,
+                  "CX",
+                  [
+                    299,
+                    293
+                  ],
+                  "IZ"
+                ],
+                [
+                  73,
+                  "RX",
+                  [
+                    299
+                  ],
+                  "Z"
+                ],
+                [
+                  81,
+                  "CX",
+                  [
+                    311,
+                    306
+                  ],
+                  "IZ"
+                ],
+                [
+                  82,
+                  "CX",
+                  [
+                    311,
+                    322
+                  ],
+                  "IZ"
+                ]
+              ]
+            }
+          ]
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2710,
+          "locations": 12242
+        }
+      }
+    },
+    {
+      "d": 5,
+      "kind": "SWAP",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3558,
+          "locations": 14522
+        },
+        "exchanged": {
+          "distances": [
+            3,
+            3
+          ],
+          "signatures": 3554,
+          "locations": 14522
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2714,
+          "locations": 12242
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 3558,
+          "locations": 14522
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 3480,
+          "locations": 14522
+        },
+        "protected": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 2712,
+          "locations": 12242
+        }
+      }
+    },
+    {
+      "d": 7,
+      "kind": "CX",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9116,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 9116,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6701,
+          "locations": 27098
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9082,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            6,
+            6
+          ],
+          "signatures": 8944,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6709,
+          "locations": 27098
+        }
+      }
+    },
+    {
+      "d": 7,
+      "kind": "CX",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9116,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 9116,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6705,
+          "locations": 27098
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9082,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            6,
+            6
+          ],
+          "signatures": 8935,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6711,
+          "locations": 27098
+        }
+      }
+    },
+    {
+      "d": 7,
+      "kind": "XC",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9116,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 9113,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6701,
+          "locations": 27098
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9082,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            6,
+            6
+          ],
+          "signatures": 8944,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6709,
+          "locations": 27098
+        }
+      }
+    },
+    {
+      "d": 7,
+      "kind": "XC",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9116,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 9113,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6705,
+          "locations": 27098
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 9082,
+          "locations": 32810
+        },
+        "exchanged": {
+          "distances": [
+            6,
+            6
+          ],
+          "signatures": 8935,
+          "locations": 32810
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 6711,
+          "locations": 27098
+        }
+      }
+    },
+    {
+      "d": 7,
+      "kind": "SWAP",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 10018,
+          "locations": 36198
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 10012,
+          "locations": 36198
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 7374,
+          "locations": 29758
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 10018,
+          "locations": 36198
+        },
+        "exchanged": {
+          "distances": [
+            6,
+            6
+          ],
+          "signatures": 9853,
+          "locations": 36198
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 7376,
+          "locations": 29758
+        }
+      }
+    },
+    {
+      "d": 7,
+      "kind": "SWAP",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 10018,
+          "locations": 36198
+        },
+        "exchanged": {
+          "distances": [
+            4,
+            4
+          ],
+          "signatures": 10012,
+          "locations": 36198
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 7380,
+          "locations": 29758
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 10018,
+          "locations": 36198
+        },
+        "exchanged": {
+          "distances": [
+            6,
+            6
+          ],
+          "signatures": 9853,
+          "locations": 36198
+        },
+        "protected": {
+          "distances": [
+            7,
+            7
+          ],
+          "signatures": 7378,
+          "locations": 29758
+        }
+      }
+    },
+    {
+      "d": 9,
+      "kind": "CX",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19539,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 19539,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14086,
+          "locations": 53439
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19477,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            8,
+            8
+          ],
+          "signatures": 19237,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14096,
+          "locations": 53439
+        }
+      }
+    },
+    {
+      "d": 9,
+      "kind": "CX",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19539,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 19539,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14090,
+          "locations": 53439
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19477,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            8,
+            8
+          ],
+          "signatures": 19225,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14098,
+          "locations": 53439
+        }
+      }
+    },
+    {
+      "d": 9,
+      "kind": "XC",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19539,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 19535,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14086,
+          "locations": 53439
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19477,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            8,
+            8
+          ],
+          "signatures": 19237,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14096,
+          "locations": 53439
+        }
+      }
+    },
+    {
+      "d": 9,
+      "kind": "XC",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19539,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 19535,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14090,
+          "locations": 53439
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 19477,
+          "locations": 65805
+        },
+        "exchanged": {
+          "distances": [
+            8,
+            8
+          ],
+          "signatures": 19225,
+          "locations": 65805
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 14098,
+          "locations": 53439
+        }
+      }
+    },
+    {
+      "d": 9,
+      "kind": "SWAP",
+      "launch_phase": 0,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 21518,
+          "locations": 72690
+        },
+        "exchanged": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 21510,
+          "locations": 72690
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 15528,
+          "locations": 58794
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 21518,
+          "locations": 72690
+        },
+        "exchanged": {
+          "distances": [
+            8,
+            8
+          ],
+          "signatures": 21234,
+          "locations": 72690
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 15530,
+          "locations": 58794
+        }
+      }
+    },
+    {
+      "d": 9,
+      "kind": "SWAP",
+      "launch_phase": 1,
+      "flows": 15,
+      "Z": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 21518,
+          "locations": 72690
+        },
+        "exchanged": {
+          "distances": [
+            5,
+            5
+          ],
+          "signatures": 21510,
+          "locations": 72690
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 15534,
+          "locations": 58794
+        }
+      },
+      "X": {
+        "native": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 21518,
+          "locations": 72690
+        },
+        "exchanged": {
+          "distances": [
+            8,
+            8
+          ],
+          "signatures": 21234,
+          "locations": 72690
+        },
+        "protected": {
+          "distances": [
+            9,
+            9
+          ],
+          "signatures": 15532,
+          "locations": 58794
+        }
+      }
+    }
+  ],
+  "route_trials": [
+    {
+      "d": 3,
+      "flows": 15,
+      "Z": {
+        "rounds": 280,
+        "detectors": 11776,
+        "reports": 16399,
+        "distances": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "signatures": 23663,
+        "locations": 136446
+      },
+      "X": {
+        "rounds": 280,
+        "detectors": 11776,
+        "reports": 16399,
+        "distances": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "signatures": 23659,
+        "locations": 136446
+      }
+    },
+    {
+      "d": 5,
+      "flows": 15,
+      "Z": {
+        "rounds": 420,
+        "detectors": 52992,
+        "reports": 64485,
+        "distances": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "signatures": 124027,
+        "locations": 526180,
+        "witnesses": [
+          {
+            "distance": 5,
+            "mask": 1,
+            "faults": [
+              [
+                2516,
+                "CX",
+                [
+                  340,
+                  381
+                ],
+                "XI"
+              ],
+              [
+                2517,
+                "CX",
+                [
+                  420,
+                  462
+                ],
+                "XI"
+              ],
+              [
+                2518,
+                "CX",
+                [
+                  422,
+                  379
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  379,
+                  421
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  381,
+                  423
+                ],
+                "XI"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 2,
+            "faults": [
+              [
+                2516,
+                "CX",
+                [
+                  346,
+                  387
+                ],
+                "XI"
+              ],
+              [
+                2517,
+                "CX",
+                [
+                  426,
+                  468
+                ],
+                "XI"
+              ],
+              [
+                2518,
+                "CX",
+                [
+                  428,
+                  385
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  385,
+                  427
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  387,
+                  429
+                ],
+                "XI"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 4,
+            "faults": [
+              [
+                2516,
+                "CX",
+                [
+                  352,
+                  393
+                ],
+                "XI"
+              ],
+              [
+                2517,
+                "CX",
+                [
+                  432,
+                  474
+                ],
+                "XI"
+              ],
+              [
+                2518,
+                "CX",
+                [
+                  434,
+                  391
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  391,
+                  433
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  393,
+                  435
+                ],
+                "XI"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 8,
+            "faults": [
+              [
+                2516,
+                "CX",
+                [
+                  358,
+                  399
+                ],
+                "XI"
+              ],
+              [
+                2517,
+                "CX",
+                [
+                  438,
+                  480
+                ],
+                "XI"
+              ],
+              [
+                2518,
+                "CX",
+                [
+                  440,
+                  397
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  397,
+                  439
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  399,
+                  441
+                ],
+                "XI"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 16,
+            "faults": [
+              [
+                2516,
+                "CX",
+                [
+                  364,
+                  405
+                ],
+                "XI"
+              ],
+              [
+                2517,
+                "CX",
+                [
+                  444,
+                  486
+                ],
+                "XI"
+              ],
+              [
+                2518,
+                "CX",
+                [
+                  446,
+                  403
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  403,
+                  445
+                ],
+                "XI"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  405,
+                  447
+                ],
+                "XI"
+              ]
+            ]
+          }
+        ]
+      },
+      "X": {
+        "rounds": 420,
+        "detectors": 52992,
+        "reports": 64485,
+        "distances": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "signatures": 123999,
+        "locations": 526180,
+        "witnesses": [
+          {
+            "distance": 5,
+            "mask": 1,
+            "faults": [
+              [
+                2515,
+                "RX",
+                [
+                  130
+                ],
+                "Z"
+              ],
+              [
+                2515,
+                "RX",
+                [
+                  298
+                ],
+                "Z"
+              ],
+              [
+                2516,
+                "CX",
+                [
+                  129,
+                  88
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  256,
+                  214
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  424,
+                  382
+                ],
+                "IZ"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 2,
+            "faults": [
+              [
+                2515,
+                "RX",
+                [
+                  136
+                ],
+                "Z"
+              ],
+              [
+                2515,
+                "RX",
+                [
+                  304
+                ],
+                "Z"
+              ],
+              [
+                2516,
+                "CX",
+                [
+                  135,
+                  94
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  262,
+                  220
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  430,
+                  388
+                ],
+                "IZ"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 4,
+            "faults": [
+              [
+                2515,
+                "RX",
+                [
+                  142
+                ],
+                "Z"
+              ],
+              [
+                2515,
+                "RX",
+                [
+                  310
+                ],
+                "Z"
+              ],
+              [
+                2516,
+                "CX",
+                [
+                  141,
+                  100
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  268,
+                  226
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  436,
+                  394
+                ],
+                "IZ"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 8,
+            "faults": [
+              [
+                2515,
+                "RX",
+                [
+                  148
+                ],
+                "Z"
+              ],
+              [
+                2515,
+                "RX",
+                [
+                  316
+                ],
+                "Z"
+              ],
+              [
+                2516,
+                "CX",
+                [
+                  147,
+                  106
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  274,
+                  232
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  442,
+                  400
+                ],
+                "IZ"
+              ]
+            ]
+          },
+          {
+            "distance": 5,
+            "mask": 16,
+            "faults": [
+              [
+                2515,
+                "RX",
+                [
+                  154
+                ],
+                "Z"
+              ],
+              [
+                2515,
+                "RX",
+                [
+                  322
+                ],
+                "Z"
+              ],
+              [
+                2516,
+                "CX",
+                [
+                  153,
+                  112
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  280,
+                  238
+                ],
+                "IZ"
+              ],
+              [
+                2519,
+                "CX",
+                [
+                  448,
+                  406
+                ],
+                "IZ"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

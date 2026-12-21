@@ -1,0 +1,248 @@
+[
+  {
+    "d": 7,
+    "template": "NARROW",
+    "chain": [
+      2352,
+      2648,
+      2944,
+      3240
+    ],
+    "hits": [
+      [
+        8,
+        8,
+        0
+      ],
+      [
+        11,
+        9,
+        0
+      ]
+    ],
+    "packet": 0,
+    "remaining": [],
+    "steps": [
+      {
+        "t": 2,
+        "input_cells": 2,
+        "candidates": 116,
+        "valid": 72,
+        "winners": [
+          [
+            10,
+            8,
+            0
+          ]
+        ],
+        "remaining": 0,
+        "cumulative": 0
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "template": "S+NARROW",
+    "chain": [
+      2760,
+      3056,
+      3352,
+      3648
+    ],
+    "hits": [
+      [
+        8,
+        8,
+        0
+      ],
+      [
+        11,
+        9,
+        0
+      ]
+    ],
+    "packet": 0,
+    "remaining": [],
+    "steps": [
+      {
+        "t": 2,
+        "input_cells": 2,
+        "candidates": 116,
+        "valid": 72,
+        "winners": [
+          [
+            10,
+            8,
+            0
+          ]
+        ],
+        "remaining": 0,
+        "cumulative": 0
+      }
+    ]
+  },
+  {
+    "d": 7,
+    "template": "DUMP+NARROW",
+    "chain": [
+      2712,
+      3008,
+      3304,
+      3600
+    ],
+    "hits": [
+      [
+        8,
+        8,
+        0
+      ],
+      [
+        11,
+        9,
+        0
+      ]
+    ],
+    "packet": 0,
+    "remaining": [],
+    "steps": [
+      {
+        "t": 2,
+        "input_cells": 2,
+        "candidates": 116,
+        "valid": 72,
+        "winners": [
+          [
+            10,
+            8,
+            0
+          ]
+        ],
+        "remaining": 0,
+        "cumulative": 0
+      }
+    ]
+  },
+  {
+    "d": 9,
+    "template": "NARROW",
+    "chain": [
+      5370,
+      5860,
+      6350,
+      6840
+    ],
+    "hits": [
+      [
+        11,
+        10,
+        1
+      ],
+      [
+        14,
+        12,
+        1
+      ]
+    ],
+    "packet": 0,
+    "remaining": [],
+    "steps": [
+      {
+        "t": 2,
+        "input_cells": 2,
+        "candidates": 120,
+        "valid": 51,
+        "winners": [
+          [
+            13,
+            11,
+            0
+          ]
+        ],
+        "remaining": 0,
+        "cumulative": 0
+      }
+    ]
+  },
+  {
+    "d": 9,
+    "template": "S+NARROW",
+    "chain": [
+      6210,
+      6700,
+      7190,
+      7680
+    ],
+    "hits": [
+      [
+        11,
+        10,
+        1
+      ],
+      [
+        14,
+        12,
+        1
+      ]
+    ],
+    "packet": 0,
+    "remaining": [],
+    "steps": [
+      {
+        "t": 2,
+        "input_cells": 2,
+        "candidates": 120,
+        "valid": 51,
+        "winners": [
+          [
+            13,
+            11,
+            0
+          ]
+        ],
+        "remaining": 0,
+        "cumulative": 0
+      }
+    ]
+  },
+  {
+    "d": 9,
+    "template": "DUMP+NARROW",
+    "chain": [
+      6130,
+      6620,
+      7110,
+      7600
+    ],
+    "hits": [
+      [
+        11,
+        10,
+        1
+      ],
+      [
+        14,
+        12,
+        1
+      ]
+    ],
+    "packet": 0,
+    "remaining": [],
+    "steps": [
+      {
+        "t": 2,
+        "input_cells": 2,
+        "candidates": 120,
+        "valid": 51,
+        "winners": [
+          [
+            13,
+            11,
+            0
+          ]
+        ],
+        "remaining": 0,
+        "cumulative": 0
+      }
+    ]
+  }
+]

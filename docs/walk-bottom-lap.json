@@ -1,0 +1,69 @@
+{
+  "d": 7,
+  "rounds": 112,
+  "p": 0.001,
+  "sectors": 10,
+  "projected": {
+    "walk": 13483,
+    "cross": 13483
+  },
+  "tests": [
+    {
+      "gait": "walk",
+      "start": 0,
+      "singles": {
+        "correct": 120
+      },
+      "pairs": [
+        {
+          "correct": 7260
+        },
+        {
+          "correct": 14400
+        },
+        {
+          "correct": 14400
+        }
+      ],
+      "phases": 5
+    },
+    {
+      "gait": "walk",
+      "start": 1,
+      "singles": {
+        "correct": 120
+      },
+      "pairs": [
+        {
+          "correct": 7260
+        },
+        {
+          "correct": 14400
+        },
+        {
+          "correct": 14400
+        }
+      ],
+      "phases": 5
+    },
+    {
+      "gait": "cross",
+      "start": 0,
+      "singles": {
+        "correct": 120
+      },
+      "pairs": [
+        {
+          "correct": 7260
+        },
+        {
+          "correct": 14400
+        },
+        {
+          "correct": 14400
+        }
+      ],
+      "phases": 10
+    }
+  ]
+}

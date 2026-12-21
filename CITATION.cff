@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the simulator and the underlying papers for the constructions you use."
+title: "A clocked quantum processor and a walking surface-code extension"
+type: software
+authors:
+  - family-names: Peterson
+    given-names: Eric
+license: MIT
+keywords:
+  - quantum error correction
+  - surface codes
+  - lattice surgery
+  - simulation

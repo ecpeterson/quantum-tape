@@ -1,0 +1,346 @@
+{
+  "description": "One detector slice per transaction. Compares gauge and boundary deltas, cumulative XOR, promotions, unresolved hits and retained hints to Front for every slice. Mapped simulations compare external ports over a physical and a dense stream. Timings count enabled clocks, excluding host stalls.",
+  "rtl_checked": 4693,
+  "mapped_checked": 260,
+  "runs": [
+    {
+      "d": 5,
+      "trial": "ZZ",
+      "carry": true,
+      "gap": 7,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 96,
+        "origin": [
+          1,
+          0
+        ],
+        "width": 16,
+        "height": 6,
+        "unit_colors": 11,
+        "double_colors": 31,
+        "boundary_labels": [
+          0,
+          8,
+          12,
+          13,
+          24,
+          26,
+          56
+        ],
+        "signs": 6,
+        "physical_slices": 54,
+        "distinct_rom_rows": 33,
+        "clocks_per_slice": 67,
+        "clocks_with_drain": 3752,
+        "sha256": "9ee23fe39704f8d04076feaa010cc8061f9a0c02873d8bcb63e9ca646a3b45af",
+        "shots": 13,
+        "retirements": 728,
+        "set_bits": {
+          "gauge_delta": 601,
+          "boundary_delta": 236,
+          "correction": 1432,
+          "promote": 1,
+          "held": 7239,
+          "hints": 3395,
+          "events": 4084
+        }
+      },
+      "synthesis": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 15352,
+        "flip_flops": 2998,
+        "longest_lut_path": 19,
+        "mapped_retirements": 112
+      }
+    },
+    {
+      "d": 7,
+      "trial": "ZZ",
+      "carry": true,
+      "gap": 9,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 176,
+        "origin": [
+          1,
+          0
+        ],
+        "width": 22,
+        "height": 8,
+        "unit_colors": 11,
+        "double_colors": 31,
+        "boundary_labels": [
+          0,
+          8,
+          12,
+          13,
+          24,
+          26,
+          56
+        ],
+        "signs": 6,
+        "physical_slices": 72,
+        "distinct_rom_rows": 39,
+        "clocks_per_slice": 67,
+        "clocks_with_drain": 4958,
+        "sha256": "b9415e2f9c8d630d8bf59bd03540348ca8a0dfa7113f1507154f735c5bb4a09e",
+        "shots": 13,
+        "retirements": 962,
+        "set_bits": {
+          "gauge_delta": 1092,
+          "boundary_delta": 318,
+          "correction": 2651,
+          "promote": 22,
+          "held": 19328,
+          "hints": 6714,
+          "events": 10954
+        }
+      },
+      "synthesis": {
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 25995,
+        "flip_flops": 5257,
+        "longest_lut_path": 22,
+        "mapped_retirements": 148
+      }
+    },
+    {
+      "d": 5,
+      "trial": "ZZ",
+      "carry": true,
+      "gap": 0,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 96,
+        "origin": [
+          1,
+          0
+        ],
+        "width": 16,
+        "height": 6,
+        "unit_colors": 11,
+        "double_colors": 31,
+        "boundary_labels": [
+          0,
+          8,
+          12,
+          13,
+          24,
+          26,
+          56
+        ],
+        "signs": 6,
+        "physical_slices": 40,
+        "distinct_rom_rows": 25,
+        "clocks_per_slice": 67,
+        "clocks_with_drain": 2814,
+        "sha256": "4340f6fcb80b8064ae980682bf25a4d490af0e5cc483daead55d7e36fd972cbd",
+        "shots": 13,
+        "retirements": 546,
+        "set_bits": {
+          "gauge_delta": 416,
+          "boundary_delta": 154,
+          "correction": 994,
+          "promote": 1,
+          "held": 5461,
+          "hints": 2493,
+          "events": 3076
+        }
+      }
+    },
+    {
+      "d": 5,
+      "trial": "XX",
+      "carry": true,
+      "gap": 0,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 72,
+        "origin": [
+          0,
+          1
+        ],
+        "width": 18,
+        "height": 4,
+        "unit_colors": 8,
+        "double_colors": 28,
+        "boundary_labels": [
+          0,
+          1
+        ],
+        "signs": 1,
+        "physical_slices": 40,
+        "distinct_rom_rows": 14,
+        "clocks_per_slice": 55,
+        "clocks_with_drain": 2310,
+        "sha256": "c509bfcf03bc3d6ee89f5403c5a545527a7027c1c97c9accfc85576b61b9117f",
+        "shots": 13,
+        "retirements": 546,
+        "set_bits": {
+          "gauge_delta": 0,
+          "boundary_delta": 62,
+          "correction": 267,
+          "promote": 0,
+          "held": 5215,
+          "hints": 2620,
+          "events": 2929
+        }
+      }
+    },
+    {
+      "d": 5,
+      "trial": "XZ",
+      "carry": true,
+      "gap": 0,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 96,
+        "origin": [
+          1,
+          0
+        ],
+        "width": 16,
+        "height": 6,
+        "unit_colors": 11,
+        "double_colors": 31,
+        "boundary_labels": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "signs": 3,
+        "physical_slices": 40,
+        "distinct_rom_rows": 27,
+        "clocks_per_slice": 67,
+        "clocks_with_drain": 2814,
+        "sha256": "7a652236a5cbc3d5112608ff4ec62769a01ae6dddfcd8efe52fb9ef60054c584",
+        "shots": 13,
+        "retirements": 546,
+        "set_bits": {
+          "gauge_delta": 146,
+          "boundary_delta": 52,
+          "correction": 220,
+          "promote": 0,
+          "held": 5312,
+          "hints": 2288,
+          "events": 2991
+        }
+      }
+    },
+    {
+      "d": 5,
+      "trial": "ZZ",
+      "carry": true,
+      "gap": 7,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 96,
+        "origin": [
+          1,
+          0
+        ],
+        "width": 16,
+        "height": 6,
+        "unit_colors": 11,
+        "double_colors": 31,
+        "boundary_labels": [
+          0,
+          16,
+          17,
+          20,
+          48,
+          50,
+          56,
+          112
+        ],
+        "signs": 7,
+        "physical_slices": 78,
+        "distinct_rom_rows": 46,
+        "clocks_per_slice": 67,
+        "clocks_with_drain": 5360,
+        "sha256": "bb9526987dbc640d7434f3355600aa3e4139e7716ea0dd86cd9152e553cbede9",
+        "shots": 13,
+        "retirements": 1040,
+        "set_bits": {
+          "gauge_delta": 698,
+          "boundary_delta": 255,
+          "correction": 1769,
+          "promote": 1,
+          "held": 10538,
+          "hints": 4924,
+          "events": 5950
+        }
+      },
+      "registers": 4,
+      "pairs": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "d": 7,
+      "trial": "live",
+      "carry": false,
+      "gap": null,
+      "seed": 7331,
+      "physical_shots": 8,
+      "p": 0.001,
+      "extra_patterns": 5,
+      "verify": {
+        "sites": 112,
+        "origin": [
+          1,
+          0
+        ],
+        "width": 14,
+        "height": 8,
+        "unit_colors": 11,
+        "double_colors": 31,
+        "boundary_labels": [
+          0,
+          1
+        ],
+        "signs": 1,
+        "physical_slices": 23,
+        "distinct_rom_rows": 13,
+        "clocks_per_slice": 67,
+        "clocks_with_drain": 1675,
+        "sha256": "e9939b6caf58f8da35341d77d6f78191f791f42158974f6d375ac84adaf455ba",
+        "shots": 13,
+        "retirements": 325,
+        "set_bits": {
+          "gauge_delta": 41,
+          "boundary_delta": 21,
+          "correction": 71,
+          "promote": 7,
+          "held": 4164,
+          "hints": 1361,
+          "events": 2349
+        }
+      }
+    }
+  ]
+}

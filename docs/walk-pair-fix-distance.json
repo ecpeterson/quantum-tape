@@ -1,0 +1,105 @@
+{
+  "d": 7,
+  "stim": "1.16.0",
+  "p": 0.001,
+  "signs": 11,
+  "max_terms": 4,
+  "audits": [
+    {
+      "template": "FIX0",
+      "detectors": 62283,
+      "shared_checks": 0,
+      "signatures": 1149009,
+      "arity_counts": [
+        0,
+        20721,
+        306052,
+        204535,
+        617701
+      ],
+      "lower_bound": 5,
+      "adjacent_pairs": 104495343,
+      "star_tests": 234962
+    },
+    {
+      "template": "(PORT+CX)->FIX0",
+      "detectors": 104715,
+      "shared_checks": 288,
+      "signatures": 1936370,
+      "arity_counts": [
+        0,
+        34905,
+        515998,
+        343393,
+        1042074
+      ],
+      "lower_bound": 5,
+      "adjacent_pairs": 176534275,
+      "star_tests": 398670
+    },
+    {
+      "template": "(PORT+WAIT)->FIX0",
+      "detectors": 97419,
+      "shared_checks": 288,
+      "signatures": 1799979,
+      "arity_counts": [
+        0,
+        32525,
+        479380,
+        321331,
+        966743
+      ],
+      "lower_bound": 5,
+      "adjacent_pairs": 163715411,
+      "star_tests": 366382
+    },
+    {
+      "template": "FIX1",
+      "detectors": 62331,
+      "shared_checks": 0,
+      "signatures": 1150665,
+      "arity_counts": [
+        0,
+        20703,
+        306435,
+        204456,
+        619071
+      ],
+      "lower_bound": 5,
+      "adjacent_pairs": 104725751,
+      "star_tests": 234938
+    },
+    {
+      "template": "(PORT+CX)->FIX1",
+      "detectors": 104763,
+      "shared_checks": 288,
+      "signatures": 1938026,
+      "arity_counts": [
+        0,
+        34887,
+        516381,
+        343314,
+        1043444
+      ],
+      "lower_bound": 5,
+      "adjacent_pairs": 176764683,
+      "star_tests": 398646
+    },
+    {
+      "template": "(PORT+WAIT)->FIX1",
+      "detectors": 97467,
+      "shared_checks": 288,
+      "signatures": 1801635,
+      "arity_counts": [
+        0,
+        32507,
+        479763,
+        321252,
+        968113
+      ],
+      "lower_bound": 5,
+      "adjacent_pairs": 163945819,
+      "star_tests": 366358
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "flow": {
+    "templates": 46,
+    "addressed_gates": 30,
+    "disjoint_pairs": 386,
+    "joins": 377,
+    "reads": 356,
+    "css_preparations": 347,
+    "source_preparations": 4,
+    "fused_valid_duals": 32
+  },
+  "initial_X_coefficients": 512,
+  "minimal_bad_supports": {
+    "3": 35,
+    "5": 168
+  },
+  "ccz_zero_xor_by_weight": [
+    1,
+    0,
+    0,
+    7,
+    7,
+    0,
+    0,
+    1
+  ],
+  "independent_raw_Z_only": {
+    "1/1000": {
+      "batch_accept": 0.9851045810483217,
+      "accepted_Z": 3.510537795740123e-08,
+      "release": 0.9999768659376117,
+      "conditional_infidelity": 2.45737619821671e-07
+    },
+    "1/100": {
+      "batch_accept": 0.860090333670424,
+      "accepted_Z": 3.608768396532329e-05,
+      "release": 0.9809859494597148,
+      "conditional_infidelity": 0.0002525864403335626
+    },
+    "1/2": {
+      "batch_accept": 0.0625,
+      "accepted_Z": 0.5,
+      "release": 5.236332516851936e-06,
+      "conditional_infidelity": 0.875
+    }
+  }
+}

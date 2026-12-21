@@ -1,0 +1,2937 @@
+{
+  "d": 7,
+  "seed": 42,
+  "gate_probabilities": {
+    "low": 0.0001,
+    "high": 0.001
+  },
+  "live": {
+    "combined": {
+      "comparisons": 3927,
+      "period": 64,
+      "hits": 8,
+      "reads": [
+        126,
+        64,
+        0
+      ],
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "reply": "1101",
+      "corrected_packets": [
+        {
+          "lap": 2,
+          "raw": 817,
+          "signs": 785,
+          "x": 17,
+          "z": 18
+        },
+        {
+          "lap": 3,
+          "raw": 777,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        },
+        {
+          "lap": 31,
+          "raw": 9869,
+          "signs": 1677,
+          "x": 14,
+          "z": 0
+        },
+        {
+          "lap": 32,
+          "raw": 1119,
+          "signs": 95,
+          "x": 17,
+          "z": 2
+        }
+      ],
+      "locations": [
+        [
+          117,
+          28256
+        ],
+        [
+          119,
+          28848
+        ],
+        [
+          121,
+          29423
+        ],
+        [
+          232,
+          59769
+        ],
+        [
+          233,
+          60048
+        ],
+        [
+          3471,
+          910802
+        ],
+        [
+          3472,
+          911088
+        ],
+        [
+          3473,
+          911188
+        ]
+      ]
+    },
+    "readout": {
+      "comparisons": 3927,
+      "period": 64,
+      "hits": 217,
+      "reads": [
+        4642,
+        0,
+        0
+      ],
+      "commits": 35,
+      "launches": 15,
+      "seam_requests": 3360,
+      "reply": "1101",
+      "corrected_packets": [
+        {
+          "lap": 2,
+          "raw": 784,
+          "signs": 785,
+          "x": 17,
+          "z": 18
+        },
+        {
+          "lap": 3,
+          "raw": 1545,
+          "signs": 1801,
+          "x": 24,
+          "z": 10
+        },
+        {
+          "lap": 5,
+          "raw": 10006,
+          "signs": 9494,
+          "x": 3,
+          "z": 18
+        },
+        {
+          "lap": 6,
+          "raw": 130,
+          "signs": 194,
+          "x": 3,
+          "z": 29
+        },
+        {
+          "lap": 7,
+          "raw": 8210,
+          "signs": 8722,
+          "x": 17,
+          "z": 13
+        },
+        {
+          "lap": 8,
+          "raw": 399,
+          "signs": 903,
+          "x": 30,
+          "z": 27
+        },
+        {
+          "lap": 11,
+          "raw": 348,
+          "signs": 284,
+          "x": 14,
+          "z": 25
+        },
+        {
+          "lap": 12,
+          "raw": 1753,
+          "signs": 1745,
+          "x": 23,
+          "z": 19
+        },
+        {
+          "lap": 14,
+          "raw": 85,
+          "signs": 53,
+          "x": 31,
+          "z": 16
+        },
+        {
+          "lap": 16,
+          "raw": 450,
+          "signs": 386,
+          "x": 2,
+          "z": 3
+        },
+        {
+          "lap": 17,
+          "raw": 443,
+          "signs": 427,
+          "x": 9,
+          "z": 14
+        },
+        {
+          "lap": 20,
+          "raw": 1013,
+          "signs": 1012,
+          "x": 2,
+          "z": 28
+        },
+        {
+          "lap": 24,
+          "raw": 287,
+          "signs": 317,
+          "x": 3,
+          "z": 31
+        },
+        {
+          "lap": 25,
+          "raw": 103,
+          "signs": 102,
+          "x": 5,
+          "z": 28
+        },
+        {
+          "lap": 28,
+          "raw": 1838,
+          "signs": 1934,
+          "x": 25,
+          "z": 30
+        },
+        {
+          "lap": 29,
+          "raw": 8981,
+          "signs": 8980,
+          "x": 13,
+          "z": 6
+        },
+        {
+          "lap": 30,
+          "raw": 1444,
+          "signs": 1188,
+          "x": 3,
+          "z": 20
+        },
+        {
+          "lap": 31,
+          "raw": 1677,
+          "signs": 1165,
+          "x": 14,
+          "z": 16
+        },
+        {
+          "lap": 32,
+          "raw": 543,
+          "signs": 607,
+          "x": 17,
+          "z": 2
+        }
+      ],
+      "differing_laps": [
+        31,
+        32
+      ],
+      "propagated": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "flips": 127,
+      "p": 0.0001,
+      "laps_with_hits": 32
+    }
+  },
+  "low_narrow": {
+    "comparisons": 113,
+    "detectors": 30960,
+    "hits": 37,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 7448,
+    "stalls": 0,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 24,
+        "peak": 8,
+        "winners": 13,
+        "reads": 2368,
+        "scan_clocks": 3347,
+        "forwarded": 2
+      },
+      {
+        "slots": 16,
+        "peak": 2,
+        "winners": 1,
+        "reads": 128,
+        "scan_clocks": 164,
+        "forwarded": 0
+      }
+    ],
+    "physical": 8,
+    "decoded": 8
+  },
+  "mapped_narrow": {
+    "engine": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 20890,
+      "flip_flops": 8084,
+      "longest_lut_path": 21
+    },
+    "comparisons": 113,
+    "detectors": 30960,
+    "hits": 37,
+    "period": 1,
+    "depth": 8,
+    "latency": 1,
+    "last": 4335,
+    "stalls": 3505,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 24,
+        "winners": 12,
+        "reads": 2368,
+        "forwarded": 4
+      },
+      {
+        "slots": 16,
+        "winners": 1,
+        "reads": 256,
+        "forwarded": 0
+      }
+    ],
+    "physical": 8,
+    "decoded": 8
+  },
+  "low_head": {
+    "comparisons": 113,
+    "detectors": 28152,
+    "hits": 50,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 8039,
+    "stalls": 176,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 24,
+        "peak": 12,
+        "winners": 17,
+        "reads": 3200,
+        "scan_clocks": 4645,
+        "forwarded": 0
+      },
+      {
+        "slots": 16,
+        "peak": 0,
+        "winners": 0,
+        "reads": 0,
+        "scan_clocks": 0,
+        "forwarded": 0
+      }
+    ],
+    "physical": 9,
+    "decoded": 9
+  },
+  "job": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 1418,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 267391,
+    "stalls": 16004,
+    "pending": 53,
+    "pending_hits": 66,
+    "levels": [
+      {
+        "slots": 24,
+        "peak": 17,
+        "winners": 485,
+        "reads": 90752,
+        "scan_clocks": 127168,
+        "forwarded": 219
+      },
+      {
+        "slots": 16,
+        "peak": 13,
+        "winners": 31,
+        "reads": 14016,
+        "scan_clocks": 22638,
+        "forwarded": 66
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "NARROW",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "T+Y",
+        "physical": 9,
+        "decoded": 9
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 577,
+        "decoded": 577
+      },
+      {
+        "name": "T+Y",
+        "physical": 513,
+        "decoded": 513
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 12,
+        "decoded": 12
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 21,
+        "decoded": 21
+      },
+      {
+        "name": "T+Y",
+        "physical": 8,
+        "decoded": 14
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 0,
+        "decoded": 16
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 18,
+        "decoded": 19
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 65
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 273,
+        "decoded": 17
+      },
+      {
+        "name": "T+Y",
+        "physical": 4,
+        "decoded": 4
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 560,
+        "decoded": 816
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 256,
+        "decoded": 256
+      },
+      {
+        "name": "T+Y",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 224,
+        "decoded": 192
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 552,
+        "decoded": 552
+      },
+      {
+        "name": "T+Y",
+        "physical": 528,
+        "decoded": 528
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 289,
+        "decoded": 289
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S",
+        "physical": 68,
+        "decoded": 68
+      },
+      {
+        "name": "CHECK",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "containment"
+  },
+  "priority": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 1418,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 259833,
+    "stalls": 8446,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 24,
+        "peak": 17,
+        "winners": 530,
+        "reads": 90752,
+        "scan_clocks": 127168,
+        "forwarded": 59
+      },
+      {
+        "slots": 16,
+        "peak": 5,
+        "winners": 36,
+        "reads": 3776,
+        "scan_clocks": 4763,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "NARROW",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "T+Y",
+        "physical": 9,
+        "decoded": 9
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 80,
+        "decoded": 64
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 64
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 577,
+        "decoded": 1
+      },
+      {
+        "name": "T+Y",
+        "physical": 513,
+        "decoded": 513
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 12,
+        "decoded": 12
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 21,
+        "decoded": 21
+      },
+      {
+        "name": "T+Y",
+        "physical": 8,
+        "decoded": 14
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 0,
+        "decoded": 16
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 18,
+        "decoded": 19
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 65
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 273,
+        "decoded": 17
+      },
+      {
+        "name": "T+Y",
+        "physical": 4,
+        "decoded": 132
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 32
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 560,
+        "decoded": 528
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 256,
+        "decoded": 384
+      },
+      {
+        "name": "T+Y",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 224,
+        "decoded": 224
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 552,
+        "decoded": 552
+      },
+      {
+        "name": "T+Y",
+        "physical": 528,
+        "decoded": 528
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 289,
+        "decoded": 289
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 129
+      },
+      {
+        "name": "S",
+        "physical": 68,
+        "decoded": 68
+      },
+      {
+        "name": "CHECK",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 0,
+        "decoded": 32
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "count",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [
+        4,
+        5,
+        6,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22,
+        31,
+        34
+      ],
+      "propagated": {
+        "selector": 9170,
+        "z": 2,
+        "x0": 0
+      },
+      "canonical": {
+        "selector": 25726,
+        "z": 1,
+        "x0": 0
+      },
+      "canonical_word": 58494,
+      "selector_disagreements": [
+        2,
+        5,
+        7,
+        8,
+        9,
+        10,
+        14
+      ],
+      "check_probabilities": [
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "acceptance": "0",
+      "accepted_infidelity_mass": "0",
+      "conditional_infidelity": null
+    }
+  },
+  "chan_low": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 1418,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 251410,
+    "stalls": 0,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 20,
+        "peak": 15,
+        "winners": 593,
+        "reads": 68064,
+        "scan_clocks": 68064,
+        "forwarded": 8
+      },
+      {
+        "slots": 8,
+        "peak": 2,
+        "winners": 4,
+        "reads": 512,
+        "scan_clocks": 628,
+        "forwarded": 0
+      },
+      {
+        "slots": 4,
+        "peak": 0,
+        "winners": 0,
+        "reads": 0,
+        "scan_clocks": 0,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "NARROW",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "T+Y",
+        "physical": 9,
+        "decoded": 9
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 577,
+        "decoded": 577
+      },
+      {
+        "name": "T+Y",
+        "physical": 513,
+        "decoded": 513
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 12,
+        "decoded": 12
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 21,
+        "decoded": 21
+      },
+      {
+        "name": "T+Y",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 18,
+        "decoded": 18
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 273,
+        "decoded": 273
+      },
+      {
+        "name": "T+Y",
+        "physical": 4,
+        "decoded": 4
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 560,
+        "decoded": 560
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 256,
+        "decoded": 256
+      },
+      {
+        "name": "T+Y",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 224,
+        "decoded": 224
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 552,
+        "decoded": 552
+      },
+      {
+        "name": "T+Y",
+        "physical": 528,
+        "decoded": 528
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 289,
+        "decoded": 289
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S",
+        "physical": 68,
+        "decoded": 68
+      },
+      {
+        "name": "CHECK",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "count",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [],
+      "propagated": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "canonical": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "canonical_word": 0,
+      "selector_disagreements": [],
+      "check_probabilities": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "acceptance": "1",
+      "accepted_infidelity_mass": "0",
+      "conditional_infidelity": "0"
+    },
+    "trim": false,
+    "arity": {
+      "1": 75,
+      "2": 345,
+      "3": 47,
+      "4": 126
+    },
+    "deadlines": {
+      "selector": {
+        "count": 15,
+        "min_spare_clocks": 3317
+      },
+      "packet": {
+        "count": 35,
+        "min_spare_clocks": 865
+      }
+    },
+    "modeled_stalls": {
+      "32": 8045,
+      "48": 835,
+      "64": 0,
+      "80": 0,
+      "96": 0,
+      "128": 0,
+      "160": 0,
+      "192": 0,
+      "240": 0,
+      "256": 0
+    }
+  },
+  "trim_low": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 1418,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 251410,
+    "stalls": 0,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 20,
+        "peak": 15,
+        "winners": 593,
+        "reads": 31391,
+        "scan_clocks": 31391,
+        "forwarded": 8
+      },
+      {
+        "slots": 8,
+        "peak": 2,
+        "winners": 4,
+        "reads": 512,
+        "scan_clocks": 628,
+        "forwarded": 0
+      },
+      {
+        "slots": 4,
+        "peak": 0,
+        "winners": 0,
+        "reads": 0,
+        "scan_clocks": 0,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "NARROW",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "T+Y",
+        "physical": 9,
+        "decoded": 9
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 577,
+        "decoded": 577
+      },
+      {
+        "name": "T+Y",
+        "physical": 513,
+        "decoded": 513
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 12,
+        "decoded": 12
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 21,
+        "decoded": 21
+      },
+      {
+        "name": "T+Y",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 18,
+        "decoded": 18
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 273,
+        "decoded": 273
+      },
+      {
+        "name": "T+Y",
+        "physical": 4,
+        "decoded": 4
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 560,
+        "decoded": 560
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 256,
+        "decoded": 256
+      },
+      {
+        "name": "T+Y",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 224,
+        "decoded": 224
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 552,
+        "decoded": 552
+      },
+      {
+        "name": "T+Y",
+        "physical": 528,
+        "decoded": 528
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 289,
+        "decoded": 289
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S",
+        "physical": 68,
+        "decoded": 68
+      },
+      {
+        "name": "CHECK",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "count",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [],
+      "propagated": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "canonical": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "canonical_word": 0,
+      "selector_disagreements": [],
+      "check_probabilities": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "acceptance": "1",
+      "accepted_infidelity_mass": "0",
+      "conditional_infidelity": "0"
+    },
+    "trim": true,
+    "arity": {
+      "1": 75,
+      "2": 345,
+      "3": 47,
+      "4": 126
+    },
+    "deadlines": {
+      "selector": {
+        "count": 15,
+        "min_spare_clocks": 3317
+      },
+      "packet": {
+        "count": 35,
+        "min_spare_clocks": 1010
+      }
+    },
+    "modeled_stalls": {
+      "32": 74,
+      "48": 0,
+      "64": 0,
+      "80": 0,
+      "96": 0,
+      "128": 0,
+      "160": 0,
+      "192": 0,
+      "240": 0,
+      "256": 0
+    },
+    "engine": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 12934,
+      "flip_flops": 8117,
+      "longest_lut_path": 22
+    }
+  },
+  "strict_low": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 1418,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 251410,
+    "stalls": 0,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 20,
+        "peak": 15,
+        "winners": 593,
+        "reads": 31391,
+        "scan_clocks": 31391,
+        "forwarded": 8
+      },
+      {
+        "slots": 8,
+        "peak": 2,
+        "winners": 4,
+        "reads": 512,
+        "scan_clocks": 628,
+        "forwarded": 0
+      },
+      {
+        "slots": 4,
+        "peak": 0,
+        "winners": 0,
+        "reads": 0,
+        "scan_clocks": 0,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "NARROW",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "T+Y",
+        "physical": 9,
+        "decoded": 9
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 577,
+        "decoded": 577
+      },
+      {
+        "name": "T+Y",
+        "physical": 513,
+        "decoded": 513
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 12,
+        "decoded": 12
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 21,
+        "decoded": 21
+      },
+      {
+        "name": "T+Y",
+        "physical": 8,
+        "decoded": 8
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 17,
+        "decoded": 17
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 18,
+        "decoded": 18
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 273,
+        "decoded": 273
+      },
+      {
+        "name": "T+Y",
+        "physical": 4,
+        "decoded": 4
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 560,
+        "decoded": 560
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 256,
+        "decoded": 256
+      },
+      {
+        "name": "T+Y",
+        "physical": 80,
+        "decoded": 80
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "T+Y",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 224,
+        "decoded": 224
+      },
+      {
+        "name": "T+Y",
+        "physical": 64,
+        "decoded": 64
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 552,
+        "decoded": 552
+      },
+      {
+        "name": "T+Y",
+        "physical": 528,
+        "decoded": 528
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 289,
+        "decoded": 289
+      },
+      {
+        "name": "T+Y",
+        "physical": 133,
+        "decoded": 133
+      },
+      {
+        "name": "S",
+        "physical": 68,
+        "decoded": 68
+      },
+      {
+        "name": "CHECK",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "containment",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [],
+      "propagated": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "canonical": {
+        "selector": 0,
+        "z": 0,
+        "x0": 0
+      },
+      "canonical_word": 0,
+      "selector_disagreements": [],
+      "check_probabilities": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "acceptance": "1",
+      "accepted_infidelity_mass": "0",
+      "conditional_infidelity": "0"
+    },
+    "trim": true,
+    "arity": {
+      "1": 75,
+      "2": 345,
+      "3": 47,
+      "4": 126
+    },
+    "deadlines": {
+      "selector": {
+        "count": 15,
+        "min_spare_clocks": 3317
+      },
+      "packet": {
+        "count": 35,
+        "min_spare_clocks": 1010
+      }
+    },
+    "modeled_stalls": {
+      "32": 74,
+      "48": 0,
+      "64": 0,
+      "80": 0,
+      "96": 0,
+      "128": 0,
+      "160": 0,
+      "192": 0,
+      "240": 0,
+      "256": 0
+    }
+  },
+  "high_narrow": {
+    "comparisons": 113,
+    "detectors": 30960,
+    "hits": 454,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 46693,
+    "stalls": 34617,
+    "pending": 40,
+    "pending_hits": 47,
+    "levels": [
+      {
+        "slots": 56,
+        "peak": 47,
+        "winners": 84,
+        "reads": 29056,
+        "scan_clocks": 43567,
+        "forwarded": 121
+      },
+      {
+        "slots": 32,
+        "peak": 22,
+        "winners": 15,
+        "reads": 7744,
+        "scan_clocks": 11912,
+        "forwarded": 47
+      }
+    ],
+    "physical": 913,
+    "decoded": 75
+  },
+  "high_head": {
+    "comparisons": 113,
+    "detectors": 28152,
+    "hits": 396,
+    "period": 64,
+    "depth": 8,
+    "latency": 3,
+    "last": 40223,
+    "stalls": 29126,
+    "pending": 29,
+    "pending_hits": 33,
+    "levels": [
+      {
+        "slots": 56,
+        "peak": 54,
+        "winners": 84,
+        "reads": 25344,
+        "scan_clocks": 37203,
+        "forwarded": 91
+      },
+      {
+        "slots": 32,
+        "peak": 27,
+        "winners": 17,
+        "reads": 5824,
+        "scan_clocks": 8688,
+        "forwarded": 33
+      }
+    ],
+    "physical": 9956,
+    "decoded": 9557
+  },
+  "chan_high": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 13596,
+    "period": 128,
+    "depth": 8,
+    "latency": 3,
+    "last": 725942,
+    "stalls": 223204,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 56,
+        "peak": 45,
+        "winners": 5388,
+        "reads": 652608,
+        "scan_clocks": 652608,
+        "forwarded": 774
+      },
+      {
+        "slots": 16,
+        "peak": 11,
+        "winners": 351,
+        "reads": 49536,
+        "scan_clocks": 64572,
+        "forwarded": 19
+      },
+      {
+        "slots": 8,
+        "peak": 3,
+        "winners": 12,
+        "reads": 1216,
+        "scan_clocks": 1564,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 352,
+        "decoded": 352
+      },
+      {
+        "name": "NARROW",
+        "physical": 913,
+        "decoded": 497
+      },
+      {
+        "name": "T+Y",
+        "physical": 9956,
+        "decoded": 9956
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 11,
+        "decoded": 139
+      },
+      {
+        "name": "T+Y",
+        "physical": 355,
+        "decoded": 355
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 19,
+        "decoded": 19
+      },
+      {
+        "name": "T+Y",
+        "physical": 8581,
+        "decoded": 8581
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 813,
+        "decoded": 941
+      },
+      {
+        "name": "T+Y",
+        "physical": 1476,
+        "decoded": 1492
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 349,
+        "decoded": 1365
+      },
+      {
+        "name": "T+Y",
+        "physical": 575,
+        "decoded": 575
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 109,
+        "decoded": 45
+      },
+      {
+        "name": "T+Y",
+        "physical": 210,
+        "decoded": 194
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 812,
+        "decoded": 780
+      },
+      {
+        "name": "T+Y",
+        "physical": 9773,
+        "decoded": 9741
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 946,
+        "decoded": 946
+      },
+      {
+        "name": "T+Y",
+        "physical": 1780,
+        "decoded": 1780
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 811,
+        "decoded": 811
+      },
+      {
+        "name": "T+Y",
+        "physical": 399,
+        "decoded": 399
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 292,
+        "decoded": 292
+      },
+      {
+        "name": "T+Y",
+        "physical": 130,
+        "decoded": 130
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 809,
+        "decoded": 809
+      },
+      {
+        "name": "T+Y",
+        "physical": 584,
+        "decoded": 584
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 318,
+        "decoded": 319
+      },
+      {
+        "name": "T+Y",
+        "physical": 8660,
+        "decoded": 8692
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 469,
+        "decoded": 468
+      },
+      {
+        "name": "T+Y",
+        "physical": 100,
+        "decoded": 101
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 2047,
+        "decoded": 2047
+      },
+      {
+        "name": "T+Y",
+        "physical": 921,
+        "decoded": 921
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 151,
+        "decoded": 151
+      },
+      {
+        "name": "T+Y",
+        "physical": 8760,
+        "decoded": 8760
+      },
+      {
+        "name": "S",
+        "physical": 34,
+        "decoded": 35
+      },
+      {
+        "name": "CHECK",
+        "physical": 33,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "count",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        24,
+        25,
+        26,
+        27,
+        32,
+        33
+      ],
+      "propagated": {
+        "selector": 6912,
+        "z": 6,
+        "x0": 1
+      },
+      "canonical": {
+        "selector": 9043,
+        "z": 1,
+        "x0": 0
+      },
+      "canonical_word": 41811,
+      "selector_disagreements": [
+        9,
+        10,
+        12,
+        13
+      ],
+      "check_probabilities": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "acceptance": "1/8",
+      "accepted_infidelity_mass": "0",
+      "conditional_infidelity": "0"
+    },
+    "trim": false,
+    "arity": {
+      "1": 627,
+      "2": 3160,
+      "3": 529,
+      "4": 1072
+    },
+    "modeled_stalls": {
+      "32": 573101,
+      "48": 512419,
+      "64": 453690,
+      "80": 395941,
+      "96": 338321,
+      "128": 223204,
+      "160": 112235,
+      "192": 31727,
+      "240": 1135,
+      "256": 0
+    }
+  },
+  "trim_high": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 13596,
+    "period": 128,
+    "depth": 8,
+    "latency": 3,
+    "last": 502738,
+    "stalls": 0,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 56,
+        "peak": 45,
+        "winners": 5388,
+        "reads": 297153,
+        "scan_clocks": 297153,
+        "forwarded": 774
+      },
+      {
+        "slots": 16,
+        "peak": 11,
+        "winners": 351,
+        "reads": 49536,
+        "scan_clocks": 64572,
+        "forwarded": 19
+      },
+      {
+        "slots": 8,
+        "peak": 3,
+        "winners": 12,
+        "reads": 1216,
+        "scan_clocks": 1564,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 352,
+        "decoded": 352
+      },
+      {
+        "name": "NARROW",
+        "physical": 913,
+        "decoded": 497
+      },
+      {
+        "name": "T+Y",
+        "physical": 9956,
+        "decoded": 9956
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 11,
+        "decoded": 139
+      },
+      {
+        "name": "T+Y",
+        "physical": 355,
+        "decoded": 355
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 19,
+        "decoded": 19
+      },
+      {
+        "name": "T+Y",
+        "physical": 8581,
+        "decoded": 8581
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 813,
+        "decoded": 941
+      },
+      {
+        "name": "T+Y",
+        "physical": 1476,
+        "decoded": 1492
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 349,
+        "decoded": 1365
+      },
+      {
+        "name": "T+Y",
+        "physical": 575,
+        "decoded": 575
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 109,
+        "decoded": 45
+      },
+      {
+        "name": "T+Y",
+        "physical": 210,
+        "decoded": 194
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 812,
+        "decoded": 780
+      },
+      {
+        "name": "T+Y",
+        "physical": 9773,
+        "decoded": 9741
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 946,
+        "decoded": 946
+      },
+      {
+        "name": "T+Y",
+        "physical": 1780,
+        "decoded": 1780
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 811,
+        "decoded": 811
+      },
+      {
+        "name": "T+Y",
+        "physical": 399,
+        "decoded": 399
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 292,
+        "decoded": 292
+      },
+      {
+        "name": "T+Y",
+        "physical": 130,
+        "decoded": 130
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 809,
+        "decoded": 809
+      },
+      {
+        "name": "T+Y",
+        "physical": 584,
+        "decoded": 584
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 318,
+        "decoded": 319
+      },
+      {
+        "name": "T+Y",
+        "physical": 8660,
+        "decoded": 8692
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 469,
+        "decoded": 468
+      },
+      {
+        "name": "T+Y",
+        "physical": 100,
+        "decoded": 101
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 2047,
+        "decoded": 2047
+      },
+      {
+        "name": "T+Y",
+        "physical": 921,
+        "decoded": 921
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 151,
+        "decoded": 151
+      },
+      {
+        "name": "T+Y",
+        "physical": 8760,
+        "decoded": 8760
+      },
+      {
+        "name": "S",
+        "physical": 34,
+        "decoded": 35
+      },
+      {
+        "name": "CHECK",
+        "physical": 33,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "count",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        24,
+        25,
+        26,
+        27,
+        32,
+        33
+      ],
+      "propagated": {
+        "selector": 6912,
+        "z": 6,
+        "x0": 1
+      },
+      "canonical": {
+        "selector": 9043,
+        "z": 1,
+        "x0": 0
+      },
+      "canonical_word": 41811,
+      "selector_disagreements": [
+        9,
+        10,
+        12,
+        13
+      ],
+      "check_probabilities": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "acceptance": "1/8",
+      "accepted_infidelity_mass": "0",
+      "conditional_infidelity": "0"
+    },
+    "trim": true,
+    "arity": {
+      "1": 627,
+      "2": 3160,
+      "3": 529,
+      "4": 1072
+    },
+    "deadlines": {
+      "selector": {
+        "count": 15,
+        "min_spare_clocks": 6457
+      },
+      "packet": {
+        "count": 35,
+        "min_spare_clocks": 1433
+      }
+    },
+    "modeled_stalls": {
+      "32": 228111,
+      "48": 170101,
+      "64": 112570,
+      "80": 57552,
+      "96": 15588,
+      "128": 0,
+      "160": 0,
+      "192": 0,
+      "240": 0,
+      "256": 0
+    },
+    "engine": {
+      "tool": "Yosys 0.72 (git sha1 fef57373c)",
+      "luts": 33485,
+      "flip_flops": 16897,
+      "longest_lut_path": 22
+    }
+  },
+  "strict_high": {
+    "comparisons": 3928,
+    "detectors": 956088,
+    "hits": 13596,
+    "period": 128,
+    "depth": 8,
+    "latency": 3,
+    "last": 502738,
+    "stalls": 0,
+    "pending": 0,
+    "pending_hits": 0,
+    "levels": [
+      {
+        "slots": 56,
+        "peak": 45,
+        "winners": 5388,
+        "reads": 297153,
+        "scan_clocks": 297153,
+        "forwarded": 774
+      },
+      {
+        "slots": 16,
+        "peak": 11,
+        "winners": 339,
+        "reads": 49536,
+        "scan_clocks": 64572,
+        "forwarded": 61
+      },
+      {
+        "slots": 16,
+        "peak": 10,
+        "winners": 12,
+        "reads": 3904,
+        "scan_clocks": 6189,
+        "forwarded": 0
+      }
+    ],
+    "slabs": [
+      {
+        "name": "INIT",
+        "physical": 352,
+        "decoded": 352
+      },
+      {
+        "name": "NARROW",
+        "physical": 913,
+        "decoded": 497
+      },
+      {
+        "name": "T+Y",
+        "physical": 9956,
+        "decoded": 9956
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 11,
+        "decoded": 139
+      },
+      {
+        "name": "T+Y",
+        "physical": 355,
+        "decoded": 355
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 19,
+        "decoded": 19
+      },
+      {
+        "name": "T+Y",
+        "physical": 8581,
+        "decoded": 8581
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 813,
+        "decoded": 813
+      },
+      {
+        "name": "T+Y",
+        "physical": 1476,
+        "decoded": 1492
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 349,
+        "decoded": 1365
+      },
+      {
+        "name": "T+Y",
+        "physical": 575,
+        "decoded": 575
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 109,
+        "decoded": 45
+      },
+      {
+        "name": "T+Y",
+        "physical": 210,
+        "decoded": 210
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 812,
+        "decoded": 780
+      },
+      {
+        "name": "T+Y",
+        "physical": 9773,
+        "decoded": 9741
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 946,
+        "decoded": 944
+      },
+      {
+        "name": "T+Y",
+        "physical": 1780,
+        "decoded": 1780
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 811,
+        "decoded": 811
+      },
+      {
+        "name": "T+Y",
+        "physical": 399,
+        "decoded": 399
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 292,
+        "decoded": 292
+      },
+      {
+        "name": "T+Y",
+        "physical": 130,
+        "decoded": 130
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 809,
+        "decoded": 809
+      },
+      {
+        "name": "T+Y",
+        "physical": 584,
+        "decoded": 584
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 318,
+        "decoded": 318
+      },
+      {
+        "name": "T+Y",
+        "physical": 8660,
+        "decoded": 8692
+      },
+      {
+        "name": "DUMP+NARROW",
+        "physical": 469,
+        "decoded": 468
+      },
+      {
+        "name": "T+Y",
+        "physical": 100,
+        "decoded": 101
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 2047,
+        "decoded": 2047
+      },
+      {
+        "name": "T+Y",
+        "physical": 921,
+        "decoded": 921
+      },
+      {
+        "name": "S+NARROW",
+        "physical": 151,
+        "decoded": 151
+      },
+      {
+        "name": "T+Y",
+        "physical": 8760,
+        "decoded": 8760
+      },
+      {
+        "name": "S",
+        "physical": 34,
+        "decoded": 35
+      },
+      {
+        "name": "CHECK",
+        "physical": 33,
+        "decoded": 32
+      },
+      {
+        "name": "WAIT_OUT",
+        "physical": 32,
+        "decoded": 32
+      },
+      {
+        "name": "ACCEPT",
+        "physical": 0,
+        "decoded": 0
+      },
+      {
+        "name": "PARK",
+        "physical": 0,
+        "decoded": 0
+      }
+    ],
+    "mode": "containment",
+    "signature": {
+      "fixed_continuation": true,
+      "branches": 29464,
+      "differing_laps": [
+        2,
+        4,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        25,
+        26,
+        27,
+        32,
+        33
+      ],
+      "propagated": {
+        "selector": 22784,
+        "z": 1,
+        "x0": 0
+      },
+      "canonical": {
+        "selector": 22784,
+        "z": 1,
+        "x0": 0
+      },
+      "canonical_word": 55552,
+      "selector_disagreements": [
+        9,
+        12,
+        13,
+        15
+      ],
+      "check_probabilities": [
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16"
+      ],
+      "acceptance": "1/16",
+      "accepted_infidelity_mass": "1/16",
+      "conditional_infidelity": "1"
+    },
+    "trim": true,
+    "arity": {
+      "1": 627,
+      "2": 3160,
+      "3": 529,
+      "4": 1072
+    },
+    "deadlines": {
+      "selector": {
+        "count": 15,
+        "min_spare_clocks": 6403
+      },
+      "packet": {
+        "count": 35,
+        "min_spare_clocks": 1422
+      }
+    },
+    "modeled_stalls": {
+      "32": 229220,
+      "48": 171210,
+      "64": 113679,
+      "80": 58514,
+      "96": 15995,
+      "128": 0,
+      "160": 0,
+      "192": 0,
+      "240": 0,
+      "256": 0
+    }
+  },
+  "physical_inventory": {
+    "d": 7,
+    "templates": {
+      "INIT": {
+        "vertices": 27000,
+        "mechanisms": 495775,
+        "arity": {
+          "1": 9080,
+          "2": 132055,
+          "3": 89935,
+          "4": 264705
+        },
+        "span": {
+          "0": 116355,
+          "1": 379420
+        },
+        "max_degree": 80,
+        "max_page": 41
+      },
+      "NARROW": {
+        "vertices": 30960,
+        "mechanisms": 570813,
+        "arity": {
+          "1": 10245,
+          "2": 151982,
+          "3": 101080,
+          "4": 307506
+        },
+        "span": {
+          "0": 138099,
+          "1": 432714
+        },
+        "max_degree": 80,
+        "max_page": 48
+      },
+      "T+Y": {
+        "vertices": 28152,
+        "mechanisms": 516295,
+        "arity": {
+          "1": 9413,
+          "2": 137532,
+          "3": 93054,
+          "4": 276296
+        },
+        "span": {
+          "0": 121565,
+          "1": 393107,
+          "2": 1623
+        },
+        "max_degree": 88,
+        "max_page": 45
+      },
+      "S+NARROW": {
+        "vertices": 31368,
+        "mechanisms": 578384,
+        "arity": {
+          "1": 10363,
+          "2": 153996,
+          "3": 102188,
+          "4": 311837
+        },
+        "span": {
+          "0": 140346,
+          "1": 438038
+        },
+        "max_degree": 80,
+        "max_page": 48
+      },
+      "DUMP+NARROW": {
+        "vertices": 31320,
+        "mechanisms": 576728,
+        "arity": {
+          "1": 10381,
+          "2": 153613,
+          "3": 102267,
+          "4": 310467
+        },
+        "span": {
+          "0": 139928,
+          "1": 436800
+        },
+        "max_degree": 80,
+        "max_page": 48
+      },
+      "S": {
+        "vertices": 27528,
+        "mechanisms": 505526,
+        "arity": {
+          "1": 9158,
+          "2": 134544,
+          "3": 90808,
+          "4": 271016
+        },
+        "span": {
+          "0": 118842,
+          "1": 386684
+        },
+        "max_degree": 80,
+        "max_page": 45
+      },
+      "DUMP": {
+        "vertices": 27480,
+        "mechanisms": 503870,
+        "arity": {
+          "1": 9176,
+          "2": 134161,
+          "3": 90887,
+          "4": 269646
+        },
+        "span": {
+          "0": 118424,
+          "1": 385446
+        },
+        "max_degree": 80,
+        "max_page": 42
+      },
+      "CHECK": {
+        "vertices": 6864,
+        "mechanisms": 123251,
+        "arity": {
+          "1": 2352,
+          "2": 33030,
+          "3": 22688,
+          "4": 65181
+        },
+        "span": {
+          "0": 30635,
+          "1": 92616
+        },
+        "max_degree": 80,
+        "max_page": 42
+      },
+      "WAIT_OUT": {
+        "vertices": 5424,
+        "mechanisms": 99591,
+        "arity": {
+          "1": 1808,
+          "2": 26506,
+          "3": 17940,
+          "4": 53337
+        },
+        "span": {
+          "0": 23319,
+          "1": 76272
+        },
+        "max_degree": 80,
+        "max_page": 41
+      },
+      "ACCEPT": {
+        "vertices": 5424,
+        "mechanisms": 99591,
+        "arity": {
+          "1": 1808,
+          "2": 26506,
+          "3": 17940,
+          "4": 53337
+        },
+        "span": {
+          "0": 23319,
+          "1": 76272
+        },
+        "max_degree": 80,
+        "max_page": 41
+      },
+      "PARK": {
+        "vertices": 384,
+        "mechanisms": 6351,
+        "arity": {
+          "1": 128,
+          "2": 1726,
+          "3": 1140,
+          "4": 3357
+        },
+        "span": {
+          "0": 1584,
+          "1": 4767
+        },
+        "max_degree": 80,
+        "max_page": 29
+      }
+    },
+    "joins": {
+      "INIT -> NARROW": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "NARROW -> T+Y": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "T+Y -> S+NARROW": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "T+Y -> DUMP+NARROW": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "T+Y -> S": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "T+Y -> DUMP": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "S+NARROW -> T+Y": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "DUMP+NARROW -> T+Y": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "S -> CHECK": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "DUMP -> CHECK": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "CHECK -> WAIT_OUT": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "WAIT_OUT -> ACCEPT": {
+        "max_page": 41,
+        "max_degree": 88
+      },
+      "ACCEPT -> PARK": {
+        "max_page": 41,
+        "max_degree": 88
+      }
+    },
+    "span": 2,
+    "max_back": 692,
+    "max_page": 48,
+    "page_addresses": 220752,
+    "records": 4094067,
+    "record_bits": 45,
+    "distinct_pages": 9442,
+    "distinct_records": 173497,
+    "words": 36081,
+    "fixed_page_bits": 487420416,
+    "page_dictionary_bits": 11124501,
+    "two_dictionary_bits": 7716733
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "d": 3,
+    "templates": 24,
+    "input_width": 107,
+    "output_width": 96,
+    "source_sha256": "77c463bc3ed2ba083244f0d1f2c72476af280b6c09e6cf99850885d8d024195c",
+    "tool": "Yosys 0.72 (git sha1 fef57373c)",
+    "luts": 6100,
+    "flip_flops": 224,
+    "longest_lut_path": 6
+  },
+  {
+    "d": 5,
+    "templates": 24,
+    "input_width": 271,
+    "output_width": 288,
+    "source_sha256": "71f4c70b9835c2e27b3b9ebab23cdb29ee9b0821fbab18ed3eb9fbc307ec2c2a",
+    "tool": "Yosys 0.72 (git sha1 fef57373c)",
+    "luts": 17168,
+    "flip_flops": 593,
+    "longest_lut_path": 7
+  }
+]

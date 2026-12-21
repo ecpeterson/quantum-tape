@@ -1,0 +1,114 @@
+[
+  {
+    "d": 7,
+    "p": 0.001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 100,
+    "matching": 34,
+    "counts": {
+      "ca": {
+        "wrong": 6671,
+        "residual": 1483,
+        "only_local_wrong": 6648,
+        "only_matching_wrong": 3
+      },
+      "filtered": {
+        "wrong": 730,
+        "residual": 1325,
+        "only_local_wrong": 717,
+        "only_matching_wrong": 9
+      },
+      "cleared": {
+        "wrong": 1284,
+        "residual": 0,
+        "only_local_wrong": 1261,
+        "only_matching_wrong": 11
+      }
+    }
+  },
+  {
+    "d": 5,
+    "p": 0.001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 80,
+    "matching": 310,
+    "counts": {
+      "ca": {
+        "wrong": 4204,
+        "residual": 3627,
+        "only_local_wrong": 4043,
+        "only_matching_wrong": 32
+      },
+      "filtered": {
+        "wrong": 729,
+        "residual": 389,
+        "only_local_wrong": 514,
+        "only_matching_wrong": 62
+      },
+      "cleared": {
+        "wrong": 882,
+        "residual": 0,
+        "only_local_wrong": 652,
+        "only_matching_wrong": 80
+      }
+    }
+  },
+  {
+    "d": 5,
+    "p": 0.0001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 80,
+    "matching": 0,
+    "counts": {
+      "ca": {
+        "wrong": 115,
+        "residual": 493,
+        "only_local_wrong": 115,
+        "only_matching_wrong": 0
+      },
+      "filtered": {
+        "wrong": 1,
+        "residual": 0,
+        "only_local_wrong": 1,
+        "only_matching_wrong": 0
+      },
+      "cleared": {
+        "wrong": 1,
+        "residual": 0,
+        "only_local_wrong": 1,
+        "only_matching_wrong": 0
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.0001,
+    "shots": 10000,
+    "seed": 502,
+    "drain": 100,
+    "matching": 0,
+    "counts": {
+      "ca": {
+        "wrong": 149,
+        "residual": 50,
+        "only_local_wrong": 149,
+        "only_matching_wrong": 0
+      },
+      "filtered": {
+        "wrong": 2,
+        "residual": 3,
+        "only_local_wrong": 2,
+        "only_matching_wrong": 0
+      },
+      "cleared": {
+        "wrong": 3,
+        "residual": 0,
+        "only_local_wrong": 3,
+        "only_matching_wrong": 0
+      }
+    }
+  }
+]

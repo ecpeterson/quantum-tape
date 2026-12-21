@@ -1,0 +1,31 @@
+{
+  "dimensions": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19
+  ],
+  "directions": [
+    -1,
+    0,
+    1
+  ],
+  "templates": 243,
+  "checks": 29160,
+  "extra_resets": 1782,
+  "dual_check_rows": 29160,
+  "departures_degree_1": 3564,
+  "departures_degree_2": 27378,
+  "data_degree_1": 10692,
+  "data_degree_2": 48114,
+  "thin_flows": 5346,
+  "strip_identities": 4860,
+  "joins": 18,
+  "seam_births": 216,
+  "split_lines": 198
+}

@@ -1,0 +1,78 @@
+{
+  "d": 7,
+  "round": 0,
+  "triples": 18424,
+  "scores": {
+    "lake": {
+      "wrong": 726,
+      "residual": 934,
+      "failed": 1660
+    },
+    "rotated": {
+      "wrong": 356,
+      "residual": 68,
+      "failed": 424
+    },
+    "reports": {
+      "wrong": 276,
+      "residual": 128,
+      "failed": 404
+    },
+    "spacetime": {
+      "wrong": 276,
+      "residual": 128,
+      "failed": 404
+    },
+    "matching": {
+      "failed": 0
+    }
+  },
+  "example": {
+    "doubled_data_sites": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "hits": [
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "actual": 1,
+    "predicted": 0,
+    "idle": {
+      "location_indices": [
+        55,
+        57,
+        58
+      ],
+      "matching": 1
+    },
+    "static_idle": {
+      "location_indices": [
+        48,
+        50,
+        51
+      ],
+      "matching": 1
+    }
+  }
+}

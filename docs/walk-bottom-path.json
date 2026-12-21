@@ -1,0 +1,4924 @@
+[
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "rotated",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024244,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 12,
+        "residual": 21,
+        "failed": 33,
+        "rate": 0.00033,
+        "ci": [
+          0.00023499865680451137,
+          0.00046338910312422344
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1,
+        "residual": 3,
+        "failed": 4,
+        "rate": 4e-05,
+        "ci": [
+          1.5555325305394576e-05,
+          0.00010285471422863838
+        ],
+        "paired": {
+          "repaired": 31,
+          "introduced": 2,
+          "gain": 0.00029,
+          "se": 5.7438593227201514e-05
+        }
+      },
+      "rotated": {
+        "wrong": 1,
+        "residual": 2,
+        "failed": 3,
+        "rate": 3e-05,
+        "ci": [
+          1.0202758544517341e-05,
+          8.820804925176728e-05
+        ],
+        "paired": {
+          "repaired": 32,
+          "introduced": 2,
+          "gain": 0.0003,
+          "se": 5.830209251253263e-05
+        }
+      },
+      "reports": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1,
+        "rate": 1e-05,
+        "ci": [
+          1.7652477303783092e-06,
+          5.6647096590409636e-05
+        ],
+        "paired": {
+          "repaired": 33,
+          "introduced": 1,
+          "gain": 0.00032,
+          "se": 5.830102906553109e-05
+        }
+      },
+      "spacetime": {
+        "wrong": 1,
+        "residual": 3,
+        "failed": 4,
+        "rate": 4e-05,
+        "ci": [
+          1.5555325305394576e-05,
+          0.00010285471422863838
+        ],
+        "paired": {
+          "repaired": 32,
+          "introduced": 3,
+          "gain": 0.00029,
+          "se": 5.915398542735662e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 33,
+          "introduced": 0,
+          "gain": 0.00033,
+          "se": 5.7436434337795504e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "no_final",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024246,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 9,
+        "residual": 17,
+        "failed": 26,
+        "rate": 0.00026,
+        "ci": [
+          0.00017744529959271758,
+          0.00038094783817177886
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 4,
+        "residual": 5,
+        "failed": 9,
+        "rate": 9e-05,
+        "ci": [
+          4.735143784232029e-05,
+          0.00017105476038045437
+        ],
+        "paired": {
+          "repaired": 22,
+          "introduced": 5,
+          "gain": 0.00017,
+          "se": 5.195900304451553e-05
+        }
+      },
+      "rotated": {
+        "wrong": 4,
+        "residual": 5,
+        "failed": 9,
+        "rate": 9e-05,
+        "ci": [
+          4.735143784232029e-05,
+          0.00017105476038045437
+        ],
+        "paired": {
+          "repaired": 22,
+          "introduced": 5,
+          "gain": 0.00017,
+          "se": 5.195900304451553e-05
+        }
+      },
+      "reports": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1,
+        "rate": 1e-05,
+        "ci": [
+          1.7652477303783092e-06,
+          5.6647096590409636e-05
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 1,
+          "gain": 0.00025,
+          "se": 5.19557695931832e-05
+        }
+      },
+      "spacetime": {
+        "wrong": 1,
+        "residual": 1,
+        "failed": 2,
+        "rate": 2e-05,
+        "ci": [
+          5.4847385165240615e-06,
+          7.292683754201222e-05
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 2,
+          "gain": 0.00024,
+          "se": 5.290984780284238e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 0,
+          "gain": 0.00026,
+          "se": 5.0983820899378803e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "readout",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024247,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 23,
+        "residual": 38,
+        "failed": 61,
+        "rate": 0.00061,
+        "ci": [
+          0.0004749570000009567,
+          0.0007834092485847317
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 12,
+        "residual": 6,
+        "failed": 18,
+        "rate": 0.00018,
+        "ci": [
+          0.00011386651864148044,
+          0.0002845327652210292
+        ],
+        "paired": {
+          "repaired": 46,
+          "introduced": 3,
+          "gain": 0.00043,
+          "se": 6.998714154757159e-05
+        }
+      },
+      "rotated": {
+        "wrong": 12,
+        "residual": 5,
+        "failed": 17,
+        "rate": 0.00017,
+        "ci": [
+          0.00010614727173743862,
+          0.00027225278038732275
+        ],
+        "paired": {
+          "repaired": 47,
+          "introduced": 3,
+          "gain": 0.00044,
+          "se": 7.069734069354951e-05
+        }
+      },
+      "reports": {
+        "wrong": 59,
+        "residual": 44,
+        "failed": 103,
+        "rate": 0.00103,
+        "ci": [
+          0.000849436855289773,
+          0.0012488971262813455
+        ],
+        "paired": {
+          "repaired": 55,
+          "introduced": 97,
+          "gain": -0.00042,
+          "se": 0.00012328174229738902
+        }
+      },
+      "spacetime": {
+        "wrong": 6,
+        "residual": 2,
+        "failed": 8,
+        "rate": 8e-05,
+        "ci": [
+          4.0538528359993036e-05,
+          0.00015786843812503327
+        ],
+        "paired": {
+          "repaired": 58,
+          "introduced": 5,
+          "gain": 0.00053,
+          "se": 7.935523909950574e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 61,
+          "introduced": 0,
+          "gain": 0.00061,
+          "se": 7.807906225999152e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "resets",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024248,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 28,
+        "residual": 39,
+        "failed": 67,
+        "rate": 0.00067,
+        "ci": [
+          0.0005276647347921414,
+          0.0008506969042200371
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 13,
+        "residual": 25,
+        "failed": 38,
+        "rate": 0.00038,
+        "ci": [
+          0.00027688183204935583,
+          0.0005215020865681207
+        ],
+        "paired": {
+          "repaired": 48,
+          "introduced": 19,
+          "gain": 0.00029,
+          "se": 8.184879957739101e-05
+        }
+      },
+      "rotated": {
+        "wrong": 13,
+        "residual": 21,
+        "failed": 34,
+        "rate": 0.00034,
+        "ci": [
+          0.00024332974824703787,
+          0.00047505724341944533
+        ],
+        "paired": {
+          "repaired": 52,
+          "introduced": 19,
+          "gain": 0.00033,
+          "se": 8.425545673616575e-05
+        }
+      },
+      "reports": {
+        "wrong": 64,
+        "residual": 55,
+        "failed": 119,
+        "rate": 0.00119,
+        "ci": [
+          0.0009946279914127421,
+          0.0014236936979623498
+        ],
+        "paired": {
+          "repaired": 62,
+          "introduced": 114,
+          "gain": -0.00052,
+          "se": 0.00013265546341828424
+        }
+      },
+      "spacetime": {
+        "wrong": 13,
+        "residual": 0,
+        "failed": 13,
+        "rate": 0.00013,
+        "ci": [
+          7.597755381946865e-05,
+          0.00022242557135429932
+        ],
+        "paired": {
+          "repaired": 62,
+          "introduced": 8,
+          "gain": 0.00054,
+          "se": 8.36489926510757e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 67,
+          "introduced": 0,
+          "gain": 0.00067,
+          "se": 8.182651132597283e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "ancillas",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024249,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 1,
+        "residual": 4,
+        "failed": 5,
+        "rate": 5e-05,
+        "ci": [
+          2.1357194468385736e-05,
+          0.00011705207680339554
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 0,
+        "residual": 5,
+        "failed": 5,
+        "rate": 5e-05,
+        "ci": [
+          2.1357194468385736e-05,
+          0.00011705207680339554
+        ],
+        "paired": {
+          "repaired": 4,
+          "introduced": 4,
+          "gain": 0.0,
+          "se": 2.8284412669878808e-05
+        }
+      },
+      "rotated": {
+        "wrong": 0,
+        "residual": 5,
+        "failed": 5,
+        "rate": 5e-05,
+        "ci": [
+          2.1357194468385736e-05,
+          0.00011705207680339554
+        ],
+        "paired": {
+          "repaired": 4,
+          "introduced": 4,
+          "gain": 0.0,
+          "se": 2.8284412669878808e-05
+        }
+      },
+      "reports": {
+        "wrong": 21,
+        "residual": 22,
+        "failed": 43,
+        "rate": 0.00043,
+        "ci": [
+          0.00031927162806516264,
+          0.0005791084492410557
+        ],
+        "paired": {
+          "repaired": 4,
+          "introduced": 42,
+          "gain": -0.00038,
+          "se": 6.781299275227322e-05
+        }
+      },
+      "spacetime": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 5,
+          "introduced": 0,
+          "gain": 5e-05,
+          "se": 2.23602325524579e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 5,
+          "introduced": 0,
+          "gain": 5e-05,
+          "se": 2.23602325524579e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "cx",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024250,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 122,
+        "residual": 115,
+        "failed": 237,
+        "rate": 0.00237,
+        "ci": [
+          0.0020871408209103197,
+          0.0026910902135190763
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 104,
+        "residual": 84,
+        "failed": 188,
+        "rate": 0.00188,
+        "ci": [
+          0.0016299745222367926,
+          0.002168294157042935
+        ],
+        "paired": {
+          "repaired": 159,
+          "introduced": 110,
+          "gain": 0.00049,
+          "se": 0.00016400569495807085
+        }
+      },
+      "rotated": {
+        "wrong": 113,
+        "residual": 86,
+        "failed": 199,
+        "rate": 0.00199,
+        "ci": [
+          0.0017322620309117435,
+          0.0022859981974832156
+        ],
+        "paired": {
+          "repaired": 161,
+          "introduced": 123,
+          "gain": 0.00038,
+          "se": 0.0001685195537271562
+        }
+      },
+      "reports": {
+        "wrong": 320,
+        "residual": 318,
+        "failed": 638,
+        "rate": 0.00638,
+        "ci": [
+          0.005905127891933795,
+          0.006892795069332685
+        ],
+        "paired": {
+          "repaired": 197,
+          "introduced": 598,
+          "gain": -0.00401,
+          "se": 0.00028167355644420015
+        }
+      },
+      "spacetime": {
+        "wrong": 46,
+        "residual": 17,
+        "failed": 63,
+        "rate": 0.00063,
+        "ci": [
+          0.0004924884584282444,
+          0.0008058762536329406
+        ],
+        "paired": {
+          "repaired": 218,
+          "introduced": 44,
+          "gain": 0.00174,
+          "se": 0.00016177139951133822
+        }
+      },
+      "matching": {
+        "wrong": 3,
+        "residual": 0,
+        "failed": 3,
+        "rate": 3e-05,
+        "ci": [
+          1.0202758544517341e-05,
+          8.820804925176728e-05
+        ],
+        "paired": {
+          "repaired": 235,
+          "introduced": 1,
+          "gain": 0.00234,
+          "se": 0.00015344536309316924
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "idle",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024251,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 150,
+        "residual": 136,
+        "failed": 286,
+        "rate": 0.00286,
+        "ci": [
+          0.0025475669346718415,
+          0.003210626454907223
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 134,
+        "residual": 105,
+        "failed": 239,
+        "rate": 0.00239,
+        "ci": [
+          0.0021058767349096913,
+          0.0027123527629952016
+        ],
+        "paired": {
+          "repaired": 175,
+          "introduced": 128,
+          "gain": 0.00047,
+          "se": 0.00017406347687248986
+        }
+      },
+      "rotated": {
+        "wrong": 129,
+        "residual": 108,
+        "failed": 237,
+        "rate": 0.00237,
+        "ci": [
+          0.0020871408209103197,
+          0.0026910902135190763
+        ],
+        "paired": {
+          "repaired": 177,
+          "introduced": 128,
+          "gain": 0.00049,
+          "se": 0.00017463649097207545
+        }
+      },
+      "reports": {
+        "wrong": 390,
+        "residual": 339,
+        "failed": 729,
+        "rate": 0.00729,
+        "ci": [
+          0.0067813392108169316,
+          0.007836513838584646
+        ],
+        "paired": {
+          "repaired": 241,
+          "introduced": 684,
+          "gain": -0.00443,
+          "se": 0.00030381684292800565
+        }
+      },
+      "spacetime": {
+        "wrong": 46,
+        "residual": 18,
+        "failed": 64,
+        "rate": 0.00064,
+        "ci": [
+          0.0005012686852887978,
+          0.0008170952585101356
+        ],
+        "paired": {
+          "repaired": 275,
+          "introduced": 53,
+          "gain": 0.00222,
+          "se": 0.0001809724937951486
+        }
+      },
+      "matching": {
+        "wrong": 3,
+        "residual": 0,
+        "failed": 3,
+        "rate": 3e-05,
+        "ci": [
+          1.0202758544517341e-05,
+          8.820804925176728e-05
+        ],
+        "paired": {
+          "repaired": 284,
+          "introduced": 1,
+          "gain": 0.00283,
+          "se": 0.0001685829030535185
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "lap",
+    "shots": 100000,
+    "rounds": 112,
+    "seed": 7024252,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 3148,
+        "residual": 2260,
+        "failed": 5408,
+        "rate": 0.05408,
+        "ci": [
+          0.052695226979678704,
+          0.05549903137064736
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 2302,
+        "residual": 1674,
+        "failed": 3976,
+        "rate": 0.03976,
+        "ci": [
+          0.03856652597770811,
+          0.04098883252416233
+        ],
+        "paired": {
+          "repaired": 3611,
+          "introduced": 2179,
+          "gain": 0.01432,
+          "se": 0.0007595756351749677
+        }
+      },
+      "rotated": {
+        "wrong": 2415,
+        "residual": 1468,
+        "failed": 3883,
+        "rate": 0.03883,
+        "ci": [
+          0.03765022723596998,
+          0.04004520271428986
+        ],
+        "paired": {
+          "repaired": 3727,
+          "introduced": 2202,
+          "gain": 0.01525,
+          "se": 0.0007684922125843619
+        }
+      },
+      "reports": {
+        "wrong": 5811,
+        "residual": 5773,
+        "failed": 11584,
+        "rate": 0.11584,
+        "ci": [
+          0.11387119160905536,
+          0.11783832195360446
+        ],
+        "paired": {
+          "repaired": 4095,
+          "introduced": 10271,
+          "gain": -0.06176,
+          "se": 0.0011825696633645255
+        }
+      },
+      "spacetime": {
+        "wrong": 995,
+        "residual": 458,
+        "failed": 1453,
+        "rate": 0.01453,
+        "ci": [
+          0.01380677209100885,
+          0.015290524736522529
+        ],
+        "paired": {
+          "repaired": 5052,
+          "introduced": 1097,
+          "gain": 0.03955,
+          "se": 0.000774121416600572
+        }
+      },
+      "matching": {
+        "wrong": 27,
+        "residual": 0,
+        "failed": 27,
+        "rate": 0.00027,
+        "ci": [
+          0.0001855755613670073,
+          0.00039281680813523743
+        ],
+        "paired": {
+          "repaired": 5392,
+          "introduced": 11,
+          "gain": 0.05381,
+          "se": 0.0007150873740316808
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "static_cx",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024253,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 84,
+        "residual": 98,
+        "failed": 182,
+        "rate": 0.00182,
+        "ci": [
+          0.001574276612585416,
+          0.002103996676267821
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 61,
+        "residual": 69,
+        "failed": 130,
+        "rate": 0.0013,
+        "ci": [
+          0.0010950158057849838,
+          0.0015432974327053398
+        ],
+        "paired": {
+          "repaired": 129,
+          "introduced": 77,
+          "gain": 0.00052,
+          "se": 0.00014351829839786895
+        }
+      },
+      "rotated": {
+        "wrong": 63,
+        "residual": 72,
+        "failed": 135,
+        "rate": 0.00135,
+        "ci": [
+          0.0011407808897421154,
+          0.0015975285074369503
+        ],
+        "paired": {
+          "repaired": 132,
+          "introduced": 85,
+          "gain": 0.00047,
+          "se": 0.000147302437115208
+        }
+      },
+      "reports": {
+        "wrong": 217,
+        "residual": 193,
+        "failed": 410,
+        "rate": 0.0041,
+        "ci": [
+          0.0037225507599469164,
+          0.0045155473651129424
+        ],
+        "paired": {
+          "repaired": 157,
+          "introduced": 385,
+          "gain": -0.00228,
+          "se": 0.00023269842604876995
+        }
+      },
+      "spacetime": {
+        "wrong": 18,
+        "residual": 8,
+        "failed": 26,
+        "rate": 0.00026,
+        "ci": [
+          0.00017744529959271758,
+          0.00038094783817177886
+        ],
+        "paired": {
+          "repaired": 179,
+          "introduced": 23,
+          "gain": 0.00156,
+          "se": 0.00014204177469553662
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 182,
+          "introduced": 0,
+          "gain": 0.00182,
+          "se": 0.00013478522793903161
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "static_idle",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7024254,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 96,
+        "residual": 102,
+        "failed": 198,
+        "rate": 0.00198,
+        "ci": [
+          0.0017229542065978548,
+          0.002275306790059356
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 57,
+        "residual": 71,
+        "failed": 128,
+        "rate": 0.00128,
+        "ci": [
+          0.0010767324483509785,
+          0.0015215823266638486
+        ],
+        "paired": {
+          "repaired": 136,
+          "introduced": 66,
+          "gain": 0.0007,
+          "se": 0.0001421101754028174
+        }
+      },
+      "rotated": {
+        "wrong": 69,
+        "residual": 75,
+        "failed": 144,
+        "rate": 0.00144,
+        "ci": [
+          0.0012233504807302922,
+          0.0016949520020885082
+        ],
+        "paired": {
+          "repaired": 136,
+          "introduced": 82,
+          "gain": 0.00054,
+          "se": 0.00014763909364737962
+        }
+      },
+      "reports": {
+        "wrong": 212,
+        "residual": 203,
+        "failed": 415,
+        "rate": 0.00415,
+        "ci": [
+          0.0037701541223794325,
+          0.0045679401613691675
+        ],
+        "paired": {
+          "repaired": 169,
+          "introduced": 386,
+          "gain": -0.00217,
+          "se": 0.0002354855951744296
+        }
+      },
+      "spacetime": {
+        "wrong": 38,
+        "residual": 12,
+        "failed": 50,
+        "rate": 0.0005,
+        "ci": [
+          0.00037931202166327705,
+          0.0006590626778071797
+        ],
+        "paired": {
+          "repaired": 191,
+          "introduced": 43,
+          "gain": 0.00148,
+          "se": 0.0001528997376822401
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 198,
+          "introduced": 0,
+          "gain": 0.00198,
+          "se": 0.00014057380129290132
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "static_lap",
+    "shots": 100000,
+    "rounds": 112,
+    "seed": 7024256,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 2017,
+        "residual": 1825,
+        "failed": 3842,
+        "rate": 0.03842,
+        "ci": [
+          0.0372463262143437,
+          0.03962913523466847
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1450,
+        "residual": 1267,
+        "failed": 2717,
+        "rate": 0.02717,
+        "ci": [
+          0.026180364649551598,
+          0.028195961094493682
+        ],
+        "paired": {
+          "repaired": 2677,
+          "introduced": 1552,
+          "gain": 0.01125,
+          "se": 0.0006493370398998611
+        }
+      },
+      "rotated": {
+        "wrong": 1547,
+        "residual": 1091,
+        "failed": 2638,
+        "rate": 0.02638,
+        "ci": [
+          0.025404746164396603,
+          0.027391640272366558
+        ],
+        "paired": {
+          "repaired": 2762,
+          "introduced": 1558,
+          "gain": 0.01204,
+          "se": 0.0006561666629347269
+        }
+      },
+      "reports": {
+        "wrong": 3605,
+        "residual": 3735,
+        "failed": 7340,
+        "rate": 0.0734,
+        "ci": [
+          0.07179995947601876,
+          0.07503281459163709
+        ],
+        "paired": {
+          "repaired": 3111,
+          "introduced": 6609,
+          "gain": -0.03498,
+          "se": 0.0009796803528375657
+        }
+      },
+      "spacetime": {
+        "wrong": 651,
+        "residual": 311,
+        "failed": 962,
+        "rate": 0.00962,
+        "ci": [
+          0.009033581656210973,
+          0.010244092388085966
+        ],
+        "paired": {
+          "repaired": 3645,
+          "introduced": 765,
+          "gain": 0.0288,
+          "se": 0.0006578069071538175
+        }
+      },
+      "matching": {
+        "wrong": 9,
+        "residual": 0,
+        "failed": 9,
+        "rate": 9e-05,
+        "ci": [
+          4.735143784232029e-05,
+          0.00017105476038045437
+        ],
+        "paired": {
+          "repaired": 3836,
+          "introduced": 3,
+          "gain": 0.03833,
+          "se": 0.0006076280137699637
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.001,
+    "stage": "rotated",
+    "shots": 50000,
+    "rounds": 13,
+    "seed": 13024244,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 2,
+        "residual": 1,
+        "failed": 3,
+        "rate": 6e-05,
+        "ci": [
+          2.040561961297809e-05,
+          0.00017640843573912495
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 3,
+          "introduced": 0,
+          "gain": 6e-05,
+          "se": 3.4640323310269216e-05
+        }
+      },
+      "rotated": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 3,
+          "introduced": 0,
+          "gain": 6e-05,
+          "se": 3.4640323310269216e-05
+        }
+      },
+      "reports": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 3,
+          "introduced": 0,
+          "gain": 6e-05,
+          "se": 3.4640323310269216e-05
+        }
+      },
+      "spacetime": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 3,
+          "introduced": 0,
+          "gain": 6e-05,
+          "se": 3.4640323310269216e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 3,
+          "introduced": 0,
+          "gain": 6e-05,
+          "se": 3.4640323310269216e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.001,
+    "stage": "idle",
+    "shots": 50000,
+    "rounds": 13,
+    "seed": 13024251,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 48,
+        "residual": 20,
+        "failed": 68,
+        "rate": 0.00136,
+        "ci": [
+          0.0010730303540368875,
+          0.0017235839608024388
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 21,
+        "residual": 10,
+        "failed": 31,
+        "rate": 0.00062,
+        "ci": [
+          0.0004368404275160928,
+          0.000879887585768968
+        ],
+        "paired": {
+          "repaired": 63,
+          "introduced": 26,
+          "gain": 0.00074,
+          "se": 0.00018865248420096647
+        }
+      },
+      "rotated": {
+        "wrong": 25,
+        "residual": 9,
+        "failed": 34,
+        "rate": 0.00068,
+        "ci": [
+          0.00048667912900185174,
+          0.0009500396654903117
+        ],
+        "paired": {
+          "repaired": 60,
+          "introduced": 26,
+          "gain": 0.00068,
+          "se": 0.00018544929179912384
+        }
+      },
+      "reports": {
+        "wrong": 42,
+        "residual": 26,
+        "failed": 68,
+        "rate": 0.00136,
+        "ci": [
+          0.0010730303540368875,
+          0.0017235839608024388
+        ],
+        "paired": {
+          "repaired": 62,
+          "introduced": 62,
+          "gain": 0.0,
+          "se": 0.00022271280165235316
+        }
+      },
+      "spacetime": {
+        "wrong": 6,
+        "residual": 9,
+        "failed": 15,
+        "rate": 0.0003,
+        "ci": [
+          0.00018181990868192127,
+          0.0004949572714985921
+        ],
+        "paired": {
+          "repaired": 66,
+          "introduced": 13,
+          "gain": 0.00106,
+          "se": 0.00017770244670007012
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 68,
+          "introduced": 0,
+          "gain": 0.00136,
+          "se": 0.0001648136865403642
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.001,
+    "stage": "static_idle",
+    "shots": 50000,
+    "rounds": 13,
+    "seed": 13024254,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 35,
+        "residual": 20,
+        "failed": 55,
+        "rate": 0.0011,
+        "ci": [
+          0.0008452714807754188,
+          0.0014313827821664628
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 19,
+        "residual": 6,
+        "failed": 25,
+        "rate": 0.0005,
+        "ci": [
+          0.000338711171743991,
+          0.0007380352791268644
+        ],
+        "paired": {
+          "repaired": 52,
+          "introduced": 22,
+          "gain": 0.0006,
+          "se": 0.0001720272997748827
+        }
+      },
+      "rotated": {
+        "wrong": 26,
+        "residual": 5,
+        "failed": 31,
+        "rate": 0.00062,
+        "ci": [
+          0.0004368404275160928,
+          0.000879887585768968
+        ],
+        "paired": {
+          "repaired": 49,
+          "introduced": 25,
+          "gain": 0.00048,
+          "se": 0.0001720348334485734
+        }
+      },
+      "reports": {
+        "wrong": 28,
+        "residual": 17,
+        "failed": 45,
+        "rate": 0.0009,
+        "ci": [
+          0.000672732129446309,
+          0.0012039528628052306
+        ],
+        "paired": {
+          "repaired": 53,
+          "introduced": 43,
+          "gain": 0.0002,
+          "se": 0.0001959590977713461
+        }
+      },
+      "spacetime": {
+        "wrong": 9,
+        "residual": 6,
+        "failed": 15,
+        "rate": 0.0003,
+        "ci": [
+          0.00018181990868192127,
+          0.0004949572714985921
+        ],
+        "paired": {
+          "repaired": 55,
+          "introduced": 15,
+          "gain": 0.0008,
+          "se": 0.0001672954265818259
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 55,
+          "introduced": 0,
+          "gain": 0.0011,
+          "se": 0.00014824385155813545
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "rotated",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064244,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 152,
+        "residual": 182,
+        "failed": 334,
+        "rate": 0.00334,
+        "ci": [
+          0.003000978752754523,
+          0.0037171777602364622
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 70,
+        "residual": 79,
+        "failed": 149,
+        "rate": 0.00149,
+        "ci": [
+          0.0012693223971550764,
+          0.001748976244352466
+        ],
+        "paired": {
+          "repaired": 267,
+          "introduced": 82,
+          "gain": 0.00185,
+          "se": 0.0001867247269678995
+        }
+      },
+      "rotated": {
+        "wrong": 71,
+        "residual": 73,
+        "failed": 144,
+        "rate": 0.00144,
+        "ci": [
+          0.0012233504807302922,
+          0.0016949520020885082
+        ],
+        "paired": {
+          "repaired": 273,
+          "introduced": 83,
+          "gain": 0.0019,
+          "se": 0.00018858487649479324
+        }
+      },
+      "reports": {
+        "wrong": 37,
+        "residual": 16,
+        "failed": 53,
+        "rate": 0.00053,
+        "ci": [
+          0.00040525472199984345,
+          0.0006931176726838581
+        ],
+        "paired": {
+          "repaired": 316,
+          "introduced": 35,
+          "gain": 0.00281,
+          "se": 0.00018714002568636176
+        }
+      },
+      "spacetime": {
+        "wrong": 93,
+        "residual": 28,
+        "failed": 121,
+        "rate": 0.00121,
+        "ci": [
+          0.0010128484167396265,
+          0.0014454717361109624
+        ],
+        "paired": {
+          "repaired": 311,
+          "introduced": 98,
+          "gain": 0.00213,
+          "se": 0.00020212629603887642
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 334,
+          "introduced": 0,
+          "gain": 0.00334,
+          "se": 0.00018245212217940596
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "no_final",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064246,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 146,
+        "residual": 183,
+        "failed": 329,
+        "rate": 0.00329,
+        "ci": [
+          0.002953654508147871,
+          0.0036645058461543725
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 61,
+        "residual": 65,
+        "failed": 126,
+        "rate": 0.00126,
+        "ci": [
+          0.0010584625007839183,
+          0.0014998538107554122
+        ],
+        "paired": {
+          "repaired": 270,
+          "introduced": 67,
+          "gain": 0.00203,
+          "se": 0.00018346424063363389
+        }
+      },
+      "rotated": {
+        "wrong": 61,
+        "residual": 62,
+        "failed": 123,
+        "rate": 0.00123,
+        "ci": [
+          0.0010310834214437672,
+          0.0014672351948823183
+        ],
+        "paired": {
+          "repaired": 276,
+          "introduced": 70,
+          "gain": 0.00206,
+          "se": 0.00018589757819588665
+        }
+      },
+      "reports": {
+        "wrong": 34,
+        "residual": 21,
+        "failed": 55,
+        "rate": 0.00055,
+        "ci": [
+          0.00042261233249266155,
+          0.0007157585256665367
+        ],
+        "paired": {
+          "repaired": 314,
+          "introduced": 40,
+          "gain": 0.00274,
+          "se": 0.00018795019886334925
+        }
+      },
+      "spacetime": {
+        "wrong": 71,
+        "residual": 29,
+        "failed": 100,
+        "rate": 0.001,
+        "ci": [
+          0.0008223379697212456,
+          0.001215998316636628
+        ],
+        "paired": {
+          "repaired": 306,
+          "introduced": 77,
+          "gain": 0.00229,
+          "se": 0.00019557080937454544
+        }
+      },
+      "matching": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1,
+        "rate": 1e-05,
+        "ci": [
+          1.7652477303783092e-06,
+          5.6647096590409636e-05
+        ],
+        "paired": {
+          "repaired": 329,
+          "introduced": 1,
+          "gain": 0.00328,
+          "se": 0.000181363571114624
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "readout",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064247,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 342,
+        "residual": 309,
+        "failed": 651,
+        "rate": 0.00651,
+        "ci": [
+          0.006030157168805892,
+          0.007027755805051316
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 197,
+        "residual": 133,
+        "failed": 330,
+        "rate": 0.0033,
+        "ci": [
+          0.0029631177287073964,
+          0.0036750418573325955
+        ],
+        "paired": {
+          "repaired": 477,
+          "introduced": 156,
+          "gain": 0.00321,
+          "se": 0.00025139131046221497
+        }
+      },
+      "rotated": {
+        "wrong": 201,
+        "residual": 116,
+        "failed": 317,
+        "rate": 0.00317,
+        "ci": [
+          0.002840161032237316,
+          0.0035380085412119473
+        ],
+        "paired": {
+          "repaired": 488,
+          "introduced": 154,
+          "gain": 0.00334,
+          "se": 0.00025315822106115556
+        }
+      },
+      "reports": {
+        "wrong": 530,
+        "residual": 391,
+        "failed": 921,
+        "rate": 0.00921,
+        "ci": [
+          0.008636499974467927,
+          0.009821205568581333
+        ],
+        "paired": {
+          "repaired": 573,
+          "introduced": 843,
+          "gain": -0.0027,
+          "se": 0.00037620275821045337
+        }
+      },
+      "spacetime": {
+        "wrong": 121,
+        "residual": 45,
+        "failed": 166,
+        "rate": 0.00166,
+        "ci": [
+          0.0014261084803137798,
+          0.0019321771007354844
+        ],
+        "paired": {
+          "repaired": 605,
+          "introduced": 120,
+          "gain": 0.00485,
+          "se": 0.00026882242773804523
+        }
+      },
+      "matching": {
+        "wrong": 5,
+        "residual": 0,
+        "failed": 5,
+        "rate": 5e-05,
+        "ci": [
+          2.1357194468385736e-05,
+          0.00011705207680339554
+        ],
+        "paired": {
+          "repaired": 647,
+          "introduced": 1,
+          "gain": 0.00646,
+          "se": 0.00025373869991248543
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "resets",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064248,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 483,
+        "residual": 380,
+        "failed": 863,
+        "rate": 0.00863,
+        "ci": [
+          0.00807528936476541,
+          0.009222460737494444
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 280,
+        "residual": 203,
+        "failed": 483,
+        "rate": 0.00483,
+        "ci": [
+          0.004418903598208772,
+          0.0052791384437067155
+        ],
+        "paired": {
+          "repaired": 652,
+          "introduced": 272,
+          "gain": 0.0038,
+          "se": 0.00030373758833115414
+        }
+      },
+      "rotated": {
+        "wrong": 274,
+        "residual": 194,
+        "failed": 468,
+        "rate": 0.00468,
+        "ci": [
+          0.0042755955063282424,
+          0.005122458059521021
+        ],
+        "paired": {
+          "repaired": 664,
+          "introduced": 269,
+          "gain": 0.00395,
+          "se": 0.0003051965046475213
+        }
+      },
+      "reports": {
+        "wrong": 664,
+        "residual": 463,
+        "failed": 1127,
+        "rate": 0.01127,
+        "ci": [
+          0.010634259112360921,
+          0.011943288168664497
+        ],
+        "paired": {
+          "repaired": 760,
+          "introduced": 1024,
+          "gain": -0.00264,
+          "se": 0.0004222938400224105
+        }
+      },
+      "spacetime": {
+        "wrong": 210,
+        "residual": 76,
+        "failed": 286,
+        "rate": 0.00286,
+        "ci": [
+          0.0025475669346718415,
+          0.003210626454907223
+        ],
+        "paired": {
+          "repaired": 799,
+          "introduced": 222,
+          "gain": 0.00577,
+          "se": 0.0003190111105916012
+        }
+      },
+      "matching": {
+        "wrong": 7,
+        "residual": 0,
+        "failed": 7,
+        "rate": 7e-05,
+        "ci": [
+          3.3909037790164996e-05,
+          0.00014449869695711296
+        ],
+        "paired": {
+          "repaired": 861,
+          "introduced": 5,
+          "gain": 0.00856,
+          "se": 0.0002930326307448145
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "ancillas",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064249,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 53,
+        "residual": 54,
+        "failed": 107,
+        "rate": 0.00107,
+        "ci": [
+          0.0008856332309442342,
+          0.0012926976775778781
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 53,
+        "residual": 48,
+        "failed": 101,
+        "rate": 0.00101,
+        "ci": [
+          0.0008313661880741735,
+          0.0012269693300214486
+        ],
+        "paired": {
+          "repaired": 62,
+          "introduced": 56,
+          "gain": 6e-05,
+          "se": 0.00010862818235071418
+        }
+      },
+      "rotated": {
+        "wrong": 54,
+        "residual": 46,
+        "failed": 100,
+        "rate": 0.001,
+        "ci": [
+          0.0008223379697212456,
+          0.001215998316636628
+        ],
+        "paired": {
+          "repaired": 61,
+          "introduced": 54,
+          "gain": 7e-05,
+          "se": 0.00010723836067685857
+        }
+      },
+      "reports": {
+        "wrong": 204,
+        "residual": 192,
+        "failed": 396,
+        "rate": 0.00396,
+        "ci": [
+          0.003589340932182815,
+          0.004368767948548567
+        ],
+        "paired": {
+          "repaired": 95,
+          "introduced": 384,
+          "gain": -0.00289,
+          "se": 0.00021867088779618492
+        }
+      },
+      "spacetime": {
+        "wrong": 19,
+        "residual": 4,
+        "failed": 23,
+        "rate": 0.00023,
+        "ci": [
+          0.00015327308240416535,
+          0.00034512236014708604
+        ],
+        "paired": {
+          "repaired": 102,
+          "introduced": 18,
+          "gain": 0.00084,
+          "se": 0.00010951284824457497
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 107,
+          "introduced": 0,
+          "gain": 0.00107,
+          "se": 0.00010338596561709362
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "cx",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064250,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 2211,
+        "residual": 1089,
+        "failed": 3300,
+        "rate": 0.033,
+        "ci": [
+          0.031910634701324575,
+          0.03412524314582799
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1949,
+        "residual": 1010,
+        "failed": 2959,
+        "rate": 0.02959,
+        "ci": [
+          0.028557671308395982,
+          0.030658468516184395
+        ],
+        "paired": {
+          "repaired": 1952,
+          "introduced": 1611,
+          "gain": 0.00341,
+          "se": 0.0005968142766998865
+        }
+      },
+      "rotated": {
+        "wrong": 1981,
+        "residual": 1011,
+        "failed": 2992,
+        "rate": 0.02992,
+        "ci": [
+          0.02888199912770056,
+          0.03099411534422551
+        ],
+        "paired": {
+          "repaired": 1969,
+          "introduced": 1661,
+          "gain": 0.00308,
+          "se": 0.0006024190942256485
+        }
+      },
+      "reports": {
+        "wrong": 3211,
+        "residual": 2108,
+        "failed": 5319,
+        "rate": 0.05319,
+        "ci": [
+          0.051816188676050944,
+          0.05459813804961552
+        ],
+        "paired": {
+          "repaired": 2473,
+          "introduced": 4492,
+          "gain": -0.02019,
+          "se": 0.0008321241273425697
+        }
+      },
+      "spacetime": {
+        "wrong": 1006,
+        "residual": 306,
+        "failed": 1312,
+        "rate": 0.01312,
+        "ci": [
+          0.012433211537784475,
+          0.013844193614724389
+        ],
+        "paired": {
+          "repaired": 2906,
+          "introduced": 918,
+          "gain": 0.01988,
+          "se": 0.000615184232987489
+        }
+      },
+      "matching": {
+        "wrong": 115,
+        "residual": 0,
+        "failed": 115,
+        "rate": 0.00115,
+        "ci": [
+          0.0009582323573111822,
+          0.0013800924051129166
+        ],
+        "paired": {
+          "repaired": 3222,
+          "introduced": 37,
+          "gain": 0.03185,
+          "se": 0.0005619243121536262
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "idle",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064251,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 2396,
+        "residual": 1254,
+        "failed": 3650,
+        "rate": 0.0365,
+        "ci": [
+          0.03535538470003403,
+          0.037680224255330456
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 2231,
+        "residual": 1137,
+        "failed": 3368,
+        "rate": 0.03368,
+        "ci": [
+          0.03257965483690362,
+          0.03481617076841583
+        ],
+        "paired": {
+          "repaired": 2078,
+          "introduced": 1796,
+          "gain": 0.00282,
+          "se": 0.0006223538778247408
+        }
+      },
+      "rotated": {
+        "wrong": 2262,
+        "residual": 1140,
+        "failed": 3402,
+        "rate": 0.03402,
+        "ci": [
+          0.03291421087267326,
+          0.035161588611729626
+        ],
+        "paired": {
+          "repaired": 2117,
+          "introduced": 1869,
+          "gain": 0.00248,
+          "se": 0.0006313022108505674
+        }
+      },
+      "reports": {
+        "wrong": 3316,
+        "residual": 2177,
+        "failed": 5493,
+        "rate": 0.05493,
+        "ci": [
+          0.05353485699316615,
+          0.05635933605486852
+        ],
+        "paired": {
+          "repaired": 2778,
+          "introduced": 4621,
+          "gain": -0.01843,
+          "se": 0.0008582020252290023
+        }
+      },
+      "spacetime": {
+        "wrong": 1131,
+        "residual": 347,
+        "failed": 1478,
+        "rate": 0.01478,
+        "ci": [
+          0.014050506518542508,
+          0.015546771102432577
+        ],
+        "paired": {
+          "repaired": 3228,
+          "introduced": 1056,
+          "gain": 0.02172,
+          "se": 0.0006509121698559097
+        }
+      },
+      "matching": {
+        "wrong": 119,
+        "residual": 0,
+        "failed": 119,
+        "rate": 0.00119,
+        "ci": [
+          0.0009946279914127421,
+          0.0014236936979623498
+        ],
+        "paired": {
+          "repaired": 3574,
+          "introduced": 43,
+          "gain": 0.03531,
+          "se": 0.0005909615311975167
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "lap",
+    "shots": 100000,
+    "rounds": 112,
+    "seed": 7064252,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 29876,
+        "residual": 14051,
+        "failed": 43927,
+        "rate": 0.43927,
+        "ci": [
+          0.436196359661419,
+          0.44234830599523534
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 27636,
+        "residual": 12449,
+        "failed": 40085,
+        "rate": 0.40085,
+        "ci": [
+          0.39781643084339524,
+          0.40389118647683
+        ],
+        "paired": {
+          "repaired": 21837,
+          "introduced": 17995,
+          "gain": 0.03842,
+          "se": 0.0019921040938633726
+        }
+      },
+      "rotated": {
+        "wrong": 28321,
+        "residual": 11207,
+        "failed": 39528,
+        "rate": 0.39528,
+        "ci": [
+          0.3922538336104699,
+          0.3983142116318295
+        ],
+        "paired": {
+          "repaired": 22305,
+          "introduced": 17906,
+          "gain": 0.04399,
+          "se": 0.0020004471542353144
+        }
+      },
+      "reports": {
+        "wrong": 28084,
+        "residual": 25688,
+        "failed": 53772,
+        "rate": 0.53772,
+        "ci": [
+          0.5346284659242503,
+          0.5408086361905365
+        ],
+        "paired": {
+          "repaired": 19052,
+          "introduced": 28897,
+          "gain": -0.09845,
+          "se": 0.0021674923195318485
+        }
+      },
+      "spacetime": {
+        "wrong": 18297,
+        "residual": 6978,
+        "failed": 25275,
+        "rate": 0.25275,
+        "ci": [
+          0.25006597274983755,
+          0.2554530225343348
+        ],
+        "paired": {
+          "repaired": 31139,
+          "introduced": 12487,
+          "gain": 0.18652,
+          "se": 0.002003682370893759
+        }
+      },
+      "matching": {
+        "wrong": 2875,
+        "residual": 0,
+        "failed": 2875,
+        "rate": 0.02875,
+        "ci": [
+          0.027732267328911826,
+          0.02980393702969769
+        ],
+        "paired": {
+          "repaired": 42205,
+          "introduced": 1153,
+          "gain": 0.41052,
+          "se": 0.0016280539922244644
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "static_cx",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064253,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 1519,
+        "residual": 873,
+        "failed": 2392,
+        "rate": 0.02392,
+        "ci": [
+          0.02299108266759034,
+          0.02488549276168673
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1270,
+        "residual": 815,
+        "failed": 2085,
+        "rate": 0.02085,
+        "ci": [
+          0.019982655610033966,
+          0.021754155675754363
+        ],
+        "paired": {
+          "repaired": 1415,
+          "introduced": 1108,
+          "gain": 0.00307,
+          "se": 0.0005022034180317083
+        }
+      },
+      "rotated": {
+        "wrong": 1285,
+        "residual": 810,
+        "failed": 2095,
+        "rate": 0.02095,
+        "ci": [
+          0.02008057652385609,
+          0.02185622707930972
+        ],
+        "paired": {
+          "repaired": 1432,
+          "introduced": 1135,
+          "gain": 0.00297,
+          "se": 0.0005065711767793065
+        }
+      },
+      "reports": {
+        "wrong": 1963,
+        "residual": 1390,
+        "failed": 3353,
+        "rate": 0.03353,
+        "ci": [
+          0.03243206625390481,
+          0.034663770875348415
+        ],
+        "paired": {
+          "repaired": 1913,
+          "introduced": 2874,
+          "gain": -0.00961,
+          "se": 0.000691217228382343
+        }
+      },
+      "spacetime": {
+        "wrong": 660,
+        "residual": 190,
+        "failed": 850,
+        "rate": 0.0085,
+        "ci": [
+          0.007949588761162779,
+          0.009088171328506346
+        ],
+        "paired": {
+          "repaired": 2182,
+          "introduced": 640,
+          "gain": 0.01542,
+          "se": 0.000528984909284133
+        }
+      },
+      "matching": {
+        "wrong": 43,
+        "residual": 0,
+        "failed": 43,
+        "rate": 0.00043,
+        "ci": [
+          0.00031927162806516264,
+          0.0005791084492410557
+        ],
+        "paired": {
+          "repaired": 2368,
+          "introduced": 19,
+          "gain": 0.02349,
+          "se": 0.00048289184176718953
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "static_idle",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 7064254,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 1778,
+        "residual": 992,
+        "failed": 2770,
+        "rate": 0.0277,
+        "ci": [
+          0.026700842964180432,
+          0.02873544206196551
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1516,
+        "residual": 904,
+        "failed": 2420,
+        "rate": 0.0242,
+        "ci": [
+          0.02326568307042609,
+          0.02517087084750793
+        ],
+        "paired": {
+          "repaired": 1691,
+          "introduced": 1341,
+          "gain": 0.0035,
+          "se": 0.0005505275023151051
+        }
+      },
+      "rotated": {
+        "wrong": 1532,
+        "residual": 899,
+        "failed": 2431,
+        "rate": 0.02431,
+        "ci": [
+          0.023373570985217352,
+          0.025282974481831904
+        ],
+        "paired": {
+          "repaired": 1714,
+          "introduced": 1375,
+          "gain": 0.00339,
+          "se": 0.0005556871123947979
+        }
+      },
+      "reports": {
+        "wrong": 2125,
+        "residual": 1451,
+        "failed": 3576,
+        "rate": 0.03576,
+        "ci": [
+          0.03462681201283004,
+          0.036928853793941056
+        ],
+        "paired": {
+          "repaired": 2245,
+          "introduced": 3051,
+          "gain": -0.00806,
+          "se": 0.0007272933751633762
+        }
+      },
+      "spacetime": {
+        "wrong": 865,
+        "residual": 202,
+        "failed": 1067,
+        "rate": 0.01067,
+        "ci": [
+          0.010051734732098187,
+          0.011325858644662332
+        ],
+        "paired": {
+          "repaired": 2531,
+          "introduced": 828,
+          "gain": 0.01703,
+          "se": 0.0005770642260885787
+        }
+      },
+      "matching": {
+        "wrong": 56,
+        "residual": 0,
+        "failed": 56,
+        "rate": 0.00056,
+        "ci": [
+          0.0004313088716003944,
+          0.0007270612182965523
+        ],
+        "paired": {
+          "repaired": 2738,
+          "introduced": 24,
+          "gain": 0.02714,
+          "se": 0.0005184948335026335
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "static_lap",
+    "shots": 100000,
+    "rounds": 112,
+    "seed": 7064256,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 24205,
+        "residual": 12052,
+        "failed": 36257,
+        "rate": 0.36257,
+        "ci": [
+          0.35959571582907823,
+          0.36555484239904634
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 21400,
+        "residual": 10657,
+        "failed": 32057,
+        "rate": 0.32057,
+        "ci": [
+          0.31768438305349717,
+          0.32346940187608436
+        ],
+        "paired": {
+          "repaired": 19577,
+          "introduced": 15377,
+          "gain": 0.042,
+          "se": 0.0018648846554003761
+        }
+      },
+      "rotated": {
+        "wrong": 22014,
+        "residual": 9563,
+        "failed": 31577,
+        "rate": 0.31577,
+        "ci": [
+          0.3128961810547495,
+          0.3186579726407128
+        ],
+        "paired": {
+          "repaired": 19946,
+          "introduced": 15266,
+          "gain": 0.0468,
+          "se": 0.001870650312946258
+        }
+      },
+      "reports": {
+        "wrong": 22906,
+        "residual": 19768,
+        "failed": 42674,
+        "rate": 0.42674,
+        "ci": [
+          0.4236773416150274,
+          0.42980828667422827
+        ],
+        "paired": {
+          "repaired": 19208,
+          "introduced": 25625,
+          "gain": -0.06417,
+          "se": 0.0021076447833222106
+        }
+      },
+      "spacetime": {
+        "wrong": 13585,
+        "residual": 5224,
+        "failed": 18809,
+        "rate": 0.18809,
+        "ci": [
+          0.18567993836279853,
+          0.190524024505093
+        ],
+        "paired": {
+          "repaired": 27705,
+          "introduced": 10257,
+          "gain": 0.17448,
+          "se": 0.0018686364584964462
+        }
+      },
+      "matching": {
+        "wrong": 1182,
+        "residual": 0,
+        "failed": 1182,
+        "rate": 0.01182,
+        "ci": [
+          0.011168657102679154,
+          0.012508847923922423
+        ],
+        "paired": {
+          "repaired": 35530,
+          "introduced": 455,
+          "gain": 0.35075,
+          "se": 0.0015389178203141897
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.003,
+    "stage": "rotated",
+    "shots": 30000,
+    "rounds": 13,
+    "seed": 13064244,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 18,
+        "residual": 8,
+        "failed": 26,
+        "rate": 0.0008666666666666666,
+        "ci": [
+          0.0005915305691939345,
+          0.0012696130746069675
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1,
+        "residual": 3,
+        "failed": 4,
+        "rate": 0.00013333333333333334,
+        "ci": [
+          5.185191247866888e-05,
+          0.00034281284526397357
+        ],
+        "paired": {
+          "repaired": 25,
+          "introduced": 3,
+          "gain": 0.0007333333333333333,
+          "se": 0.0001763355371422349
+        }
+      },
+      "rotated": {
+        "wrong": 3,
+        "residual": 2,
+        "failed": 5,
+        "rate": 0.00016666666666666666,
+        "ci": [
+          7.119207237238318e-05,
+          0.0003901308165547256
+        ],
+        "paired": {
+          "repaired": 25,
+          "introduced": 4,
+          "gain": 0.0007,
+          "se": 0.00017946298352112625
+        }
+      },
+      "reports": {
+        "wrong": 3,
+        "residual": 0,
+        "failed": 3,
+        "rate": 0.0001,
+        "ci": [
+          3.400959385830698e-05,
+          0.0002939970326998691
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 3,
+          "gain": 0.0007666666666666667,
+          "se": 0.00017945390239947187
+        }
+      },
+      "spacetime": {
+        "wrong": 9,
+        "residual": 10,
+        "failed": 19,
+        "rate": 0.0006333333333333333,
+        "ci": [
+          0.0004055091919667986,
+          0.000989027533542839
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 19,
+          "gain": 0.00023333333333333333,
+          "se": 0.00022360646646936091
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0001280322330047771
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 0,
+          "gain": 0.0008666666666666666,
+          "se": 0.00016989648028231465
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.003,
+    "stage": "idle",
+    "shots": 30000,
+    "rounds": 13,
+    "seed": 13064251,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 1668,
+        "residual": 328,
+        "failed": 1996,
+        "rate": 0.06653333333333333,
+        "ci": [
+          0.06376841742762393,
+          0.06940924464957568
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1021,
+        "residual": 188,
+        "failed": 1209,
+        "rate": 0.0403,
+        "ci": [
+          0.03813282245580503,
+          0.04258489037921957
+        ],
+        "paired": {
+          "repaired": 1655,
+          "introduced": 868,
+          "gain": 0.026233333333333334,
+          "se": 0.001667479062423732
+        }
+      },
+      "rotated": {
+        "wrong": 1084,
+        "residual": 183,
+        "failed": 1267,
+        "rate": 0.04223333333333333,
+        "ci": [
+          0.040015476163629195,
+          0.044568408280094444
+        ],
+        "paired": {
+          "repaired": 1635,
+          "introduced": 906,
+          "gain": 0.0243,
+          "se": 0.0016744383510478118
+        }
+      },
+      "reports": {
+        "wrong": 1258,
+        "residual": 351,
+        "failed": 1609,
+        "rate": 0.05363333333333333,
+        "ci": [
+          0.05114062533549185,
+          0.05624033997331929
+        ],
+        "paired": {
+          "repaired": 1740,
+          "introduced": 1353,
+          "gain": 0.0129,
+          "se": 0.0018523590475754705
+        }
+      },
+      "spacetime": {
+        "wrong": 424,
+        "residual": 210,
+        "failed": 634,
+        "rate": 0.021133333333333334,
+        "ci": [
+          0.019566047574199507,
+          0.02282323982975693
+        ],
+        "paired": {
+          "repaired": 1880,
+          "introduced": 518,
+          "gain": 0.0454,
+          "se": 0.0016111566151781765
+        }
+      },
+      "matching": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1,
+        "rate": 3.3333333333333335e-05,
+        "ci": [
+          5.884176064944674e-06,
+          0.00018880618812429877
+        ],
+        "paired": {
+          "repaired": 1995,
+          "introduced": 0,
+          "gain": 0.0665,
+          "se": 0.001438515662379233
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.003,
+    "stage": "static_idle",
+    "shots": 30000,
+    "rounds": 13,
+    "seed": 13064254,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 1318,
+        "residual": 265,
+        "failed": 1583,
+        "rate": 0.05276666666666667,
+        "ci": [
+          0.05029358506455238,
+          0.05535426883346263
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 692,
+        "residual": 176,
+        "failed": 868,
+        "rate": 0.028933333333333332,
+        "ci": [
+          0.027096052850125823,
+          0.030891237250995743
+        ],
+        "paired": {
+          "repaired": 1346,
+          "introduced": 631,
+          "gain": 0.023833333333333335,
+          "se": 0.0014757387983337152
+        }
+      },
+      "rotated": {
+        "wrong": 738,
+        "residual": 170,
+        "failed": 908,
+        "rate": 0.030266666666666667,
+        "ci": [
+          0.0283873646537437,
+          0.03226625069475651
+        ],
+        "paired": {
+          "repaired": 1340,
+          "introduced": 665,
+          "gain": 0.0225,
+          "se": 0.0014869352632154763
+        }
+      },
+      "reports": {
+        "wrong": 677,
+        "residual": 238,
+        "failed": 915,
+        "rate": 0.0305,
+        "ci": [
+          0.028613448740927253,
+          0.03250677352586422
+        ],
+        "paired": {
+          "repaired": 1450,
+          "introduced": 782,
+          "gain": 0.022266666666666667,
+          "se": 0.0015695716943469988
+        }
+      },
+      "spacetime": {
+        "wrong": 301,
+        "residual": 143,
+        "failed": 444,
+        "rate": 0.0148,
+        "ci": [
+          0.013494388839989525,
+          0.01622985363891831
+        ],
+        "paired": {
+          "repaired": 1516,
+          "introduced": 377,
+          "gain": 0.03796666666666667,
+          "se": 0.0014336502080951894
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0001280322330047771
+        ],
+        "paired": {
+          "repaired": 1583,
+          "introduced": 0,
+          "gain": 0.05276666666666667,
+          "se": 0.0012907880240287137
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "rotated",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124244,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 532,
+        "residual": 361,
+        "failed": 893,
+        "rate": 0.01786,
+        "ci": [
+          0.016735604879162612,
+          0.019058474267629924
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 300,
+        "residual": 210,
+        "failed": 510,
+        "rate": 0.0102,
+        "ci": [
+          0.009356140335730878,
+          0.011119115743621564
+        ],
+        "paired": {
+          "repaired": 670,
+          "introduced": 287,
+          "gain": 0.00766,
+          "se": 0.000617765425288931
+        }
+      },
+      "rotated": {
+        "wrong": 307,
+        "residual": 202,
+        "failed": 509,
+        "rate": 0.01018,
+        "ci": [
+          0.009336995977236232,
+          0.011098263175047177
+        ],
+        "paired": {
+          "repaired": 671,
+          "introduced": 287,
+          "gain": 0.00768,
+          "se": 0.0006180841306487744
+        }
+      },
+      "reports": {
+        "wrong": 101,
+        "residual": 52,
+        "failed": 153,
+        "rate": 0.00306,
+        "ci": [
+          0.0026125662963851545,
+          0.0035837868193220783
+        ],
+        "paired": {
+          "repaired": 848,
+          "introduced": 108,
+          "gain": 0.0148,
+          "se": 0.0006148388085792981
+        }
+      },
+      "spacetime": {
+        "wrong": 308,
+        "residual": 90,
+        "failed": 398,
+        "rate": 0.00796,
+        "ci": [
+          0.007218008827380799,
+          0.008777591420239815
+        ],
+        "paired": {
+          "repaired": 800,
+          "introduced": 305,
+          "gain": 0.0099,
+          "se": 0.0006633615914205611
+        }
+      },
+      "matching": {
+        "wrong": 13,
+        "residual": 0,
+        "failed": 13,
+        "rate": 0.00026,
+        "ci": [
+          0.00015195813607502408,
+          0.00044482518996742096
+        ],
+        "paired": {
+          "repaired": 887,
+          "introduced": 7,
+          "gain": 0.0176,
+          "se": 0.0005927999900780741
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "no_final",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124246,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 466,
+        "residual": 343,
+        "failed": 809,
+        "rate": 0.01618,
+        "ci": [
+          0.01511070113408618,
+          0.017323636138907483
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 256,
+        "residual": 218,
+        "failed": 474,
+        "rate": 0.00948,
+        "ci": [
+          0.008667506585185454,
+          0.010367860119681757
+        ],
+        "paired": {
+          "repaired": 600,
+          "introduced": 265,
+          "gain": 0.0067,
+          "se": 0.0005874598728271094
+        }
+      },
+      "rotated": {
+        "wrong": 256,
+        "residual": 205,
+        "failed": 461,
+        "rate": 0.00922,
+        "ci": [
+          0.008419132217498232,
+          0.010096274435471534
+        ],
+        "paired": {
+          "repaired": 610,
+          "introduced": 262,
+          "gain": 0.00696,
+          "se": 0.000589778030077838
+        }
+      },
+      "reports": {
+        "wrong": 118,
+        "residual": 51,
+        "failed": 169,
+        "rate": 0.00338,
+        "ci": [
+          0.0029080141695452554,
+          0.003928289779266525
+        ],
+        "paired": {
+          "repaired": 757,
+          "introduced": 117,
+          "gain": 0.0128,
+          "se": 0.0005884981959212212
+        }
+      },
+      "spacetime": {
+        "wrong": 317,
+        "residual": 84,
+        "failed": 401,
+        "rate": 0.00802,
+        "ci": [
+          0.007275101541120082,
+          0.008840489487707631
+        ],
+        "paired": {
+          "repaired": 719,
+          "introduced": 311,
+          "gain": 0.00816,
+          "se": 0.0006408404649599076
+        }
+      },
+      "matching": {
+        "wrong": 15,
+        "residual": 0,
+        "failed": 15,
+        "rate": 0.0003,
+        "ci": [
+          0.00018181990868192127,
+          0.0004949572714985921
+        ],
+        "paired": {
+          "repaired": 799,
+          "introduced": 5,
+          "gain": 0.01588,
+          "se": 0.000562639176788166
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "readout",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124247,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 955,
+        "residual": 563,
+        "failed": 1518,
+        "rate": 0.03036,
+        "ci": [
+          0.028891803366316655,
+          0.03190035519862227
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 566,
+        "residual": 338,
+        "failed": 904,
+        "rate": 0.01808,
+        "ci": [
+          0.016948595100159232,
+          0.019285450244392682
+        ],
+        "paired": {
+          "repaired": 1026,
+          "introduced": 412,
+          "gain": 0.01228,
+          "se": 0.0007564360355704362
+        }
+      },
+      "rotated": {
+        "wrong": 563,
+        "residual": 324,
+        "failed": 887,
+        "rate": 0.01774,
+        "ci": [
+          0.01661944755337475,
+          0.01893465003100358
+        ],
+        "paired": {
+          "repaired": 1042,
+          "introduced": 411,
+          "gain": 0.01262,
+          "se": 0.000760280390727954
+        }
+      },
+      "reports": {
+        "wrong": 1079,
+        "residual": 644,
+        "failed": 1723,
+        "rate": 0.03446,
+        "ci": [
+          0.03289658260380988,
+          0.03609494601028105
+        ],
+        "paired": {
+          "repaired": 1219,
+          "introduced": 1424,
+          "gain": -0.0041,
+          "se": 0.0010280490930392157
+        }
+      },
+      "spacetime": {
+        "wrong": 472,
+        "residual": 117,
+        "failed": 589,
+        "rate": 0.01178,
+        "ci": [
+          0.010871079548104614,
+          0.012763933769701528
+        ],
+        "paired": {
+          "repaired": 1324,
+          "introduced": 395,
+          "gain": 0.01858,
+          "se": 0.0008250510809554301
+        }
+      },
+      "matching": {
+        "wrong": 20,
+        "residual": 0,
+        "failed": 20,
+        "rate": 0.0004,
+        "ci": [
+          0.0002589648772225452,
+          0.0006177969383031393
+        ],
+        "paired": {
+          "repaired": 1503,
+          "introduced": 5,
+          "gain": 0.02996,
+          "se": 0.0007650226618822895
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "resets",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124248,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 1465,
+        "residual": 742,
+        "failed": 2207,
+        "rate": 0.04414,
+        "ci": [
+          0.04237431858910982,
+          0.04597572272639367
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 1042,
+        "residual": 587,
+        "failed": 1629,
+        "rate": 0.03258,
+        "ci": [
+          0.03105942322157918,
+          0.034172394248022535
+        ],
+        "paired": {
+          "repaired": 1404,
+          "introduced": 826,
+          "gain": 0.01156,
+          "se": 0.0009430509609253882
+        }
+      },
+      "rotated": {
+        "wrong": 1043,
+        "residual": 573,
+        "failed": 1616,
+        "rate": 0.03232,
+        "ci": [
+          0.030805454312931985,
+          0.03390640310477228
+        ],
+        "paired": {
+          "repaired": 1428,
+          "introduced": 837,
+          "gain": 0.01182,
+          "se": 0.000950380879687891
+        }
+      },
+      "reports": {
+        "wrong": 1406,
+        "residual": 754,
+        "failed": 2160,
+        "rate": 0.0432,
+        "ci": [
+          0.04145278361519753,
+          0.045017402128061344
+        ],
+        "paired": {
+          "repaired": 1802,
+          "introduced": 1755,
+          "gain": 0.00094,
+          "se": 0.0011928163245930549
+        }
+      },
+      "spacetime": {
+        "wrong": 734,
+        "residual": 237,
+        "failed": 971,
+        "rate": 0.01942,
+        "ci": [
+          0.01824683783217227,
+          0.020667001626004933
+        ],
+        "paired": {
+          "repaired": 1910,
+          "introduced": 674,
+          "gain": 0.02472,
+          "se": 0.0010106427954411981
+        }
+      },
+      "matching": {
+        "wrong": 68,
+        "residual": 0,
+        "failed": 68,
+        "rate": 0.00136,
+        "ci": [
+          0.0010730303540368875,
+          0.0017235839608024388
+        ],
+        "paired": {
+          "repaired": 2170,
+          "introduced": 31,
+          "gain": 0.04278,
+          "se": 0.0009185936578739077
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "ancillas",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124249,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 205,
+        "residual": 145,
+        "failed": 350,
+        "rate": 0.007,
+        "ci": [
+          0.006306140993297846,
+          0.007769606755009124
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 191,
+        "residual": 141,
+        "failed": 332,
+        "rate": 0.00664,
+        "ci": [
+          0.005965050943864998,
+          0.0073907521171993566
+        ],
+        "paired": {
+          "repaired": 177,
+          "introduced": 159,
+          "gain": 0.00036,
+          "se": 0.00036660618652979666
+        }
+      },
+      "rotated": {
+        "wrong": 187,
+        "residual": 133,
+        "failed": 320,
+        "rate": 0.0064,
+        "ci": [
+          0.005737948399266,
+          0.007137891536969945
+        ],
+        "paired": {
+          "repaired": 184,
+          "introduced": 154,
+          "gain": 0.0006,
+          "se": 0.0003676894122898812
+        }
+      },
+      "reports": {
+        "wrong": 410,
+        "residual": 321,
+        "failed": 731,
+        "rate": 0.01462,
+        "ci": [
+          0.01360461276902881,
+          0.01570996419258019
+        ],
+        "paired": {
+          "repaired": 279,
+          "introduced": 660,
+          "gain": -0.00762,
+          "se": 0.0006119200935775998
+        }
+      },
+      "spacetime": {
+        "wrong": 59,
+        "residual": 28,
+        "failed": 87,
+        "rate": 0.00174,
+        "ci": [
+          0.0014109836555540418,
+          0.0021455722735969343
+        ],
+        "paired": {
+          "repaired": 329,
+          "introduced": 66,
+          "gain": 0.00526,
+          "se": 0.0003967994417787655
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          7.682327414500048e-05
+        ],
+        "paired": {
+          "repaired": 350,
+          "introduced": 0,
+          "gain": 0.007,
+          "se": 0.00037285758736494703
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "cx",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124250,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 5478,
+        "residual": 1624,
+        "failed": 7102,
+        "rate": 0.14204,
+        "ci": [
+          0.13900763091110604,
+          0.14512736840731985
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 5341,
+        "residual": 1631,
+        "failed": 6972,
+        "rate": 0.13944,
+        "ci": [
+          0.13643137098733532,
+          0.14250402781211613
+        ],
+        "paired": {
+          "repaired": 3534,
+          "introduced": 3404,
+          "gain": 0.0026,
+          "se": 0.0016658692332851483
+        }
+      },
+      "rotated": {
+        "wrong": 5378,
+        "residual": 1617,
+        "failed": 6995,
+        "rate": 0.1399,
+        "ci": [
+          0.1368871451146292,
+          0.14296818300741002
+        ],
+        "paired": {
+          "repaired": 3562,
+          "introduced": 3455,
+          "gain": 0.00214,
+          "se": 0.0016753401276430008
+        }
+      },
+      "reports": {
+        "wrong": 5785,
+        "residual": 2651,
+        "failed": 8436,
+        "rate": 0.16872,
+        "ci": [
+          0.1654628617799785,
+          0.17202803824853902
+        ],
+        "paired": {
+          "repaired": 4714,
+          "introduced": 6048,
+          "gain": -0.02668,
+          "se": 0.0020713882699743423
+        }
+      },
+      "spacetime": {
+        "wrong": 3248,
+        "residual": 610,
+        "failed": 3858,
+        "rate": 0.07716,
+        "ci": [
+          0.07485339033482874,
+          0.07953157757165022
+        ],
+        "paired": {
+          "repaired": 5714,
+          "introduced": 2470,
+          "gain": 0.06488,
+          "se": 0.0017859102725249188
+        }
+      },
+      "matching": {
+        "wrong": 691,
+        "residual": 0,
+        "failed": 691,
+        "rate": 0.01382,
+        "ci": [
+          0.012833426111615292,
+          0.014881273767232337
+        ],
+        "paired": {
+          "repaired": 6695,
+          "introduced": 284,
+          "gain": 0.12822,
+          "se": 0.0015693444137084049
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "idle",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124251,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 6014,
+        "residual": 1815,
+        "failed": 7829,
+        "rate": 0.15658,
+        "ci": [
+          0.15342107492000723,
+          0.15979169037760654
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 5824,
+        "residual": 1705,
+        "failed": 7529,
+        "rate": 0.15058,
+        "ci": [
+          0.14747206250555586,
+          0.15374162467134764
+        ],
+        "paired": {
+          "repaired": 3964,
+          "introduced": 3664,
+          "gain": 0.006,
+          "se": 0.0017465798037364958
+        }
+      },
+      "rotated": {
+        "wrong": 5892,
+        "residual": 1687,
+        "failed": 7579,
+        "rate": 0.15158,
+        "ci": [
+          0.1484634470752974,
+          0.15475008645505778
+        ],
+        "paired": {
+          "repaired": 3993,
+          "introduced": 3743,
+          "gain": 0.005,
+          "se": 0.0017589661393095618
+        }
+      },
+      "reports": {
+        "wrong": 6121,
+        "residual": 2680,
+        "failed": 8801,
+        "rate": 0.17602,
+        "ci": [
+          0.17270680089201437,
+          0.1793829775167006
+        ],
+        "paired": {
+          "repaired": 5177,
+          "introduced": 6149,
+          "gain": -0.01944,
+          "se": 0.00212671864303761
+        }
+      },
+      "spacetime": {
+        "wrong": 3514,
+        "residual": 608,
+        "failed": 4122,
+        "rate": 0.08244,
+        "ci": [
+          0.08006122337349061,
+          0.08488293327921337
+        ],
+        "paired": {
+          "repaired": 6306,
+          "introduced": 2599,
+          "gain": 0.07414,
+          "se": 0.0018579919942467496
+        }
+      },
+      "matching": {
+        "wrong": 818,
+        "residual": 0,
+        "failed": 818,
+        "rate": 0.01636,
+        "ci": [
+          0.015284658729124746,
+          0.01750965088749023
+        ],
+        "paired": {
+          "repaired": 7336,
+          "introduced": 325,
+          "gain": 0.14022,
+          "se": 0.001634386874766537
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "static_cx",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124253,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 4010,
+        "residual": 1386,
+        "failed": 5396,
+        "rate": 0.10792,
+        "ci": [
+          0.10523039011842909,
+          0.11066985162022445
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 3914,
+        "residual": 1415,
+        "failed": 5329,
+        "rate": 0.10658,
+        "ci": [
+          0.10390539855091487,
+          0.1093150490741134
+        ],
+        "paired": {
+          "repaired": 2837,
+          "introduced": 2770,
+          "gain": 0.00134,
+          "se": 0.001497601063093534
+        }
+      },
+      "rotated": {
+        "wrong": 3971,
+        "residual": 1398,
+        "failed": 5369,
+        "rate": 0.10738,
+        "ci": [
+          0.10469642232993115,
+          0.11012390237785846
+        ],
+        "paired": {
+          "repaired": 2887,
+          "introduced": 2860,
+          "gain": 0.00054,
+          "se": 0.0015161926476549396
+        }
+      },
+      "reports": {
+        "wrong": 3906,
+        "residual": 1873,
+        "failed": 5779,
+        "rate": 0.11558,
+        "ci": [
+          0.11280706129350423,
+          0.1184120035125894
+        ],
+        "paired": {
+          "repaired": 3883,
+          "introduced": 4266,
+          "gain": -0.00766,
+          "se": 0.0018051292634692832
+        }
+      },
+      "spacetime": {
+        "wrong": 2284,
+        "residual": 498,
+        "failed": 2782,
+        "rate": 0.05564,
+        "ci": [
+          0.05366471386696028,
+          0.05768356051323787
+        ],
+        "paired": {
+          "repaired": 4458,
+          "introduced": 1844,
+          "gain": 0.05228,
+          "se": 0.001570409295600072
+        }
+      },
+      "matching": {
+        "wrong": 309,
+        "residual": 0,
+        "failed": 309,
+        "rate": 0.00618,
+        "ci": [
+          0.005529988488145451,
+          0.0069058852503311174
+        ],
+        "paired": {
+          "repaired": 5210,
+          "introduced": 123,
+          "gain": 0.10174,
+          "se": 0.0013878825499153188
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.006,
+    "stage": "static_idle",
+    "shots": 50000,
+    "rounds": 7,
+    "seed": 7124254,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 4422,
+        "residual": 1550,
+        "failed": 5972,
+        "rate": 0.11944,
+        "ci": [
+          0.1166265835107566,
+          0.12231188821966064
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 4222,
+        "residual": 1567,
+        "failed": 5789,
+        "rate": 0.11578,
+        "ci": [
+          0.11300493983303031,
+          0.11861409424375369
+        ],
+        "paired": {
+          "repaired": 3202,
+          "introduced": 3019,
+          "gain": 0.00366,
+          "se": 0.0015773971762485925
+        }
+      },
+      "rotated": {
+        "wrong": 4289,
+        "residual": 1549,
+        "failed": 5838,
+        "rate": 0.11676,
+        "ci": [
+          0.11397458323361284,
+          0.11960430026955382
+        ],
+        "paired": {
+          "repaired": 3244,
+          "introduced": 3110,
+          "gain": 0.00268,
+          "se": 0.0015942105200203777
+        }
+      },
+      "reports": {
+        "wrong": 4151,
+        "residual": 2055,
+        "failed": 6206,
+        "rate": 0.12412,
+        "ci": [
+          0.12125878695662672,
+          0.12703896570794454
+        ],
+        "paired": {
+          "repaired": 4322,
+          "introduced": 4556,
+          "gain": -0.00468,
+          "se": 0.0018843654021073973
+        }
+      },
+      "spacetime": {
+        "wrong": 2633,
+        "residual": 518,
+        "failed": 3151,
+        "rate": 0.06302,
+        "ci": [
+          0.06092344711658198,
+          0.0651836933520898
+        ],
+        "paired": {
+          "repaired": 4968,
+          "introduced": 2147,
+          "gain": 0.05642,
+          "se": 0.0016680501550692044
+        }
+      },
+      "matching": {
+        "wrong": 410,
+        "residual": 0,
+        "failed": 410,
+        "rate": 0.0082,
+        "ci": [
+          0.007446445659716516,
+          0.009029117712732505
+        ],
+        "paired": {
+          "repaired": 5740,
+          "introduced": 178,
+          "gain": 0.11124,
+          "se": 0.0014559380629384144
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.006,
+    "stage": "rotated",
+    "shots": 20000,
+    "rounds": 13,
+    "seed": 13124244,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 247,
+        "residual": 64,
+        "failed": 311,
+        "rate": 0.01555,
+        "ci": [
+          0.01392594689501571,
+          0.017360116839744057
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 50,
+        "residual": 14,
+        "failed": 64,
+        "rate": 0.0032,
+        "ci": [
+          0.0025069551880816257,
+          0.00408385183726393
+        ],
+        "paired": {
+          "repaired": 289,
+          "introduced": 42,
+          "gain": 0.01235,
+          "se": 0.0009054915078251906
+        }
+      },
+      "rotated": {
+        "wrong": 54,
+        "residual": 12,
+        "failed": 66,
+        "rate": 0.0033,
+        "ci": [
+          0.0025949307633129463,
+          0.004195837854821389
+        ],
+        "paired": {
+          "repaired": 290,
+          "introduced": 45,
+          "gain": 0.01225,
+          "se": 0.0009110644197414616
+        }
+      },
+      "reports": {
+        "wrong": 14,
+        "residual": 11,
+        "failed": 25,
+        "rate": 0.00125,
+        "ci": [
+          0.0008468607194832593,
+          0.0018446952464811043
+        ],
+        "paired": {
+          "repaired": 309,
+          "introduced": 23,
+          "gain": 0.0143,
+          "se": 0.0009054371821526555
+        }
+      },
+      "spacetime": {
+        "wrong": 71,
+        "residual": 59,
+        "failed": 130,
+        "rate": 0.0065,
+        "ci": [
+          0.005477137405509282,
+          0.0077124021818659825
+        ],
+        "paired": {
+          "repaired": 299,
+          "introduced": 118,
+          "gain": 0.00905,
+          "se": 0.0010190470047254404
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.00019203605610462542
+        ],
+        "paired": {
+          "repaired": 311,
+          "introduced": 0,
+          "gain": 0.01555,
+          "se": 0.0008748989355390543
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.006,
+    "stage": "idle",
+    "shots": 20000,
+    "rounds": 13,
+    "seed": 13124251,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 6299,
+        "residual": 685,
+        "failed": 6984,
+        "rate": 0.3492,
+        "ci": [
+          0.34262268703006166,
+          0.3558352310444595
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 5351,
+        "residual": 611,
+        "failed": 5962,
+        "rate": 0.2981,
+        "ci": [
+          0.29179981046102876,
+          0.30447773369842623
+        ],
+        "paired": {
+          "repaired": 4372,
+          "introduced": 3350,
+          "gain": 0.0511,
+          "se": 0.004378972284670627
+        }
+      },
+      "rotated": {
+        "wrong": 5495,
+        "residual": 600,
+        "failed": 6095,
+        "rate": 0.30475,
+        "ci": [
+          0.2984086618117633,
+          0.3111663282681456
+        ],
+        "paired": {
+          "repaired": 4348,
+          "introduced": 3459,
+          "gain": 0.04445,
+          "se": 0.004406776697206582
+        }
+      },
+      "reports": {
+        "wrong": 5190,
+        "residual": 685,
+        "failed": 5875,
+        "rate": 0.29375,
+        "ci": [
+          0.28747759119908456,
+          0.30010162367405857
+        ],
+        "paired": {
+          "repaired": 4664,
+          "introduced": 3555,
+          "gain": 0.05545,
+          "se": 0.004516058526439921
+        }
+      },
+      "spacetime": {
+        "wrong": 3026,
+        "residual": 734,
+        "failed": 3760,
+        "rate": 0.188,
+        "ci": [
+          0.18264520879228732,
+          0.19347462170672194
+        ],
+        "paired": {
+          "repaired": 5475,
+          "introduced": 2251,
+          "gain": 0.1612,
+          "se": 0.004244599961296891
+        }
+      },
+      "matching": {
+        "wrong": 144,
+        "residual": 0,
+        "failed": 144,
+        "rate": 0.0072,
+        "ci": [
+          0.006119194894512654,
+          0.008470075842384066
+        ],
+        "paired": {
+          "repaired": 6913,
+          "introduced": 73,
+          "gain": 0.342,
+          "se": 0.0034084279175366832
+        }
+      }
+    }
+  },
+  {
+    "d": 13,
+    "p": 0.006,
+    "stage": "static_idle",
+    "shots": 20000,
+    "rounds": 13,
+    "seed": 13124254,
+    "repeat": false,
+    "stats": {
+      "lake": {
+        "wrong": 5519,
+        "residual": 630,
+        "failed": 6149,
+        "rate": 0.30745,
+        "ci": [
+          0.30109240478112725,
+          0.3138815483040786
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 4477,
+        "residual": 583,
+        "failed": 5060,
+        "rate": 0.253,
+        "ci": [
+          0.2470228718297439,
+          0.2590719939819718
+        ],
+        "paired": {
+          "repaired": 4051,
+          "introduced": 2962,
+          "gain": 0.05445,
+          "se": 0.004169547832973808
+        }
+      },
+      "rotated": {
+        "wrong": 4634,
+        "residual": 527,
+        "failed": 5161,
+        "rate": 0.25805,
+        "ci": [
+          0.25203268377003946,
+          0.2641602424775095
+        ],
+        "paired": {
+          "repaired": 4029,
+          "introduced": 3041,
+          "gain": 0.0494,
+          "se": 0.00418973265173145
+        }
+      },
+      "reports": {
+        "wrong": 3638,
+        "residual": 585,
+        "failed": 4223,
+        "rate": 0.21115,
+        "ci": [
+          0.2055495264867624,
+          0.21686141274284926
+        ],
+        "paired": {
+          "repaired": 4584,
+          "introduced": 2658,
+          "gain": 0.0963,
+          "se": 0.004200261612076144
+        }
+      },
+      "spacetime": {
+        "wrong": 2374,
+        "residual": 611,
+        "failed": 2985,
+        "rate": 0.14925,
+        "ci": [
+          0.14437891487609406,
+          0.15425579841726333
+        ],
+        "paired": {
+          "repaired": 5020,
+          "introduced": 1856,
+          "gain": 0.1582,
+          "se": 0.003992422193574796
+        }
+      },
+      "matching": {
+        "wrong": 58,
+        "residual": 0,
+        "failed": 58,
+        "rate": 0.0029,
+        "ci": [
+          0.002244193950261954,
+          0.0037467282967172653
+        ],
+        "paired": {
+          "repaired": 6127,
+          "introduced": 36,
+          "gain": 0.30455,
+          "se": 0.0032818445118820007
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "rotated",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 107024244,
+    "repeat": true,
+    "stats": {
+      "lake": {
+        "wrong": 7,
+        "residual": 25,
+        "failed": 32,
+        "rate": 0.00032,
+        "ci": [
+          0.0002266923427874031,
+          0.00045169618540358346
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 4,
+        "residual": 6,
+        "failed": 10,
+        "rate": 0.0001,
+        "ci": [
+          5.43207345096309e-05,
+          0.00018408469545089207
+        ],
+        "paired": {
+          "repaired": 26,
+          "introduced": 4,
+          "gain": 0.00022,
+          "se": 5.476811111824064e-05
+        }
+      },
+      "rotated": {
+        "wrong": 3,
+        "residual": 4,
+        "failed": 7,
+        "rate": 7e-05,
+        "ci": [
+          3.3909037790164996e-05,
+          0.00014449869695711296
+        ],
+        "paired": {
+          "repaired": 28,
+          "introduced": 3,
+          "gain": 0.00025,
+          "se": 5.567230904192802e-05
+        }
+      },
+      "reports": {
+        "wrong": 0,
+        "residual": 1,
+        "failed": 1,
+        "rate": 1e-05,
+        "ci": [
+          1.7652477303783092e-06,
+          5.6647096590409636e-05
+        ],
+        "paired": {
+          "repaired": 31,
+          "introduced": 0,
+          "gain": 0.00031,
+          "se": 5.566929127175868e-05
+        }
+      },
+      "spacetime": {
+        "wrong": 1,
+        "residual": 3,
+        "failed": 4,
+        "rate": 4e-05,
+        "ci": [
+          1.5555325305394576e-05,
+          0.00010285471422863838
+        ],
+        "paired": {
+          "repaired": 30,
+          "introduced": 2,
+          "gain": 0.00028,
+          "se": 5.656189523415853e-05
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 32,
+          "introduced": 0,
+          "gain": 0.00032,
+          "se": 5.6559773603506414e-05
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "idle",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 107024251,
+    "repeat": true,
+    "stats": {
+      "lake": {
+        "wrong": 124,
+        "residual": 131,
+        "failed": 255,
+        "rate": 0.00255,
+        "ci": [
+          0.0022559492272559555,
+          0.0028822679784529107
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 90,
+        "residual": 104,
+        "failed": 194,
+        "rate": 0.00194,
+        "ci": [
+          0.0016857405544112342,
+          0.0022325235152949835
+        ],
+        "paired": {
+          "repaired": 165,
+          "introduced": 104,
+          "gain": 0.00061,
+          "se": 0.00016400167061795333
+        }
+      },
+      "rotated": {
+        "wrong": 100,
+        "residual": 104,
+        "failed": 204,
+        "rate": 0.00204,
+        "ci": [
+          0.001778826967272236,
+          0.002339429419811465
+        ],
+        "paired": {
+          "repaired": 168,
+          "introduced": 117,
+          "gain": 0.00051,
+          "se": 0.00016881257055337962
+        }
+      },
+      "reports": {
+        "wrong": 324,
+        "residual": 310,
+        "failed": 634,
+        "rate": 0.00634,
+        "ci": [
+          0.0058666676874134386,
+          0.006851258346902047
+        ],
+        "paired": {
+          "repaired": 215,
+          "introduced": 594,
+          "gain": -0.00379,
+          "se": 0.00028417805434562625
+        }
+      },
+      "spacetime": {
+        "wrong": 34,
+        "residual": 16,
+        "failed": 50,
+        "rate": 0.0005,
+        "ci": [
+          0.00037931202166327705,
+          0.0006590626778071797
+        ],
+        "paired": {
+          "repaired": 245,
+          "introduced": 40,
+          "gain": 0.00205,
+          "se": 0.00016869576041678055
+        }
+      },
+      "matching": {
+        "wrong": 1,
+        "residual": 0,
+        "failed": 1,
+        "rate": 1e-05,
+        "ci": [
+          1.7652477303783092e-06,
+          5.6647096590409636e-05
+        ],
+        "paired": {
+          "repaired": 254,
+          "introduced": 0,
+          "gain": 0.00254,
+          "se": 0.00015917203698317608
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.001,
+    "stage": "lap",
+    "shots": 100000,
+    "rounds": 112,
+    "seed": 107024252,
+    "repeat": true,
+    "stats": {
+      "lake": {
+        "wrong": 3070,
+        "residual": 2255,
+        "failed": 5325,
+        "rate": 0.05325,
+        "ci": [
+          0.05187544630084535,
+          0.054658875815247594
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 2206,
+        "residual": 1582,
+        "failed": 3788,
+        "rate": 0.03788,
+        "ci": [
+          0.03671441505763615,
+          0.03908108787753759
+        ],
+        "paired": {
+          "repaired": 3595,
+          "introduced": 2058,
+          "gain": 0.01537,
+          "se": 0.0007502954487617557
+        }
+      },
+      "rotated": {
+        "wrong": 2343,
+        "residual": 1377,
+        "failed": 3720,
+        "rate": 0.0372,
+        "ci": [
+          0.036044693521172726,
+          0.03839086165583414
+        ],
+        "paired": {
+          "repaired": 3689,
+          "introduced": 2084,
+          "gain": 0.01605,
+          "se": 0.0007581093076181185
+        }
+      },
+      "reports": {
+        "wrong": 5918,
+        "residual": 5727,
+        "failed": 11645,
+        "rate": 0.11645,
+        "ci": [
+          0.11447663901521347,
+          0.11845282768344899
+        ],
+        "paired": {
+          "repaired": 4046,
+          "introduced": 10366,
+          "gain": -0.0632,
+          "se": 0.0011837531891049447
+        }
+      },
+      "spacetime": {
+        "wrong": 1035,
+        "residual": 448,
+        "failed": 1483,
+        "rate": 0.01483,
+        "ci": [
+          0.014099260055606888,
+          0.015598013724056939
+        ],
+        "paired": {
+          "repaired": 4992,
+          "introduced": 1150,
+          "gain": 0.03842,
+          "se": 0.0007742383550627704
+        }
+      },
+      "matching": {
+        "wrong": 27,
+        "residual": 0,
+        "failed": 27,
+        "rate": 0.00027,
+        "ci": [
+          0.0001855755613670073,
+          0.00039281680813523743
+        ],
+        "paired": {
+          "repaired": 5313,
+          "introduced": 15,
+          "gain": 0.05298,
+          "se": 0.0007104479174171979
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "rotated",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 107064244,
+    "repeat": true,
+    "stats": {
+      "lake": {
+        "wrong": 170,
+        "residual": 163,
+        "failed": 333,
+        "rate": 0.00333,
+        "ci": [
+          0.0029915122827773944,
+          0.003706644998475842
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 68,
+        "residual": 76,
+        "failed": 144,
+        "rate": 0.00144,
+        "ci": [
+          0.0012233504807302922,
+          0.0016949520020885082
+        ],
+        "paired": {
+          "repaired": 274,
+          "introduced": 85,
+          "gain": 0.00189,
+          "se": 0.0001893796125415206
+        }
+      },
+      "rotated": {
+        "wrong": 71,
+        "residual": 64,
+        "failed": 135,
+        "rate": 0.00135,
+        "ci": [
+          0.0011407808897421154,
+          0.0015975285074369503
+        ],
+        "paired": {
+          "repaired": 286,
+          "introduced": 88,
+          "gain": 0.00198,
+          "se": 0.00019329037640735276
+        }
+      },
+      "reports": {
+        "wrong": 32,
+        "residual": 10,
+        "failed": 42,
+        "rate": 0.00042,
+        "ci": [
+          0.0003107575471703383,
+          0.0005676232983981317
+        ],
+        "paired": {
+          "repaired": 326,
+          "introduced": 35,
+          "gain": 0.00291,
+          "se": 0.00018977797331827415
+        }
+      },
+      "spacetime": {
+        "wrong": 79,
+        "residual": 29,
+        "failed": 108,
+        "rate": 0.00108,
+        "ci": [
+          0.0008946934181870481,
+          0.001303636722072812
+        ],
+        "paired": {
+          "repaired": 316,
+          "introduced": 91,
+          "gain": 0.00225,
+          "se": 0.00020161790966532456
+        }
+      },
+      "matching": {
+        "wrong": 0,
+        "residual": 0,
+        "failed": 0,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          3.8413112583039604e-05
+        ],
+        "paired": {
+          "repaired": 333,
+          "introduced": 0,
+          "gain": 0.00333,
+          "se": 0.00018217969945751074
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "idle",
+    "shots": 100000,
+    "rounds": 7,
+    "seed": 107064251,
+    "repeat": true,
+    "stats": {
+      "lake": {
+        "wrong": 2482,
+        "residual": 1234,
+        "failed": 3716,
+        "rate": 0.03716,
+        "ci": [
+          0.036005301400242655,
+          0.03835025684981321
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 2152,
+        "residual": 1103,
+        "failed": 3255,
+        "rate": 0.03255,
+        "ci": [
+          0.031467969640821575,
+          0.033667942778132315
+        ],
+        "paired": {
+          "repaired": 2168,
+          "introduced": 1707,
+          "gain": 0.00461,
+          "se": 0.0006223273671577678
+        }
+      },
+      "rotated": {
+        "wrong": 2187,
+        "residual": 1084,
+        "failed": 3271,
+        "rate": 0.03271,
+        "ci": [
+          0.03162535529003938,
+          0.03383054483671847
+        ],
+        "paired": {
+          "repaired": 2192,
+          "introduced": 1747,
+          "gain": 0.00445,
+          "se": 0.0006274598888049503
+        }
+      },
+      "reports": {
+        "wrong": 3496,
+        "residual": 2151,
+        "failed": 5647,
+        "rate": 0.05647,
+        "ci": [
+          0.055056308649057445,
+          0.057917766086590466
+        ],
+        "paired": {
+          "repaired": 2816,
+          "introduced": 4747,
+          "gain": -0.01931,
+          "se": 0.0008675129767257939
+        }
+      },
+      "spacetime": {
+        "wrong": 1088,
+        "residual": 301,
+        "failed": 1389,
+        "rate": 0.01389,
+        "ci": [
+          0.01318307276927104,
+          0.014634273227044445
+        ],
+        "paired": {
+          "repaired": 3325,
+          "introduced": 998,
+          "gain": 0.02327,
+          "se": 0.0006533676911918731
+        }
+      },
+      "matching": {
+        "wrong": 115,
+        "residual": 0,
+        "failed": 115,
+        "rate": 0.00115,
+        "ci": [
+          0.0009582323573111822,
+          0.0013800924051129166
+        ],
+        "paired": {
+          "repaired": 3655,
+          "introduced": 54,
+          "gain": 0.03601,
+          "se": 0.000598277843784795
+        }
+      }
+    }
+  },
+  {
+    "d": 7,
+    "p": 0.003,
+    "stage": "lap",
+    "shots": 100000,
+    "rounds": 112,
+    "seed": 107064252,
+    "repeat": true,
+    "stats": {
+      "lake": {
+        "wrong": 29729,
+        "residual": 13914,
+        "failed": 43643,
+        "rate": 0.43643,
+        "ci": [
+          0.43335867368782954,
+          0.4395062101553042
+        ],
+        "paired": {
+          "repaired": 0,
+          "introduced": 0,
+          "gain": 0.0,
+          "se": 0.0
+        }
+      },
+      "axes": {
+        "wrong": 27645,
+        "residual": 12609,
+        "failed": 40254,
+        "rate": 0.40254,
+        "ci": [
+          0.39950426565012664,
+          0.40558322183377804
+        ],
+        "paired": {
+          "repaired": 21622,
+          "introduced": 18233,
+          "gain": 0.03389,
+          "se": 0.0019935030523037067
+        }
+      },
+      "rotated": {
+        "wrong": 28386,
+        "residual": 11351,
+        "failed": 39737,
+        "rate": 0.39737,
+        "ci": [
+          0.39434100785690257,
+          0.4004068768185863
+        ],
+        "paired": {
+          "repaired": 22036,
+          "introduced": 18130,
+          "gain": 0.03906,
+          "se": 0.0020003457645696603
+        }
+      },
+      "reports": {
+        "wrong": 27969,
+        "residual": 25468,
+        "failed": 53437,
+        "rate": 0.53437,
+        "ci": [
+          0.5312770939673157,
+          0.5374602655153253
+        ],
+        "paired": {
+          "repaired": 19134,
+          "introduced": 28928,
+          "gain": -0.09794,
+          "se": 0.002170328239517394
+        }
+      },
+      "spacetime": {
+        "wrong": 18354,
+        "residual": 6774,
+        "failed": 25128,
+        "rate": 0.25128,
+        "ci": [
+          0.24860123282158092,
+          0.2539778753971424
+        ],
+        "paired": {
+          "repaired": 31078,
+          "introduced": 12563,
+          "gain": 0.18515,
+          "se": 0.0020053266537773547
+        }
+      },
+      "matching": {
+        "wrong": 2841,
+        "residual": 0,
+        "failed": 2841,
+        "rate": 0.02841,
+        "ci": [
+          0.0273982412728032,
+          0.029457989206722872
+        ],
+        "paired": {
+          "repaired": 41946,
+          "introduced": 1144,
+          "gain": 0.40802,
+          "se": 0.0016261067733185242
+        }
+      }
+    }
+  }
+]

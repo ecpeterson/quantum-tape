@@ -1,0 +1,46 @@
+{
+  "d": 7,
+  "seed": 19032,
+  "scope": "Synthetic comparison rows. Verify live occupancy, both banks, validity and held correction against the native decoder after every service. Two separate overload tests check sticky capacity failure.",
+  "dense": {
+    "rows": 2247,
+    "hits": 12087,
+    "high_bank_nonzero_rows": 3,
+    "rotations": 20,
+    "hits_across_rotations": 723,
+    "isolated_cut_probes": 1,
+    "native_port_truncations": 33590,
+    "pairs_across_laps": 26,
+    "max_closure": 64,
+    "peak_cycles": 3571,
+    "six_solver_calls": 390,
+    "capacity_faults": 0
+  },
+  "sparse": {
+    "rows": 2247,
+    "hits": 3574,
+    "high_bank_nonzero_rows": 4,
+    "rotations": 20,
+    "hits_across_rotations": 138,
+    "isolated_cut_probes": 1,
+    "native_port_truncations": 797,
+    "pairs_across_laps": 8,
+    "max_closure": 64,
+    "peak_cycles": 3571,
+    "six_solver_calls": 135,
+    "capacity_faults": 0
+  },
+  "overflow_roots": {
+    "max_closure": 64,
+    "peak_cycles": 67,
+    "six_solver_calls": 0,
+    "capacity_faults": 1
+  },
+  "overflow_neighborhood": {
+    "max_closure": 64,
+    "peak_cycles": 71,
+    "six_solver_calls": 0,
+    "capacity_faults": 1
+  },
+  "joins": 18
+}

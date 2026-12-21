@@ -1,0 +1,587 @@
+{
+  "scope": "Noiseless seam assignment tests at every retained data site, once per X, Y, Z. The final empty REJECT transition has no retained sites. Counts are design tests, not sampled frequencies.",
+  "controls": {
+    "free_X": {
+      "convention": "Insert each X mask on the five plus states at the first SWAP3 output.",
+      "masks": 32,
+      "wrong_s_histogram": {
+        "0": 1,
+        "7": 15,
+        "8": 15,
+        "15": 1
+      },
+      "all_fifteen_wrong_mask": [
+        31
+      ],
+      "equal_state_checkpoints": 30,
+      "accepted": 32,
+      "perfect": 32
+    },
+    "late_Z": {
+      "convention": "Insert one decoded Z on the survivor at CHECK.",
+      "wrong_s": 0,
+      "checks": 0,
+      "fidelity": 0.0
+    }
+  },
+  "compare": "S versus DUMP immediately after each T, maximizing squared overlap over all 1024 five-qubit Pauli masks. A maximum of one means an appropriate frame could absorb S. It does not guarantee the decoder selected it or determine later output fidelity.",
+  "branch_orbits": [
+    {
+      "visit": 1,
+      "parity": 7,
+      "relating_paulis": 16,
+      "max_squared_overlap": 1.0
+    },
+    {
+      "visit": 2,
+      "parity": 13,
+      "relating_paulis": 8,
+      "max_squared_overlap": 1.0
+    },
+    {
+      "visit": 3,
+      "parity": 25,
+      "relating_paulis": 4,
+      "max_squared_overlap": 1.0
+    },
+    {
+      "visit": 4,
+      "parity": 22,
+      "relating_paulis": 2,
+      "max_squared_overlap": 1.0
+    },
+    {
+      "visit": 5,
+      "parity": 11,
+      "relating_paulis": 1,
+      "max_squared_overlap": 1.0
+    },
+    {
+      "visit": 6,
+      "parity": 21,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 7,
+      "parity": 14,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 8,
+      "parity": 28,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 9,
+      "parity": 31,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 10,
+      "parity": 26,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 11,
+      "parity": 19,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 12,
+      "parity": 2,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 13,
+      "parity": 4,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 14,
+      "parity": 8,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    },
+    {
+      "visit": 15,
+      "parity": 16,
+      "relating_paulis": 0,
+      "max_squared_overlap": 0.5
+    }
+  ],
+  "seams": {
+    "3": [
+      {
+        "left": "INIT",
+        "right": "CX0",
+        "trials": 135,
+        "different_raw_masks": 35,
+        "free_initial_X": 30,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "CX0",
+        "right": "XC1",
+        "trials": 135,
+        "different_raw_masks": 12,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "XC1",
+        "right": "SWAP1",
+        "trials": 135,
+        "different_raw_masks": 22,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP1",
+        "right": "SWAP2",
+        "trials": 135,
+        "different_raw_masks": 22,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP2",
+        "right": "SWAP3",
+        "trials": 135,
+        "different_raw_masks": 22,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP3",
+        "right": "T",
+        "trials": 135,
+        "different_raw_masks": 6,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "T",
+        "right": "WAIT+Y",
+        "trials": 135,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT+Y",
+        "right": "S",
+        "trials": 162,
+        "different_raw_masks": 17,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 6,
+        "unexplained": 0
+      },
+      {
+        "left": "S",
+        "right": "CX0",
+        "trials": 135,
+        "different_raw_masks": 12,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "S",
+        "right": "CHECK",
+        "trials": 135,
+        "different_raw_masks": 44,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT+Y",
+        "right": "DUMP",
+        "trials": 162,
+        "different_raw_masks": 10,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "DUMP",
+        "right": "CX0",
+        "trials": 135,
+        "different_raw_masks": 12,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "DUMP",
+        "right": "CHECK",
+        "trials": 135,
+        "different_raw_masks": 44,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "CHECK",
+        "right": "WAIT_OUT",
+        "trials": 27,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT_OUT",
+        "right": "ACCEPT",
+        "trials": 27,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "ACCEPT",
+        "right": "PARK",
+        "trials": 27,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT_OUT",
+        "right": "REJECT",
+        "trials": 27,
+        "different_raw_masks": 11,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      }
+    ],
+    "5": [
+      {
+        "left": "INIT",
+        "right": "CX0",
+        "trials": 375,
+        "different_raw_masks": 59,
+        "free_initial_X": 50,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "CX0",
+        "right": "XC1",
+        "trials": 375,
+        "different_raw_masks": 20,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "XC1",
+        "right": "SWAP1",
+        "trials": 375,
+        "different_raw_masks": 38,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP1",
+        "right": "SWAP2",
+        "trials": 375,
+        "different_raw_masks": 38,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP2",
+        "right": "SWAP3",
+        "trials": 375,
+        "different_raw_masks": 38,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP3",
+        "right": "T",
+        "trials": 375,
+        "different_raw_masks": 10,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "T",
+        "right": "WAIT+Y",
+        "trials": 375,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT+Y",
+        "right": "S",
+        "trials": 450,
+        "different_raw_masks": 29,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 10,
+        "unexplained": 0
+      },
+      {
+        "left": "S",
+        "right": "CX0",
+        "trials": 375,
+        "different_raw_masks": 20,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "S",
+        "right": "CHECK",
+        "trials": 375,
+        "different_raw_masks": 76,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT+Y",
+        "right": "DUMP",
+        "trials": 450,
+        "different_raw_masks": 18,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "DUMP",
+        "right": "CX0",
+        "trials": 375,
+        "different_raw_masks": 20,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "DUMP",
+        "right": "CHECK",
+        "trials": 375,
+        "different_raw_masks": 76,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "CHECK",
+        "right": "WAIT_OUT",
+        "trials": 75,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT_OUT",
+        "right": "ACCEPT",
+        "trials": 75,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "ACCEPT",
+        "right": "PARK",
+        "trials": 75,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT_OUT",
+        "right": "REJECT",
+        "trials": 75,
+        "different_raw_masks": 19,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      }
+    ],
+    "7": [
+      {
+        "left": "INIT",
+        "right": "CX0",
+        "trials": 735,
+        "different_raw_masks": 83,
+        "free_initial_X": 70,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "CX0",
+        "right": "XC1",
+        "trials": 735,
+        "different_raw_masks": 28,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "XC1",
+        "right": "SWAP1",
+        "trials": 735,
+        "different_raw_masks": 54,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP1",
+        "right": "SWAP2",
+        "trials": 735,
+        "different_raw_masks": 54,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP2",
+        "right": "SWAP3",
+        "trials": 735,
+        "different_raw_masks": 54,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "SWAP3",
+        "right": "T",
+        "trials": 735,
+        "different_raw_masks": 14,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "T",
+        "right": "WAIT+Y",
+        "trials": 735,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT+Y",
+        "right": "S",
+        "trials": 882,
+        "different_raw_masks": 41,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 14,
+        "unexplained": 0
+      },
+      {
+        "left": "S",
+        "right": "CX0",
+        "trials": 735,
+        "different_raw_masks": 28,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "S",
+        "right": "CHECK",
+        "trials": 735,
+        "different_raw_masks": 108,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT+Y",
+        "right": "DUMP",
+        "trials": 882,
+        "different_raw_masks": 26,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "DUMP",
+        "right": "CX0",
+        "trials": 735,
+        "different_raw_masks": 28,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "DUMP",
+        "right": "CHECK",
+        "trials": 735,
+        "different_raw_masks": 108,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "CHECK",
+        "right": "WAIT_OUT",
+        "trials": 147,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT_OUT",
+        "right": "ACCEPT",
+        "trials": 147,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "ACCEPT",
+        "right": "PARK",
+        "trials": 147,
+        "different_raw_masks": 0,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      },
+      {
+        "left": "WAIT_OUT",
+        "right": "REJECT",
+        "trials": 147,
+        "different_raw_masks": 27,
+        "free_initial_X": 0,
+        "cancelled_S_sign": 0,
+        "unexplained": 0
+      }
+    ]
+  }
+}

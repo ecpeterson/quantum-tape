@@ -1,0 +1,85 @@
+{
+  "minsum": {
+    "source": "rtl/walk_minsum.sv",
+    "source_sha256": "499ef981fe73e4b920ffabf8c5d71fa4cddc3642902a76d889dfe4ebe7e9fca5",
+    "scope": "One programmable detector cell including outgoing registers. No edge storage, physical routing, controller or residual repair.",
+    "cells": [
+      {
+        "degree": 16,
+        "width": 12,
+        "damp": 0,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 2508,
+        "flip_flops": 192,
+        "longest_lut_path": 28
+      },
+      {
+        "degree": 16,
+        "width": 12,
+        "damp": 1,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 2965,
+        "flip_flops": 192,
+        "longest_lut_path": 33
+      },
+      {
+        "degree": 17,
+        "width": 12,
+        "damp": 0,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 2683,
+        "flip_flops": 204,
+        "longest_lut_path": 31
+      },
+      {
+        "degree": 17,
+        "width": 12,
+        "damp": 1,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 3121,
+        "flip_flops": 204,
+        "longest_lut_path": 36
+      }
+    ]
+  },
+  "offer": {
+    "source": "rtl/walk_offer.sv",
+    "source_sha256": "6b378f4c4e8b74f6c5c0a996e5bde1347dcc99e112a2fdfea2d3b11a5ed28071",
+    "scope": "One programmable detector cell including outgoing registers. No edge storage, physical routing, controller or residual repair.",
+    "cells": [
+      {
+        "degree": 8,
+        "width": 12,
+        "damp": 0,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 1102,
+        "flip_flops": 96,
+        "longest_lut_path": 20
+      },
+      {
+        "degree": 8,
+        "width": 12,
+        "damp": 1,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 1275,
+        "flip_flops": 96,
+        "longest_lut_path": 24
+      }
+    ]
+  },
+  "exchange": {
+    "source": "rtl/walk_exchange.sv",
+    "source_sha256": "83b88295f3e47057a9b653918e7584b555f4d01796b66cb2c9586b31369bb846",
+    "scope": "One serial exchange cell per hit. No mate table, neighbor gain lookup, interconnect or commit controller.",
+    "cells": [
+      {
+        "width": 12,
+        "id_bits": 16,
+        "tool": "Yosys 0.72 (git sha1 fef57373c)",
+        "luts": 527,
+        "flip_flops": 122,
+        "longest_lut_path": 10
+      }
+    ]
+  }
+}

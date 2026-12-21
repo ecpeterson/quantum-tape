@@ -1,0 +1,2436 @@
+{
+  "trails": {
+    "original": {
+      "charges": [
+        [
+          -4,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "at_origin": [
+        0,
+        1,
+        0
+      ]
+    },
+    "retained": {
+      "charges": [
+        [
+          -4,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "at_origin": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "cone_paths": 1062882,
+  "trials": 4829184,
+  "boxes": [
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 2,
+      "phase": 0,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 8,
+      "even_tail_ticks": 41,
+      "bounds": {
+        "charge": 10550462183,
+        "min_timer": 10550462189,
+        "empty": 221559705903
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 2,
+      "phase": 0,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 11,
+      "bounds": {
+        "charge": 10550462183,
+        "min_timer": 10550462189,
+        "empty": 221559705903
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 2,
+      "phase": 0,
+      "seed": 632,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 1,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 18666154303,
+        "min_timer": 18666154311,
+        "empty": 391989240463
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 2,
+      "phase": 0,
+      "seed": 632,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 5,
+      "even_tail_ticks": 27,
+      "bounds": {
+        "charge": 18666154303,
+        "min_timer": 18666154311,
+        "empty": 391989240463
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 0,
+      "seed": 632,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 3,
+      "even_tail_ticks": 16,
+      "bounds": {
+        "charge": 18666154303,
+        "min_timer": 18666154311,
+        "empty": 391989240463
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 2,
+      "phase": 0,
+      "seed": 1262,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 505,
+      "charge_ticks": 4,
+      "even_tail_ticks": 18,
+      "bounds": {
+        "charge": 21912431151,
+        "min_timer": 21912431159,
+        "empty": 460161054287
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 2,
+      "phase": 0,
+      "seed": 1262,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 505,
+      "charge_ticks": 9,
+      "even_tail_ticks": 50,
+      "bounds": {
+        "charge": 21912431151,
+        "min_timer": 21912431159,
+        "empty": 460161054287
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 0,
+      "seed": 1262,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 505,
+      "charge_ticks": 8,
+      "even_tail_ticks": 37,
+      "bounds": {
+        "charge": 21912431151,
+        "min_timer": 21912431159,
+        "empty": 460161054287
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 2,
+      "phase": 0,
+      "seed": 1892,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 514,
+      "charge_ticks": 5,
+      "even_tail_ticks": 30,
+      "bounds": {
+        "charge": 25158707999,
+        "min_timer": 25158708007,
+        "empty": 528332868111
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 2,
+      "phase": 0,
+      "seed": 1892,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 514,
+      "charge_ticks": 7,
+      "even_tail_ticks": 53,
+      "bounds": {
+        "charge": 25158707999,
+        "min_timer": 25158708007,
+        "empty": 528332868111
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 0,
+      "seed": 1892,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 514,
+      "charge_ticks": 7,
+      "even_tail_ticks": 40,
+      "bounds": {
+        "charge": 25158707999,
+        "min_timer": 25158708007,
+        "empty": 528332868111
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 2,
+      "phase": 0,
+      "seed": 2837,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 525,
+      "charge_ticks": 6,
+      "even_tail_ticks": 39,
+      "bounds": {
+        "charge": 30028123271,
+        "min_timer": 30028123279,
+        "empty": 630590588847
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 2,
+      "phase": 0,
+      "seed": 2837,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 525,
+      "charge_ticks": 8,
+      "even_tail_ticks": 68,
+      "bounds": {
+        "charge": 30028123271,
+        "min_timer": 30028123279,
+        "empty": 630590588847
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 0,
+      "seed": 2837,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 525,
+      "charge_ticks": 7,
+      "even_tail_ticks": 51,
+      "bounds": {
+        "charge": 30028123271,
+        "min_timer": 30028123279,
+        "empty": 630590588847
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 2,
+      "phase": 1,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 16,
+      "bounds": {
+        "charge": 10550462183,
+        "min_timer": 10550462189,
+        "empty": 221559705903
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 2,
+      "phase": 1,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 10550462183,
+        "min_timer": 10550462189,
+        "empty": 221559705903
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 2,
+      "phase": 1,
+      "seed": 632,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 2,
+      "even_tail_ticks": 11,
+      "bounds": {
+        "charge": 18666154303,
+        "min_timer": 18666154311,
+        "empty": 391989240463
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 2,
+      "phase": 1,
+      "seed": 632,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 1,
+      "even_tail_ticks": 19,
+      "bounds": {
+        "charge": 18666154303,
+        "min_timer": 18666154311,
+        "empty": 391989240463
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 1,
+      "seed": 632,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 3,
+      "even_tail_ticks": 17,
+      "bounds": {
+        "charge": 18666154303,
+        "min_timer": 18666154311,
+        "empty": 391989240463
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 2,
+      "phase": 1,
+      "seed": 1262,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 505,
+      "charge_ticks": 4,
+      "even_tail_ticks": 19,
+      "bounds": {
+        "charge": 21912431151,
+        "min_timer": 21912431159,
+        "empty": 460161054287
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 2,
+      "phase": 1,
+      "seed": 1262,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 505,
+      "charge_ticks": 11,
+      "even_tail_ticks": 58,
+      "bounds": {
+        "charge": 21912431151,
+        "min_timer": 21912431159,
+        "empty": 460161054287
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 1,
+      "seed": 1262,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 505,
+      "charge_ticks": 7,
+      "even_tail_ticks": 33,
+      "bounds": {
+        "charge": 21912431151,
+        "min_timer": 21912431159,
+        "empty": 460161054287
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 2,
+      "phase": 1,
+      "seed": 1892,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 514,
+      "charge_ticks": 5,
+      "even_tail_ticks": 27,
+      "bounds": {
+        "charge": 25158707999,
+        "min_timer": 25158708007,
+        "empty": 528332868111
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 2,
+      "phase": 1,
+      "seed": 1892,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 514,
+      "charge_ticks": 6,
+      "even_tail_ticks": 48,
+      "bounds": {
+        "charge": 25158707999,
+        "min_timer": 25158708007,
+        "empty": 528332868111
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 1,
+      "seed": 1892,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 514,
+      "charge_ticks": 6,
+      "even_tail_ticks": 39,
+      "bounds": {
+        "charge": 25158707999,
+        "min_timer": 25158708007,
+        "empty": 528332868111
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 2,
+      "phase": 1,
+      "seed": 2837,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 525,
+      "charge_ticks": 7,
+      "even_tail_ticks": 39,
+      "bounds": {
+        "charge": 30028123271,
+        "min_timer": 30028123279,
+        "empty": 630590588847
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 2,
+      "phase": 1,
+      "seed": 2837,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 525,
+      "charge_ticks": 7,
+      "even_tail_ticks": 64,
+      "bounds": {
+        "charge": 30028123271,
+        "min_timer": 30028123279,
+        "empty": 630590588847
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 2,
+      "phase": 1,
+      "seed": 2837,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 525,
+      "charge_ticks": 9,
+      "even_tail_ticks": 53,
+      "bounds": {
+        "charge": 30028123271,
+        "min_timer": 30028123279,
+        "empty": 630590588847
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 3,
+      "phase": 0,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 5,
+      "even_tail_ticks": 21,
+      "bounds": {
+        "charge": 4870542167,
+        "min_timer": 4870542173,
+        "empty": 95787329343
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 3,
+      "phase": 0,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 4870542167,
+        "min_timer": 4870542173,
+        "empty": 95787329343
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 3,
+      "phase": 0,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 2,
+      "even_tail_ticks": 8,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 3,
+      "phase": 0,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 3,
+      "even_tail_ticks": 15,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 0,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 3,
+      "even_tail_ticks": 13,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 3,
+      "phase": 0,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 3,
+      "even_tail_ticks": 16,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 3,
+      "phase": 0,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 5,
+      "even_tail_ticks": 24,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 0,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 4,
+      "even_tail_ticks": 19,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 3,
+      "phase": 0,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 5,
+      "even_tail_ticks": 23,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 3,
+      "phase": 0,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 7,
+      "even_tail_ticks": 35,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 0,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 7,
+      "even_tail_ticks": 30,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 3,
+      "phase": 0,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 7,
+      "even_tail_ticks": 34,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 3,
+      "phase": 0,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 7,
+      "even_tail_ticks": 45,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 0,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 6,
+      "even_tail_ticks": 37,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 3,
+      "phase": 1,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 3,
+      "even_tail_ticks": 14,
+      "bounds": {
+        "charge": 4870542167,
+        "min_timer": 4870542173,
+        "empty": 95787329343
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 3,
+      "phase": 1,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 4870542167,
+        "min_timer": 4870542173,
+        "empty": 95787329343
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 3,
+      "phase": 1,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 1,
+      "even_tail_ticks": 8,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 3,
+      "phase": 1,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 1,
+      "even_tail_ticks": 12,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 1,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 2,
+      "even_tail_ticks": 11,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 3,
+      "phase": 1,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 3,
+      "even_tail_ticks": 15,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 3,
+      "phase": 1,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 6,
+      "even_tail_ticks": 26,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 1,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 6,
+      "even_tail_ticks": 22,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 3,
+      "phase": 1,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 6,
+      "even_tail_ticks": 25,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 3,
+      "phase": 1,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 8,
+      "even_tail_ticks": 38,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 1,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 6,
+      "even_tail_ticks": 28,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 3,
+      "phase": 1,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 6,
+      "even_tail_ticks": 32,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 3,
+      "phase": 1,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 7,
+      "even_tail_ticks": 45,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 1,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 7,
+      "even_tail_ticks": 39,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 3,
+      "phase": 2,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 12,
+      "bounds": {
+        "charge": 4870542167,
+        "min_timer": 4870542173,
+        "empty": 95787329343
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 3,
+      "phase": 2,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 8,
+      "bounds": {
+        "charge": 4870542167,
+        "min_timer": 4870542173,
+        "empty": 95787329343
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 3,
+      "phase": 2,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 3,
+      "phase": 2,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 2,
+      "even_tail_ticks": 13,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 2,
+      "seed": 633,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 535,
+      "charge_ticks": 2,
+      "even_tail_ticks": 11,
+      "bounds": {
+        "charge": 8617107895,
+        "min_timer": 8617107903,
+        "empty": 169469788703
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 3,
+      "phase": 2,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 3,
+      "even_tail_ticks": 14,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 3,
+      "phase": 2,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 7,
+      "even_tail_ticks": 32,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 2,
+      "seed": 1263,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 495,
+      "charge_ticks": 5,
+      "even_tail_ticks": 23,
+      "bounds": {
+        "charge": 10115744751,
+        "min_timer": 10115744759,
+        "empty": 198942980215
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 3,
+      "phase": 2,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 5,
+      "even_tail_ticks": 24,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 3,
+      "phase": 2,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 7,
+      "even_tail_ticks": 34,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 2,
+      "seed": 1893,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 511,
+      "charge_ticks": 7,
+      "even_tail_ticks": 29,
+      "bounds": {
+        "charge": 11614343183,
+        "min_timer": 11614343191,
+        "empty": 228415416063
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 3,
+      "phase": 2,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 6,
+      "even_tail_ticks": 33,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 3,
+      "phase": 2,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 7,
+      "even_tail_ticks": 46,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 3,
+      "phase": 2,
+      "seed": 2838,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 513,
+      "charge_ticks": 7,
+      "even_tail_ticks": 39,
+      "bounds": {
+        "charge": 13862276855,
+        "min_timer": 13862276863,
+        "empty": 272624778303
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 0,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 3,
+      "even_tail_ticks": 13,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 0,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 9,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 0,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 4,
+      "phase": 0,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 3,
+      "even_tail_ticks": 13,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 0,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 2,
+      "even_tail_ticks": 9,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 4,
+      "phase": 0,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 15,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 4,
+      "phase": 0,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 22,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 0,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 4,
+      "even_tail_ticks": 17,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 4,
+      "phase": 0,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 4,
+      "even_tail_ticks": 20,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 0,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 5,
+      "even_tail_ticks": 29,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 0,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 6,
+      "even_tail_ticks": 22,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 4,
+      "phase": 0,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 30,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 4,
+      "phase": 0,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 38,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 0,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 34,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 1,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 1,
+      "even_tail_ticks": 8,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 1,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 1,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 2,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 4,
+      "phase": 1,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 1,
+      "even_tail_ticks": 9,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 1,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 3,
+      "even_tail_ticks": 11,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 4,
+      "phase": 1,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 4,
+      "even_tail_ticks": 17,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 4,
+      "phase": 1,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 21,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 1,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 4,
+      "even_tail_ticks": 17,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 4,
+      "phase": 1,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 4,
+      "even_tail_ticks": 20,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 1,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 5,
+      "even_tail_ticks": 25,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 1,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 5,
+      "even_tail_ticks": 21,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 4,
+      "phase": 1,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 29,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 4,
+      "phase": 1,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 37,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 1,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 34,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 2,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 3,
+      "even_tail_ticks": 12,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 2,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 2,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 4,
+      "phase": 2,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 1,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 2,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 3,
+      "even_tail_ticks": 11,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 4,
+      "phase": 2,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 15,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 4,
+      "phase": 2,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 18,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 2,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 4,
+      "even_tail_ticks": 19,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 4,
+      "phase": 2,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 4,
+      "even_tail_ticks": 20,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 2,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 4,
+      "even_tail_ticks": 26,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 2,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 3,
+      "even_tail_ticks": 22,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 4,
+      "phase": 2,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 29,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 4,
+      "phase": 2,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 38,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 2,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 5,
+      "even_tail_ticks": 32,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 3,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "load": 2,
+      "offset": -1,
+      "period": 4,
+      "phase": 3,
+      "seed": 71,
+      "exhaustive": true,
+      "shots": 262144,
+      "odd": 131072,
+      "charge_ticks": 2,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 2841818183,
+        "min_timer": 2841818189,
+        "empty": 53994545535
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 3,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 1,
+      "even_tail_ticks": 7,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 0,
+      "period": 4,
+      "phase": 3,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 1,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 2,
+      "height": 2,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 3,
+      "seed": 634,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 497,
+      "charge_ticks": 3,
+      "even_tail_ticks": 10,
+      "bounds": {
+        "charge": 4590608679,
+        "min_timer": 4590608687,
+        "empty": 87221564991
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -4,
+      "period": 4,
+      "phase": 3,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 14,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": -1,
+      "period": 4,
+      "phase": 3,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 5,
+      "even_tail_ticks": 21,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 3,
+      "seed": 1264,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 512,
+      "charge_ticks": 4,
+      "even_tail_ticks": 19,
+      "bounds": {
+        "charge": 5465003927,
+        "min_timer": 5465003935,
+        "empty": 103835074719
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -6,
+      "period": 4,
+      "phase": 3,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 4,
+      "even_tail_ticks": 19,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": -2,
+      "period": 4,
+      "phase": 3,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 5,
+      "even_tail_ticks": 28,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 6,
+      "height": 6,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 3,
+      "seed": 1894,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 509,
+      "charge_ticks": 4,
+      "even_tail_ticks": 23,
+      "bounds": {
+        "charge": 6339399175,
+        "min_timer": 6339399183,
+        "empty": 120448584447
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -9,
+      "period": 4,
+      "phase": 3,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 30,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": -3,
+      "period": 4,
+      "phase": 3,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 6,
+      "even_tail_ticks": 38,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    },
+    {
+      "width": 9,
+      "height": 9,
+      "load": 4,
+      "offset": 1,
+      "period": 4,
+      "phase": 3,
+      "seed": 2839,
+      "exhaustive": false,
+      "shots": 1024,
+      "odd": 493,
+      "charge_ticks": 5,
+      "even_tail_ticks": 33,
+      "bounds": {
+        "charge": 7650992047,
+        "min_timer": 7650992055,
+        "empty": 145368849039
+      }
+    }
+  ]
+}

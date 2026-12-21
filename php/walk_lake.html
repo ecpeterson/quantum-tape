@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walking Lake · Program and decoder</title>
+<style>
+:root{color-scheme:light;--paper:#eef2f5;--ink:#142c40;--sub:#536a79;--line:#ccd8df;--a:#087468;--plate:#fff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+font:14px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+main{max-width:1510px;width:96%;margin:auto;padding:16px 0 22px}
+header,.row,.tools,.title,.sub,.time,.legend,.nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.title,.between,.sub{justify-content:space-between}
+h1{letter-spacing:-.9px;font-size:clamp(22px,2vw,30px);line-height:1.12}
+h1 span,small,.muted{color:var(--sub);font-weight:450}
+small,.muted{font-size:12px}
+h2{font-size:17px;line-height:1.2;letter-spacing:-.25px}
+h3,.cap{font:600 11px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--sub)}
+b,button{font-weight:600}
+button,input,select{font:inherit;color:inherit;font-size:13px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:7px;min-height:32px;background:var(--plate);padding:4px 10px}
+input[type=number],.num,output{font:600 12px/1.5 var(--mono)}
+button,select,input[type=range]{cursor:pointer}
+button:hover,button[aria-pressed=true],.chosen{background:#ddf5ec;color:#005d4e;border-color:#79b9ae}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2699be;outline-offset:2px}
+#play,#play:hover{background:var(--a);color:white;border-color:var(--a);min-width:78px}
+a{color:var(--a);font-weight:550;text-underline-offset:3px}
+header{margin-bottom:15px}
+header a{font-size:12px}
+#run{font-weight:600;min-height:38px;font-size:14px;max-width:100%}
+.brand{flex-wrap:nowrap;gap:12px}
+.logo{width:41px;height:41px}
+.box{border:1px solid var(--line);background:var(--plate);border-radius:13px}
+.tools{padding:10px 12px;justify-content:space-between;gap:8px}
+.group{display:inline-flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+#tick{width:94px}
+#slice{width:86px}
+#event{width:112px}
+button.sq{font-size:16px;padding:3px 9px}
+#band{display:block;width:100%;height:48px;cursor:crosshair;touch-action:none}
+.program{padding:0 13px 9px}
+.program .sub{font-size:12px}
+#chapter{max-width:205px}
+.deck{margin-top:10px}
+figure{margin:0;min-width:0;background:#0f2234;color:#e8f4fc;border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.title{padding:12px 16px;gap:9px;border-bottom:1px solid #2b4456}
+.title small{color:#b2c9d9}
+.title button,.title select{background:#1c3448;color:#deedf7;border-color:#365368;font-size:12px;min-height:28px}
+.title button[aria-pressed=true]{color:#c0ffec;background:#144740;border-color:#55ccb1}
+#scene{display:block;width:100%;height:clamp(375px,51vh,670px);flex:1;min-height:0;touch-action:manipulation}
+.legend{font-size:12px;color:#cedde8;gap:7px 17px;padding:10px 16px;border-top:1px solid #2b4456}
+.legend i{font:600 16px/1 var(--mono);font-style:normal;vertical-align:middle}
+.block{min-width:0;padding:9px 14px}
+#detail,#decision,#note{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#decision{margin-top:auto}
+#detail{min-height:54px}
+#changes{max-height:155px;overflow:auto}
+#ledger{font:11px/1.6 var(--mono);color:var(--sub)}
+#ledger button{display:block;border:0;background:none;font:inherit;color:var(--a);min-height:21px;text-align:left;padding:0;width:100%}
+#ledger button:hover{text-decoration:underline}
+.status{display:inline-flex;gap:6px;align-items:center;font:600 11px var(--mono);color:var(--a)}
+#readouts{font:12px/1.6 var(--mono);overflow-wrap:anywhere}
+#local{width:100%;min-height:18px;height:18px;padding:0;accent-color:var(--a);margin:0}
+.local{margin-top:12px;padding:9px 13px;gap:15px}
+.local label{flex:auto}
+.local output{min-width:78px}
+details{margin-top:12px;font-size:13px;max-width:1020px;color:var(--sub)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:6px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0b1925;--plate:#152a3b;--ink:#edf6fb;--sub:#b1c6d4;--line:#344958;--a:#6cd8bd}#play,#play:hover{color:#092a24}}
+@media(max-width:1010px){.row,.tools,.title{gap:6px}}
+@media(max-width:816px){.title{padding:9px}#detail{min-height:0}header{gap:12px}.tools{justify-content:start}.legend{gap:6px 12px;padding:10px}.local{gap:6px}.local label{min-width:100px}.local output{min-width:55px}}
+__LAKE_STYLE__
+#provenance{font-size:12px;color:var(--sub);justify-content:space-between;margin:-1px 0 8px;gap:3px 14px}
+#profile{color:var(--a);font-weight:600}
+#download{white-space:nowrap;font-weight:600;color:var(--a);text-underline-offset:3px}
+.gallery select{min-width:0}
+@media(max-width:450px){header .gallery{width:100%}.gallery select{flex:1 0 100%}}
+@media print{#provenance{display:none}}
+
+</style>
+</head>
+
+<body>
+<main>
+<header>
+  <div class="row brand">
+    <svg class="logo" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <rect width="44" height="44" rx="12" fill="#112f43"/>
+      <g stroke-width="2.2"><rect x="7" y="9" width="30" height="10" rx="5" stroke="#7cdec9"/><rect x="7" y="25" width="30" height="10" rx="5" stroke="#8cceff"/></g>
+      <circle cx="27" cy="14" r="3" fill="#ffca74"/><circle cx="16" cy="30" r="3" fill="#ffca74"/>
+    </svg>
+    <div><h1>Walking Lake <span>· Program and decoder</span></h1><div class="muted" id="meta"></div></div>
+  </div>
+  <div class="row gallery">
+   <button id="tryT">Trace a direct T →</button>
+   <select id="run" aria-label="Recorded experiment"></select>
+   <a id="download" class="num" title="Download the exact serial program">Save input</a>
+  </div>
+</header>
+<div id="provenance" class="row"><span id="model"></span><span id="profile"></span></div>
+<div class="box">
+ <div class="tools">
+  <div class="group">
+   <button id="play">▶ Play</button>
+   <button class="sq" id="back" aria-label="Previous motion pass">◀</button>
+   <button class="sq" id="next" aria-label="Next motion pass">▶</button>
+   <select id="speed" aria-label="Playback speed"><option value="activity">Active passes</option><option value="1">1 pass/s</option><option selected value="6">2 ticks/s</option><option value="45">15 ticks/s</option><option value="lap">1 lap/s</option><option value="900">300 ticks/s</option><option value="30000">10k ticks/s</option></select>
+  </div>
+  <div class="group">
+   <label class="cap" for="tick">Tick</label>
+   <input type="number" id="tick" value="0" min="0" step="1">
+   <select id="slice" aria-label="Motion pass"><option value="1">Pass 1</option><option value="2">Pass 2</option><option value="3">Pass 3</option></select>
+  </div>
+  <div class="group">
+   <button id="prevEvent" aria-label="Previous event">←</button>
+   <select id="event" aria-label="Jump type"><option value="up">Promotion</option><option value="deep">L2 or higher</option><option value="crossing">Crossing</option><option value="block">Instruction</option><option value="action">Operation</option><option value="out">Exit</option><option value="write">Frame XOR</option><option value="hit">Detection</option><option value="fault">Physical fault</option><option value="merge">Join or split</option><option value="branch">Decision</option></select>
+   <button id="nextEvent" aria-label="Next event">→</button>
+  </div>
+  <select id="chapter" aria-label="Go to a moment"></select>
+ </div>
+ <div class="program">
+  <section id="host" aria-label="Serial program" hidden>
+    <div id="packets"></div>
+    <details id="encoding"><summary></summary>
+      <div id="wire"></div><div id="unpack"></div>
+    </details>
+    <details id="gatePanel" hidden>
+      <summary>Physical gates · <span id="gateRound"></span></summary>
+      <div class="gateBoard">
+        <div class="row between"><div id="gateLayers" class="group" role="group" aria-label="Gate layer"></div>
+        <span id="gateCount" class="num"></span></div>
+        <div id="gateScroll"><canvas id="gateCanvas" aria-label="Physical gates on the four lab tracks"></canvas></div>
+        <div id="gateDetail" class="num" aria-live="polite"></div>
+        <div class="row gateLegend"><b>• Idle</b><b>○ Reset</b><b>◇ Read</b><b>●—⊕ CX</b><b>◆ Station</b>
+        <span>Fixed lab sites · tap a site to inspect · 6 layers per round</span></div>
+      </div>
+    </details>
+  </section>
+  <details id="handoffInput" hidden>
+    <summary>Serial input · one request · 18 bytes · up to three factory attempts</summary>
+    <code id="handoffBytes"></code>
+    <pre id="handoffListing" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  </details>
+  <div id="tour" aria-label="Program by attempt"></div>
+  <div class="row between actionline">
+    <div class="group">
+      <button id="prevBlock" aria-label="Previous instruction">‹</button>
+      <select id="block" aria-label="Current instruction"></select>
+      <button id="nextBlock" aria-label="Next instruction">›</button>
+    </div>
+    <b id="position"></b><span class="muted" id="extent"></span>
+  </div>
+  <canvas id="band" aria-label="Program timeline, with command boundaries and decision markers"></canvas>
+
+ </div>
+</div>
+<div class="deck">
+ <figure>
+  <div class="title"><div><h2 id="heading">Loading trace…</h2><small id="moment"></small></div>
+   <div class="group">
+     <div id="projection" role="group" aria-label="View">
+       <button data-view="layers">Live layers</button>
+       <button data-view="trail">History</button>
+       <button data-view="tracks">Tracks</button>
+     </div>
+     <select id="depthScale" aria-label="History time scale">
+       <option value="linear">Linear time</option><option value="log">Log time</option>
+     </select>
+     <select id="span" aria-label="History width">
+       <option value="40">40 ticks</option><option value="112">112 ticks</option><option value="163">163 ticks</option><option value="240" selected>240 ticks</option>
+       <option value="656">656 ticks</option><option value="1312">1,312 ticks</option>
+     </select>
+     <button id="resetAngle">Reset angle</button>
+     <button id="auto">Auto focus</button>
+     <button id="expand" aria-pressed="false">Enlarge tape</button>
+     <button id="follow" aria-pressed="true">Follow</button>
+     <button id="lab" aria-pressed="false">Lab</button>
+     <select id="zoom" aria-label="Patch focus"></select>
+     <button id="truth" aria-pressed="true" title="Show recorded gate faults supplied by the simulator">Faults</button>
+     <button id="field" aria-pressed="true">Messages</button>
+   </div>
+  </div>
+  <nav id="activity" aria-label="Previous and next recorded event ticks across both rings">
+    <div data-signal="fault"><button></button><b>⬢ Faults</b><button></button></div>
+    <div data-signal="hit"><button></button><b>● ◆ Hits</b><button></button></div>
+    <div data-signal="write"><button></button><b>⊕ Frame</b><button></button></div>
+    <button id="activePlay" aria-pressed="false" title="Play three passes per tick, skipping gaps without recorded faults or decoder activity">▶ Active passes</button>
+  </nav>
+  <div id="machine">
+  <div id="volume">
+    <canvas id="space" aria-label="The tape and decoder in spacetime"></canvas>
+    <div id="scopebar">
+      <div id="levels" role="group" aria-label="Isolate a decoder plane"></div>
+      <span id="spaceHint"></span>
+    </div>
+  </div>
+  <div id="joined">
+   <div id="history">
+    <canvas id="evolution" aria-label="Patch worldlines, measurements, decoder promotions and frame changes on the same tick axis"></canvas>
+   </div>
+   <section id="spatial">
+    <canvas id="scene" aria-label="Moving patch lattice with actual decoder charges, directional messages, corrections and seams"></canvas>
+    <div id="hierarchy">
+     <div class="row between"><b id="which"></b><small id="timing"></small></div>
+     <div id="planes" aria-label="Local decoder registers by plane"></div>
+     <div id="context"></div>
+    </div>
+   </section>
+  </div>
+  <section id="control" aria-label="Logical circuit and feedback" hidden>
+   <div class="row between">
+    <h3>Logical circuit</h3>
+    <span id="gateStatus"></span>
+   </div>
+   <div id="circuit"></div>
+   <div class="row between"><h3>Local memory</h3><span id="memoryUse"></span></div>
+   <div id="registers"></div>
+   <div id="equations" aria-label="Measurement corrections"></div>
+   <div id="stages"></div>
+   <div id="cause" aria-label="Follow a decoder contribution"></div>
+   <div id="story">
+    <div class="row between">
+     <button id="storyBack" aria-label="Previous story step">‹</button>
+     <select id="storySelect" aria-label="Follow the feedback"></select>
+     <button id="storyNext" aria-label="Next story step">›</button>
+    </div>
+    <div id="narration" aria-live="polite"></div>
+   </div>
+  </section>
+  </div>
+  <div id="banks" hidden>
+    <div class="row between">
+      <div class="row"><b>Physical decoder banks</b><span id="transfer"></span>
+        <button id="hop" title="Go to the final pass before the next pitch transfer">Next transfer →</button>
+      </div>
+      <output id="budget"></output>
+    </div>
+    <canvas id="residents" aria-label="Physical pitch positions and live decoder levels"></canvas>
+    <div class="row between" id="delivery" hidden>
+      <div class="row"><b>Parity changes</b><span id="contractions"></span><span id="expansions"></span></div>
+      <div class="row"><span id="voting"></span><button id="upset" hidden>Jump to upset</button></div>
+    </div>
+  </div>
+  <figcaption class="legend">
+    <span><i style="color:#ffcf78">●</i> Z check</span><span><i style="color:#83d7ff">◆</i> X check</span>
+    <span id="physicalKey"><i style="color:#ffab74">⬢</i> Physical fault</span>
+    <span id="faultKey">W5 burst includes three injected X faults</span>
+    <span><i style="color:#f4a0c5">▸◂</i> XOR cancel</span><span id="timeoutKey"><i style="color:#ff99c2">!</i> Timeout</span><span><i style="color:#9cf4d8">◎</i> Exit</span>
+    <span><i style="color:#c6abff">↗↘↖</i> Messages</span>
+    <span><i style="color:#bba4f6">◉</i> Promotion</span>
+    <span class="volumeKey"><i style="color:#ff99c2">▱</i> Readout</span>
+    <span><i style="color:#bba4f6">┄</i> Delayed link</span>
+    <span><i style="color:#86f2d2">⊕</i> Frame toggle</span>
+  </figcaption>
+ </figure>
+ <aside class="box">
+  <div class="block"><h3 id="what">This pass</h3><div id="changes"><div id="detail"></div><div id="readouts"></div></div></div>
+  <div class="block"><h3>Recent frame toggles</h3><div id="ledger"></div></div>
+  <div id="decision" class="block"></div>
+ </aside>
+</div>
+<div class="box row local">
+  <output id="lo"></output><label><input type="range" id="local" aria-label="Scrub nearby ticks"></label><output id="hi"></output>
+  <button id="home">Key moment</button>
+</div>
+<div style="padding:10px 3px 0" id="note"></div>
+<details><summary>Reading the tape and using the controls</summary>
+<p><b>Autocorrected T.</b> The program strip shows checked bytes, including each packet's CRC. Select a packet or a logical gate to seek. Open the encoding line for the whole serial image and the instruction fields. In the logical circuit the columns show order, not duration. The factory and computer strips use physical time. The playback setting <b>Story steps</b> skips to selected events every two seconds. All other speeds advance through consecutive passes or ticks.</p>
+<p><b>Direct T.</b> The two ZZ results and the tracked signs select X or Y on D4. D3 is read in X at the same cut. On the Y branch the D4 reader stays in the lab for one pitch while the tape continues. Its result appears when the reader finishes. The next packet can use m1 once both bits have been stored.</p>
+<p><b>Physical gates.</b> In the two direct T shots, open the gate strip to inspect any of the six layers emitted by RTL. Rows F, W, D and V and panel numbers are fixed in the lab. Select a dot for its instruction and partner. These recordings use the same gate schedule as the timeline, with the bounded station budget. The timing plot below retains the reference matcher profile. During reset, the V decoder beside the new D lifetime stores its history while the previous D signs settle.</p>
+<p><b>Surgery timing.</b> Expand <b>Serial input</b> to jump to a join, its split or the end of its guard. Each button gives the comparison tick and its offset within a lap. The controller counts rounds locally from the start of each block. During the guard the patches walk separately while the decoder finishes processing the joint measurement.</p>
+<p><b>Inputs.</b> The download next to each recording contains the complete serial job. The four handoff shots load identical bytes. Noise, forced seed errors and the controller upset belong to the experiment. The raw seed bypasses distillation and its check.</p>
+<p>In the two-CNOT version, each meter table row XORs its raw sample, known byproduct, estimated Pauli frame and local read sign. For a Z read use X signs, for an X read use Z signs. Sample marks the boundary after the final physical comparison, latch is when the controller folds the old read sign, and store is when the corrected bit becomes usable. A fused MX captures the raw bit at sample and starts the new patch immediately. A dash means unwritten. Select a register to revisit the write. In the reuse job C′ is a fresh basis coordinate after H. Patch labels show ideal parities, omitting phases and byproducts.</p>
+<p><b>Live layers</b> shows a single instant. The solid patches at the top are the quantum tape. Time runs upward. Follow a translucent column into the past to see where a patch was prepared or measured. Each sheet holds the current decoder registers, drawn at its readout delay Δ. The spacing expands short delays. The receiver (Rx) only checks a boundary at timeout. The arrows show the directional registers. The dot or diamond marks the local charge. The charge age restarts on promotion.</p>
+<p><b>History</b> uses elapsed ticks. Select Linear time for uniform spacing or Log time to expand recent activity and compress the past. The log ruler uses log(1 + ticks ago / 7), with 7 ticks on Fine. Playback, motion and sampling are identical. Each move appears where and when it happened. A violet ring marks a promotion. The older traces behind a readout stay visible as the plane advances. The clock in <b>Live layers</b> dates splits and opposite-sector readouts. Joins and preparations use twice that delay. Transverse links can remain open during their grace period. A dashed violet line shows a decoder link.</p>
+<p><b>Active passes</b> plays three passes per tick and skips gaps without recorded faults or decoder activity. The arrows beside Faults, Hits and Frame jump to earlier and later events across the tape. A lit label marks activity on this tick. Live layers shows only this instant. History keeps earlier events for the selected span.</p>
+<p>Orange hexagons mark simulated faults on walking gates. In a label like <b>IX · CX[4]</b>, the X acts on the second operand of a CX in gate layer 4. The detailed coordinates use half a data-qubit spacing from the incoming patch origin, or the left or upper origin of a merged pair. The three injected W5 faults are included in the burst recording. The overlay excludes faults internal to the separate source and Y-read circuits.</p>
+<p>The decoder sees detection events. One physical fault can produce several hits, or none. Gold dots and blue diamonds mark Z and X checks, respectively. Paired pink triangles mark a cancellation. A mint ⊕ appears when an entry, exit or chart change toggles a Pauli-frame sign. Later toggles can cancel it before a decision. No proposed physical correction is shown.</p>
+<p>Drag to turn the volume. Click a patch to focus, then click it again to widen the view. Select a labeled event to jump to its tick. <b>Lab</b> fixes the camera to the hardware in all three views. A patch crossing the periodic edge appears on both sides. History draws old events at their position at the time, while Live layers show the current decoder state. In Lab, mint marks on the time axis separate laps. Try <b>1 lap/s</b> and a 112-tick history at distance 7. <b>Follow</b> rides with the patches. Focusing on a single patch also selects Follow.</p>
+<p>Play with Space. The left and right arrow keys step one motion pass, Shift steps a tick, and the brackets jump between events of the selected kind. Click a patch to magnify it or click it again to see the tape. Click a plane to isolate it. A link preserves the shot, tick, pass and camera.</p>
+<p>Small bars mark parity changes at fixed check-center panels. Gold marks contractions on incoming centers, blue marks expansions at outgoing centers. These are sparse fault effects. The expansion contribution can include the effect of a translated data error. A patch can straddle two panels before its bank changes. The frontend combines both sides of the seam and stores the expansion for the next tick unless a read or split ends the check.</p>
+<p>On the retry replay, a stored T bit was deliberately flipped in controller B. Both the quantum instruction and the decoder control must have the same agreeing pair. A and C continue through the rest of the job. The separate T seed fault causes the rejection.</p>
+<p>Physical decoder banks stay at fixed positions 0–6. The labels move east one place every 16 comparisons. Each cell shows the slot assigned to the bank even when the slot is empty. Lit cells show the highest level containing a charge or a message on the selected pass. F and W are on the factory ring, D and V on the computer. Choose Next transfer, then step one pass to watch a shift. The comparison clock counts include the following transfer, with 100 clocks available at 100 MHz. FIFO peak counts waiting rows over the entire run. The terminal probe and drain are stationary.</p>
+<p>Each attempt follows the factory from initialization through 15 rotations and its check. Click a rotation, then use the two instruction tracks to scrub its exact factory and computer operations. The shared cursor aligns the patch worldlines, decoder and frame. Click a trajectory to seek, or a wire name to focus its patch. The lower ruler scrubs nearby ticks. In a processor run each block is one compiled instruction on both rings, often lasting many physical turns. F and W belong to the factory, D and V to the computer. The two edges of each row meet. Follow fixes the camera to the patches. Lab fixes it to the hardware.</p>
+<p>Lowercase a–e denote factory inputs. A–E label the computer and J labels the split variable. The colored rectangles above the scene show the two rings' physical joins during the selected instruction. The attempt strip groups each rotation with its conditional correction. S denotes an installed correction, a dash denotes a discarded Y state. The upper strip and the time plot are navigable recordings. Upcoming operations appear dimmed on the time plot.</p>
+<p>Read the time plot from left to right. The shaded region previews the future. A hit drops from its patch onto Fine. Within each plane, vertical position tracks the charge’s u coordinate. The maps show both u and v. Vertical arrows between planes mark promotions. The height of the purple bars reflects message occupancy on that wire, and thicker colored strokes show occupied charges. The two narrow marks beneath each plane show the focused joint's condensing seam (solid) and transverse link (dashed). TTL is the number of ticks before promotion. Δ is the delay accumulated on earlier planes. The small maps use the same patch coordinates at every level. They show that patch's registers, while the counts include the full tape. q counts charges, m counts messages. Rx is the receiver. Ideal data labels track computational-basis parities up to Pauli frames.</p>
+<p>Charge colors show the measured sector. The small number at a charge gives its age on that plane. Three passes follow intake and drift. The fine plane uses live neighbors at successively smaller radii. Upper planes send NE, SE and NW messages in local (u,v) coordinates. The vertical X chart transposes those axes. Arrows show occupied message registers. Fading paths show recent motion. Dashed outlines remain when a plane still uses a retired patch or seam.</p>
+<p>The processor recordings use RTL control and decoding with a Python circuit-noise simulation, source-local matching inside the T and Y launches, ideal classical logic and an ideal final probe. X and Z name frame toggles, m a joint sign. The Frame lane labels one recent contribution on the focused wire, preferring a decoder exit. Click the label to see that tick. The history lists individual XOR contributions, so two identical terms cancel. A factory rejection discards the resource. A receiver timeout flags the computation. For the two direct programs the physical gate panel uses a second run with bounded station matching. The replay and its queue measurements use weighted matching. Both runs use the same serial program and agree on the displayed gate schedule. The station solvers run in software.</p>
+<p>Y-station schedules adapt Craig Gidney’s <a href="https://doi.org/10.5281/zenodo.7487893">Inplace Access to the Surface Code Y Basis data</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes include local masks, rescaled schedules and inverse readout.</p>
+</details>
+</main>
+<script type="application/json" id="records">__LAKE_DATA__</script>
+<script>__LAKE_JS__</script>
+</body>
+</html>
