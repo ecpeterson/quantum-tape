@@ -306,10 +306,26 @@ def record(jobs=2):
     SAVED.write_text(serialize({"chunk": CHUNK, "runs": runs}) + "\n")
 
 
+def restore_take_supply(run):
+    """Pre-cultivation replays omitted the supply field from TakeT metadata."""
+    from .walk_lake_program import TakeT
+
+    for request in run.get("requests", ()):
+        if request["kind"] != "TakeT":
+            continue
+        packet = TakeT.from_bytes(bytes.fromhex(request["hex"]))
+        args = request["args"]
+        if "supply" not in args and packet.supply == "distilled":
+            args["supply"] = packet.supply
+        if args != asdict(packet):
+            raise ValueError("TakeT arguments disagree with the recorded packet")
+
+
 def _checked(saved, cases):
     if saved["chunk"] != CHUNK:
         raise ValueError("stale autocorrection chunk format")
     for run, ref in zip(saved["runs"], cases, strict=True):
+        restore_take_supply(run)
         # The browser's arrays expand the summary counts and decisions.
         expanded = {"blocks", "sources", "requests", "decisions"}
         decisions = [d for d in run["decisions"] if d["kind"] not in ("H", "T")]

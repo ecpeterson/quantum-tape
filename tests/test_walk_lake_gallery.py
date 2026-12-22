@@ -41,6 +41,19 @@ class GalleryTests(unittest.TestCase):
         self.assertTrue(self.runs["busy"]["residual"])
         self.assertEqual(self.runs["reuse"]["requests"][-1]["kind"], "Readout")
 
+    def test_take_supply_matches_archived_packet(self):
+        from php.walk_lake_auto_view import restore_take_supply
+
+        for name in ("dirRetry", "auto01", "reuse"):
+            take, = [q for q in self.runs[name]["requests"] if q["kind"] == "TakeT"]
+            self.assertEqual(take["args"]["supply"], "distilled")
+        for name in ("dirRetry", "cult"):
+            request = self.runs[name]["requests"][0]
+            wrong = "cultivated" if name == "dirRetry" else "distilled"
+            forged = dict(request, args=dict(request["args"], supply=wrong))
+            with self.assertRaisesRegex(ValueError, "TakeT arguments"):
+                restore_take_supply({"requests": [forged]})
+
     def test_cultivation_and_feedback(self):
         self.assertEqual(self.data["runs"][0]["id"], "carry")
         a, b = self.runs["cult"], self.runs["cultRetry"]

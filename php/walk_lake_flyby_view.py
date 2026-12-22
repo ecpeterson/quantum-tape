@@ -377,6 +377,8 @@ def archive(*, cultivation_only=False):
 
 
 def recordings():
+    from .walk_lake_auto_view import restore_take_supply
+
     shots = {}
     for source, cultivated in ((ARCHIVE, False), (CULTIVATION_ARCHIVE, True)):
         group = json.loads(source.read_text())
@@ -385,6 +387,7 @@ def recordings():
         shots.update({r["id"]: r for r in group})
     runs = [shots[n] for n in CASES]
     for r in runs:
+        restore_take_supply(r)
         validate(r)
     return runs
 
