@@ -100,21 +100,45 @@ module walk_lake_layers #(
     assign early=active && (fix_block || parity_block) && index==(direct_read ? 2 : 3) && !dock_ready;
     assign valid=active && !finished && !early;
     wire emit_f=valid && frow[2:0]!=0 && (!split || (fk<dk)!=second);
-    wire emit_d=valid && drow[2:0]!=0 && (!split || (dk<fk)!=second);
-    wire [2:0] nf=emit_f ? frow[2:0] : 3'd0;
+    wire data_selected=valid && drow[2:0]!=0 && (!split || (dk<fk)!=second);
+`ifdef WALK_LAKE_FLYBY
+    // The installed PORT row is ZZ W6,W0 followed by XX W5,D5.
+    // Hold its ROM index until both have folded. Any simultaneous data
+    // joins travel with the first operation. A different kind still
+    // precedes/follows the pair according to the ordinary split rule.
+    reg port_second;
+    wire port_row=factory_id==PORT && index==1;
+    wire emit_d=data_selected && !port_second;
+    // Slice the meter column together with the operation. Each FOLD
+    // consumes exactly the first endpoint of the join just completed.
+    wire [135:0] issued_f=port_row ?
+        {57'd0, (port_second ? frow[92:79] : frow[78:65]),
+         48'd0, (port_second ? frow[28:17] : frow[16:5]), fk, 3'd1} : frow;
+`else
+    wire emit_d=data_selected;
+    wire [135:0] issued_f=frow;
+`endif
+    wire [2:0] nf=emit_f ? issued_f[2:0] : 3'd0;
     wire [2:0] nd=emit_d ? drow[2:0] : 3'd0;
     assign count={1'b0,nf}+{1'b0,nd};
     assign kind=emit_f ? fk : emit_d ? dk : 2'd0;
     // Each operation is {basis[1:0], b[4:0], a[4:0]}, first in low bits.
-    assign ops=(emit_f ? {36'd0,frow[64:5]} : 96'd0) |
+    assign ops=(emit_f ? {36'd0,issued_f[64:5]} : 96'd0) |
                (emit_d ? ({36'd0,drow[64:5]} << (nf*12)) : 96'd0);
     always @(posedge clk) begin
         if(rst || begin_block) begin
             active<=!rst;
             index<=0; second<=0; dock_ready<=0;
+`ifdef WALK_LAKE_FLYBY
+            port_second<=0;
+`endif
         end else if(next_layer) begin
             if(early) dock_ready<=1;
             else if(valid) begin
+`ifdef WALK_LAKE_FLYBY
+                port_second<=port_row && emit_f && !port_second;
+                if(!(port_row && emit_f && !port_second))
+`endif
                 if(split && !second) second<=1;
                 else begin
                     index<=index+((direct_read || early_reset) && dk==2 ? 2 : 1);
@@ -152,7 +176,7 @@ module walk_lake_layers #(
             readings={used,delta};
         end
     endfunction
-    wire [97:0] fdelta=emit_f ? readings(frow,signs) : 98'd0;
+    wire [97:0] fdelta=emit_f ? readings(issued_f,signs) : 98'd0;
     wire [97:0] ddelta=emit_d ? readings(drow,signs) : 98'd0;
     integer q;
     always @* begin

@@ -1,5 +1,10 @@
 # The programmable two-ring RTL
 
+These timing examples describe an earlier configuration. See the [current
+recordings](gallery.md#three-x-faults) for the forward-only port.
+
+The [six-row processor](walking-lake-turnout.md) adds two short loops, two independently clocked exits and physical decoder banks to the continuous circuit. The [fixed-bridge processor](walking-lake-strips.md) uses the same serial program with independent strip clocks. The common lap, physical layout and timing examples below describe the earlier continuous configuration.
+
 [System](../rtl/walk_lake_system.sv) · [Co-simulator](../php/walk_lake_rtl.py) · [69 runs](walk-lake-rtl.json) · [Bell handoff](gallery.md#three-x-faults) at 203,235 with W5 selected in **Live layers**
 
 The serial program and the local measurement inputs now drive the revised Lake machine in Icarus Verilog. One load covers the entire [CCZ](walking-lake-sequence.md). On its first request boundary the decoder still holds a D1 charge and three messages. A D2 detection arrives at the cut. At tick 280896 the next data packet retires both corrections. A separate regression issues an immediate SWAP there and checks that the correction changes from 130 to 68.
@@ -20,7 +25,7 @@ The [spatial implementation](walking-lake-spatial.md) runs the same jobs with 56
 
 The host resets once and holds `load` high while presenting complete `pack_sequence` bytes MSB first on `din`. One low edge ends the load. The outer CRC32 covers the request count, ordering and contents. Each original parity-phase request has two CRC8 checks. Each shorter request has one, including `TakeT`. All formats undergo structural validation and the loader checks that any referenced measurement bit has a prior write. A single request uses the same five-byte sequence envelope. The host supplies no branch decisions or new command bytes during execution.
 
-For normal streaming, set `row_count=1`. A `row_valid && row_ready` edge captures a local comparison row. Bit `((2*slot+s)*d+u-1)*h+v` addresses sector `s`, column `u` and compressed row `v`, with `h=(d+1)/2`. Slots run F0–F6, W0–W6, D0–D6, V0–V6. With `WALK_LAKE_SPATIAL` enabled, the column of each input bit is the physical station at acquisition time. Program operands and output signs still use the moving slot names. The wide row is an internal parallel interface. The bench may compress a run of known zero rows when the hardware reports all fields empty. A skip with live charges, messages or incoming detections faults the machine.
+For normal streaming, set `row_count=1`. A `row_valid && row_ready` edge captures a local comparison row. Bit `((2*slot+s)*d+u-1)*h+v` addresses sector `s`, column `u` and compressed row `v`, with `h=(d+1)/2`. Slots run F0–F6, W0–W6, D0–D6, V0–V6. In the seven-panel configuration each column names a physical station. With `WALK_LAKE_TURNOUT`, columns name virtual stations and the decoder routes each queued row to the current physical banks at dispatch. Program operands and output signs still use the moving slot names. The wide row is an internal parallel interface. The bench may compress a run of known zero rows when the hardware reports all fields empty. A skip with live charges, messages or incoming detections faults the machine.
 
 A `layer_start` pulse presents `kind`, `count` and the simultaneous operations. Kind 0 prepares, 1 joins, 2 reads. Low operation first, each 12-bit word has a five-bit first endpoint, five-bit second endpoint and two-bit basis in ZXTY order. On a read, bit 5 takes the place of the unused second endpoint's low bit and requests a Z+ replacement. These same operations feed the geometry registers. On a launch, `source_ready` requests the two source-local correction signs. `meter_ready` requests one raw T bit on blocks 2, 4, …, 30, four raw CHECK bits after WAIT_OUT or one raw ZZ bit during FIX. The dock chooses the suffix after the common prefix. No new issue or program input is needed. Unmeasured blocks retire automatically.
 
@@ -94,7 +99,7 @@ mkdir -p build
 python -m php.walk_lake_rtl_check --jobs 4
 python -m php.walk_lake_rtl_check ccz busy burst
 python -m php.walk_lake_sequence --rtl --output build/ccz.lake
-python -m php.walk_lake_pair build/ccz.lake --rtl --strike-at 1
+python -m php.walk_lake_pair --continuous build/ccz.lake --rtl --strike-at 1
 python -m php.walk_lake_view
 ```
 

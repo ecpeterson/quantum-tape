@@ -2,6 +2,7 @@
 // strobes and sign masks. Include local state used by the observation port
 // so the co-simulator never follows an arbitrary replica after an upset.
 typedef struct packed {
+    logic align_request;
     logic row_ready,source_ready,meter_ready,layer_start,probe;
     logic [1:0] kind;
     logic [3:0] count;
@@ -31,7 +32,7 @@ typedef struct packed {
 // geometry sequencer and both frame registers. Only raw local inputs,
 // detector handshakes and settled decoder signs are common to all copies.
 module walk_lake_control #(
-    parameter integer D=7,
+    parameter integer D=7, ALIGN_ROWS=0,
     parameter ROM_FILE="build/walk_lake_layers.hex",
     localparam integer SLOT=328, REV=7*(2*D+2)
 ) (
@@ -53,7 +54,7 @@ module walk_lake_control #(
     wire [9:0] outframe;
     wire exhausted,aborted;
     localparam [3:0] ISSUE=0, SELECT=1, RUNWAY=2, OPEN=3, WALK=4, CLOSE=5,
-        FOLD=6, PAD=7, MEMORY=8, PROBE=9, FINAL=10, RETIRE=11, STOP=12;
+        FOLD=6, PAD=7, MEMORY=8, PROBE=9, FINAL=10, RETIRE=11, STOP=12, ALIGN=13;
     reg [3:0] state;
     reg [9:0] remaining;
     reg walked;
@@ -134,7 +135,40 @@ module walk_lake_control #(
                 read_bits<={raw[0],read_low} ^ read_flip ^ data_packet[4:0];
         end
     end
-    assign layer_start=state==SELECT && valid;
+    // Reserve a fresh alignment interval only after the real branch is
+    // selected. The decoded layer stays in the ROM until FOLD.
+    reg aligned;
+    reg vertical;
+    integer bridge;
+    always @* begin
+        vertical=0;
+        for(bridge=0;bridge<8;bridge=bridge+1)
+            if(bridge<count && ops[12*bridge+10]) vertical=1;
+    end
+    wire align_request=ALIGN_ROWS!=0 && state==SELECT && valid &&
+                       kind==1 && vertical && !aligned;
+`ifdef WALK_LAKE_FLYBY
+    // Two equal-length lanes per module. W5 is column 6 of 8 and D5
+    // column 5 of 9. They reach the start of the two-panel aperture at
+    // pitch 58 modulo 72. Only acquired rows advance now. An empty
+    // waiting interval consumes no rows or external instruction bits.
+    localparam integer PITCH=2*D+2, PERIOD=72*PITCH, TARGET=58*PITCH;
+    localparam [3:0] PORT_WAIT=14;
+    wire port_joint=kind==1 && count==1 && ops[11:0]=={2'd1,5'd19,5'd12};
+    wire [31:0] port_phase=now%PERIOD;
+    wire [31:0] port_wait=(port_phase<=TARGET ? TARGET : TARGET+PERIOD)-port_phase;
+    wire waiting=port_joint && port_wait!=0;
+    wire [9:0] join_rows=port_joint ? PITCH : SLOT;
+    wire idle_walk=state==PORT_WAIT;
+`else
+    wire waiting=0, idle_walk=0;
+    wire [9:0] join_rows=SLOT;
+`endif
+    assign layer_start=state==SELECT && valid && !align_request && !waiting;
+    always @(posedge clk) begin
+        if(rst || layer_start) aligned<=0;
+        else if(state==ALIGN && !busy && remaining==0) aligned<=1;
+    end
     assign meter_ready=fold_meter || at_dock || (state==RETIRE && measure);
     reg [83:0] reader_word;
     walk_lake_layers #(.ROM_FILE(ROM_FILE)) layers(
@@ -197,14 +231,16 @@ module walk_lake_control #(
     reg io_fault;
     assign source_ready=(state==OPEN && has_source) || (at_reader && !busy);
     assign probe=state==PROBE;
-    assign row_ready=(state==WALK || state==MEMORY || state==RUNWAY || probe) &&
+    assign row_ready=(state==WALK || state==MEMORY || state==ALIGN || idle_walk || state==RUNWAY || probe) &&
                      span!=0 && can_push;
     wire accept=row_ready && row_valid;
     wire enter=state==OPEN && (!has_source || source_valid);
     wire settle=fold || state==FINAL;
     wire invalid=row_count==0 || row_count>span ||
                  (row_count!=1 && (busy || active || has_hits));
-    wire [9:0] pad_rounds=REV-now%REV;
+    // In strip mode there is no joint revolution. All layer durations
+    // are even and the next request may start at this comparison cut.
+    wire [9:0] pad_rounds=ALIGN_ROWS!=0 ? REV : REV-now%REV;
     always @(posedge clk) begin
         if(rst) begin
             state<=ISSUE; now<=0; remaining<=0; io_fault<=0; walked<=0;
@@ -227,12 +263,25 @@ module walk_lake_control #(
             end
             SELECT: if(valid) begin
                 walked<=1;
-                if(has_source) begin remaining<=SLOT; state<=RUNWAY; end
+`ifdef WALK_LAKE_FLYBY
+                // Split only the memory command when it exceeds the
+                // 10-bit counter. Re-evaluate the residue on every cut.
+                if(waiting) begin
+                    remaining<=port_wait>1022 ? 10'd1022 : port_wait[9:0];
+                    state<=PORT_WAIT;
+                end else
+`endif
+                if(align_request) begin remaining<=ALIGN_ROWS; state<=ALIGN; end
+                else if(has_source) begin remaining<=SLOT; state<=RUNWAY; end
                 else state<=OPEN;
             end else if(finished) state<=PAD;
+`ifdef WALK_LAKE_FLYBY
+            PORT_WAIT: if(!busy && remaining==0) state<=SELECT;
+`endif
+            ALIGN: if(!busy && remaining==0) state<=SELECT;
             RUNWAY: if(!busy && remaining==0) state<=OPEN;
             OPEN: if(enter) begin
-                remaining<=kind==0 ? SLOT : SLOT+guard_rows;
+                remaining<=kind==0 ? SLOT : join_rows+guard_rows;
                 state<=WALK;
             end
             WALK: if(!busy && remaining==0) state<=CLOSE;
@@ -258,6 +307,7 @@ module walk_lake_control #(
     end
 
     // Never compare the unqualified payload of an idle input port.
+    assign command.align_request=align_request;
     assign command.row_ready=row_ready;
     assign command.source_ready=source_ready;
     assign command.meter_ready=meter_ready;
@@ -315,7 +365,7 @@ endmodule
 // Each ready/valid handshake transfers its input on one edge. row_count=1 for
 // normal streaming. A run of known zeros may skip time only when quiescent.
 module walk_lake_system #(
-    parameter integer D=7, PHASE=0, DEPTH=2,
+    parameter integer D=7, PHASE=0, DEPTH=2, ALIGN_ROWS=0, NF=8, ND=9,
     parameter ROM_FILE="build/walk_lake_layers.hex",
     localparam integer N=D*((D+1)/2)
 ) (
@@ -356,7 +406,11 @@ module walk_lake_system #(
     output wire released,exhausted,aborted,fault
 );
     localparam [3:0] ISSUE=0, SELECT=1, RUNWAY=2, OPEN=3, WALK=4, CLOSE=5,
-        FOLD=6, PAD=7, MEMORY=8, PROBE=9, FINAL=10, RETIRE=11, STOP=12;
+        FOLD=6, PAD=7, MEMORY=8, PROBE=9, FINAL=10, RETIRE=11, STOP=12, ALIGN=13;
+`ifdef WALK_LAKE_FLYBY
+    initial if(NF!=8 || ND!=9 || ALIGN_ROWS!=0)
+        $fatal(1,"forward aperture requires 8/9 panels and no parking");
+`endif
     wire busy,active,can_push,rejected,received,geometry_fault;
     wire [83:0] signs;
     wire [3:0] reached;
@@ -408,7 +462,7 @@ module walk_lake_system #(
     generate for(genvar g=0;g<COPIES;g=g+1) begin: replica
         wire [WIDTH-1:0] word;
         (* keep_hierarchy="yes", dont_touch="yes" *)
-        walk_lake_control #(.D(D),.ROM_FILE(ROM_FILE)) engine(
+        walk_lake_control #(.D(D),.ALIGN_ROWS(ALIGN_ROWS),.ROM_FILE(ROM_FILE)) engine(
             .clk(clk),.rst(rst),.load(load),.din(din),
             .row_valid(row_valid),.row_count(row_count),.has_hits(has_hits),
             .source_valid(source_valid),.source_signs(source_signs),
@@ -421,7 +475,8 @@ module walk_lake_system #(
         assign decoder_rail=word;
 `ifdef WALK_LAKE_PROTECTED
         wire walk_lake_command issue=external_rail;
-        assign seam_layers[103*g+:103]={issue.layer_start,issue.kind,issue.count,issue.ops};
+        assign seam_layers[103*g+:103]={issue.layer_start,
+            issue.align_request ? 2'd3 : issue.kind,issue.count,issue.ops};
 `endif
     end endgenerate
 
@@ -461,7 +516,7 @@ module walk_lake_system #(
     // Check before filtering the command. Feed only registered loss
     // back to the seam inhibit line to avoid a combinational loop.
     wire walk_lake_command issued=external_word;
-    wire need_ack=issued.layer_start || issued.state==CLOSE || issued.done;
+    wire need_ack=issued.align_request || issued.layer_start || issued.state==CLOSE || issued.done;
     wire no_ack=seam_fault || (need_ack && !seam_ready);
     reg seam_lost;
     always @(posedge clk) begin
@@ -538,7 +593,7 @@ module walk_lake_system #(
 
 `ifdef WALK_LAKE_SPATIAL
     // Fixed physical comparison ports, one FIFO stripe at each station.
-    walk_lake_spatial #(.D(D),.PHASE(PHASE),.DEPTH(DEPTH)) decoder(
+    walk_lake_spatial #(.NF(NF),.ND(ND),.D(D),.PHASE(PHASE),.DEPTH(DEPTH)) decoder(
         .clk(clk),.rst(rst),.enter(local_cmd.enter),.leave(local_cmd.state==CLOSE),
         .settle(local_cmd.settle),.accept(local_cmd.accept && !local_cmd.invalid),
         .probe(local_cmd.probe),.now(local_cmd.now),

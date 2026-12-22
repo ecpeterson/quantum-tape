@@ -12,6 +12,21 @@ from math import inf, log1p
 from random import Random
 
 from .walk_circuit import Site, _template, checks, data_sites, logical_sites
+from .walk_lake_shuttle import west_template
+
+# Motion phase indexes an extraction template, independent of syndrome time.
+# 0 and 1 are the two half-steps. Parked rounds keep both coordinates fixed.
+PARKED = 2
+WEST = 3
+_SHIFT = ((1, 1), (1, -1), (0, 0), (-1, 1), (-1, -1))
+
+
+def _phase(t, stationary, west):
+    if stationary and west:
+        raise ValueError("cannot walk west while parked")
+    if stationary:
+        return PARKED
+    return t % 2 + (WEST if west else 0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,22 +69,24 @@ _PAULIS = {
 }
 
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=24)
 def _kernel(d, shape, phase):
     """Tabulate the effect of either Pauli at every wire after every layer."""
     if shape not in ("single", "horizontal", "vertical"):
         raise ValueError("expected single, horizontal or vertical")
     h = 2 * d + 1 if shape == "vertical" else d
     w = 2 * d + 1 if shape == "horizontal" else d
-    dy = 1 - 2 * phase
-    g = _template(h, w, dy)
+    if phase not in range(len(_SHIFT)):
+        raise ValueError("expected a walking half-step or parked extraction")
+    step_x, step_y = _SHIFT[phase]
+    g = (west_template if step_x < 0 else _template)(h, w, step_y)
     data = data_sites(h, width=w)
     active = data | g.reset.keys()
     old = checks(h, width=w)
     centers = tuple((x // 2, y // 2) for x, y in old)
 
     def moved(q):
-        return q[0] + 1, q[1] + dy
+        return q[0] + step_x, q[1] + step_y
 
     # Pack x,z,b in the first three bits, then the u and v planes.
     # sx[q] records what an X error flips, hence uses Z checks and lines.
@@ -91,7 +108,8 @@ def _kernel(d, shape, phase):
         for x, y in logical_sites(h, basis, width=w):
             q = x + dx, y + dy
             table[moved(q)] ^= bit
-            if g.measure[q] == basis:
+            # Parked data survive, so there is no departure report on q.
+            if g.measure.get(q) == basis:
                 table[q] ^= bit
 
     transport("X", 1)
@@ -154,6 +172,7 @@ class _Plan:
 @lru_cache(maxsize=64)
 def _plan(d, shape, phase, prep, read, join, split):
     g, active, data, centers, suffix = _kernel(d, shape, phase)
+    dx, dy = _SHIFT[phase]
     reset, measure = g.reset.copy(), g.measure.copy()
     if shape == "single":
         if join or split:
@@ -180,7 +199,7 @@ def _plan(d, shape, phase, prep, read, join, split):
         if start:
             reset[x, y] = start
         if end:
-            measure[x + 1, y + 1 - 2 * phase] = end
+            measure[x + dx, y + dy] = end
 
     locations = []
     for k, gates in enumerate((reset, *g.cx, measure)):
@@ -240,28 +259,35 @@ class Sampler:
         self._skip -= size
 
     def sample(
-        self, t, shape="single", *, prep=None, read=None, join=False, split=False
+        self, t, shape="single", *, prep=None, read=None, join=False, split=False,
+        stationary=False, west=False,
     ):
-        """Sample one step. Even t moves southeast and odd t northeast.
+        """Sample a parked extraction or a walking step (even south, odd north).
 
         On a single, prep and read are each None, X or Z. On a horizontal
         (ZZ) or vertical (XX) double, use join and split for bridge reset
         and measurement, and optional (A,B) bases for simultaneous patch
         birth or retirement. A is the left or upper patch.
         """
-        a = _plan(self.d, shape, t % 2, prep, read, join, split)
+        phase = _phase(t, stationary, west)
+        a = _plan(self.d, shape, phase, prep, read, join, split)
         if self._skip >= len(a.locations):
             self._skip -= len(a.locations)
             return []
         return [f for _, f in self._repeat(t, 1, a, a)]
 
     def batch(
-        self, t, n, shape="single", *, prep=None, read=None, join=False, split=False
+        self, t, n, shape="single", *, prep=None, read=None, join=False, split=False,
+        stationary=False, west=False,
     ):
         """Yield (absolute tick, Fault) in order over [t, t+n).
 
         Join/prep apply only to the first tick, split/read only to the
-        last. Fully consume the iterator before reusing this sampler.
+        last. Parked rounds always use the same template. Walking starts
+        at phase t % 2, so resume a parked strip at an even boundary.
+        Set west=True for a complete return leg. At a reversal begin a
+        new batch without repeating either endpoint operation.
+        Fully consume the iterator before reusing this sampler.
         """
         if n < 0:
             raise ValueError("negative step count")
@@ -269,20 +295,26 @@ class Sampler:
             return
         if n == 1:
             for f in self.sample(
-                t, shape, prep=prep, read=read, join=join, split=split
+                t, shape, prep=prep, read=read, join=join, split=split,
+                stationary=stationary, west=west,
             ):
                 yield t, f
             return
         if join or prep:
-            a = _plan(self.d, shape, t % 2, prep, None, join, False)
+            phase = _phase(t, stationary, west)
+            a = _plan(self.d, shape, phase, prep, None, join, False)
             yield from self._repeat(t, 1, a, a)
             t, n = t + 1, n - 1
         count = n - int(bool(split or read))
         if count:
-            a = _plan(self.d, shape, t % 2, None, None, False, False)
-            b = _plan(self.d, shape, 1 - t % 2, None, None, False, False)
+            phase = _phase(t, stationary, west)
+            a = _plan(self.d, shape, phase, None, None, False, False)
+            b = a if stationary else _plan(
+                self.d, shape, _phase(t + 1, stationary, west), None, None, False, False
+            )
             yield from self._repeat(t, count, a, b)
         if split or read:
             t += count
-            a = _plan(self.d, shape, t % 2, None, read, False, split)
+            phase = _phase(t, stationary, west)
+            a = _plan(self.d, shape, phase, None, read, False, split)
             yield from self._repeat(t, 1, a, a)

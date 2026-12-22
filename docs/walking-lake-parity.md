@@ -1,5 +1,10 @@
 # A shorter autocorrected T on the walking tape
 
+The [forward-only port](forward-port.md) uses the same serial program on
+eight- and nine-panel modules. Exact ticks and viewing instructions below
+refer to the earlier continuous layout. See the [gallery](gallery.md) for
+the current replay cues.
+
 In **Lab**, follow the [direct injection](gallery.md#direct-injection) from the correction at 2,944 to the Y reader at 4,000. Compare the [factory retry](gallery.md#factory-retry) at 418,736. The [direct results](walk-lake-direct.json) include both branches.
 
 The [helper traces](walk-lake-parity-traces.json) remain available as data. See `parRaw` at 2,590 for the raw-seed correction and `parRetry` at 420,040 for the three simultaneous reads. See also the [recorded runs](walk-lake-parity.json), [compiler](../php/walk_lake_program.py) and [projector tests](../tests/test_walk_lake_parity.py).
@@ -140,12 +145,12 @@ For simulation, install the [walking dependencies](../requirements-walk.txt) and
 ```sh
 python -m php.walk_lake_parity --raw --direct -o build/lake-direct/raw.lake
 python -m php.walk_lake_parity --direct -o build/lake-direct/factory.lake
-python -m php.walk_lake_pair build/lake-direct/raw.lake --protected --seed 29
+python -m php.walk_lake_pair --continuous build/lake-direct/raw.lake --protected --seed 29
 python -m unittest tests.test_walk_lake_direct tests.test_walk_lake_direct_rtl tests.test_walk_lake_reader_fifo
 python -m php.walk_lake_parity --raw -o build/lake-parity/raw.lake
 python -m php.walk_lake_parity -o build/lake-parity/distilled.lake
-python -m php.walk_lake_pair build/lake-parity/raw.lake --protected --seed 13
-python -m php.walk_lake_pair build/lake-parity/distilled.lake --protected --seed 1 --strike-at 0
+python -m php.walk_lake_pair --continuous build/lake-parity/raw.lake --protected --seed 13
+python -m php.walk_lake_pair --continuous build/lake-parity/distilled.lake --protected --seed 1 --strike-at 0
 python -m unittest tests.test_walk_lake_parity tests.test_walk_lake_y_read tests.test_walk_lake_raw_t tests.test_walk_lake_parity_rtl tests.test_walk_lake_parity_view
 python -m tests.check_walk_lake_proof
 ```

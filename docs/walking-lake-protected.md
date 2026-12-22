@@ -1,5 +1,8 @@
 # Physical detector delivery and protected control
 
+These timing examples describe an earlier configuration. See the [current
+recordings](gallery.md#controller-upset) for the forward-only port.
+
 In **Live layers**, choose pass 1 and compare the [first T vote](gallery.md#controller-upset) at 12,880 with [busy detector panels](gallery.md#high-noise) at 200,806. See the [69 jobs](walk-lake-protected.json) and [injected control faults](walk-lake-upsets.json).
 
 The same serial program still runs both rings. Three resident controllers each interpret the program, generate the layer schedule and update the logical frames. A vote at the instruction output and a vote at the decoder input must agree before either acts. A single spatial decoder receives simultaneous detector inputs from the physical lattice.

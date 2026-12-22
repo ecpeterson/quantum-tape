@@ -8,42 +8,94 @@ Run commands from the repository root. Python 3.11 or newer suffices for playbac
 
 ~~~sh
 python3 -S -m php view --seed 7
-python3 -S -m php.walk_lake_view
+python3 -SB -m php.walk_lake_view
 python3 -S -m php.walk_lake_gallery
 python3 -S -m tests.check_public
 python3 -S -m unittest tests.test_state tests.test_tiles tests.test_steane
 python3 -S -m unittest tests.test_walk_lake_gallery tests.test_walk_lake_gate_archive
 ~~~
 
-Open `build/index.html` for the paper companion or `build/walking-lake.html` for the walking processor. The third command prints the listings for the five binaries under `build/programs/`. Building the walking viewer checks the serial inputs, saved control and detector records and the [physical fault overlay](../php/walk_lake_physical.py). For the two direct T recordings it checks the gate archive and all 2,804 walking fault locations, including both ends of each CX. The separate stationary instrument simulations do not expose every fault location.
+Open `build/index.html` for the paper companion or `build/walking-lake.html` for the walking processor. The third command prints the listings for the five binaries under `build/programs/`. Building the walking viewer checks the serial inputs, saved control and detector records and the [forward port traces](../php/walk_lake_flyby_view.py). For the two direct T recordings the [gate archive](../php/walk_lake_flyby_archive.py) is checked against all 2,821 walking fault locations, including both ends of each CX. The separate stationary instrument simulations do not expose every fault location.
 
 For broad discovery run `python3 -S -m unittest discover -v`. Optional tests announce skips when dependencies are missing. The required circuit and RTL runners below fail on skips. The walking viewer never needs an external Y archive. Some historical comparisons with the original dataset require [additional files](walking-y-scaling.md).
 
 ## Simulate a program
 
+Install `iverilog` and `vvp` for the [forward-only port](forward-port.md).
+On macOS the Homebrew formula is `icarus-verilog`. Build the five inputs
+as above, then run the following commands.
+
 ~~~sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-walk.txt
-python -m php.walk_lake_pair build/programs/direct-raw.lake --seed 29 --trace build/shot.json
+python -m php.walk_lake_pair build/programs/direct-raw.lake --flyby --seed 29 --trace build/shot.json
 python -m tests.check_walk_lake_proof
 python -m unittest -v tests.test_walk_lake_reader_comparison
 ~~~
 
-Add `--protected` to the simulation command for the controller and moving decoder in Icarus. Install `iverilog` and `vvp` first. On macOS the Homebrew formula is `icarus-verilog`. The raw job with seed 29 has 4,368 moving rounds, 12 walking faults, 28 hits and zero residual in the reference recording. Its known frame includes Z on D2. This tracked byproduct differs from an unknown residual. A final ideal comparison and 656 stationary drain rows are included in the 5,025 reported ticks.
+The `--flyby` flag selects the protected Icarus controller, physical pins
+and moving decoder on the 8/9-panel device. The raw program bypasses the
+factory. At seed 29 the recording has 4,368 moving rounds, 12 walking
+faults, 28 hits and zero residual. A final ideal comparison and 656
+drain rows bring the total to 5,025 ticks.
 
-The [binary compiler](../php/walk_lake_gallery.py) sets the program. Simulation controls set the input and noise. The following controls go after the file name in `python -m php.walk_lake_pair build/programs/NAME.lake`.
+To see the two-panel connection, run the following command. The
+`flyby.apertures` list in the JSON summary gives the preparation,
+wait duration, first joined round, first separate round and end of the
+guard. Clock values count rounds since reset. To check the timing without
+circuit noise use `--p 0`.
 
-| File | Simulation controls | Extra intervention |
+~~~sh
+python -m php.walk_lake_pair build/programs/handoff.lake --flyby --seed 4 --p 3e-5 --trace build/bell.json
+~~~
+
+The [compiler](../php/walk_lake_gallery.py) sets the program. Simulation
+controls set the input and noise. Append these options to
+`python -m php.walk_lake_pair build/programs/NAME.lake --flyby`.
+
+| File | Options | Effect |
 |---|---|---|
 | `direct-raw.lake` | `--seed 29 --p 2e-6` | Raw resource |
-| `direct-factory.lake` | `--seed 1 --p 2e-6 --strike-at 0` | First T seed in request 0 |
-| `conditional.lake` | `--seed 1 --p 2e-6 --strike-at 0` | First T seed in request 0 |
-| `reuse.lake` | `--seed 1 --p 2e-6 --input-label 5 --strike-at 1` | First T seed in request 1 |
-| `handoff.lake` | `--seed 4 --p 3e-5` | Reference. The [burst](../php/walk_lake_showcase.py) and [stress interval](../php/walk_lake_busy.py) use separate injection code. |
-| `handoff.lake` | `--seed 7 --p 3e-5 --strike-at 0` | The [controller upset trial](walking-lake-protected.md) is an additional RTL intervention. |
+| `direct-factory.lake` | `--seed 1 --p 2e-6 --strike-at 0` | Strike the first T seed |
+| `conditional.lake` | `--seed 1 --p 2e-6 --strike-at 0` | Strike the first T seed |
+| `reuse.lake` | `--seed 3 --p 2e-6 --input-label 5` | Two accepted deliveries and a final read |
+| `handoff.lake` | `--seed 4 --p 3e-5` | Reference handoff |
+| `handoff.lake` | `--seed 7 --p 3e-5 --strike-at 0` | Reject the first attempt and retry |
 
-The simulator uses seeds for program choices, noise and station samples. Stim draws can change with machine or version. The gallery replays the archived physical and decoder records for exact comparison. The [recorder](../php/walk_lake_view.py) and [gate recorder](../php/walk_lake_gate_record.py) replace research fixtures when explicitly invoked for recording. Use ordinary playback for inspection. See the [program guide](walking-lake-program.md) for a new circuit and [proof checklist](walking-lake-proof-checks.md) for deeper tests.
+### Reproduce the nine gallery recordings
+
+Run `python -m php.walk_lake_view --record-rtl` in the environment
+above to regenerate the full set. This replaces
+`docs/walk-lake-flyby.json` and `docs/walk-lake-flyby-gates.json`.
+The [recorder](../php/walk_lake_flyby_view.py) adds the paired reset
+faults, three-site burst, high-noise window and single-controller upset
+for the respective experiments. The table above omits these interventions.
+The [gate recorder](../php/walk_lake_flyby_archive.py) covers the two
+direct programs. To set the worker count or repeat just one stage,
+run the equivalent sequence below.
+
+~~~sh
+python -m php.walk_lake_flyby_view --jobs 4
+python -m php.walk_lake_flyby_archive --build build/forward
+python -SB -m php.walk_lake_view
+~~~
+
+The first step stores per-run logs in `build/forward/`. Use
+`python -m php.walk_lake_flyby_view --archive` to check those logs and
+rebuild the trace archive. A single named shot such as
+`python -m php.walk_lake_flyby_view carry` only refreshes its local logs.
+Stim draws can vary with machine and version. For exact playback use
+the archived stimuli and build the viewer without `--record-rtl`.
+
+### Earlier layouts
+
+The program runner still defaults to [parked strips](walking-lake-strips.md)
+when no layout is selected. Use `--lengths 8 13 9 11` for custom F, W, D,
+V circumferences, `--turnout 8 9` for the [switched loops](walking-lake-turnout.md),
+or `--continuous` for the earlier fully coupled seven-panel rings.
+Each takes the same serial input. See the [program guide](walking-lake-program.md)
+and [proof checklist](walking-lake-proof-checks.md) for further experiments.
 
 ## Check RTL and known failures
 
@@ -71,7 +123,7 @@ Use Node.js 22 or newer, npm and FFmpeg with libx264. Install the browser once. 
 npm ci --ignore-scripts --no-audit --no-fund
 npx playwright install chromium
 python3 -S -m php view --seed 7
-python3 -S -m php.walk_lake_view
+python3 -SB -m php.walk_lake_view
 python3 -S -m unittest -v tests.test_browser_engine
 npm run test:browser
 npm run movie

@@ -265,6 +265,51 @@ def _obligations():
                 (< (+ s delay) (+ a delay t)))""",
     )
 
+    # One-pitch joint [0,h). The first skipped level has delay n. Its
+    # predecessor has delay k and timer t. A same-site hit at source
+    # offset j can only promote if j >= k and j+t < h.
+    yield (
+        "first skipped delay and last seeing plane",
+        """(>= d 7) (= h (+ (* 2 d) 2)) (>= k 7) (< k h)
+           (= t (- (* 2 k) 2)) (= n (+ k t)) (>= n h)
+           (>= j 0) (< j h) (>= base (* 6 d))""",
+        """(and (>= (+ 1 (div base 2)) h) (< n (- (* 3 h) 2))
+                (>= (* 3 k) (+ h 2)) (or (< j k) (>= (+ j t) h)))""",
+    )
+    # Pre-motion age a at L1 closure x. The virtual isolated charge
+    # expires at y. The old and new L2 epochs differ at h+19.
+    yield (
+        "L1 resident age, deadline and large-distance identity",
+        """(>= d 7) (= h (+ (* 2 d) 2)) (= x (+ h 7)) (<= 0 a 11)
+           (= j (- x 1 a)) (= y (+ j 12))""",
+        """(and (= (< j 16) (>= a (- h 9)))
+                (= (< j 16) (< y 28))
+                (=> (< y 28) (and (<= x y) (< y (+ h 19)) (< y 38)))
+                (=> (>= d 11) (>= y 28)))""",
+    )
+    # The small group's touched ticks are in [a,b]. Its observations
+    # lag by at most 2r, since all timers through the cut sum to <= r.
+    # When a-2r <= 0 match the join. Otherwise match the split. Test
+    # the individual Boolean predicates for every queried time x.
+    yield (
+        "one-pitch local equivalence to a longer contact",
+        """(> h 0) (>= base h) (>= r 0) (<= a b)
+           (< (+ (- b a) (* 2 r)) h) (<= (- a (* 2 r)) x b)
+           (= u (ite (<= a (* 2 r)) 0 (- h base))) (= v (+ u base))""",
+        """(and (= (<= 0 x) (<= u x)) (= (< x h) (< x v))
+                (= (= x 0) (= x u)) (= (= x h) (= x v)))""",
+    )
+    # Bracket z=(h+2)/3 above and below by consecutive upper delays
+    # k,n. The minimum cutoff is min(n,h-t) at those two planes.
+    yield (
+        "one-site temporal prefix and suffix",
+        """(>= h 20) (>= k 7) (= t (- (* 2 k) 2)) (= n (+ k t))
+           (<= (* 3 k) (+ h 2)) (< (+ h 2) (* 3 n))
+           (= m (ite (<= n (- h t)) n (- h t)))""",
+        """(and (>= (* 3 m) (+ h 2)) (<= (* 5 m) (+ (* 3 h) 2))
+                (>= (* 3 (+ (- h m) 1)) (+ h 2)))""",
+    )
+
 
 def symbolic():
     cases = list(_obligations())

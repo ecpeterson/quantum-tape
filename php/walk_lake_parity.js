@@ -10,7 +10,7 @@ function parityPhase(s){
     t<parity.samples[1]?"MX3 · MZ4 · M"+(basis.value?"Z":"X")+" V4":"D3 restarts in Z+ · read signs settling","Reset D4"][i]||"Align to next lap";
 }
 function parityStops(add){
-  const p=R.path, [,,u,v]=decode(p.site), layers=blocks.find(s=>s.block===46).layers;
+  const p=R.path, layers=blocks.find(s=>s.block===46).layers;
   const [e,f]=basis.meters, [b,r,c,d]=parity.meters, j=basis.value, q=bit(parity.value,1);
   const helper=j?"Z":"X";
   if(take){
@@ -23,13 +23,16 @@ function parityStops(add){
     add(m.latch,"Prepare "+target,m.reset==="T"?"Launch directly at D4. No batch check protects this seed.":"Replace D3 with |+⟩ to connect the data to D4.");
     add(m.t,"Store m2","D"+m.wire+" now carries the "+target+". The discarded scratch gave m2 = "+m.value+".");
   }
-  const fault=R.physical?.find(f=>f[0]===p.hit-1&&f[1]===(p.site>>16));
-  if(fault)add(fault[0],"Physical fault",p.slot+" · "+fault[3]+" on layer "+fault[2]+" carries "+fault[5]+". The decoder has only the measured comparisons.",p.slot);
-  const simultaneous=R.physical?.find(f=>f[0]===p.hit&&f[1]===(p.site>>16));
-  add(p.hit,"Detector fires",(simultaneous?simultaneous[5]+" on "+simultaneous[3]+" in this same tick. ":"")+p.slot+" · Z check ("+u+", "+v+") enters Fine. No frame change yet.",p.slot);
-  add(p.up,"Fine → L1","The charge promotes after "+R.timers[0]+" ticks. L1 starts sending directional messages.",p.slot);
-  add(p.exit,"L1 exit",p.slot+" contributes an X sign at the low boundary. "+
-    (R.raw?"The second ZZ will need that sign to choose the "+(R.direct?"D4":"V4")+" basis.":"D2 keeps walking through the retry. Later frame updates can cancel this contribution."),p.slot);
+  if(p){
+    const [,,u,v]=decode(p.site);
+    const fault=R.physical?.find(f=>f[0]===p.hit-1&&f[1]===(p.site>>16));
+    if(fault)add(fault[0],"Physical fault",p.slot+" · "+fault[3]+" on layer "+fault[2]+" carries "+fault[5]+". The decoder has only the measured comparisons.",p.slot);
+    const simultaneous=R.physical?.find(f=>f[0]===p.hit&&f[1]===(p.site>>16));
+    add(p.hit,"Detector fires",(simultaneous?simultaneous[5]+" on "+simultaneous[3]+" in this same tick. ":"")+p.slot+" · Z check ("+u+", "+v+") enters Fine. No frame change yet.",p.slot);
+    add(p.up,"Fine → L1","The charge promotes after "+R.timers[0]+" ticks. L1 starts sending directional messages.",p.slot);
+    add(p.exit,"L1 exit",p.slot+" contributes an X sign at the low boundary. "+
+      (R.raw?"The second ZZ will need that sign to choose the "+(R.direct?"D4":"V4")+" basis.":"D2 keeps walking through the retry. Later frame updates can cancel this contribution."),p.slot);
+  }
   add(layers[0].start,"ZZ on D2 and D3","Connect the data to the |+⟩ relay. D4 keeps the T state.");
   add(basis.samples[0],"First parity","Raw e = "+e+". The relay now carries the input coordinate up to a known or tracked offset.");
   add(layers[1].start,"ZZ on D3 and D4","The two ZZ results will give the data–T parity. The relay’s X frame cancels in their XOR.");
@@ -72,7 +75,7 @@ function parityCircuit(layers){
       [layers.at(-1).start,"Z+ D4",[[2,"0"]]]]),
     [when.start,"Z2 if m1",[[0,t<when.start?"Z?":when.value?"Z":"I"]]]
   ];
-  $("gateStatus").textContent=(R.raw?"Raw seed":"Factory")+" · "+word(R.laps)+" laps";
+  $("gateStatus").textContent=(R.raw?"Raw seed":"Factory")+" · "+(R.flyby?word(R.terminal)+" ticks":word(R.laps)+" laps");
   const dx=(w-27)/gates.length, x=i=>27+dx*(i+.5), cw=Math.min(dx-3,30);
   const text=(u,v,s,c)=>'<text x="'+u+'" y="'+(v+4)+'" fill="'+c+'">'+s+'</text>';
   const line=(u,v,X,Y,c)=>'<path d="M'+u+' '+v+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="1.5"/>';

@@ -27,20 +27,20 @@ if(direct){
 }else{
 // Seed 1. The time of each shot is a physical comparison index.
 hold(0,21);hold(200256,28);hold(401184,21);
-hold(401512,23);sweep(401600,403536,160);
-hold(405504,26);hold(416080,21);sweep(416410,421000,222);
-hold(421664,21);hold(422680,23);sweep(422756,424153,135);
-hold(424154,21,"D4");sweep(424155,424161,1,3,"D4");
-hold(424161,28,"D4");hold(424161,4,"D4",2);hold(424161,4,"D4",3);
-hold(424162,30,"D4");hold(426384,30);hold(426712,20);
-sweep(426870,440160,315);
-for(const start of [440160,441168]){
+hold(401512,23);sweep(401600,402976,160);
+sweep(402976,402992,1,2);hold(402992,20);hold(403320,20);
+hold(404656,26);hold(417200,21);sweep(417530,422120,222);
+hold(422784,21);hold(423472,23);sweep(423876,431751,220);
+hold(431752,21,"D4");sweep(431753,431759,1,3,"D4");
+hold(431759,28,"D4");hold(431759,4,"D4",2);hold(431759,4,"D4",3);
+hold(431761,30,"D4");sweep(431870,441280,315);
+for(const start of [441280,442288]){
   sweep(start,start+328,40);
   hold(start+328,29);sweep(start+354,start+656,42);
-  hold(start+656,24);sweep(start+675,start+(start===440160?1008:672),36);
-  hold(start+(start===440160?1008:672),34);
+  hold(start+656,24);sweep(start+675,start+(start===441280?1008:672),36);
+  hold(start+(start===441280?1008:672),34);
 }
-hold(441840,33);hold(442496,30);
+hold(442960,33);hold(443616,30);
 }
 
 (async()=>{

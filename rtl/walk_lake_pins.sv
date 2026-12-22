@@ -35,7 +35,14 @@ module walk_lake_pins #(
     wire renewal=kind==2 && ops[5];
     wire delayed=renewal && (ops[11:10]==3 || (count>1 && ops[23:22]==3));
     wire prep=walk && (kind==0 || renewal) && remaining==SLOT;
+`ifdef WALK_LAKE_FLYBY
+    // The serialized W5-D5 XX contact has PITCH joined rounds, then
+    // the full SLOT guard. The measurement cut stays at SLOT+1.
+    wire port_pair=count==1 && ops[11:0]==12'h66c;
+    wire born=walk && kind==1 && remaining==SLOT+(port_pair ? 2*P : SLOT);
+`else
     wire born=walk && kind==1 && remaining==2*SLOT;
+`endif
     wire split=walk && kind==1 && remaining==SLOT+1;
     wire readout=walk && kind==2 && remaining==SLOT+1+(delayed ? 2*P : 0);
     wire [2:0] col=(now/(2*P))%7;

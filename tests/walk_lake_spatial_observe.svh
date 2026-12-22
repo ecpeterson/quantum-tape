@@ -1,12 +1,73 @@
 // Decode the physical station addresses only on the observation port.
 // An independent input-side mapping below follows the acquisition clock.
 localparam integer PITCH=2*D+2;
+`ifdef WALK_LAKE_FLYBY
+localparam integer UNITS=2*(2*NF+2*ND);
+function automatic integer logical_lane(input integer lane_id);
+    logical_lane=2*dut.decoder.logical_slot(lane_id/2,dut.decoder.fcol,dut.decoder.dcol,
+        2'b00)+lane_id%2;
+endfunction
+// Report the two owners on each actual decoder hop through the guard.
+// Use the dispatch counters, which may lag physical acquisition.
+integer half_id,src_panel,dst_panel;
+always @(posedge clk) if(!rst) begin
+    if(dut.decoder.dispatch && !probe &&
+            (dut.decoder.fcol!==(dut.decoder.stamp/PITCH)%NF ||
+             dut.decoder.dcol!==(dut.decoder.stamp/PITCH)%ND))
+        $fatal(1,"flyby bank mismatch at %0d",dut.decoder.stamp);
+    if(dut.decoder.hop && dut.decoder.paired && service)
+        for(half_id=0;half_id<2;half_id=half_id+1) begin
+            src_panel=half_id ? dut.decoder.d5 : dut.decoder.w5;
+            dst_panel=dut.decoder.neighbor(src_panel,1);
+            $fdisplay(service,"hop %0d %0d %0d %0d %0d %0d",dut.decoder.next_pitch,
+                half_id,src_panel,dst_panel,dut.decoder.occupied[2*src_panel+:2],
+                dut.decoder.beat+1);
+        end
+end
+// One observation per L1 charge assigned the old label. Count these on
+// commit, including an even number that cancels from the reported parity.
+for(genvar w=2*NF+1;w<4*NF;w=w+2) begin: resident_commit
+    wire [(D+1)/2-1:0] qualified=dut.decoder.unit[w].lane.residents;
+    integer v;
+    always @(posedge clk) if(!rst && service && dut.decoder.commit[w] && |qualified)
+        for(v=0;v<(D+1)/2;v=v+1)
+            if(qualified[v]) $fdisplay(service,"resident %0d %0d %0d %0d %0d",
+                dut.decoder.work_time,w/2,dut.decoder.d5,v,
+                dut.decoder.unit[w].lane.stack[1].before_u[32*(N-(D+1)/2+v)+:8]-1);
+end
+`elsif WALK_LAKE_TURNOUT
+localparam integer UNITS=2*(2*NF+2*ND+2);
+function automatic integer logical_lane(input integer lane_id);
+    logical_lane=2*dut.decoder.logical_slot(lane_id/2,dut.decoder.fcol,dut.decoder.dcol,
+        dut.decoder.loops)+lane_id%2;
+endfunction
+// Transfer checks use the physical bank inputs, independently of the
+// decoder lane snapshot comparison. Record t as the first row after hop.
+integer half_id,src_panel,dst_panel;
+reg recording_pair=0;
+always @(posedge clk) if(!rst) begin
+    if(dut.decoder.start_pair) recording_pair<=1;
+    if(dut.decoder.paired && dut.state==dut.CLOSE) recording_pair<=0;
+    if(dut.decoder.hop && recording_pair && service) begin
+        for(half_id=0;half_id<2;half_id=half_id+1) begin
+            src_panel=half_id ? dut.decoder.d5 : dut.decoder.w5;
+            dst_panel=dut.decoder.divert[half_id] ? (half_id ? 2*NF+3 : NF+1) :
+                      dut.decoder.neighbor(src_panel,1);
+            $fdisplay(service,"hop %0d %0d %0d %0d %0d %0d",dut.decoder.next_pitch,
+                half_id,src_panel,dst_panel,dut.decoder.occupied[2*src_panel+:2],
+                dut.decoder.beat+1);
+        end
+    end
+end
+`else
+localparam integer UNITS=56;
 function automatic integer logical_lane(input integer lane_id);
     logical_lane=14*(lane_id/14)+(lane_id%14+14-2*dut.decoder.offset)%14;
 endfunction
-for(genvar station=0;station<56;station=station+1) begin: scope
+`endif
+for(genvar station=0;station<UNITS;station=station+1) begin: scope
     wire lane_clk=dut.decoder.unit[station].local_clk;
-    wire [5:0] other=dut.decoder.unit[station].other;
+    wire [$clog2(UNITS)-1:0] other=dut.decoder.unit[station].other;
     wire [6*N-1:0] fine=dut.decoder.unit[station].lane.new_f;
     wire [1:0] sub=dut.decoder.unit[station].lane.snapshot;
     wire complete=dut.decoder.unit[station].lane.complete[0];

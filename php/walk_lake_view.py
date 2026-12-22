@@ -282,13 +282,13 @@ def record_burst(base, simulate=processor):
     BURST.write_text(serialize(delta) + "\n")
 
 
-def decoder_example(run):
+def decoder_example(run, *, anchor=None):
     """Find a documented Fine → L1 → sign path in the actual replay.
 
     The anchors select individual contributions, not necessarily the net
     correction. In particular some of these signs cancel before the read.
     """
-    tick, slot, axis, dest = {
+    tick, slot, axis, dest = anchor or {
         "dirRaw": (2944, "D4", "X", 0),
         "dirRetry": (391675, "D2", "X", 0),
         "parRaw": (2590, "D4", "X", 0),
@@ -330,6 +330,18 @@ def decoder_example(run):
         "axis": axis,
         "dest": dest,
     }
+
+
+def index_decoder(run, chunks):
+    """Find inter-lifetime moves and upper-plane promotions on the replay."""
+    deep, crossing = [], []
+    for data in chunks.values():
+        for t, edges, _, _ in json.loads(gzip.decompress(base64.b64decode(data))):
+            if any(e[2] == "up" and e[0] > 0 for e in edges):
+                deep.append(t)
+            if any(e[2] == "move" and e[3] >> 16 != e[4] >> 16 for e in edges):
+                crossing.append(t)
+    run["nav"].update(deep=sorted(deep), crossing=sorted(crossing))
 
 
 def recordings(*, physical=True):
@@ -391,18 +403,11 @@ def recordings(*, physical=True):
             ):
                 raise ValueError(f"stale walking-bank timing for {run['id']}")
             run["station"] = station
-        deep, crossing = [], []
         # Index the complete trace, but ship only changed chunks for variants.
         chunks = run["chunks"]
         if run["id"] in ("burst", "busy"):
             chunks = {**base["chunks"], **chunks}
-        for data in chunks.values():
-            for t, edges, _, _ in json.loads(gzip.decompress(base64.b64decode(data))):
-                if any(e[2] == "up" and e[0] > 0 for e in edges):
-                    deep.append(t)
-                if any(e[2] == "move" and e[3] >> 16 != e[4] >> 16 for e in edges):
-                    crossing.append(t)
-        run["nav"].update(deep=sorted(deep), crossing=sorted(crossing))
+        index_decoder(run, chunks)
     if physical:
         from .walk_lake_gate_archive import attach_gates
         from .walk_lake_physical import attach
@@ -413,11 +418,15 @@ def recordings(*, physical=True):
 
 
 def render(saved):
+
     src = Path(__file__).parent
     template = (src / "walk_lake.html").read_text()
     script = (src / "walk_lake.js").read_text()
     template = template.replace("__LAKE_STYLE__", (src / "walk_lake.css").read_text())
-    for name in ("program", "history", "space", "feedback", "parity", "gates"):
+    for name in (
+        "program", "history", "port_circuit", "port_volume", "port", "wiring",
+        "space", "feedback", "parity", "gates",
+    ):
         script = script.replace(
             f"/* {name} */", (src / f"walk_lake_{name}.js").read_text()
         )
@@ -429,7 +438,7 @@ def render(saved):
 def build():
     from .walk_lake_gallery import gallery, write_examples
 
-    saved = gallery(recordings())
+    saved = gallery()
     write_examples(OUT.parent / "programs")
     OUT.write_text(render(saved))
     return OUT
@@ -440,9 +449,12 @@ if __name__ == "__main__":
     ap.add_argument(
         "--record-rtl",
         action="store_true",
-        help="drive the four two-ring recordings from Icarus RTL",
+        help="drive the nine forward gallery recordings from Icarus RTL",
     )
     args = ap.parse_args()
     if args.record_rtl:
-        record()
+        from .walk_lake_flyby_view import record as forward
+        from .walk_lake_flyby_archive import record_all
+        forward()
+        record_all(ROOT / "build" / "forward")
     print(build())

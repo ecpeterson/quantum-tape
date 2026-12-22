@@ -70,7 +70,7 @@ class ReceiverTimeout(Exception):
 
 class Run:
     def __init__(
-        self, d=7, p=2e-6, seed=1, *, phase=0, trace=None, strike=False, input_label=0
+        self, d=7, p=2e-6, seed=1, *, phase=0, trace=None, strike=False, input_label=0, strips=None
     ):
         if type(input_label) is not int or not 0 <= input_label < 32:
             raise ValueError("expected a five-bit simulator input")
@@ -78,7 +78,7 @@ class Run:
         self.read_raw = None
         self.d, self.p, self.seed = d, p, seed
         self.rng = Random(seed)
-        self.ch = Channel(d, p, self.rng.getrandbits(62), phase=phase, trace=trace)
+        self.ch = Channel(d, p, self.rng.getrandbits(62), phase=phase, trace=trace, strips=strips)
         self.strike = strike
         self.steps = []
         self.issues = []
@@ -99,7 +99,7 @@ class Run:
             self.ch.prep(q)
 
     def layer(self, ops):
-        """All patches not involved in the operation keep walking."""
+        """Operate on one issued layer while every live patch keeps extracting."""
         c = self.ch
         kind = ops[0][0]
         self.acquired = None
@@ -229,7 +229,10 @@ class Run:
                     if op[0] == kind
                 ]
                 if queue:
-                    records = self.layer([op for _, op in queue])
+                    ops = [op for _, op in queue]
+                    if c.motion and kind == "join" and any(op[1] == "X" for op in ops):
+                        c.align(ops)
+                    records = self.layer(ops)
                     if c.ca.rejected:
                         raise ReceiverTimeout
                     if kind != "prep":
@@ -241,7 +244,7 @@ class Run:
                 layers[1] = physical_steps(right)
         if c.t == start and not isinstance(self.image, When):
             c.span(c.h)
-        pad = (-c.t) % c.cal.revolution
+        pad = 0 if c.motion else (-c.t) % c.cal.revolution
         if pad:
             c.span(pad)
         stop = c.t
@@ -850,6 +853,7 @@ class Run:
             "decisions": self.decisions,
             "life": list(map(asdict, c.geo.life)),
             "contacts": list(map(asdict, c.links)),
+            **({"strips": c.motion.record()} if c.motion else {}),
             "sources": c.sources,
             **({"readers": c.readers} if c.readers else {}),
             "hits": c.hits,
@@ -896,7 +900,19 @@ if __name__ == "__main__":
         action="store_true",
         help="use physical parity pins and triplicated resident control",
     )
+    from .walk_lake_strips import Strips
+
+    layout = parser.add_mutually_exclusive_group()
+    layout.add_argument("--flyby", action="store_true",
+                        help="protected 8/9-panel RTL with a forward-only two-panel Bell port")
+    layout.add_argument("--turnout", nargs=2, type=int, metavar=("FACTORY", "COMPUTER"),
+                        help="protected six-row RTL, with a short Bell loop on each module")
+    layout.add_argument("--lengths", nargs=4, type=int, metavar=("F", "W", "D", "V"),
+                        default=Strips().lengths, help="physical panel counts, at least seven per strip")
+    layout.add_argument("--continuous", action="store_true",
+                        help="legacy seven-panel rings with fully coupled rows")
     args = parser.parse_args()
+    args.protected |= args.flyby or args.turnout is not None
     args.spatial |= args.protected
     backend = Run
     if args.rtl or args.spatial:
@@ -904,9 +920,11 @@ if __name__ == "__main__":
 
         from .walk_lake_rtl import RTLRun
 
-        backend = partial(RTLRun, spatial=args.spatial, protected=args.protected)
+        backend = partial(RTLRun, spatial=args.spatial, protected=args.protected, flyby=args.flyby,
+                          turnout=tuple(args.turnout) if args.turnout else None)
     simulation = backend(
-        p=args.p, seed=args.seed, strike=args.strike, input_label=args.input_label
+        p=args.p, seed=args.seed, strike=args.strike, input_label=args.input_label,
+        strips=None if args.continuous or args.turnout or args.flyby else Strips(tuple(args.lengths))
     )
     payload = args.request.read_bytes()
     if payload and payload[0] >> 4 == 10:
@@ -924,6 +942,32 @@ if __name__ == "__main__":
         )
     if args.rtl or args.spatial:
         summary["rtl"] = simulation.rtl
+    if args.flyby:
+        from .walk_lake_aperture import LENGTHS
+        from .walk_lake_flyby_gates import apertures
+
+        c = simulation.ch
+        layout_run = dict(simulation.record(), d=simulation.d, timers=c.cal.timers, terminal=c.t)
+        ports = apertures(layout_run)
+        for port in ports:
+            port["wait"] = port["join"] - port["birth"] - 3*c.h
+        summary["flyby"] = dict(lengths=[n for n in LENGTHS for _ in range(2)], apertures=ports)
+    if args.turnout:
+        from .walk_lake_turnout import schedule
+
+        layout_run = dict(simulation.record(), d=simulation.d, terminal=simulation.ch.t)
+        deliveries = schedule(layout_run, tuple(args.turnout))
+        summary["turnout"] = dict(lengths=args.turnout, deliveries=[
+            dict(birth=p.birth, split=p.split, exits=p.starts, delivered=p.ready)
+            for p, _ in deliveries
+        ])
+    if simulation.ch.motion:
+        from .walk_lake_strips import BANKS
+        m = simulation.ch.motion
+        summary["strips"] = dict(lengths=m.layout.lengths, banks=BANKS,
+                                 reservations=len(m.arrivals),
+                                 alignment_rounds=m.reserve * len(m.arrivals),
+                                 displacement=m.distances)
     print(json.dumps(summary, indent=2))
     if args.trace:
         trace = {
@@ -932,4 +976,6 @@ if __name__ == "__main__":
             "steps": simulation.steps,
             "decisions": simulation.decisions,
         }
+        if simulation.ch.motion or args.turnout or args.flyby:
+            trace.update(simulation.record())
         args.trace.write_text(json.dumps(trace, indent=2, default=asdict) + "\n")

@@ -80,7 +80,7 @@ const feedback=(()=>{
     return "F0";
   }
   function stops(){
-    const path=R.path, exit=blocks.find(s=>s.start<=path.exit&&s.stop>path.exit);
+    const path=R.path, exit=path&&blocks.find(s=>s.start<=path.exit&&s.stop>path.exit);
     const stages=new Map();
     function add(n,title,body,slot=""){
       const prior=stages.get(n);
@@ -115,15 +115,17 @@ const feedback=(()=>{
       const seam=R.contacts.find(c=>c.start>=s.start&&c.start<s.stop);
       add(seam?.start??s.start,label(s.right)+" surgery","D2 controls D"+s.right[2]+". The same route instruction drives the physical contacts and the decoder geometry.");
     }
-    const [,sector,u0,v0]=decode(path.site);
-    add(path.hit,"Detector fires",path.slot+" · "+(sector?"X":"Z")+" check ("+u0+", "+v0+") enters Fine. No frame change yet.",path.slot);
-    add(path.up,"Fine → L1","After "+R.timers[0]+" ticks the charge promotes on "+path.slot+". L1 starts sending directional messages.",path.slot);
-    add(path.exit,"L1 exit","The low boundary commits "+path.axis+"·"+path.slot+" to the local sign. Its contribution to m"+path.dest+" still has to pass through the circuit.",path.slot);
-    const carry={
-      auto01:"D4 was a spectator during CX23. The packet adds Z4. CX24 carries that sign to both Z2 and Z4.",
-      reuse:"The X2 contribution crosses the factory wait. CX23 later copies X2 to X3, where it contributes to the D3 read."
-    };
-    add(exit.stop,"Frame transfer",carry[R.id]);
+    if(path){
+      const [,sector,u0,v0]=decode(path.site);
+      add(path.hit,"Detector fires",path.slot+" · "+(sector?"X":"Z")+" check ("+u0+", "+v0+") enters Fine. No frame change yet.",path.slot);
+      add(path.up,"Fine → L1","After "+R.timers[0]+" ticks the charge promotes on "+path.slot+". L1 starts sending directional messages.",path.slot);
+      add(path.exit,"L1 exit","The low boundary commits "+path.axis+"·"+path.slot+" to the local sign. Its contribution to m"+path.dest+" still has to pass through the circuit.",path.slot);
+      const carry={
+        auto01:"CX24 retires. The Z sign on D4 contributes to the later X readout.",
+        reuse:"CX23 retires. The X sign on D3 contributes to its later Z readout."
+      };
+      add(exit.stop,"Frame transfer",carry[R.id]||"The controller carries the committed Pauli sign through this block.");
+    }
     for(const d of [a,b]){
       const p="D"+d.wire, m=reg(d.dest);
       add(d.read+1,p+" sample",p+"’s last physical tick was "+word(d.read)+". Raw "+d.raw+" is available at the patch. "+m+" is still unwritten.");
@@ -316,7 +318,7 @@ const feedback=(()=>{
           timing.append(btn);
         }
       }
-      $("unpack").insertAdjacentHTML("beforeend","<div>RTL layer times in rounds · (+offset) within each "+rev+"-round lap</div>");
+      $("unpack").insertAdjacentHTML("beforeend","<div>RTL layer times in rounds · (+offset) within each "+rev+"-round program lap</div>");
       $("unpack").append(timing);
     }
     const lines=[...$("tour").children];
@@ -374,6 +376,8 @@ const feedback=(()=>{
   }
   function cause(){
     const path=R.path, row=$("cause");
+    row.hidden=!path;
+    if(!path){row.replaceChildren();return}
     row.innerHTML="<b>Trace "+path.axis+"·"+path.slot+" → "+reg(path.dest)+"</b>";
     for(const [key,title] of [["hit","Hit"],["up","↑ L1"],["exit","⊕ Exit"]]){
       const button=document.createElement("button");

@@ -6,7 +6,7 @@ from dataclasses import asdict
 from .walk_lake_compact import _Column
 from .walk_lake_overlap import Decoder, Stage
 from .walk_lake_patient import Calendar
-from .walk_lake_rect import Sampler, _plan
+from .walk_lake_rect import PARKED, Sampler, _plan
 from .walk_lake_route import Contact, Life
 
 
@@ -25,6 +25,7 @@ def parity(word, mask):
 class LocalGeometry:
     def __init__(self, d):
         self.d = d
+        self.resident = False
         self.life, self.contacts, self.faces = [], [], {}
         self.time = _Column(lambda v: v[0])
         self.site = _Column(lambda v: v[1:])
@@ -50,20 +51,62 @@ class LocalGeometry:
         return wire(i, s) if side < 0 else 0
 
 
+class _ResidentSplit(Stage):
+    """At the L1 split settle isolated seam charges by their existing age."""
+
+    def clean(self, fields, arrivals, exit_at, *, trace=None):
+        for c in self.geom.contacts:
+            if c.stop != self.t or c.axis != 1 or c.stop - c.start != 2 * self.geom.d + 2:
+                continue
+            # L1 opens at J+2*delay. At the pre-motion cut t=S+delay
+            # the L1 birth tick is t-1-age. Settle a seam resident on
+            # the old edge if born before the first open gait finished.
+            # This includes older charges that drifted onto the seam.
+            delay = self.t - self.birth_time
+            threshold = c.stop - c.start - delay - 2
+            for q, ages in list(fields[0].items()):
+                if q[:3] != (c.a, c.axis, self.geom.d):
+                    continue
+                mask = self.geom.lip(c.a, c.axis, 1, c.start)
+                for age in list(ages):
+                    if age >= threshold:
+                        if trace is not None:
+                            trace.edge(0, "exit", q, None, age, mask)
+                        exit_at(mask, ages.pop(age))
+                if not ages:
+                    del fields[0][q]
+        super().clean(fields, arrivals, exit_at, trace=trace)
+
+
 class OnlinePlanes:
     """Compile only occupied ticks. A port stencil is valid until a switch."""
 
     def __init__(self, sched):
         self.sched = sched
         self.ports = {}
+        self._wiring = None
+
+    @property
+    def resident(self):
+        return self.sched.geom.resident
 
     def __getitem__(self, t):
         sched = self.sched
         planes = [
-            Stage(sched.geom, t, delay, grace, sched.multiplier)
-            for delay, grace in zip(sched.delta, sched.timers)
+            (_ResidentSplit if k == 1 and self.resident else Stage)(
+                sched.geom, t, delay, grace, sched.multiplier
+            )
+            for k, (delay, grace) in enumerate(zip(sched.delta, sched.timers))
         ]
-        planes[0].ports = self.ports
+        # span() resets the cache at physical boundaries. Fine's transverse
+        # links can also expire *inside* the split guard, even while an
+        # empty stream skips ticks. Check the actual wiring on next use.
+        fine = planes[0]
+        wiring = tuple(fine.seams.items()), tuple(fine.links.items())
+        if wiring != self._wiring:
+            self.ports = {}
+            self._wiring = wiring
+        fine.ports = self.ports
         return planes
 
 
@@ -125,10 +168,15 @@ def toggle(row, q):
 
 
 class Channel:
-    def __init__(self, d=7, p=0, seed=1, *, phase=0, trace=None, sampler=None):
+    def __init__(self, d=7, p=0, seed=1, *, phase=0, trace=None, sampler=None, strips=None,
+                 resident=False):
+        from .walk_lake_strips import Motion
+
+        self.motion = Motion(strips, d) if strips is not None else None
         self.cal = Calendar.scaled(d)
         self.ca = FrameDecoder(self.cal, phase, trace)
         self.geo = self.ca.schedule.geom
+        self.geo.resident = resident
         self.h = self.cal.slot
         self.truth = 0
         self.active = {}
@@ -261,16 +309,21 @@ class Channel:
             toggle(rows[t + 1], q)
 
     def add_idle_fault(self, t, slot, site, pauli):
-        """Test stimulus at a final-layer idle in a walking memory round."""
+        """Test stimulus at a final-layer idle in a memory round."""
         if type(t) is not int or t < self.t or pauli not in ("X", "Y", "Z"):
             raise ValueError("invalid time or Pauli for a memory fault")
         plan = _plan(self.cal.d, "single", t % 2, None, None, False, False)
         location = (5, "I", (site,))
-        if location not in plan.locations:
+        if location not in plan.locations and (
+            not self.motion or location not in _plan(
+                self.cal.d, "single", PARKED, None, None, False, False
+            ).locations
+        ):
             raise ValueError("expected an occupied idle")
-        self.idle_faults.append((t, slot, plan.fault(location, pauli)))
+        # The branch deciding whether this strip will park can still be pending.
+        self.idle_faults.append((t, slot, location, pauli))
 
-    def span(self, n, *, prep=None, read=None, joined=False):
+    def span(self, n, *, prep=None, read=None, joined=False, walk=15):
         """One interval with fixed physical rectangles, including idle data."""
         if self.terminal_tick is not None:
             raise ValueError("cannot walk past the terminal probe")
@@ -280,6 +333,8 @@ class Channel:
         if "Y" in read.values():
             raise ValueError("use read_y at the end of an ordinary walking span")
         start, end = self.t, self.t + n
+        if self.motion:
+            self.motion.advance(start, n, walk)
         self.ca.schedule.planes.ports = {}
         rows = defaultdict(set)
         if self.pending:
@@ -305,10 +360,11 @@ class Channel:
                     read=retirement,
                     join=bool(c),
                     split=bool(c),
+                    **({"stationary": True} if self.motion and not walk & (1 << "FWDV".index(slot[0])) else {}),
                 ):
                     self._fault(rows, t, end, c, i, f, birth, retirement)
         if self.idle_faults:
-            for t, slot, fault in self.idle_faults:
+            for t, slot, location, pauli in self.idle_faults:
                 if t >= end:
                     continue
                 i = self.active.get(slot)
@@ -320,7 +376,11 @@ class Channel:
                     or (joined and any(i in (c.a, c.b) for c in self.geo.contacts))
                 ):
                     raise ValueError("test fault needs a live memory rectangle")
-                self._fault(rows, t, end, None, i, fault, None, None)
+                phase = t % 2 if not self.motion or walk & (1 << "FWDV".index(slot[0])) else PARKED
+                plan = _plan(self.cal.d, "single", phase, None, None, False, False)
+                if location not in plan.locations:
+                    raise ValueError("target is not idle in the selected gait")
+                self._fault(rows, t, end, None, i, plan.fault(location, pauli), None, None)
             self.idle_faults = [item for item in self.idle_faults if item[0] >= end]
         self.pending = rows.pop(end, set())
         self.consume(rows, end)
@@ -332,7 +392,14 @@ class Channel:
             self.hits.extend((t, *q) for q in sorted(rows[t]))
         self.ca.stream(rows, end)
 
+    def align(self, ops):
+        if self.geo.contacts or self.motion is None:
+            raise ValueError("unexpected strip alignment")
+        for n, mask in self.motion.plan(ops):
+            self.span(n, walk=mask)
+
     def join(self, ops):
+        walk = self.motion.enter(ops) if self.motion else 15
         cs = [
             Contact(
                 self.t,
@@ -348,7 +415,7 @@ class Channel:
         self.geo.contacts = cs
         self.links.extend(cs)
         self.change(True)
-        self.span(self.h, joined=True)
+        self.span(self.h, joined=True, walk=walk)
         self.span(self.h)
         self.change(False)
         self.geo.contacts = []

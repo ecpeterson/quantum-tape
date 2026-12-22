@@ -95,6 +95,7 @@ __LAKE_STYLE__
     <div><h1>Quantum Tape Machine <span>· Walking surface code</span></h1><div class="muted" id="meta"></div></div>
   </div>
   <div class="row gallery">
+   <button id="tryPort">Two-panel Bell port →</button>
    <button id="tryT">Trace a direct T →</button>
    <select id="run" aria-label="Recorded experiment"></select>
    <a id="download" class="num" title="Download the exact serial program">Save input</a>
@@ -107,7 +108,7 @@ __LAKE_STYLE__
    <button id="play">▶ Play</button>
    <button class="sq" id="back" aria-label="Previous motion pass">◀</button>
    <button class="sq" id="next" aria-label="Next motion pass">▶</button>
-   <select id="speed" aria-label="Playback speed"><option value="activity">Active passes</option><option value="1">1 pass/s</option><option selected value="6">2 ticks/s</option><option value="45">15 ticks/s</option><option value="lap">1 lap/s</option><option value="900">300 ticks/s</option><option value="30000">10k ticks/s</option></select>
+   <select id="speed" aria-label="Playback speed"><option value="activity">Active passes</option><option value="1">1 pass/s</option><option selected value="6">2 ticks/s</option><option value="24">8 ticks/s</option><option value="45">15 ticks/s</option><option value="lap">1 lap/s</option><option value="900">300 ticks/s</option><option value="30000">10k ticks/s</option></select>
   </div>
   <div class="group">
    <label class="cap" for="tick">Tick</label>
@@ -116,7 +117,7 @@ __LAKE_STYLE__
   </div>
   <div class="group">
    <button id="prevEvent" aria-label="Previous event">←</button>
-   <select id="event" aria-label="Jump type"><option value="up">Promotion</option><option value="deep">L2 or higher</option><option value="crossing">Crossing</option><option value="block">Instruction</option><option value="action">Operation</option><option value="out">Exit</option><option value="write">Frame XOR</option><option value="hit">Detection</option><option value="fault">Physical fault</option><option value="merge">Join or split</option><option value="branch">Decision</option></select>
+   <select id="event" aria-label="Jump type"><option value="up">Promotion</option><option value="deep">L2 or higher</option><option value="crossing">Crossing</option><option value="block">Instruction</option><option value="action">Operation</option><option value="out">Exit</option><option value="write">Frame XOR</option><option value="hit">Detection</option><option value="fault">Physical fault</option><option value="merge">Join or split</option><option value="bridge">Port XX</option><option value="approach">Align strips</option><option value="branch">Decision</option></select>
    <button id="nextEvent" aria-label="Next event">→</button>
   </div>
   <select id="chapter" aria-label="Go to a moment"></select>
@@ -127,6 +128,12 @@ __LAKE_STYLE__
     <details id="encoding"><summary></summary>
       <div id="wire"></div><div id="unpack"></div>
     </details>
+  </section>
+  <details id="handoffInput" hidden>
+    <summary>Serial input · one request · 18 bytes · up to three factory attempts</summary>
+    <code id="handoffBytes"></code>
+    <pre id="handoffListing" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  </details>
     <details id="gatePanel" hidden>
       <summary>Physical gates · <span id="gateRound"></span></summary>
       <div class="gateBoard">
@@ -138,12 +145,6 @@ __LAKE_STYLE__
         <span>Fixed lab sites · tap a site to inspect · 6 layers per round</span></div>
       </div>
     </details>
-  </section>
-  <details id="handoffInput" hidden>
-    <summary>Serial input · one request · 18 bytes · up to three factory attempts</summary>
-    <code id="handoffBytes"></code>
-    <pre id="handoffListing" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
-  </details>
   <div id="tour" aria-label="Program by attempt"></div>
   <div class="row between actionline">
     <div class="group">
@@ -155,6 +156,7 @@ __LAKE_STYLE__
   </div>
   <canvas id="band" aria-label="Program timeline, with command boundaries and decision markers"></canvas>
 
+
  </div>
 </div>
 <div class="deck">
@@ -162,6 +164,7 @@ __LAKE_STYLE__
   <div class="title"><div><h2 id="heading">Loading trace…</h2><small id="moment"></small></div>
    <div class="group">
      <div id="projection" role="group" aria-label="View">
+       <button id="portView" data-view="port" hidden>Bell port</button>
        <button data-view="layers">Live layers</button>
        <button data-view="trail">History</button>
        <button data-view="tracks">Tracks</button>
@@ -190,6 +193,34 @@ __LAKE_STYLE__
     <button id="activePlay" aria-pressed="false" title="Play three passes per tick, skipping gaps without recorded faults or decoder activity">▶ Active passes</button>
   </nav>
   <div id="machine">
+  <div id="portBoard" aria-label="Walking Bell port and decoder">
+    <div id="portNav">
+      <nav id="portStops" aria-label="Bell pair delivery"></nav>
+      <button id="portLive">Live decoder transfer →</button>
+      <button id="portPlan" aria-pressed="false">Top view</button>
+      <div id="portClocks"></div>
+    </div>
+    <div id="portCaption"></div>
+    <div class="portDiagrams">
+      <canvas id="portCircuit" role="img"></canvas>
+      <canvas id="portMap" role="img"></canvas>
+      <canvas id="portZoom" role="img"></canvas>
+    </div>
+    <div id="portScope"></div>
+    <section id="portDecoder" aria-label="Bell decoder by physical bank">
+      <div class="row between">
+        <b>Walking decoder</b>
+        <span id="portPair"></span>
+        <div class="row">
+          <button id="portExample">Factory retry →</button>
+          <button id="portNoise">High noise →</button>
+        </div>
+      </div>
+      <div id="portRoutes"></div>
+      <div id="portGuide">Gold marks the fixed port. Purple and green brackets mark the moving decoder banks. Each patch walks every round. Its charges (q) and messages (m) move together every 16 rounds. The split buttons replay that transfer and show the machine-wide clock cost.</div>
+
+    </section>
+  </div>
   <div id="volume">
     <canvas id="space" aria-label="The tape and decoder in spacetime"></canvas>
     <div id="scopebar">
@@ -233,7 +264,7 @@ __LAKE_STYLE__
   </div>
   <div id="banks" hidden>
     <div class="row between">
-      <div class="row"><b>Physical decoder banks</b><span id="transfer"></span>
+      <div class="row"><b id="bankHeading">Physical decoder banks</b><span id="transfer"></span>
         <button id="hop" title="Go to the final pass before the next pitch transfer">Next transfer →</button>
       </div>
       <output id="budget"></output>
@@ -268,27 +299,31 @@ __LAKE_STYLE__
 </div>
 <div style="padding:10px 3px 0" id="note"></div>
 <details><summary>Reading the tape and using the controls</summary>
+<p><b>Two-panel port.</b> F and W have eight panels each. D and V have nine. Both rings walk continuously. W5 and D5 reach panel 0 together once every 72 pitches. During a Bell transfer their facing edges use panels 0 and 1 for exactly one pitch of XX. Gold brackets mark the fixed window on the tape, even when the link is off. The inset shows the 28 fixed couplers and highlights the CX gates from the four RTL interaction layers. Below, the gold bars are condensing seams and the dashed bars are classical message links. The upper levels only see message links. The white line marks the current round.</p>
+<p><b>Two reset faults.</b> Select Split to see the X-check record cross to panel 1. Select L1 sign to see the old seam label applied to a charge that was already there seven rounds earlier. This rule affects the joint sign. It does not lengthen the merge.</p>
+<p><b>Following the decoder.</b> A patch keeps its name while its decoder bank changes every pitch. A single patch may receive pin changes from both neighboring panels. The volume locates faults, charges and messages at their physical positions on each recorded round. Brackets show the current owner. The three passes use comparison time. The queue can delay execution. Split shows the clock count for all transfers on that round.</p>
 <p><b>Autocorrected T.</b> The program strip shows checked bytes, including each packet's CRC. Select a packet or a logical gate to seek. Open the encoding line for the whole serial image and the instruction fields. In the logical circuit the columns show order, not duration. The factory and computer strips use physical time. The playback setting <b>Story steps</b> skips to selected events every two seconds. All other speeds advance through consecutive passes or ticks.</p>
 <p><b>Direct T.</b> The two ZZ results and the tracked signs select X or Y on D4. D3 is read in X at the same cut. On the Y branch the D4 reader stays in the lab for one pitch while the tape continues. Its result appears when the reader finishes. The next packet can use m1 once both bits have been stored.</p>
-<p><b>Physical gates.</b> In the two direct T shots, open the gate strip to inspect any of the six layers emitted by RTL. Rows F, W, D and V and panel numbers are fixed in the lab. Select a dot for its instruction and partner. These recordings use the same gate schedule as the timeline, with the bounded station budget. The timing plot below retains the reference matcher profile. During reset, the V decoder beside the new D lifetime stores its history while the previous D signs settle.</p>
-<p><b>Surgery timing.</b> Expand <b>Serial input</b> to jump to a join, its split or the end of its guard. Each button gives the comparison tick and its offset within a lap. The controller counts rounds locally from the start of each block. During the guard the patches walk separately while the decoder finishes processing the joint measurement.</p>
-<p><b>Inputs.</b> The download next to each recording contains the complete serial job. The four handoff shots load identical bytes. Noise, forced seed errors and the controller upset belong to the experiment. The raw seed bypasses distillation and its check.</p>
+<p><b>Physical gates.</b> In the direct T runs, open the gate panel to inspect all six RTL layers on the four strips. Select a dot for its instruction and partner. During reset, the V decoder beside the new D lifetime stores its history while the previous D signs settle.</p>
+
+<p><b>Surgery timing.</b> Expand <b>Serial input</b> to jump to a join, its split or the end of its guard. Each button gives the comparison tick. For synchronized rings it also gives the offset within a lap. The controller counts rounds locally from the start of each block. During the guard the patches extract checks separately while the decoder finishes processing the joint measurement.</p>
+<p><b>Inputs.</b> The download next to each recording contains the complete serial job. The handoff shots load identical bytes. Noise, deliberate faults and the controller upset belong to the experiment. The raw seed bypasses distillation and its check.</p>
 <p>In the two-CNOT version, each meter table row XORs its raw sample, known byproduct, estimated Pauli frame and local read sign. For a Z read use X signs, for an X read use Z signs. Sample marks the boundary after the final physical comparison, latch is when the controller folds the old read sign, and store is when the corrected bit becomes usable. A fused MX captures the raw bit at sample and starts the new patch immediately. A dash means unwritten. Select a register to revisit the write. In the reuse job C′ is a fresh basis coordinate after H. Patch labels show ideal parities, omitting phases and byproducts.</p>
 <p><b>Live layers</b> shows a single instant. The solid patches at the top are the quantum tape. Time runs upward. Follow a translucent column into the past to see where a patch was prepared or measured. Each sheet holds the current decoder registers, drawn at its readout delay Δ. The spacing expands short delays. The receiver (Rx) only checks a boundary at timeout. The arrows show the directional registers. The dot or diamond marks the local charge. The charge age restarts on promotion.</p>
 <p><b>History</b> uses elapsed ticks. Select Linear time for uniform spacing or Log time to expand recent activity and compress the past. The log ruler uses log(1 + ticks ago / 7), with 7 ticks on Fine. Playback, motion and sampling are identical. Each move appears where and when it happened. A violet ring marks a promotion. The older traces behind a readout stay visible as the plane advances. The clock in <b>Live layers</b> dates splits and opposite-sector readouts. Joins and preparations use twice that delay. Transverse links can remain open during their grace period. A dashed violet line shows a decoder link.</p>
 <p><b>Active passes</b> plays three passes per tick and skips gaps without recorded faults or decoder activity. The arrows beside Faults, Hits and Frame jump to earlier and later events across the tape. A lit label marks activity on this tick. Live layers shows only this instant. History keeps earlier events for the selected span.</p>
 <p>Orange hexagons mark simulated faults on walking gates. In a label like <b>IX · CX[4]</b>, the X acts on the second operand of a CX in gate layer 4. The detailed coordinates use half a data-qubit spacing from the incoming patch origin, or the left or upper origin of a merged pair. The three injected W5 faults are included in the burst recording. The overlay excludes faults internal to the separate source and Y-read circuits.</p>
 <p>The decoder sees detection events. One physical fault can produce several hits, or none. Gold dots and blue diamonds mark Z and X checks, respectively. Paired pink triangles mark a cancellation. A mint ⊕ appears when an entry, exit or chart change toggles a Pauli-frame sign. Later toggles can cancel it before a decision. No proposed physical correction is shown.</p>
-<p>Drag to turn the volume. Click a patch to focus, then click it again to widen the view. Select a labeled event to jump to its tick. <b>Lab</b> fixes the camera to the hardware in all three views. A patch crossing the periodic edge appears on both sides. History draws old events at their position at the time, while Live layers show the current decoder state. In Lab, mint marks on the time axis separate laps. Try <b>1 lap/s</b> and a 112-tick history at distance 7. <b>Follow</b> rides with the patches. Focusing on a single patch also selects Follow.</p>
+<p>Drag to turn the volume. Click a labeled event to rewind. Lab fixes the camera to the hardware. A patch crossing the periodic edge appears on both sides. History draws past events where they occurred. Live layers show current decoder state. Follow rides with the patches. Select a patch to focus.</p>
 <p>Play with Space. The left and right arrow keys step one motion pass, Shift steps a tick, and the brackets jump between events of the selected kind. Click a patch to magnify it or click it again to see the tape. Click a plane to isolate it. A link preserves the shot, tick, pass and camera.</p>
 <p>Small bars mark parity changes at fixed check-center panels. Gold marks contractions on incoming centers, blue marks expansions at outgoing centers. These are sparse fault effects. The expansion contribution can include the effect of a translated data error. A patch can straddle two panels before its bank changes. The frontend combines both sides of the seam and stores the expansion for the next tick unless a read or split ends the check.</p>
 <p>On the retry replay, a stored T bit was deliberately flipped in controller B. Both the quantum instruction and the decoder control must have the same agreeing pair. A and C continue through the rest of the job. The separate T seed fault causes the rejection.</p>
-<p>Physical decoder banks stay at fixed positions 0–6. The labels move east one place every 16 comparisons. Each cell shows the slot assigned to the bank even when the slot is empty. Lit cells show the highest level containing a charge or a message on the selected pass. F and W are on the factory ring, D and V on the computer. Choose Next transfer, then step one pass to watch a shift. The comparison clock counts include the following transfer, with 100 clocks available at 100 MHz. FIFO peak counts waiting rows over the entire run. The terminal probe and drain are stationary.</p>
+<p>On the physical strips the labels move east one place every 16 comparisons. Each cell shows the slot assigned to the bank even when the slot is empty. Lit cells show the highest level containing a charge or a message on the selected pass. F and W are on the factory ring, D and V on the computer. Choose Next transfer, then step one pass to watch a shift. The comparison clock counts include the following transfer, with 100 clocks available at 100 MHz. FIFO peak counts waiting rows over the entire run. The terminal probe and drain are stationary.</p>
 <p>Each attempt follows the factory from initialization through 15 rotations and its check. Click a rotation, then use the two instruction tracks to scrub its exact factory and computer operations. The shared cursor aligns the patch worldlines, decoder and frame. Click a trajectory to seek, or a wire name to focus its patch. The lower ruler scrubs nearby ticks. In a processor run each block is one compiled instruction on both rings, often lasting many physical turns. F and W belong to the factory, D and V to the computer. The two edges of each row meet. Follow fixes the camera to the patches. Lab fixes it to the hardware.</p>
 <p>Lowercase a–e denote factory inputs. A–E label the computer and J labels the split variable. The colored rectangles above the scene show the two rings' physical joins during the selected instruction. The attempt strip groups each rotation with its conditional correction. S denotes an installed correction, a dash denotes a discarded Y state. The upper strip and the time plot are navigable recordings. Upcoming operations appear dimmed on the time plot.</p>
 <p>Read the time plot from left to right. The shaded region previews the future. A hit drops from its patch onto Fine. Within each plane, vertical position tracks the charge’s u coordinate. The maps show both u and v. Vertical arrows between planes mark promotions. The height of the purple bars reflects message occupancy on that wire, and thicker colored strokes show occupied charges. The two narrow marks beneath each plane show the focused joint's condensing seam (solid) and transverse link (dashed). TTL is the number of ticks before promotion. Δ is the delay accumulated on earlier planes. The small maps use the same patch coordinates at every level. They show that patch's registers, while the counts include the full tape. q counts charges, m counts messages. Rx is the receiver. Ideal data labels track computational-basis parities up to Pauli frames.</p>
 <p>Charge colors show the measured sector. The small number at a charge gives its age on that plane. Three passes follow intake and drift. The fine plane uses live neighbors at successively smaller radii. Upper planes send NE, SE and NW messages in local (u,v) coordinates. The vertical X chart transposes those axes. Arrows show occupied message registers. Fading paths show recent motion. Dashed outlines remain when a plane still uses a retired patch or seam.</p>
-<p>The processor recordings use RTL control and decoding with a Python circuit-noise simulation, source-local matching inside the T and Y launches, ideal classical logic and an ideal final probe. X and Z name frame toggles, m a joint sign. The Frame lane labels one recent contribution on the focused wire, preferring a decoder exit. Click the label to see that tick. The history lists individual XOR contributions, so two identical terms cancel. A factory rejection discards the resource. A receiver timeout flags the computation. For the two direct programs the physical gate panel uses a second run with bounded station matching. The replay and its queue measurements use weighted matching. Both runs use the same serial program and agree on the displayed gate schedule. The station solvers run in software.</p>
+<p>The processor recordings use RTL control and decoding with a Python circuit-noise simulation, source-local matching inside the T and Y launches, ideal classical logic and an ideal final probe. X and Z name frame toggles, m a joint sign. The Frame lane labels one recent contribution on the focused wire, preferring a decoder exit. Click the label to see that tick. The history lists individual XOR contributions, so two identical terms cancel. A factory rejection discards the resource. A receiver timeout flags the computation. Station solvers run in software.</p>
 <p>Y-station schedules adapt Craig Gidney’s <a href="https://doi.org/10.5281/zenodo.7487893">Inplace Access to the Surface Code Y Basis data</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes include local masks, rescaled schedules and inverse readout.</p>
 </details>
 </main>

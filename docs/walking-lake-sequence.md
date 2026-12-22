@@ -1,5 +1,7 @@
 # Seven injections with one terminal probe
 
+The [fixed-bridge processor](walking-lake-strips.md) uses the same serial program with independent strip clocks. The common lap, physical layout and timing examples below describe the earlier continuous configuration.
+
 [Recorded run](walk-lake-sequence.json) · [Replay experiment](../php/walk_lake_sequence.py) · [Instruction set](walking-lake-program.md) · [Interpreter](../php/walk_lake_pair.py) · [Conditional operator](../php/walk_lake_evolution.py)
 
 The two rings now run a CCZ on D0, D1 and D2 while keeping all five data wires live. The seven requests share the same detector stream, decoder planes and Pauli frames. **One ideal syndrome probe closes the entire job.** The test deliberately puts a live charge and a pending detection across the first request boundary. The factory then rejects its second batch.
@@ -86,7 +88,7 @@ At the end the scorer computes $|\mathrm{Tr}(U^\dagger K)|^2/(32\,\mathrm{Tr}(K^
 ```sh
 mkdir -p build
 python -m php.walk_lake_sequence --output build/ccz.lake --trace build/ccz.json
-python -m php.walk_lake_pair build/ccz.lake --strike-at 1
+python -m php.walk_lake_pair --continuous build/ccz.lake --strike-at 1
 python -m unittest tests.test_walk_lake_sequence tests.test_walk_lake_prefetch tests.test_walk_lake_evolution
 ```
 

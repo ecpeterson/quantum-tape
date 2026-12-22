@@ -19,6 +19,25 @@ def _idle(ch, t, slot, sector, *, high=False):
 
 @unittest.skipUnless(HAVE, "walking dependencies")
 class ChartTests(unittest.TestCase):
+    def test_fine_ports_expire_inside_one_guard(self):
+        from php.walk_lake_channel import Contact
+
+        for duration, axis in product((16, 328), (0, 1)):
+            with self.subTest(duration=duration, axis=axis):
+                c = Channel(7)
+                a, b = c.prep("A"), c.prep("B")
+                c.geo.contacts = [Contact(0, duration, a, b, axis)]
+                c.change(True)
+                c.span(duration, joined=True)
+                # Two identical synthetic pairs, on opposite sides of
+                # Fine's link deadline, in one uninterrupted guard.
+                pair = {(a, 1 - axis, 3, 3), (b, 1 - axis, 4, 0)}
+                c.consume({duration: pair}, duration + 2)
+                self.assertFalse(any(c.ca.residual()))  # across the former seam
+                # Skip the quiet ticks including link expiry at split + 7.
+                c.consume({duration + 12: pair}, duration + 14)
+                self.assertEqual(set(c.ca.fields[0][0]), pair)
+
     def test_live_or_pending_at_either_chart_change(self):
         for d, phase, s, opening, high, lead in product(
             (7, 19), range(3), range(2), (True, False), (True, False), (1, 9)

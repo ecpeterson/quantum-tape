@@ -1,5 +1,12 @@
 # Walking decoder banks and backpressure
 
+The [current decoder](forward-port.md#which-connections-persist) uses 34 panels and two sectors per panel. For the [six-row Bell port](walking-lake-turnout.md#rtl-and-the-decoder) the same engines occupy 36 physical panels, with 72 sector banks and 199,584 persistent grid bits at distance seven. The comparison FIFO uses virtual addresses and routes each row at dispatch. The numbers below describe the earlier seven-panel layout.
+
+The [forward-only port](forward-port.md) uses the same serial program on
+eight- and nine-panel modules. Exact ticks and viewing instructions below
+refer to the earlier continuous layout. See the [gallery](gallery.md) for
+the current replay cues.
+
 [Watch W5 change banks](gallery.md#three-x-faults) · [Bell stress window](gallery.md#high-noise) · [All runs](walk-lake-spatial.json) · [RTL](../rtl/walk_lake_spatial.sv)
 
 At 100 MHz, a 1 µs cycle gives the decoder 100 clocks per comparison. **No input waited or stalled** in 69 distance-seven RTL co-simulations. The slowest comparison used 37 clocks. The smallest gap from readiness for a new geometry or memory interval to the next scheduled arrival was 64 clocks. The smallest gap after a raw meter handshake was 67 clocks. The two minima occur at different control points.
@@ -78,6 +85,6 @@ python -m unittest tests.test_walk_lake_fine_parallel tests.test_walk_lake_lane 
   tests.test_walk_lake_spatial tests.test_walk_lake_queue
 ```
 
-After building the [gallery](gallery.md), use `python -m php.walk_lake_pair build/programs/direct-raw.lake --spatial --seed 29` to try a short program. The continuous example runs with `python -m php.walk_lake_sequence --spatial`. The original shared implementation is still available as `--rtl`. For direct Verilog builds, define `WALK_LAKE_SPATIAL` on the [system](../rtl/walk_lake_system.sv) and set `DEPTH` to a positive integer. Detector mapping is a local input contract. The bench converts slot-indexed events into physical stripes independently of the decoder's offset. The [protected build](walking-lake-protected.md) moves detector formation and delivery into RTL and adds redundant controllers. Use `--protected` for that configuration.
+After building the [gallery](gallery.md), use `python -m php.walk_lake_pair --continuous build/programs/direct-raw.lake --spatial --seed 29` to try a short program. The continuous example runs with `python -m php.walk_lake_sequence --spatial`. The original shared implementation is still available as `--rtl`. For direct Verilog builds, define `WALK_LAKE_SPATIAL` on the [system](../rtl/walk_lake_system.sv) and set `DEPTH` to a positive integer. Detector mapping is a local input contract. The bench converts slot-indexed events into physical stripes independently of the decoder's offset. The [protected build](walking-lake-protected.md) moves detector formation and delivery into RTL and adds redundant controllers. Use `--protected` for that configuration.
 
 The [co-simulator](../php/walk_lake_rtl.py) still uses the circuit-noise simulator, source-local matching for T and Y, raw meter generation and final quantum scoring in software. The serial program, conditional instructions, geometry, decoder, signs and frame feedback are in RTL. The performance result assumes error-free classical logic and source signs and raw meters available on request. It excludes startup and gives no clock, latency or protection guarantee for those external functions.

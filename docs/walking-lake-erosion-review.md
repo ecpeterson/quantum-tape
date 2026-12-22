@@ -229,7 +229,7 @@ python -m unittest tests.test_walk_lake_erosion_review
 python -m tests.test_walk_lake_erosion_review --symbolic
 ~~~
 
-The second command requires the `z3` executable. Each of 12 groups of
+The second command requires the `z3` executable. The final four groups cover the [one-pitch contact](walking-lake-short.md) and its [L1 split rule](walking-lake-seam-time.md). Each of 16 groups of
 linear integer premises is checked for satisfiability and then checked
 again with a negated conclusion. All gave satisfiable followed by
 unsatisfiable. No maximum distance or trajectory length enters those

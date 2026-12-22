@@ -1,5 +1,10 @@
 # Two walking rings with a live Lake decoder
 
+The [forward-only port](forward-port.md) uses the same serial program on
+eight- and nine-panel modules. Exact ticks and viewing instructions below
+refer to the earlier continuous layout. See the [gallery](gallery.md) for
+the current replay cues.
+
 [Run](../php/walk_lake_pair.py) · [Logical program](../php/walk_lake_machine.py) · [Signed channel](../php/walk_lake_channel.py) · [Circuit noise](../php/walk_lake_rect.py) · [Sources](../php/walk_lake_sources.py)
 
 The factory distills a T state, sends it across the rings by Bell

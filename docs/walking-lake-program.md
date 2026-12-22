@@ -1,5 +1,10 @@
 # What a program can ask the two rings to do
 
+The [forward-only port](forward-port.md) runs this serial program on
+eight- and nine-panel modules. The common-lap examples below describe
+the earlier continuous layout. The physical schedule now includes a
+local wait before the one-pitch XX measurement.
+
 [Compiler and checker](../php/walk_lake_program.py) · [Live interpreter](../php/walk_lake_pair.py) · [Surgery and frame tables](../php/walk_lake_machine.py) · [Recorded experiment](walking-lake-pair.md)
 
 The computer has five data wires, D0 through D4. **One request consumes at most one accepted T state.** A factory request can route the data, choose gates from local feedback, apply a signed phase to a parity and return a specified linear transformation of the five bits. [Standalone requests](walking-lake-hadamard.md) supply H, CX and SWAP without a T batch. [Mid-circuit requests](walking-lake-auto-t.md) can take a T state, measure and replace a wire, or apply a conditional Pauli. Four persistent bits supply the local decisions. The [direct X/Y instructions](walking-lake-parity.md#direct-program-and-local-control) add a standalone Y measurement via D0 and a two-join T injection on D2, with no extra serial lines. The [installed timing rule](walking-lake-rtl.md#when-a-seam-opens) determines when each merge and split occurs within a lap. The optional last request measures each wire in X or Z. The 15-to-1 protocol, the Bell port at D5, the physical dock at D4 and the timed Lake decoder stay installed. The host supplies the entire request before the first block. It can also group up to sixteen requests in a [single continuous program](walking-lake-sequence.md).
@@ -15,10 +20,10 @@ and run a short protected co-simulation.
 
 ```sh
 python -m php.walk_lake_gallery
-python -m php.walk_lake_pair build/programs/direct-raw.lake --protected --seed 29
+python -m php.walk_lake_pair build/programs/direct-raw.lake --flyby --seed 29
 ```
 
-The viewer build writes the same files. The four [handoff experiments](gallery.md#handoff)
+The viewer build writes the same files. The five [handoff experiments](gallery.md#handoff)
 vary the faults while loading identical bytes.
 
 ## Run a different program
@@ -28,7 +33,7 @@ Try $T^\dagger$ on $D1\oplus D2\oplus D3$. D4 can hold arbitrary data, including
 ```sh
 mkdir -p build
 python -m php.walk_lake_program 0b01110 --inverse -o build/d123.lake --rom build/lake-routes.bin
-python -m php.walk_lake_pair build/d123.lake --strike --coin 0 --trace build/d123.json
+python -m php.walk_lake_pair --continuous build/d123.lake --strike --coin 0 --trace build/d123.json
 ```
 
 The compiler checks all logical branches, emits the request and optionally exports the shared route table. The simulator uses only the request and installed tables to select operations. The seed fault and dock coin are simulator controls. The same commands with mask `0b10001` and without `--inverse` compile the original experiment.

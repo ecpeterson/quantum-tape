@@ -45,6 +45,9 @@ def compile_rtl(
     protected=False,
     reader_depth=None,
     gates=False,
+    strips=None,
+    turnout=None,
+    flyby=False,
 ):
     if d not in range(7, 18, 2):
         raise ValueError("three upper planes require an odd distance from 7 through 17")
@@ -58,6 +61,26 @@ def compile_rtl(
         f"protected-{depth}" if protected else f"spatial-{depth}" if spatial else "lake"
     )
     reader_params = []
+    if flyby:
+        if not protected or strips is not None or turnout is not None:
+            raise ValueError("forward port needs the protected 8/9-panel device")
+        reader_params.append("-DWALK_LAKE_FLYBY")
+        target += "-flyby"
+    if turnout is not None:
+        if (not protected or strips is not None or len(turnout) != 2 or
+                any(type(n) is not int or n < 7 or n * (2*d+2) > 65535 for n in turnout)):
+            raise ValueError("turnout needs protected RTL and two module lengths >= 7")
+        reader_params += ["-DWALK_LAKE_TURNOUT", *(
+            f"-Pwalk_lake_cosim.N{k}={n}" for k,n in zip("FD", turnout)
+        )]
+        target += "-turnout-" + "-".join(map(str, turnout))
+    if strips:
+        if max(strips.lengths) * (2*d+2) > 1023:
+            raise ValueError("alignment exceeds the RTL row counter")
+        reader_params += ["-DWALK_LAKE_STRIPS", *(
+            f"-Pwalk_lake_cosim.N{k}={n}" for k,n in zip("FWDV", strips.lengths)
+        )]
+        target += "-strips-" + "-".join(map(str, strips.lengths))
     if reader_depth is not None:
         if type(reader_depth) is not int or reader_depth < 1 or not protected:
             raise ValueError("positive station FIFO depth requires protected RTL")
@@ -229,6 +252,8 @@ class RTLRun(Run):
         snapshots=True,
         service_log=None,
         gate_log=None,
+        turnout=None,
+        flyby=False,
         spatial=False,
         protected=False,
         upset=False,
@@ -241,6 +266,14 @@ class RTLRun(Run):
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
+        self.flyby = flyby
+        if flyby:
+            if not protected or turnout is not None or self.ch.motion:
+                raise ValueError("forward port requires protected continuous RTL")
+            self.ch.geo.resident = True
+        self.turnout = turnout
+        if turnout is not None and (not protected or self.ch.motion):
+            raise ValueError("turnout requires protected continuous RTL")
         self.executable = executable
         self.protected = protected
         self.upset = upset
@@ -277,7 +310,7 @@ class RTLRun(Run):
         if self.snapshot_file is not None:
             self.observer.verify(self.snapshot_file)
         nums = [
-            int(x, 16 if i == 4 and tag in ("L", "C") else 10)
+            int(x, 16 if i == 4 and tag in ("L", "C", "A") else 10)
             for i, x in enumerate(line[1:], 1)
         ]
         if tag not in ("V", "Q", "B"):
@@ -306,10 +339,17 @@ class RTLRun(Run):
             spatial=self.spatial,
             depth=self.depth,
             protected=self.protected,
+            turnout=self.turnout,
+            flyby=self.flyby,
+            strips=self.ch.motion.layout if self.ch.motion else None,
         )
         payload = pack_sequence(im.to_bytes() for im in images)
         if self.protected:
-            self.pins = PinStream(self.ch)
+            if self.flyby:
+                from .walk_lake_aperture import LENGTHS
+                self.pins = PinStream(self.ch, flyby=LENGTHS)
+            else:
+                self.pins = PinStream(self.ch, turnout=self.turnout)
         with (
             (
                 NamedTemporaryFile(mode="r") if self.snapshots else nullcontext()
@@ -475,6 +515,17 @@ class RTLRun(Run):
             data.append(((2 * INDEX[c.geo.life[i].slot] + s) * self.d + u - 1) * h + v)
         self._send(source, rows, *data)
 
+    def layer(self, ops):
+        if self.flyby:
+            from .walk_lake_flyby import PAIR, forward_contact
+
+            if PAIR in ops:
+                self.check("standalone port", ops, [PAIR])
+                self.acquired = None
+                _, value = forward_contact(self.ch)
+                return [value]
+        return super().layer(ops)
+
     def _physical(self, cmd, meters):
         c = self.ch
         first = len(c.hits)
@@ -512,7 +563,7 @@ class RTLRun(Run):
                 self._send(self.local_meters[-1])
         tags = []
         if ops[0][0] == "join":
-            for at, bits in ((c.t - 2 * c.h, opening), (c.t, closing)):
+            for at, bits in ((c.links[-1].start, opening), (c.t, closing)):
                 for j, contact in enumerate(c.links[-len(ops) :]):
                     if bits >> j & 1:
                         mask = wire(contact.b, contact.axis)
@@ -678,9 +729,15 @@ class RTLRun(Run):
         start = c.t
         meters = [[], []]
         while True:
-            tag, cmd = self._read("LMP")
+            tag, cmd = self._read("LMPA")
             if tag == "L":
                 self._physical(cmd, meters)
+            elif tag == "A":
+                n, count, word = cmd
+                self.check("strip reservation", n, c.motion.reserve)
+                first = len(c.hits)
+                c.align(list(layer_ops(1, count, word)))
+                self._stimulus(first)
             elif tag == "M":
                 self._memory(cmd)
             else:

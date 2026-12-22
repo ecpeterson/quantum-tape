@@ -10,6 +10,9 @@ module walk_lake_lane #(
     localparam integer N=D*((D+1)/2), W=99*N
 ) (
     input wire clk,rst,start,joint,axis,opposite,preparing,reading,
+`ifdef WALK_LAKE_FLYBY
+    input wire flyby,
+`endif
     input wire [31:0] now,elapsed,
     input wire [2*N-1:0] incoming,
     input wire [2*W-1:0] state_in,
@@ -27,16 +30,22 @@ module walk_lake_lane #(
     wire enabled = start || state!=0;
     wire [31:0] t = enabled ? elapsed : 0;
     wire drift = (((enabled ? now : 0)+PHASE)%3)==1;
+`ifdef WALK_LAKE_FLYBY
+    localparam integer PITCH=2*D+2;
+    wire [9:0] hold_ticks=flyby ? PITCH : SLOT;
+`else
+    localparam integer hold_ticks=SLOT;
+`endif
     wire [4:0] wall,seam,link,prior;
     genvar g;
     generate for(g=0;g<5;g=g+1) begin: geometry
         localparam integer DELAY = g==0 ? 0 : g==1 ? 7 : g==2 ? 19 : g==3 ? 55 : 163;
         localparam integer GRACE = g==0 ? 7 : g==1 ? 12 : g==2 ? 36 : g==3 ? 108 : 0;
-        assign prior[g] = t < SLOT+DELAY;
+        assign prior[g] = t < hold_ticks+DELAY;
         assign wall[g] = opposite && ((preparing && t < 2*DELAY) ||
                                       (reading && !prior[g]));
         assign seam[g] = axis && t >= 2*DELAY && prior[g];
-        assign link[g] = joint && !axis && t >= DELAY && t < SLOT+DELAY+GRACE;
+        assign link[g] = joint && !axis && t >= DELAY && t < hold_ticks+DELAY+GRACE;
     end endgenerate
 
     wire [6*N-1:0] old_f = start ? {state_in[W+:3*N],state_in[0+:3*N]} : 0;
@@ -101,6 +110,23 @@ module walk_lake_lane #(
     wire rx_lip = !seam[4] && ^(receiver[0+:N] & TOP);
     wire [4:0] facing = {rx_lip, high_inner ^ low_b, high_a};
 
+    // A charge present *before* L1 wall cleanup has stored byte age+1.
+    // At the flying split, use the old label for residents whose L1
+    // birth predates the end of its first walking gait. The old label
+    // differs only by the XX meter bit. No links persist, and neither a
+    // promotion arriving now nor a neighboring charge can qualify.
+`ifdef WALK_LAKE_FLYBY
+    wire [H-1:0] residents;
+    for(genvar v=0;v<H;v=v+1) begin: settle_seam
+        wire [7:0] stored=stack[1].before_u[32*(N-H+v)+:8];
+        assign residents[v]=flyby && axis && elapsed==PITCH+7 &&
+                            stored>=PITCH-8 && stored<=12;
+    end
+    wire resident_flip=^residents;
+`else
+    wire resident_flip=0;
+`endif
+
     integer l;
     reg [1:0] valid,parity;
     always @(posedge clk) begin
@@ -130,7 +156,7 @@ module walk_lake_lane #(
                 // contributes to the meter only before its delayed split.
                 flip_a<=(^low_a) ^ (!axis && ^low_b);
                 flip_b<=axis && ((^incoming[0+:N]) ^ (^low_a) ^ (^facing));
-                flip_m<=axis && ^(prior & facing);
+                flip_m<=(axis && ^(prior & facing)) ^ resident_flip;
                 received<=|receiver;
                 rejected<=|(receiver & ~{ {N{1'b0}}, closed });
                 done<=1;

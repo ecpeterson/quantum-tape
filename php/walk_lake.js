@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const {runs,chunk,handoffListing} = JSON.parse($("records").textContent);
 $("records").remove();
 const direct=runs.find(r=>r.id==="pass");
-for(const r of runs)if(r.burst||r.stress)r.chunks={...direct.chunks,...r.chunks};
+
 const word = n => Number(n).toLocaleString("en-US");
 const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
 const mod=(a,n)=>((a%n)+n)%n, unique=a=>Array.from(new Set(a)).sort((x,y)=>x-y);
@@ -64,9 +64,9 @@ function runway(i){
   return [slot,slot[0]+mod(+slot[1]-1,7)];
 }
 // Offset relative to this tick's moving slot, in data-site spacings.
-function parkedAt(n){
-  const now=Math.min(t,R.terminal);
-  return [(n-now)/2,(n%2-now%2)/2];
+function parkedAt(n,i){
+  const row=stripRow(i),old=stripPosition(row,n),now=stripPosition(row,t);
+  return [(old-now)/2,(old%2-now%2)/2];
 }
 function seekSignal(key,n){
   active=-1;pin=track="";timeOrigin=null;
@@ -132,7 +132,7 @@ function page(index){
   }
   return cache.get(key);
 }
-const focus=()=>R.id==="retry"?421450:R.id==="dirRaw"?R.path.exit:R.focus;
+const focus=()=>R.id==="dirRaw"?R.path.exit:R.focus;
 function load(link){
   stop();
   R=runs.find(x=>x.id===link.get("lake"))||runs[0];
@@ -144,9 +144,9 @@ function load(link){
   input.download=R.example+".lake";
   input.href="data:application/octet-stream;base64,"+btoa(String.fromCharCode(...R.binary.match(/../g).map(x=>parseInt(x,16))));
   input.textContent="↓ "+input.download+" · "+(R.binary.length/2)+" B";
-  $("model").textContent="Recorded RTL + simulated quantum noise  ·  seed "+R.seed+"  ·  "+word(R.terminal/112)+" laps";
-  $("profile").textContent="Station solver in software  ·  "+(R.gateBus?
-    R.replaySolver+" replay  /  "+R.gateSolver+" gate run":"weighted matching");
+  $("model").textContent="Forward RTL + simulated quantum noise  ·  seed "+R.seed+"  ·  "+word(R.terminal)+" rounds";
+  $("profile").textContent="Station solver in software  ·  weighted matching";
+  $("model").dataset.original=$("model").textContent;
   nav={...R.nav,merge:unique(R.contacts.flatMap(c=>[c.start,c.stop]).filter(i=>i>=R.start&&i<=R.stop)),
        branch:R.decisions.map(d=>d.t)};
   const burst=R.burst;
@@ -157,10 +157,12 @@ function load(link){
   faultTicks=physical.map(e=>e[0]);
   nav.fault=unique(faultTicks);
   showFaults=link.get("faults")!=="0";
+  configureStrips();
+  bellPort.configure(link);
   configureProgram();
   gateDisplay.configure(link);
   for(const o of $("event").options)o.disabled=!nav[o.value]?.length;
-  if(!nav[$("event").value]?.length)$("event").value="hit";
+  if(!nav[$("event").value]?.length)$("event").value=nav.hit?.length?"hit":"action";
   $("tick").min=R.start;
   $("tick").max=R.stop;
   const names=Array.from(new Set(R.life.map(p=>p.slot))).sort();
@@ -192,9 +194,16 @@ function load(link){
   $("meta").textContent="d = "+R.d+"  ·  "+rate+(physical.length?word(physical.length)+" gate faults  ·  ":"")+
     word(R.hits)+" detections  ·  drift phase "+R.phase;
   landmarks=[[focus(),"Key moment"],[R.start,"Start of run"]];
-  if(R.stress)landmarks.push([R.stress.start,"Begin 20× noise"],[200878,"D0 · rises to L3"],[R.stress.stop,"End 20× noise"]);
-  if(R.burst)landmarks.push([R.burst.t,"W5 · three X faults"],[203121,"W5 · rises to L1"],[203133,"W5 · rises to L2"],
-    [203169,"W5 · rises to L3"],[203176,"W5 · drift and return"],[203208,"W5 · physical read"],[203263,"W5 · delayed exit"]);
+  if(R.stress)landmarks.push([R.stress.start,"Begin 20× noise"],[R.stress.stop,"End 20× noise"]);
+  for(const [n,slot] of R.directed||[])landmarks.push([n,slot+" · Z on reset"]);
+  for(const [n] of R.flyby.residents)landmarks.push([n,"L1 · resident toggles XX"]);
+  for(const a of R.flyby.apertures)landmarks.push([a.birth,"Bell preparation"],
+    [a.join-a.wait,"Align · "+a.wait+" rounds"],[a.join,"Port · XX opens"],
+    [a.split,"Split · banks advance"],[a.split+deadline(),"Last message link closes"],
+    [a.guard,"Bell projections"],[R.life[a.ids[0]].end,"Bell readout"]);
+  if(R.burst)landmarks.push([R.burst.t,"W5 · three X faults"],
+    [203601,"W5 · rises to L1"],[203613,"W5 · rises to L2"],[203649,"W5 · rises to L3"],
+    [203688,"W5 · physical read"],[203743,"W5 · delayed exit"]);
   if(R.requests){
     landmarks.push(...feedback.landmarks());
   }else if(R.attempts){
@@ -204,16 +213,7 @@ function load(link){
         [R.sources.find(x=>x.t>first.t&&x.kind==="Y").t-2,"Y launch "+(n+1)],
         [R.decisions[n*16+15].t,"CHECK "+(n+1)+(a.accepted?" · pass":" · reject")]);
     }
-    landmarks.push([R.steps.at(-2).start,"Open PORT"]);
-    if(!R.stress)landmarks.push([R.burst?direct.focus:R.focus,"First seam hit"]);
-    landmarks.push([R.contacts.find(c=>c.start>=R.steps.at(-2).start&&siteName(c.a)==="F0"&&siteName(c.b)==="W0").start,"Second Bell joints"],
-      [R.decisions.at(-1).t,"Dock decision"]);
-    if(R.id==="retry")landmarks.push([136297,"Two sectors promote"],[136300,"Messages cross W1–W2"],[421436,"Promotion during PORT"],
-      [421970,"W5 promotion"],[421972,"W5 frame change"],[422016,"Bell projections"]);
-    else{
-      landmarks.push([3952,"Delayed seam absorbs"],[68894,"Attraction on D4"],
-        [R.stress?R.focus:200689,"Simultaneous handoff"],[203208,"Four Bell readouts"]);
-    }
+    landmarks.push([R.decisions.at(-1).t,"Dock decision"]);
   }
   if(R.station)landmarks.push([R.station.peak,"Peak decoder load"]);
   if(R.station?.inputs)landmarks.push([R.station.inputs.peak,"Most parity changes"]);
@@ -221,7 +221,7 @@ function load(link){
   landmarks.push([R.stop,"End of run"]);
   $("chapter").replaceChildren(option("","Jump to moment…"),...landmarks.map(([n,l])=>option(n,l)));
   $("chapter").value="";
-  const at=link.has("t")?+link.get("t"):focus();
+  const at=link.has("t")?+link.get("t"):bellPort.on()?bellPort.focus():focus();
   return go(at, +(link.get("pass")|| 1));
 }
 function updateLink(){
@@ -335,6 +335,10 @@ function arrow(c,x,y,X,Y,col,w=2,size=5){
 /* gates */
 /* program */
 /* history */
+/* port_circuit */
+/* port_volume */
+/* port */
+/* wiring */
 /* space */
 /* feedback */
 
@@ -369,7 +373,7 @@ function point(id,k=0,age=0){
   const [i,s,u,v]=decode(id), p=pos[i], d=R.d;
   const a=u===d?d+.5:u, b=2*v+(u+s)%2;
   const offset=Math.min(view.unit*.23,3)*k;
-  const now=Math.min(t,R.terminal), elapsed=lab?now-Math.min(t-age,R.terminal):age;
+  const now=p.row.distance, elapsed=lab?now-stripPosition(p.row.r,t-age):age;
   const x=p.x+(.5+(s?b:a))*view.unit+offset-elapsed*view.trail;
   const gait=lab&&elapsed%2?(now%2?-1:1)*view.unit/2:0;
   return [x,p.y+(.5+(s?a:b))*view.unit-offset+gait];
@@ -381,57 +385,81 @@ function frame(){
   const dual=pin&&(R.attempts&&["W5","D5"].includes(pin));
   const reader=pin&&parkedReaders().find(r=>runway(r.i).includes(pin));
   const scale=pin?(dual?2.19:1.19):nr;
-  const pitch=Math.min((w-2*hpad)/(reader?2.19:pin?1.66:7), (h-34)/scale);
-  const unit=pitch/(d+1);
-  const period=7*pitch, displayT=Math.min(t,R.terminal);
-  const walk=lab?displayT*unit/2:0;
-  const org=lab?3:reader?+siteName(reader.i)[1]-.5:pin?+pin[1]:(blocks[instruction]?.left==="PORT"?6:2);
+  const nx=stripWidth(),pitch=Math.min((w-2*hpad)/(reader?2.19:pin?1.66:nx),(h-34)/scale);
+  const unit=pitch/(d+1),period=nx*pitch;
+  const org=reader?+siteName(reader.i)[1]-.5:pin?+pin[1]:(blocks[instruction]?.left==="PORT"?6:2);
   const center=pin?(dual&&R.attempts?1.5:slots.indexOf(pin[0])):(nr-1)/2;
   const left=pin?0:(w-period)/2,right=w-left;
-  const top=h/2-(center+.5)*pitch+(lab?(displayT%2)*unit/2:0);
-  const X=col=>w/2+mod((col-org)*pitch+walk+period/2,period)-period/2;
-  pos=R.life.map(p=>({x:X(+p.slot[1])-pitch/2,y:top+slots.indexOf(p.slot[0])*pitch}));
-  Object.assign(view,{c,w,h,pitch,unit,trail:lab?unit*.5:0,period,left,right,top,click:[],readers:[]});
+  const top=h/2-(center+.5)*pitch;
+  const tracks=Array.from({length:nr},(_,r)=>{
+    const distance=stripPosition(r,t),span=lab?stripLength(r)*pitch:period;
+    const y=top+r*pitch+(lab?distance%2*unit/2:0);
+    const X=lab?col=>left+mod(homePanel(r,col)+.5+distance/(2*d+2),stripLength(r))*pitch:
+      col=>w/2+mod((col-org)*pitch+period/2,period)-period/2;
+    return {r,distance,span,right:pin?right:left+span,y,X};
+  });
+  pos=R.life.map(p=>{
+    const row=tracks[slots.indexOf(p.slot[0])];
+    return {x:row.X(+p.slot[1])-pitch/2,y:row.y,row};
+  });
+  Object.assign(view,{c,w,h,pitch,unit,trail:lab?unit*.5:0,period,left,right,top,tracks,click:[],readers:[]});
   c.lineJoin=c.lineCap="round";
-  for(let y=0;y<nr;y++){
-    const y0=top+y*pitch;
-    c.fillStyle=y%2?"#13293c":"#142e43";
-    c.fillRect(left,y0,right-left,pitch);
+  for(const row of tracks){
+    const {r,span,distance}=row;
+    const y0=top+r*pitch;
+    c.fillStyle=r%2?"#13293c":"#142e43";
+    c.fillRect(left,y0,row.right-left,pitch);
     if(!pin&&w>490){
-      text(c,slots[y],left-19,y0+pitch/2,"#bfd6e7",13,"center",700);
-      text(c,"→",right+17,y0+pitch/2,"#7294ad",16);
+      text(c,slots[r],left-19,y0+pitch/2,"#bfd6e7",13,"center",700);
+      const moving=stripMoving(r,t);
+      text(c,moving?"→":"Ⅱ",row.right+16,y0+pitch/2,moving?"#7294ad":"#ffd58b",14);
     }
-    if(y===2)line(c,left,y0,right,y0,"#516a84",1.5);
+    if(r===2)line(c,left,y0,lab?left+2*pitch:row.right,y0,"#698fab",2);
+    if(lab&&R.flyby){
+      for(let x=left;x<=row.right+.01;x+=pitch)
+        line(c,x,y0,x,y0+pitch,"#44688255",1);
+      line(c,row.right,y0,row.right,y0+pitch,"#84e3c8bb",1.5);
+    }
   }
   c.save();c.beginPath();c.rect(left,0,right-left,h);c.clip();
+  if(!pin)for(let col=0;col<nx;col++)
+    text(c,col,lab?left+(col+.5)*pitch:tracks[0].X(col),top-9,"#94b5ca",11);
   // Fine hardware sites are fixed in Lab and slide under the Follow camera.
-  const delta=lab?0:-displayT*unit/2;
-  for(let x=left+mod(delta,unit*2);x<right;x+=unit*2){
-    for(let y=mod(top-(lab?(displayT%2)*unit/2:0),unit*2);y<h;y+=unit*2)
-      dot(c,x,y,.8,"#3a5265");
-  }
-  for(let col=0;col<7;col++){
-    const x=X(col);
-    if(!pin)text(c,col,lab?left+(col+.5)*pitch:x,top-9,"#94b5ca",11);
-    for(let y=0;y<nr;y++){
-      view.click.push([x,top+(y+.5)*pitch,slots[y]+col]);
-      text(c,slots[y]+col,x,top+(y+.5)*pitch,"#486578",11);
+  for(const {r,distance,span,right,y,X} of tracks){
+    const delta=lab?0:-distance*unit/2;
+    for(let x=left+mod(delta,unit*2);x<right;x+=unit*2)
+      for(let j=0;j<d+1;j+=2)dot(c,x,top+r*pitch+j*unit,.8,"#3a5265");
+    for(let col=0;col<7;col++){
+      const x=X(col),slot=slots[r]+col;
+      for(const xx of [x,x-span,x+span]){
+        if(xx+pitch/2<left||xx-pitch/2>right)continue;
+        view.click.push([xx,y+pitch/2,slot]);
+        if(left<=xx&&xx<right&&(!lab||Math.min(xx-left,right-xx)>9))
+          text(c,slot,xx,y+pitch/2,"#486578",11);
+      }
     }
   }
   return c;
 }
+function clipStrip(c,row){
+  c.save();
+  if(lab&&R.flyby){
+    c.beginPath();c.rect(view.left,0,row.span,view.h);c.clip();
+  }
+}
 
 
 function patch(c,i,p,ghost,source){
-  const {x:x0,y:y0}=pos[i],{unit,pitch,period}=view;
-  const [dx,dy]=source?parkedAt(p.birth):[0,0];
+  const {x:x0,y:y0,row}=pos[i],{unit,pitch}=view,period=row.span;
+  const [dx,dy]=source?parkedAt(p.birth,i):[0,0];
   const x=x0+dx*unit,y=y0+dy*unit;
   const d=R.d,g=unit*.41,w=pitch-2*g;
   const busy=p.birth<=t&&t<p.birth+8&&p.prep;
   const retiring=p.end&&t>=p.end-8&&t<p.end;
   const tone=p.slot===sight&&!source&&!ghost?"#b5ffea":source?"#e4b3ff":retiring?"#fda2be":busy?mint:ghost?purple:"#7495aa";
+  clipStrip(c,row);
   for(let xx of [x-period,x,x+period]){
-    if(xx+pitch<view.left||xx>view.right||y+pitch<0||y>view.h)continue;
+    if(xx+pitch<view.left||xx>row.right||y+pitch<0||y>view.h)continue;
     c.save();
     if(ghost)c.setLineDash([4,4]);
     box(c,xx+g,y+g,w,w,Math.min(7,w*.08),ghost?"#342f5133":source?"#432e59":"#19394e",tone,source||busy?1.6:.9);
@@ -475,9 +503,11 @@ function patch(c,i,p,ghost,source){
     }
     c.restore();
   }
+  c.restore();
 }
 function parkedRead(c,{i,t:n,rounds}){
-  const {unit,pitch,period,left,right}=view,[dx,dy]=parkedAt(n);
+  const {unit,pitch,left}=view,{span:period,right}=pos[i].row,[dx,dy]=parkedAt(n,i);
+  clipStrip(c,pos[i].row);
   const x=pos[i].x+unit*dx,y=pos[i].y+unit*dy;
   const g=unit*.41,width=pitch-2*g,leftTicks=n+rounds-t;
   view.readers.push({i,n,leftTicks,q:[left+mod(x+pitch/2-left,period),y+pitch/2]});
@@ -489,10 +519,12 @@ function parkedRead(c,{i,t:n,rounds}){
     if(pitch>82)text(c,tickCount(leftTicks),xx+pitch/2,y+pitch*.65,fg,12);
     line(c,xx+g,y+pitch*.8,xx+g+width*leftTicks/rounds,y+pitch*.8,rose,2);
   }
+  c.restore();
 }
 function seam(c,a,physical,delayed){
-  const {pitch:p,unit:u,period}=view;
-  const {x,y}=pos[a.a], s=a.axis;
+  const {pitch:p,unit:u}=view;
+  const {x,y,row}=pos[a.a], s=a.axis,period=row.span;
+  clipStrip(c,row);
   const col=physical?base[s]:purple;
   for(const dx of [-period,0,period]){
     const X=x+dx+p*(s?.5:1),Y=y+p*(s?1:.5);
@@ -512,12 +544,14 @@ function seam(c,a,physical,delayed){
       text(c,physical?(s?"XX":"ZZ"):"Δ",a,b,"#112536",11,"center",700);
     }
   }
+  c.restore();
 }
-function showEdges(c,e,age,tag){
-  const {unit,period}=view, counts=new Map(), size=clamp(unit*.47,4,10);
+function showEdges(c,e,age,tag,row){
+  const {unit}=view, counts=new Map(), size=clamp(unit*.47,4,10);
   for(const [k,b,kind,src,dst,,mask] of e){
     if(!selected(k)||b>tag)continue;
     const id=dst<0?src:dst;
+    if(row&&stripRow(id>>16)!==row.r)continue;
     if(dst>=0&&kind!=="up"){
       const key=[k,b,kind==="drift"?"d":"m",dst].join(",");
       counts.set(key,(counts.get(key)||0)+1);
@@ -540,7 +574,8 @@ function showEdges(c,e,age,tag){
       text(c,reject?"!":mask?"⊕":"·",a,b,end,13,"center",700);
     }else{
       let [x,y]=point(src,k,age);
-      if(Math.abs(x-X)>period/2)x+=Math.sign(X-x)*period;
+      const period=pos[src>>16].row.span;
+      if(Math.abs(x-X)>period/2&&stripRow(src>>16)===stripRow(id>>16))x+=Math.sign(X-x)*period;
       arrow(c,x,y,X,Y,col,2.5,clamp(unit*.38,3,7));
     }
   }
@@ -591,25 +626,36 @@ function renderTape(edges,states){
   }
   for(const s of R.sources)if(s.t-s.rounds<=t&&t<s.t)patch(c,s.i,R.life[s.i],false,s);
   for(const reader of parkedReaders())parkedRead(c,reader);
+  view.bridges=drawBridges(c,(x,y)=>[view.left+x*pitch,view.top+y*pitch],pitch);
   for(const a of borders)seam(c,...a);
   // The camera cuts the periodic grid, including moving checks at the
   // cut. Repaint the overlay one period either side under the same clip.
-  let summary;
-  for(const dx of pin?[0]:[0,-view.period,view.period]){
-    c.save();
-    c.translate(dx,0);
-    const out=overlay(c,unit,pitch,cells,edges);
-    if(!dx)summary=out;
+  const summary={charges:[],crosses:[]};
+  for(const row of lab&&R.flyby?view.tracks:[null]){
+    const period=row?.span||view.period;
+    clipStrip(c,row);
+    for(const dx of pin?[0]:[0,-period,period]){
+      c.save();
+      c.translate(dx,0);
+      const out=overlay(c,unit,pitch,cells,edges,row);
+      if(!dx){
+        summary.crosses.push(...out.crosses);
+        summary.charges.push(...out.charges);
+      }
+      c.restore();
+    }
     c.restore();
   }
   c.restore();
   return {...summary,borders};
 }
-function overlay(c,unit,pitch,cells,edges){
+function overlay(c,unit,pitch,cells,edges,row){
   // Registers in each local (u,v) basis. The X basis transposes u and v.
   const charges=[];
   for(const [k,,a] of cells)for(let i=0;i<a.length;i+=3){
-    const id=a[i],f=a[i+1],age=a[i+2],[x,y]=point(id,k);
+    const id=a[i],f=a[i+1],age=a[i+2];
+    if(row&&stripRow(id>>16)!==row.r)continue;
+    const [x,y]=point(id,k);
     if(!f){charges.push([x,y,id,k,age]);continue}
     if(!fields)continue;
     const s=decode(id)[1], du=f===3?-1:1,dv=f===2?-1:1;
@@ -623,11 +669,12 @@ function overlay(c,unit,pitch,cells,edges){
     const last=rows.get(t-a);
     if(!last)continue;
     c.globalAlpha=(9-a)/16;
-    showEdges(c,last[0],a,3);
+    showEdges(c,last[0],a,3,row);
   }
   c.globalAlpha=1;
-  const crosses=showEdges(c,edges,0,pass);
+  const crosses=showEdges(c,edges,0,pass,row);
   if(selected(0))for(const [,id,mask] of rows.get(t)?.[2]||[])if(mask){
+    if(row&&stripRow(id>>16)!==row.r)continue;
     const [x,y]=point(id);
     dot(c,x,y,8,"#0c2637");
     text(c,"⊕",x,y,mint,17,"center",700);
@@ -647,7 +694,8 @@ function overlay(c,unit,pitch,cells,edges){
       text(c,name,a+3,y-8,k?purple:fg,11,"left",650);
     }
   }
-  if(showFaults)for(const row of faultWindow(t))for(const {i,u,v,pauli} of faultSites(row)){
+  if(showFaults)for(const fault of faultWindow(t))for(const {i,u,v,pauli} of faultSites(fault)){
+    if(row&&stripRow(i)!==row.r)continue;
     const p=pos[i];
     faultMark(c,p.x+unit*u,p.y+unit*v,clamp(unit*.43,5.7,9),pauli);
   }
@@ -739,21 +787,25 @@ function loadTiming(station){
     station.inputs&&unpack(station.inputs.events).then(v=>station.pins=v)
   ]);
 }
-function delivery(station){
-  const pins=station.pins,panels=[new Uint16Array(28),new Uint16Array(28)];
-  $("delivery").hidden=!pins;
-  if(!pins)return panels;
-  // Records are sorted (tick, physical center), independent of the bank
-  // permutation. A center may belong to the patch entering from the west.
+function inputPins(n){
+  const pins=R.station.pins;
+  if(!pins)return [];
+  const found=[];
   let lo=0,hi=pins.byteLength/6;
   while(lo<hi){
     const mid=(lo+hi)>>1;
-    if(pins.getUint32(mid*6,true)<t)lo=mid+1;else hi=mid;
+    if(pins.getUint32(mid*6,true)<n)lo=mid+1;else hi=mid;
   }
-  const totals=[0,0];
-  for(let at=6*lo;at<pins.byteLength&&pins.getUint32(at,true)===t;at+=6){
-    const panel=Math.floor(pins.getUint16(at+4,true)/(R.d+1)**2),side=+(panel>=28);
-    panels[side][panel%28]++;totals[side]++;
+  for(let at=6*lo;at<pins.byteLength&&pins.getUint32(at,true)===n;at+=6)
+    found.push(pins.getUint16(at+4,true));
+  return found;
+}
+function delivery(station){
+  const N=panelBase(4),panels=[new Uint16Array(N),new Uint16Array(N)],totals=[0,0];
+  $("delivery").hidden=!station.pins;
+  for(const pin of inputPins(t)){
+    const panel=Math.floor(pin/(R.d+1)**2),side=+(panel>=N);
+    panels[side][panel%N]++;totals[side]++;
   }
   $("contractions").textContent="▌ "+totals[0]+" incoming";
   $("expansions").textContent="▌ "+totals[1]+" outgoing";
@@ -775,12 +827,13 @@ function banks(states){
   if(!station?.words)return;
   const panels=delivery(station);
   const timing=station.summary.spatial, pitch=2*R.d+2, fixed=t>=R.terminal;
-  const shift=Math.floor(Math.min(t,R.terminal)/pitch)%7, left=pitch-t%pitch;
+  const left=pitch-t%pitch;
   const cost=station.words.getUint16(2*t,true);
-  $("budget").textContent=(cost>>9)+" / "+timing.period+" clocks   ·   shared "+(cost&511)+
+  $("budget").textContent=(cost>>9)+" / "+timing.period+" clocks"+
                          "   ·   FIFO peak "+timing.peak_fill+"/"+timing.depth;
   $("transfer").textContent=fixed?"Stationary probe":left===1?"Shifts after pass 3":"Shifts in "+left+" ticks";
   $("hop").disabled=fixed||(pass===3&&t===R.terminal-1);
+  if(bellPort.on())return;
   const occupied=new Map(), spares=new Map();
   // Fresh D histories temporarily live on V while old D drains. Both
   // hardware banks rotate together. Physical pins remain on the D row.
@@ -796,14 +849,15 @@ function banks(states){
       const slot=spares.get(v)===id?v:source;
       occupied.set(slot,Math.max(occupied.get(slot)??-1,level));
     }
-  const [c,w]=canvas("residents"),dx=w/7;
+  const [c,w]=canvas("residents"),dx=w/9;
   const description=[];
-  for(let col=0;col<7;col++){
+  for(let col=0;col<9;col++){
     const x=dx*(col+.5);
     text(c,(dx>=80?"Bank ":"")+col,x,11,"#abc0d1",11);
-    if(!fixed&&col<6)text(c,"→",x+dx/2,11,left===1?mint:"#628998",13);
+    if(!fixed&&col<8)text(c,"→",x+dx/2,11,left===1?mint:"#628998",13);
     for(let row=0;row<4;row++){
-      const slot=slots[row]+mod(col-shift,7),level=occupied.get(slot);
+      if(col>=stripLength(row))continue;
+      const slot=bankSlot(row,col),level=occupied.get(slot);
       const y=29+row*18+(row>1?3:0),live=level!==undefined,focus=pin===slot;
       const ink=level?purple:mint;
       box(c,col*dx+1,y-8,dx-2,16,3,live?(level?"#433e64":"#17534f"):"#1d384c",focus?fg:live?ink:null);
@@ -814,7 +868,7 @@ function banks(states){
       text(c,label,x,y+.3,live?fg:focus?fg:replacement?mint:"#9cb6c7",dx<50?10:11, "center",live?650:500);
       if(live)description.push(slot+" at bank "+col+" on "+plane(level));
       for(let side=0;side<2;side++){
-        const count=panels[side][row*7+col];
+        const count=panels[side][panelBase(row)+col];
         if(!count)continue;
         const width=Math.min(Math.max(2,dx*.12),2+count*2);
         const start=side?(col+1)*dx-2-width:col*dx+2;
@@ -836,33 +890,40 @@ function draw(){
   sight=pin||track||slotForInspection();
   const h=phaseTitle(step);
   $("heading").textContent=h;
+  bellPort.sync();
   $("auto").setAttribute("aria-pressed",String(!pin&&!track));
-  const rev=14*(R.d+1), moved=Math.min(t,R.terminal);
-  $("moment").textContent="Tick "+word(t)+"."+pass+"  ·  "+word(Math.floor(moved/rev))+
-    " laps + "+moved%rev+"/"+rev+(t>=R.terminal?"  ·  stationary probe":"")+
-    "  ·  "+(lab?"hardware coordinates":"moving coordinates");
+  const laps=[0,2].map(r=>{
+    const {laps,offset,lap}=stripCounter(r,t);
+    return (r?"D/V ":"F/W ")+word(laps)+" + "+offset+"/"+lap;
+  }).join("  ·  ");
+  $("moment").textContent="Tick "+word(t)+"."+pass+(lab&&!bellPort.on()?"  ·  "+laps:"")+
+    (t>=R.terminal?"  ·  stationary probe":"")+"  ·  "+(lab?"hardware coordinates":"moving coordinates");
   for(const [id,on] of [["lab",lab],["follow",!lab],["field",fields]])$(id).setAttribute("aria-pressed",String(on));
   $("zoom").value=pin;
   band();
   banks(s);
   if(!space.on())drawHistory();
-  const seen=space.on()?space.render(e,s):renderTape(e,s);
+  const seen=bellPort.on()?bellPort.render(e,s):space.on()?space.render(e,s):renderTape(e,s);
   inspect(e,s,a,seen);
   decisions(step);
   $("scene").setAttribute("aria-label",h+" at tick "+t+", pass "+pass+". "+$("detail").innerText);
   document.body.dataset.ready=R.id+"/"+t+"/"+pass;
 }
 function redraw(){
-  if(t==null)return;
+  // A resize can arrive while the next recording is still decompressing.
+  if(t==null||!view.key?.startsWith(R.id+"/"))return;
   draw();updateLink();
 }
 for(const [title,group] of [["Programs",runs.filter(r=>r.requests)],["Same handoff input",runs.filter(r=>!r.requests)]]){
+  if(!group.length)continue;
   const menu=document.createElement("optgroup");
   menu.label=title;
   menu.append(...group.map(r=>option(r.id,r.title)));
   $("run").append(menu);
 }
-$("tryT").onclick=()=>load(new URLSearchParams({lake:"dirRaw",cam:"lab",span:"112"}));
+$("tryT").onclick=()=>load(new URLSearchParams({
+  lake:"dirRaw",cam:"lab",span:"112"
+}));
 $("run").onchange=e=>{
   const lake=e.target.value, next=runs.find(r=>r.id===lake);
   const link=new URLSearchParams({lake});
@@ -872,6 +933,8 @@ $("run").onchange=e=>{
     link.set("scale",$("depthScale").value);
     if(next.requests)link.set("span",$("span").value);
   }
+  if(next.requests&&link.get("view")==="port")link.set("view","trail");
+  if(link.get("view")==="port"&&!next.flyby.apertures.length)link.delete("view");
   load(link);
 };
 $("chapter").onchange=e=>{
@@ -928,7 +991,8 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("resize",redraw);
 window.addEventListener("hashchange",()=>load(new URLSearchParams(location.hash.slice(1))));
-load(new URLSearchParams(location.hash.slice(1)||"lake=dirRaw&cam=lab&span=112")).catch(e=>{
+const homeShot="lake=carry";
+load(new URLSearchParams(location.hash.slice(1)||homeShot)).catch(e=>{
   $("heading").textContent="Trace unavailable";
   $("detail").textContent=e.message;
 });

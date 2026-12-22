@@ -13,7 +13,7 @@ RTL = Path(__file__).resolve().parents[1] / "rtl"
 HAVE = all(find_spec(name) for name in ("stim", "numpy", "pymatching"))
 
 
-def vectors(d, phase):
+def vectors(d, phase, flyby=False):
     from php.walk_lake_channel import FrameDecoder
     from php.walk_lake_patient import Calendar
     from php.walk_lake_route import Contact, Life
@@ -43,22 +43,29 @@ def vectors(d, phase):
 
     # Exercise both edges of every delayed switch, including the receiver.
     delays = list(itertools.accumulate(cal.timers, initial=0))
-    switches = {tick for x in delays for tick in (x, 2 * x, cal.slot + x)}
-    for kind in ("axis", "link", "prep", "read"):
+    duration = 2*d + 2 if flyby else cal.slot
+    switches = {tick for x in delays for tick in (x, 2 * x, duration + x)}
+    for kind in (("axis", "link") if flyby else ("axis", "link", "prep", "read")):
         joint, axis = kind in ("axis", "link"), kind == "axis"
         prep, read = kind == "prep", kind == "read"
         controls = joint << 4 | axis << 3 | (not joint) << 2 | prep << 1 | read
+        sector = int(flyby and axis)
         sites = list(
-            itertools.product(range(1 + joint), [0], range(1, d + 1), range(h))
+            itertools.product(range(1 + joint), [sector], range(1, d + 1), range(h))
         )
         for switch in sorted(switches):
-            for elapsed in (switch - 1, switch):
+            ages = [None]
+            if flyby and axis and switch == duration + delays[1]:
+                # All L1 ages, plus a cancelling pair and a message.
+                ages.extend(range(13))
+            for elapsed, resident in itertools.product((switch - 1, switch), ages):
                 if elapsed < 0:
                     continue
                 epoch = 10000
                 reference = FrameDecoder(cal, phase, None)
                 reference.t = now = epoch + elapsed
                 geo = reference.schedule.geom
+                geo.resident = flyby
                 geo.life = [
                     Life(
                         0,
@@ -72,13 +79,17 @@ def vectors(d, phase):
                 geo.faces["birth", 0, 0] = geo.faces["end", 0, 0] = 0
                 if joint:
                     geo.contacts = [
-                        Contact(epoch, epoch + cal.slot, 0, 1, int(not axis))
+                        Contact(epoch, epoch + duration, 0, 1, 1 if flyby else int(not axis))
                     ]
                 hits = {}
-                if axis and switch == 2 * cal.drain:
+                if resident is not None:
+                    for v in range(1 + (resident == 12)):
+                        reference.fields[1][0][0, 1, d, v] = {min(resident, 11): 1}
+                    reference.fields[1][1][0, 1, d, 2] = {10: 1}
+                elif axis and switch == 2 * cal.drain:
                     # The same promotion pays the closed lip one tick before
                     # opening and times out without paying on the next tick.
-                    reference.fields[3][0][0, 0, d, 0] = {cal.timers[-1] - 1: 1}
+                    reference.fields[3][0][0, sector, d, 0] = {cal.timers[-1] - 1: 1}
                 elif kind == "link" and switch == delays[1]:
                     # Only B is active. A promotion starts an empty upper plane.
                     reference.fields[0][0][1, 0, 2, 0] = {cal.timers[0] - 1: 1}
@@ -98,13 +109,16 @@ def vectors(d, phase):
                 reference.push({(now, *q): 1 for q in hits.values()})
                 new, occupied, parity = pack(reference.fields)
                 reached = sum(v << i for i, v in enumerate(reference.reached))
+                word = reference.word
+                if sector:
+                    word = ((word & 18) >> 1) | (word & 4)
                 flags = (
                     reference.received << 13
                     | reference.rejected << 12
                     | reached << 8
                     | parity << 6
                     | occupied << 4
-                    | reference.word
+                    | word
                 )
                 yield now, elapsed, controls, incoming, old, new, flags
 
@@ -114,6 +128,9 @@ module bench #(parameter integer D=7, PHASE=0, N=D*((D+1)/2), W=99*N);
     localparam MAX_CYCLES=29+((D-1)/2<5 ? (D-1)/2 : 5);
     reg clk=0,rst=1,start=0,joint,axis,opposite,preparing,reading;
     reg [4:0] controls;
+`ifdef WALK_LAKE_FLYBY
+    wire flyby=1;
+`endif
     reg [31:0] now,elapsed;
     reg [2*N-1:0] incoming;
     reg [2*W-1:0] state_in,expected;
@@ -162,9 +179,15 @@ endmodule
 )
 class LaneTests(unittest.TestCase):
     def test_delayed_geometry_and_timed_planes(self):
-        for d, phase in ((7, 2), (11, 0)):
+        self._run(((7, 2), (11, 0)), False)
+
+    def test_flying_seam_and_resident_labels(self):
+        self._run(((7, 0), (9, 1), (11, 2)), True)
+
+    def _run(self, cases, flyby):
+        for d, phase in cases:
             with self.subTest(d=d), TemporaryDirectory() as tmp:
-                rows = list(vectors(d, phase))
+                rows = list(vectors(d, phase, flyby))
                 Path(tmp, "vectors").write_text(
                     "".join(" ".join(f"{x:x}" for x in row) + "\n" for row in rows)
                 )
@@ -174,6 +197,7 @@ class LaneTests(unittest.TestCase):
                         "iverilog",
                         "-g2012",
                         "-Wall",
+                        *(["-DWALK_LAKE_FLYBY"] if flyby else []),
                         "-s",
                         "bench",
                         "-o",

@@ -34,14 +34,14 @@ const {chromium}=require("playwright");
       assert.equal((await text("#wire mark")).replaceAll(" ","").toLowerCase(),hex);
       assert.match(await text("#encoding summary"),new RegExp("P"+(i+1)+" /"));
     };
-    // Guards last one more H than the physical connection. The table shows
-    // absolute rounds and each boundary's own offset from the lap start.
+    // A full 328-round guard follows both ordinary and one-pitch joins.
+    // The offset is within the program lap, independent of either ring.
     const timing=async()=>{
       const joins=await page.evaluate(()=>{
         const s=R.steps[instruction];
         return R.contacts.filter(c=>c.start>=s.start&&c.start<s.stop).map(c=>({
           name:(c.axis?"XX ":"ZZ ")+R.life[c.a].slot+"–"+R.life[c.b].slot,
-          times:[c.start,c.stop,c.stop+(c.stop-c.start)]
+          times:[c.start,c.stop,c.stop+328]
         }));
       });
       const table=page.locator("#unpack .joinTimes");
@@ -58,26 +58,38 @@ const {chromium}=require("playwright");
     await page.goto(url+"#lake=dirRaw&t=0&cam=lab&view=trail&scale=log&span=112");
     await ready("dirRaw",0);
     await page.click("#encoding summary");
-    for(const [id,cut,laps] of [["dirRaw",3992,39],["dirRetry",418728,3742]]){
+    for(const [id,cut,terminal,q] of [["dirRaw",3992,4368,1],["dirRetry",419848,420224,0]]){
       if(id!=="dirRaw")await choose(id);
       const {basis,store,stop,checks,steps}=await page.evaluate(()=>({
         basis:R.decisions.find(d=>d.kind==="BASIS"),store:R.decisions.find(d=>d.kind==="PARITY"),
         checks:R.decisions.filter(d=>d.kind==="CHECK"),stop:R.stop,steps:nav.story
       }));
       assert.deepEqual(store.samples,[cut,cut+16]);
+      assert.deepEqual(store.meters,[0,q]);
+      assert.equal(store.value,1+2*q);
+      assert.equal(store.t,terminal);
+      assert.equal(stop,terminal+656);
       assert.deepEqual(checks.map(c=>c.value),id==="dirRetry"?[3,0]:[]);
       assert.equal(await page.locator("#packets button").count(),4);
       assert.equal(await page.locator("#circuit button").count(),7);
       await packet(0);
       assert.deepEqual(await regs(),["—","—","—","—"]);
       if(id==="dirRetry"){
-        for(const i of [1,70]){
+        for(const i of [1,69,70]){
           const start=await page.evaluate(i=>R.steps[i].start,i);
           await page.selectOption("#block",String(i));
           await ready(id,start);
           const joins=await timing();
-          assert.equal(joins.length,i===1?10:11);
+          assert.equal(joins.length,i===1?10:i===69?4:11);
           assert(new Set(joins.map(j=>j.times[0])).size<joins.length);
+          if(i===69){
+            const port=joins.find(j=>j.name==="XX W5–D5");
+            assert.deepEqual(port.times,[402976,402992,403320]);
+            await seek(port.times[1]);
+            assert.match(await text("#heading"),/W5–D5 · guard · 328 rounds left/);
+            await seek(port.times[2]-1);
+            assert.match(await text("#heading"),/W5–D5 · guard · 1 round left/);
+          }
         }
       }
       for(const check of checks){
@@ -121,7 +133,7 @@ const {chromium}=require("playwright");
         for(const delta of [-1,0,1,8,15,16,17]){
           await seek(cut+delta);
           assert.deepEqual(await regs(),pending);
-          assert.deepEqual(await meters(),[...zz,delta>=0?"0":"·",delta>=16?"1":"·"]);
+          assert.deepEqual(await meters(),[...zz,delta>=0?"0":"·",delta>=16?String(q):"·"]);
           assert.deepEqual(await page.locator("#equations strong").allTextContents(),["1","·"]);
           if(delta>=0&&delta<16)assert.match(await text("#position"),/stationary Y read/);
           if(delta>=16)assert.match(await text("#position"),/signs settling/);
@@ -141,24 +153,28 @@ const {chromium}=require("playwright");
       assert.deepEqual(await regs(),pending);
       await page.locator("#stages button").last().click();
       await ready(id,store.t);
-      assert.deepEqual(await regs(),["1","1","0","—"]);
+      assert.deepEqual(await regs(),["1",String(q),"0","—"]);
       assert.equal(await page.locator("#registers button.store").count(),2);
-      assert.match(await text("#memoryUse"),/enable Z2/);
+      assert.match(await text("#memoryUse"),q?/enable Z2/:/skip Z2/);
       await packet(3);await timing();
       const knownZ=async()=>{
         const label=await page.locator("#decision .num").textContent();
         return label.match(/Z\s+([01]{5})\s+known/)[1];
       };
-      assert.equal(await knownZ(),id==="dirRaw"?"00100":"00000");
-      for(const n of [stop-656,stop-1]){
+      // The raw program toggles the frame. On retry the frame already
+      // contains Z2, so m1=0 preserves it through the stationary probe.
+      assert.match(await text("#decision"),q?/toggle Z2/:/skip Z2/);
+      assert.equal(await knownZ(),"00100");
+      for(const n of [terminal,stop-1]){
         await seek(n);
         assert.match(await text("#decision"),/Known frame updated/i);
-        assert.equal(await knownZ(),id==="dirRaw"?"00100":"00000");
+        assert.equal(await knownZ(),"00100");
       }
       await seek(stop);
       assert.match(await text("#decision"),/Frame after drain/i);
-      assert.equal(await knownZ(),id==="dirRaw"?"00100":"00000");
-      assert((await text("#moment")).includes(laps.toLocaleString("en-US")+" laps + 0/112"));
+      assert.equal(await knownZ(),"00100");
+      assert.match(await text("#moment"),/stationary probe/);
+      assert((await text("#gateStatus")).includes(terminal.toLocaleString("en-US")+" ticks"));
       for(const n of steps)await seek(n);
       assert.deepEqual(errors,[]);
     }

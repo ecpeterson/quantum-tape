@@ -42,7 +42,7 @@ def build():
     if any(p.name not in PAGES or not p.is_file() or p.is_symlink() for p in SITE.iterdir()):
         raise SystemExit("Unexpected entries in dist/. Use a clean output directory.")
     paper = viewer.render(experiments.gallery(seed=7))
-    walking = walk_lake_view.render(gallery(walk_lake_view.recordings()))
+    walking = walk_lake_view.render(gallery())
     for name, html in (("index.html", paper), ("walking-lake.html", walking)):
         path = SITE / name
         path.write_text(hosted(name, html), encoding="utf-8")

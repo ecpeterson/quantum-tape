@@ -9,9 +9,9 @@ How much of a quantum computer can run from a serial program? This repository co
 | Open a simulator | What to try | Guide |
 |---|---|---|
 | [Pattison–Haah–Preskill companion](https://ecpeterson.github.io/quantum-tape/) | Change the noise settings, run a circuit on the ring or teleportation grid and inspect Steane recovery. | [Paper companion](docs/paper.md) |
-| [Walking surface-code processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) | Follow a compiled program through two moving rings, lattice surgery, decoding and local feedback. | [Five programs and eight recordings](docs/gallery.md) |
+| [Walking surface-code processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) | Follow a Bell handoff across a two-panel opening as the factory and computer keep moving. | [Five programs and nine recordings](docs/gallery.md) |
 
-Each page loads about 25 MB and runs locally in your browser. The paper companion includes a Python runtime for new simulations. The walking viewer replays recorded experiments and lets you download their input programs.
+Each page runs locally in your browser after a download of a few tens of megabytes. The paper companion includes a Python runtime for new simulations. The walking viewer replays recorded experiments and lets you download their input programs.
 
 <details>
 <summary>Build the viewers locally</summary>
@@ -29,13 +29,23 @@ Open `build/index.html` or `build/walking-lake.html` directly. Playback uses onl
 
 The first simulator accompanies Pattison, Haah and Preskill's [Fault-tolerant quantum processor with minimal external control](https://arxiv.org/abs/2611.23919v1). The Python package name `php` comes from the three surnames. The walking processor takes their idea of a clocked machine controlled through a few external wires and combines it with [work on surface codes and local decoding](#papers-behind-the-walking-processor).
 
+## Follow the decoder through a Bell handoff
+
+[![The logical circuit and moving decoder state at the two-panel Bell port](docs/bell-port.png)](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=carry&view=port&cam=lab&t=201383)
+
+[Watch the two rings meet](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=pass&view=port&cam=lab&t=201376). The factory takes 128 rounds per lap, the computer 144. Both keep walking until two fresh patches, W5 and D5, reach a [fixed two-panel port](docs/forward-port.md). Measuring XX across their facing edges creates a Bell pair. The two patches then separate, and local measurements teleport the factory output to D5. The serial program supplies no meeting times.
+
+[Step through two faults](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=carry&view=port&cam=lab&t=201383). Z faults on W5 at **201,376** and **201,383** leave a charge on the seam. It reaches L1 at **201,391**. At **201,392** the quantum joint splits and the decoder state moves to the next banks. At **201,399** the first slow level uses the [charge’s age](docs/walking-lake-seam-time.md) to correct the XX sign. The modules still need a classical connection as the patches move apart.
+
+At distance seven this layout uses 28 cross-module quantum links. Each site in the walking grid has at most four neighbors. The [connectivity comparison](docs/walking-lake-aperture.md#what-the-switch-costs) explains the tradeoff with the earlier switched loops.
+
 ## Follow a fault through an autocorrected T
 
 [![The direct T program, its moving patches and the D4 correction at tick 2,944](docs/walking-processor.png)](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRaw&t=2944&view=trail&scale=log&span=112&cam=lab)
 
-[Open the walking viewer at the fault](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRaw&t=2935&view=trail&scale=log&span=112&cam=lab). The first program is **16 bytes**. At tick **2,935**, a simulated physical X fault changes a D4 measurement. Step to **2,942** to see the charge promoted and **2,944** for the committed frame change. At **4,008**, inspect gate layer 0 to see the new D3 and D4 lifetimes. The old results still have to pass through the decoder. Select **Direct T · factory retry** to replace the raw resource with a checked supply and watch a rejected batch.
+[Open the walking viewer at the fault](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRaw&t=2935&view=trail&scale=log&span=112&cam=lab). This continuously moving program is **16 bytes**. At tick **2,935**, a simulated physical X fault changes a D4 measurement. Step to **2,942** to see the charge promoted and **2,944** for the committed frame change. At **4,008**, inspect gate layer 0 to see the new D3 and D4 lifetimes. The old results still have to pass through the decoder. Select [Direct T · factory retry](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRetry&view=port&cam=lab&t=402976) to replace the raw resource with a checked supply and watch a rejected batch.
 
-The [gallery](docs/gallery.md) includes local branching, ancilla reuse and four Bell handoffs with identical input bytes. One high-noise shot releases a wrong answer. Each recording offers the binary input for download.
+The [gallery](docs/gallery.md) includes local branching, ancilla reuse and five handoff experiments with identical input bytes. One high-noise shot releases a wrong answer. Each recording offers the binary input for download.
 
 ## What the evidence covers
 
@@ -44,8 +54,8 @@ Two [control regressions](docs/walking-lake-protected.md#protecting-raw-measurem
 | Question | Evidence and limits |
 |---|---|
 | What is simulated from the paper? | [Ring and grid scope](docs/paper.md#scope-of-the-simulation) describes the code blocks, control streams and physical faults. Some fault-tolerant gadgets enter as assumptions. |
-| Does the two-ring RTL drive the gate array? | [The integrated device test](tests/test_walk_lake_device_replay.py) checks 93,929,472 site instructions over 4,368 moving rounds for the raw T shot. [The longer retry](docs/walking-lake-emission.md) uses a separate co-simulation and reuses repeated gate patterns. An ideal final probe scores the computation. |
-| What runs in software? | The quantum noise model and [station matching](docs/walking-lake-buffer-bound.md) run in Python. The moving decoder, program control and frame updates run in RTL. The direct replays show weighted matching for timing and a separately checked bounded solver run for the gate panel. |
+| What was checked at the port? | All nine recordings use protected RTL. [Controller tests](tests/test_walk_lake_flyby_control.py) cover all 32 companion instructions. [Physical tests](tests/test_walk_lake_flyby_physical.py) check gates and pin addresses. [Decoder tests](tests/test_walk_lake_flyby_spatial.py) follow live state after the split. |
+| What runs in software? | The quantum noise model and [station matching](docs/walking-lake-buffer-bound.md) run in Python. The moving decoder, program control and frame updates run in RTL. An ideal terminal probe scores the output. |
 | How can this fail? | [Three faults in the Y reader](docs/walking-lake-reader-witness.md) can leave an undetected Z on D2 with the bounded solver. The weighted solver corrects that record. [Additional witnesses](tests/test_walk_lake_reader_witness.py) reach distance 17. A [paired comparison](docs/walking-lake-reader-witness.md#paired-random-reader-records) covers 16,384 additional reader records. These station tests give no processor error-rate estimate. |
 | Does the design scale? | [The conditional argument](docs/walking-lake-adaptive.md) assumes faithful classical operations and specified noise and geometry. [Fault injection](docs/walking-lake-protected.md) tests particular controller faults. The 100 MHz budget is a simulation assumption. A raw T seed or a single round of distillation leaves a separate error floor. |
 
@@ -62,6 +72,6 @@ The two-ring design is an independent extension of the [Pattison–Haah–Preski
 
 ## Explore the design
 
-* [Program format and compiler](docs/walking-lake-program.md) · [Walking surgery control](docs/walking-lake-seam-control.md) · [SystemVerilog device](rtl/walk_lake_device.sv)
+* [Forward-only Bell port](docs/forward-port.md) · [Program format and compiler](docs/walking-lake-program.md) · [Walking surgery control](docs/walking-lake-seam-control.md) · [SystemVerilog device](rtl/walk_lake_device.sv)
 * [Decoder hierarchy](docs/walking-lake-density.md) · [Spatial buffering](docs/walking-lake-spatial.md) · [Proof dependencies and tests](docs/walking-lake-proof-checks.md)
 * [Reproduction and CI](docs/reproduction.md) · [Research history](docs/history.md) · [Citation](CITATION.cff) · [MIT license](LICENSE) · [Third-party credits](NOTICE.md)

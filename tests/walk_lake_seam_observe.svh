@@ -17,14 +17,55 @@ wire [1:0] st_kind;
 wire [4:0] st_addr;
 wire [SG-1:0] st_phase,st_tick;
 wire [SG:0] max_span;
-wire [5*6*28*2*SB*SB-1:0] gate_words;
+wire [5*6*PIN_BITS-1:0] gate_words;
+`ifdef WALK_LAKE_FLYBY
+wire [31:0] position;
+wire contact;
+walk_lake_flyby_pins #(.D(D),.NF(NF),.ND(ND)) aperture(
+    .clk(clk),.rst(rst),.source_ready(source_ready),.source_valid(source_valid),
+    .position(position),.bank(seam_bank),.phase(seam_phase),
+    .physical(pins),.late(reader_face),.mapped(mapped),.face(face)
+);
+`elsif WALK_LAKE_TURNOUT
+wire [31:0] position;
+wire [1:0] on_loop,exiting;
+walk_lake_turnout_pins #(.D(D),.NF(NF),.ND(ND)) aperture(
+    .clk(clk),.rst(rst),.source_ready(source_ready),.source_valid(source_valid),
+    .position(position),.on_loop(on_loop),.exiting(exiting),.bank(seam_bank),.phase(seam_phase),
+    .physical(pins),.late(reader_face),.mapped(mapped),.face(face)
+);
+`elsif WALK_LAKE_STRIPS
+wire [63:0] strip_pos;
+wire [3:0] strip_walk;
+wire [1:0] st_row;
+wire [15:0] st_x;
+walk_lake_strip_pins #(.D(D),.NF(NF),.NW(NW),.ND(ND),.NV(NV)) aperture(
+    .clk(clk),.rst(rst),.source_ready(source_ready),.source_valid(source_valid),
+    .position(strip_pos),.walk(strip_walk),.bank(seam_bank),.phase(seam_phase),
+    .physical(pins),.late(reader_face),.mapped(mapped),.face(face)
+);
+`else
+assign mapped=pins;
+assign face=reader_face;
+`endif
 integer gate_log=0;
 string gate_path;
 initial if($value$plusargs("gate_log=%s",gate_path)) begin
     gate_log=$fopen(gate_path,"w");
     if(!gate_log) $fatal(1,"gate stream cannot open");
 end
+`ifdef WALK_LAKE_FLYBY
+walk_lake_flyby_emitter #(.D(D),.SLOT(SH),.NF(NF),.ND(ND)) seams(
+    .position(position),.contact(contact),
+`elsif WALK_LAKE_TURNOUT
+walk_lake_turnout_emitter #(.D(D),.SLOT(SH),.NF(NF),.ND(ND)) seams(
+    .position(position),.on_loop(on_loop),.exiting(exiting),
+`elsif WALK_LAKE_STRIPS
+walk_lake_strip_emitter #(.D(D),.SLOT(SH),.NF(NF),.NW(NW),.ND(ND),.NV(NV)) seams(
+    .position(strip_pos),.walk(strip_walk),.st_row(st_row),.st_x(st_x),
+`else
 walk_lake_emitter #(.D(D),.SLOT(SH)) seams(
+`endif
     .live(live),.init_x(init_x),.init_z(init_z),.read_x(read_x),.read_z(read_z),
     .st_valid(st_valid),.st_kind(st_kind),.st_addr(st_addr),.st_phase(st_phase),.st_tick(st_tick),
     .max_span(max_span),.issue(gate_issue),.gates(gate_words),
@@ -44,7 +85,7 @@ walk_lake_seam_sites #(.D(D)) bridges(
 
 // Derive expected coordinates independently from the absolute number
 // of acquired rounds and the original, unshifted logical addresses.
-integer tape_t=0,join_t=-2*SH;
+integer tape_t=0,join_t=-2*SH,hold_ticks=SH;
 reg [95:0] join_ops;
 integer join_count;
 task automatic check_seams;
@@ -54,19 +95,27 @@ task automatic check_seams;
     begin
         age=tape_t-join_t;
         if({seam_fault,gate_issue,seam_open,seam_split,seam_guard,seam_last}!==
-            {1'b0,1'b1,age==0,age==SH-1,age>=SH && age<2*SH,age==2*SH-1} ||
-            (age<2*SH && seam_ready) ||
+            {1'b0,1'b1,age==0,age==hold_ticks-1,age>=hold_ticks && age<hold_ticks+SH,age==hold_ticks+SH-1} ||
+            (age<hold_ticks+SH && seam_ready) ||
             seam_bank!==tape_t/PITCH%7 || seam_phase!==tape_t%PITCH)
             $fatal(1,"physical surgery calendar mismatch at %0d",tape_t);
+`ifdef WALK_LAKE_FLYBY
+        if(position[15:0]!==tape_t%(NF*PITCH) || position[31:16]!==tape_t%(ND*PITCH))
+            $fatal(1,"bad position at %0d",tape_t);
+        if(contact!==(hold_ticks==PITCH && age<PITCH)) $fatal(1,"wrong port at %0d",tape_t);
+`elsif WALK_LAKE_TURNOUT
+        if(position[15:0]!==tape_t%(NF*PITCH) || position[31:16]!==tape_t%(ND*PITCH))
+            $fatal(1,"bad position at %0d",tape_t);
+`endif
         z=0; x=0;
         expected_x=0; expected_z=0;
-        if(age<SH) for(m=0;m<join_count;m=m+1) begin
+        if(age<hold_ticks) for(m=0;m<join_count;m=m+1) begin
             a=join_ops[12*m+:5]; b=join_ops[12*m+5+:5];
             physical=7*(a/7)+(tape_t/PITCH+a%7)%7;
             if(a/7==b/7) z[physical]=1; else x[physical]=1;
-            if(age==0 || age==SH-1) begin
+            if(age==0 || age==hold_ticks-1) begin
                 // Incoming origin at reset, translated origin at read.
-                u=tape_t+(age==SH-1);
+                u=tape_t+(age==hold_ticks-1);
                 odd=u%2;
                 for(j=0;j<D;j=j+1) begin
                     X=(PITCH*(a%7)+u+(a/7==b/7 ? 2*D+1 : 2*j+1))%(7*PITCH);
@@ -78,7 +127,7 @@ task automatic check_seams;
             end
         end
         if(x!==seam_xx || z!==seam_zz || bridge_x!==expected_x || bridge_z!==expected_z ||
-              ((age==0 || age==SH-1) && seam_odd!==odd[0]))
+              ((age==0 || age==hold_ticks-1) && seam_odd!==odd[0]))
             $fatal(1,"wrong enabled bridge at %0d",tape_t);
         if(service && (seam_open || seam_split || seam_last))
             $fdisplay(service,"seam %0d %0d %0d %0d %0d %0d %07h %07h",tape_t,
@@ -99,9 +148,19 @@ task automatic seam_edge;
                     $fatal(1,"physical schedule not ready at layer issue %0d",now);
                 if(kind==1) begin
                     join_ops=ops; join_count=count; join_t=tape_t;
+`ifdef WALK_LAKE_FLYBY
+                    hold_ticks=(ops[4:0]==12 && ops[9:5]==19) ? PITCH : SH;
+                    if(hold_ticks==PITCH && (count!=1 || tape_t%(72*PITCH)!=58*PITCH))
+                        $fatal(1,"misaligned W5/D5 acquisition %0d",tape_t);
+`endif
                 end
             end
         end else if(seam_step) begin
+`ifdef WALK_LAKE_FLYBY
+            if(service && |pins) $fdisplay(service,"pins %0d %0h %0h",tape_t,pins,mapped);
+`elsif WALK_LAKE_TURNOUT
+            if(service && |pins) $fdisplay(service,"pins %0d %0h %0h",tape_t,pins,mapped);
+`endif
             n=row_count;
             if(service && tape_t!=now)
                 $fdisplay(service,"ahead %0d %0d",tape_t,now);
@@ -124,6 +183,13 @@ task automatic seam_edge;
                     $fwrite(gate_log,"%0d %0d %h %h %h %h %h %h %h %b %b %0d %0d %0d %0d",
                         tape_t,k,live,seam_zz,seam_xx,init_x,init_z,read_x,read_z,
                         seam_open,seam_split,st_valid?st_kind+1:0,st_addr,st_phase,st_tick);
+`ifdef WALK_LAKE_FLYBY
+                    $fwrite(gate_log," %08h %b",position,contact);
+`elsif WALK_LAKE_TURNOUT
+                    $fwrite(gate_log," %08h %h %h",position,on_loop,exiting);
+`elsif WALK_LAKE_STRIPS
+                    $fwrite(gate_log," %016h %h %0d %0d",strip_pos,strip_walk,st_row,st_x);
+`endif
 `ifndef WALK_LAKE_DESCRIPTOR_ONLY
                     $fwrite(gate_log," %h",gate_words);
 `endif

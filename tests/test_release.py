@@ -9,6 +9,14 @@ from php import release
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_offline_guide_follows_forward_programs(self):
+        guide = release.guide()
+        self.assertIn("## Two-panel Bell port", guide)
+        self.assertIn("(walking-lake.html#lake=carry", guide)
+        self.assertNotIn("https://", guide)
+        for program in release.compile_examples():
+            self.assertIn(f"{program}.lake", guide)
+
     def test_reject_stale_video_inputs(self):
         data = [b"video", b"viewer", b"script"]
         meta = dict(zip(("video", "viewer", "script"), map(release.digest, data)))

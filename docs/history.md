@@ -2,7 +2,7 @@
 
 [Current programs and viewer](gallery.md) · [Paper companion](paper.md) · [Reproduction](reproduction.md)
 
-The following experiments explain the choices behind the current design. Older latency, pin-count, decoder and noise results apply to the machines in their own notes. The current processor uses the [serial program](walking-lake-program.md), [timed hierarchy](walking-lake-density.md) and [moving surgery controller](walking-lake-seam-control.md). Its eight recordings share one display. Earlier stand-alone pages have been retired. Research figures, trial data, negative controls and the code for the underlying experiments remain available.
+The following experiments explain the choices behind the current design. Older latency, pin-count, decoder and noise results apply to the machines in their own notes. The current processor uses the [serial program](walking-lake-program.md), [timed hierarchy](walking-lake-density.md) and [forward-only two-panel port](forward-port.md). The nine recordings in the [gallery](gallery.md) share one display. Earlier stand-alone pages have been retired. Research figures, trial data, negative controls and the code for the underlying experiments remain available.
 
 ## From a tape to moving surface codes
 

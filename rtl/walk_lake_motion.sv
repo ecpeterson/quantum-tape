@@ -87,6 +87,9 @@ module walk_lake_lifetimes #(
                 members<=select_m; x_basis<=select_x; station<=select_s; restart<=select_r;
                 st_kind<=instrument; st_addr<=anchor; st_phase<=(phase+SLOT)%P;
                 if(form==0 && !(|select_s)) left<=SLOT;
+`ifdef WALK_LAKE_FLYBY
+                else if(form==1 && count==1 && ops[11:0]==12'h66c) left<=P+SLOT;
+`endif
                 else left<=2*SLOT+((|select_s && |select_r) ? P : 0);
             end
         end else if(step) begin

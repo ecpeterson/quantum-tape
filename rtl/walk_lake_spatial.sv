@@ -1,9 +1,19 @@
 // One physical bank per patch position. Local detector coordinates start
 // at the west edge of each patch. The bank changes on each full pitch.
-// Waiting rows are already addressed to the bank that will process them.
+// Waiting rows retain their virtual comparison addresses until dispatch.
 // Only the decoder state walks. No historical input is copied on a hop.
 module walk_lake_spatial #(
-    parameter integer D=7, PHASE=0, DEPTH=2,
+    parameter integer D=7, PHASE=0, DEPTH=2, NF=8, ND=9,
+`ifdef WALK_LAKE_FLYBY
+    localparam integer PORT=1, SWITCHED=0,
+`elsif WALK_LAKE_TURNOUT
+    localparam integer PORT=1, SWITCHED=1,
+`else
+    localparam integer PORT=0, SWITCHED=0,
+`endif
+    localparam integer F=PORT ? NF : 7, C=PORT ? ND : 7,
+    localparam integer LOOP=2*F, DATA=LOOP+2*SWITCHED, SPARE=DATA+C,
+    localparam integer B=SPARE+C,L=2*B,I=$clog2(L),
     localparam integer H=(D+1)/2, N=D*H, W=99*N, BUS=99*H, PITCH=2*D+2, SLOT=328
 ) (
     input wire clk,rst,enter,leave,settle,accept,probe,
@@ -28,8 +38,10 @@ module walk_lake_spatial #(
     reg [$clog2(DEPTH+1)-1:0] fill;
     reg [31:0] stamps[0:DEPTH-1];
     reg [56*N-1:0] fifo[0:DEPTH-1];
-    reg [55:0] pending;
-    reg [5:0] hops;
+    reg [L-1:0] pending;
+    // A quiet span of 1022 rows starting at offset 2 crosses 64
+    // pitches at distance seven (the long unequal-ring alignment).
+    reg [6:0] hops;
     reg [4:0] beat;
     wire servicing=|pending || |hops;
     wire queued=fill!=0;
@@ -39,8 +51,8 @@ module walk_lake_spatial #(
     wire push=accept && busy;
     wire dispatch=pop || (accept && !busy);
     wire [31:0] stamp=queued ? stamps[rd] : now;
-    wire [56*N-1:0] physical_hits=queued ? fifo[rd] : hits;
-    wire [56*N-1:0] head;
+    wire [56*N-1:0] virtual_hits=queued ? fifo[rd] : hits;
+    wire [L*N-1:0] head;
     wire [9:0] span=queued ? 10'd1 : row_count;
     always @(posedge clk) begin
         if(rst) begin fill<=0; rd<=0; wr<=0; end
@@ -57,77 +69,190 @@ module walk_lake_spatial #(
 
     // A clocked pitch transfer shifts one D-th of the state on each
     // east link, simultaneously on every row. Open contacts follow it.
-    reg [W-1:0] bank[0:55];
-    reg [55:0] occupied,open_end;
-    reg [27:0] first,second,vertical,temporal;
+    reg [W-1:0] bank[0:L-1];
+    reg [L-1:0] occupied,open_end;
+    reg [B-1:0] first,second,vertical,temporal;
     // D3/D4 and the standalone MX/MY slots may restart before their
     // former signs are settled. The vacant V bank below each slot runs
     // the new history until FOLD. Both banks continue walking.
-    reg [6:0] renew;
+    reg [C-1:0] renew;
     reg [31:0] birth;
-    reg [27:0] sx,sz,sm;
+    reg [B-1:0] sx,sz,sm;
     reg [2:0] offset;
     reg [31:0] epoch,work_time;
     reg preparing,reading,launch;
-    reg [56*N-1:0] work_row;
+    reg [L*N-1:0] work_row;
     assign active=|occupied;
     wire shifting=!(|pending) && |hops;
     wire hop=shifting && (!active || beat==D-1);
-    function automatic [27:0] east(input [27:0] m);
-        integer r;
-        for(r=0;r<28;r=r+7) east[r+:7]={m[r+:6],m[r+6]};
+    // The input FIFO and comparison stage keep their compact 7-column
+    // interface. The automata and their registers live at physical panels.
+    // Advance the decoder's local copies of the two positions only when
+    // a pitch transfer commits. Neither FIFO can pull them into the future.
+    reg [$clog2(F)-1:0] fcol;
+    reg [$clog2(C)-1:0] dcol;
+    reg [1:0] loops;
+    reg [31:0] next_pitch,release_at;
+    reg paired;
+    reg [1:0] births;
+    integer k;
+    always @* begin
+        births=0;
+        if(enter && kind==0)
+            for(k=0;k<8;k=k+1) if(k<count && ops[12*k+10+:2]==0) begin
+                if(ops[12*k+:5]==12) births[0]=1;
+                if(ops[12*k+:5]==19) births[1]=1;
+            end
+    end
+`ifdef WALK_LAKE_FLYBY
+    wire start_pair=enter && kind==1 && count==1 && ops[11:0]=={2'd1,5'd19,5'd12};
+`else
+    wire start_pair=PORT && &births;
+`endif
+    wire [1:0] here=loops | {2{SWITCHED && start_pair}};
+    // The last detector row on the loop is serviced *before* the move.
+    // Even a compressed run advances one pitch at a time.
+    wire [1:0] divert=(SWITCHED && paired && next_pitch>=release_at) ?
+        loops & {dcol==C-5,fcol==2} : 0;
+    always @(posedge clk) begin
+        if(rst) begin
+            fcol<=0; dcol<=0; loops<=0; next_pitch<=PITCH;
+            paired<=0; release_at<=0;
+        end else begin
+`ifdef WALK_LAKE_FLYBY
+            if(start_pair) begin
+`else
+            if(start_pair) loops<=3;
+            if(enter && kind==1 && loops==3) begin
+`endif
+                paired<=1;
+                release_at<=now+SLOT+PITCH;
+            end
+            if(leave && kind==1) paired<=0;
+            if(hop) begin
+                next_pitch<=next_pitch+PITCH;
+                fcol<=fcol==F-1 ? 0 : fcol+1'b1;
+                dcol<=dcol==C-1 ? 0 : dcol+1'b1;
+                loops<=loops & ~divert;
+            end
+        end
+    end
+    function automatic integer physical(input integer slot,f,d,input [1:0] short_lane);
+        integer j;
+        begin
+            j=slot%7;
+            case(slot/7)
+                0: physical=(j+f)%F;
+                1: physical=j==5 && short_lane[0] ? LOOP :
+                            F+(j+f+(j>=5 ? F-7 : 0))%F;
+                2: physical=j==5 && short_lane[1] ? LOOP+1 : DATA+(j+d)%C;
+                default: physical=SPARE+(j+d)%C;
+            endcase
+        end
     endfunction
-    function automatic [55:0] east2(input [55:0] m);
-        integer r;
-        for(r=0;r<56;r=r+14) east2[r+:14]={m[r+:12],m[r+12+:2]};
+
+    // Inverse for routing detectors. 28 denotes an empty physical bank.
+    function automatic integer logical_slot(input integer a,f,d,input [1:0] short_lane);
+        integer j;
+        begin
+            logical_slot=28;
+            if(a<F) begin
+                j=(a+F-f)%F;
+                if(j<7) logical_slot=j;
+            end else if(a<LOOP) begin
+                j=(a-f)%F;
+                if(j>=F-2) j=j-(F-7);
+                else if(j>=5) j=7;
+                if(j<7 && !(j==5 && short_lane[0])) logical_slot=7+j;
+            end else if(a<DATA) begin
+                if(short_lane[a-LOOP]) logical_slot=a==LOOP ? 12 : 19;
+            end else begin
+                j=(a-DATA+C-d)%C;
+                if(j<7 && !(a<SPARE && j==5 && short_lane[1]))
+                    logical_slot=(a<SPARE ? 14 : 21)+j;
+            end
+        end
     endfunction
-    function automatic integer physical(input integer slot, input [2:0] shift);
-        physical=slot/7*7+(slot%7+shift)%7;
+    function automatic integer neighbor(input integer a,step);
+        integer base,n;
+        begin
+            base=a<F ? 0 : a<LOOP ? F : a<DATA ? a : a<SPARE ? DATA : SPARE;
+            n=a<LOOP ? F : a<DATA ? 1 : C;
+            neighbor=base+(a-base+n+step)%n;
+        end
     endfunction
-    // Only the narrow control and frame buses use the slot permutation.
-    // Neither detector data nor the four moving grids use a barrel shifter.
+    wire [I-1:0] w5=physical(12,fcol,dcol,loops);
+    wire [I-1:0] d5=physical(19,fcol,dcol,loops);
+    wire [B-1:0] next_first,next_second,next_vertical,next_temporal,next_sx,next_sz,next_sm;
+    wire [L-1:0] next_open,next_occupied;
+    wire [L*N-1:0] physical_hits;
     genvar g;
     generate for(g=0;g<28;g=g+1) begin: outputs
-        wire [4:0] pos=physical(g,offset);
+        wire [I-1:0] pos=physical(g,fcol,dcol,loops);
         assign signs[3*g+:3]={sm[pos],sz[pos],sx[pos]};
     end endgenerate
+    for(genvar p=0;p<B;p=p+1) begin: panel
+        localparam integer WEST=neighbor(p,-1);
+        // Swap the destinations of the loop and its vacant main panel.
+        // Its vacated loop receives zero from panel 0, never a copy.
+        wire [I-1:0] upstream=SWITCHED && divert[0] && p==F+1 ? LOOP :
+            SWITCHED && divert[1] && p==DATA+1 ? LOOP+1 :
+            SWITCHED && divert[0] && p==LOOP ? F :
+            SWITCHED && divert[1] && p==LOOP+1 ? DATA : WEST;
+        assign next_occupied[2*p+:2]=occupied[2*upstream+:2];
+        assign next_open[2*p+:2]=open_end[2*upstream+:2];
+        assign next_first[p]=first[upstream];
+        assign next_second[p]=second[upstream];
+        assign next_vertical[p]=vertical[upstream];
+        assign next_temporal[p]=temporal[upstream];
+        assign next_sx[p]=sx[upstream];
+        assign next_sz[p]=sz[upstream];
+        assign next_sm[p]=sm[upstream];
+        if(PORT) begin: route
+            wire [4:0] slot=logical_slot(p,fcol,dcol,loops);
+            wire [4:0] addr=slot/7*7+(slot%7+offset)%7;
+            assign physical_hits[2*p*N+:2*N]=slot==28 ? 0 : virtual_hits[2*addr*N+:2*N];
+        end else assign physical_hits[2*p*N+:2*N]=virtual_hits[2*p*N+:2*N];
+    end
 
-    wire [55:0] work,done,injected,flip_a,flip_b,flip_m,failed,rx;
-    wire [1:0] result_odd[0:55],result_live[0:55];
-    wire [3:0] reached_lane[0:55];
-    wire [2*W-1:0] result[0:55];
-    wire [55:0] update,new_live,new_odd,flip;
-    wire [27:0] flip_meter;
-    wire [55:0] enabled=occupied | injected;
-    wire [55:0] commit=done & pending;
-    wire [55:0] enables=pending;
-    generate for(g=0;g<56;g=g+1) begin: unit
+    wire [L-1:0] work,done,injected,flip_a,flip_b,flip_m,failed,rx;
+    wire [1:0] result_odd[0:L-1],result_live[0:L-1];
+    wire [3:0] reached_lane[0:L-1];
+    wire [2*W-1:0] result[0:L-1];
+    wire [L-1:0] update,new_live,new_odd,flip;
+    wire [B-1:0] flip_meter;
+    wire [L-1:0] enabled=occupied | injected;
+    wire [L-1:0] commit=done & pending;
+    wire [L-1:0] enables=pending;
+    generate for(g=0;g<L;g=g+1) begin: unit
         localparam integer A=g/2, S=g%2;
-        localparam integer EAST=14*(g/14)+(g+2)%14;
-        localparam integer WEST=14*(g/14)+(g+12)%14;
-        // At the outer edges there is no vertical connection.
-        localparam integer SOUTH=g<42 ? g+14 : g;
-        localparam integer NORTH=g>=14 ? g-14 : g;
-        wire fresh=A>=21 && renew[A%7];
-        wire replace_d=A>=14 && A<21 && renew[A%7];
-        wire redirect=stamp>=birth && renew[A%7];
-        if(A>=21) assign head[g*N+:N]=redirect ?
+        localparam integer EAST=2*neighbor(A,1)+S;
+        wire [I-1:0] WEST=2*panel[A].upstream+S;
+        // F/W and D/V have fixed vertical neighbors. The W5-D5 engine
+        // remains paired until the split guard ends, even after one or
+        // both halves leave. Only this pair needs a variable peer link.
+        wire [I-1:0] SOUTH=A<F ? g+2*F :
+            A<DATA ? (PORT ? 2*d5+S : g+14) : A<SPARE ? g+2*C : g;
+        wire [I-1:0] NORTH=A<F ? g : A<LOOP ? g-2*F :
+            A<SPARE ? (PORT ? 2*w5+S : g-14) : g-2*C;
+        wire fresh=A>=SPARE && renew[(A+C-(DATA%C))%C];
+        wire replace_d=A>=DATA && A<SPARE && renew[(A+C-(DATA%C))%C];
+        wire redirect=stamp>=birth && renew[(A+C-(DATA%C))%C];
+        if(A>=SPARE) assign head[g*N+:N]=redirect ?
             physical_hits[NORTH*N+:N] : physical_hits[g*N+:N];
-        else if(A>=14) assign head[g*N+:N]=redirect ? {N{1'b0}} : physical_hits[g*N+:N];
+        else if(A>=DATA) assign head[g*N+:N]=redirect ? {N{1'b0}} : physical_hits[g*N+:N];
         else assign head[g*N+:N]=physical_hits[g*N+:N];
-        wire [5:0] other=vertical[A] ? SOUTH : EAST;
+        wire [I-1:0] other=vertical[A] ? SOUTH : EAST;
         wire joint=first[A];
         assign injected[g]=|head[g*N+:N];
         assign work[g]=!second[A] && (enabled[g] ||
                          (joint && (vertical[A] ? enabled[SOUTH] : enabled[EAST])));
-        // The only two inputs to a joint engine come from here and one
-        // neighbor. In particular W5/D5 needs no special crossing network.
         wire [W-1:0] other_state=vertical[A] ? bank[SOUTH] : bank[EAST];
         wire [N-1:0] other_hits=vertical[A] ? work_row[SOUTH*N+:N] : work_row[EAST*N+:N];
         wire [2*W-1:0] both={joint ? other_state : {W{1'b0}},bank[g]};
         wire [2*N-1:0] events={joint ? other_hits : {N{1'b0}},work_row[g*N+:N]};
         // Clock enable only for pending lanes. Simulate the enable with
-        // a low-phase latch to avoid waking 56 idle datapaths in Icarus.
+        // a low-phase latch to avoid waking idle datapaths in Icarus.
 `ifdef __ICARUS__
         reg gate;
         always @* if(!clk) gate=rst || enables[g];
@@ -138,6 +263,9 @@ module walk_lake_spatial #(
         walk_lake_lane #(.D(D),.PHASE(PHASE)) lane(
             .clk(local_clk),.rst(rst),.start(launch && pending[g]),
             .joint(joint),.axis(joint && vertical[A]==S),
+`ifdef WALK_LAKE_FLYBY
+            .flyby(paired && joint && A==w5),
+`endif
             .opposite(fresh ? S==1 : temporal[A] && vertical[A]!=S),
             .preparing(preparing || fresh),.reading(reading && !fresh),
             .now(work_time),.elapsed(work_time-(fresh ? birth : epoch)),
@@ -175,16 +303,16 @@ module walk_lake_spatial #(
 
     // The same slot orientation controls both sectors. At an opening
     // use the old signs and the parity of live charges on *all* levels.
-    wire [27:0] dx,dz;
+    wire [B-1:0] dx,dz;
     wire [3:0] touched;
     generate
-        for(g=0;g<28;g=g+1) begin: delta
+        for(g=0;g<B;g=g+1) begin: delta
             assign dx[g]=update[2*g] && flip[2*g];
             assign dz[g]=update[2*g+1] && flip[2*g+1];
         end
         for(g=0;g<4;g=g+1) begin: levels
-            wire [55:0] seen;
-            for(genvar i=0;i<56;i=i+1) begin: mask
+            wire [L-1:0] seen;
+            for(genvar i=0;i<L;i=i+1) begin: mask
                 assign seen[i]=reached_lane[i][g];
             end
             assign touched[g]=|(seen & commit);
@@ -202,6 +330,17 @@ module walk_lake_spatial #(
             rejected<=0; geometry_fault<=0; reached<=0; received<=0; recharted<=0;
         end else begin
             launch<=0;
+`ifdef WALK_LAKE_FLYBY
+            // The decoder advances its own bank positions on completed
+            // transfers. Check the physical rendezvous at the input cut.
+            if(start_pair && (now%PITCH!=0 || w5!=F || d5!=DATA))
+                geometry_fault<=1;
+            if(leave && paired && now!=release_at) geometry_fault<=1;
+`else
+            if(leave && paired && |loops) geometry_fault<=1;
+            if(shifting && ((divert[0] && |occupied[2*F+:2]) ||
+                            (divert[1] && |occupied[2*DATA+:2]))) geometry_fault<=1;
+`endif
             if(enter || leave) begin
                 if(enter) begin
                     renew<=0;
@@ -212,10 +351,14 @@ module walk_lake_spatial #(
                 first<=0; second<=0; temporal<=0;
                 for(j=0;j<8;j=j+1) if(j<count) begin
                     x=ops[12*j+:5]; y=ops[12*j+5+:5]; basis=ops[12*j+10+:2];
-                    a=physical(x,offset); b=physical(y,offset);
+                    a=physical(x,fcol,dcol,here); b=physical(y,fcol,dcol,here);
                     if(kind==1) begin
-                        if(basis>1 || a>=28 || b>=28 ||
-                           b!=(basis[0] ? a+7 : physical(a,1))) geometry_fault<=1;
+`ifdef WALK_LAKE_FLYBY
+                        if(enter && basis[0] && x>=7 && x<14 && !start_pair)
+                            geometry_fault<=1;
+`endif
+                        if(basis>1 || x>=28 || y>=28 ||
+                           (basis[0] ? y!=x+7 : b!=neighbor(a,1))) geometry_fault<=1;
                         if(enter) begin
                             first[a]<=1; second[b]<=1;
                             vertical[a]<=basis[0]; vertical[b]<=basis[0];
@@ -230,10 +373,10 @@ module walk_lake_spatial #(
                     end else if(enter) begin
                         temporal[a]<=!basis[1]; vertical[a]<=basis[0];
                         if(kind==2 && ops[12*j+5]) begin
-                            if(a<14 || a>=21 || |occupied[2*(a+7)+:2]) geometry_fault<=1;
+                            if(a<DATA || a>=SPARE || |occupied[2*(a+C)+:2]) geometry_fault<=1;
                             else begin
-                                renew[a-14]<=1;
-                                sx[a+7]<=0; sz[a+7]<=0; sm[a+7]<=0;
+                                renew[a-DATA]<=1;
+                                sx[a+C]<=0; sz[a+C]<=0; sm[a+C]<=0;
                             end
                         end
                         if(kind==0) begin
@@ -244,18 +387,18 @@ module walk_lake_spatial #(
                 end
             end else if(settle) begin
                 for(j=0;j<28;j=j+1) begin
-                    a=physical(j,offset);
+                    a=physical(j,fcol,dcol,loops);
                     if(clear_mask[3*j]) sx[a]<=0;
                     if(clear_mask[3*j+1]) sz[a]<=0;
                     if(clear_mask[3*j+2]) sm[a]<=0;
                 end
-                for(j=0;j<7;j=j+1) if(renew[j]) begin
-                    if(|occupied[28+2*j+:2]) geometry_fault<=1;
-                    occupied[28+2*j+:2]<=occupied[42+2*j+:2];
-                    open_end[28+2*j+:2]<=open_end[42+2*j+:2];
-                    occupied[42+2*j+:2]<=0; open_end[42+2*j+:2]<=0;
-                    sx[14+j]<=sx[21+j]; sz[14+j]<=sz[21+j]; sm[14+j]<=0;
-                    sx[21+j]<=0; sz[21+j]<=0; sm[21+j]<=0;
+                for(j=0;j<C;j=j+1) if(renew[j]) begin
+                    if(|occupied[2*DATA+2*j+:2]) geometry_fault<=1;
+                    occupied[2*DATA+2*j+:2]<=occupied[2*SPARE+2*j+:2];
+                    open_end[2*DATA+2*j+:2]<=open_end[2*SPARE+2*j+:2];
+                    occupied[2*SPARE+2*j+:2]<=0; open_end[2*SPARE+2*j+:2]<=0;
+                    sx[DATA+j]<=sx[SPARE+j]; sz[DATA+j]<=sz[SPARE+j]; sm[DATA+j]<=0;
+                    sx[SPARE+j]<=0; sz[SPARE+j]<=0; sm[SPARE+j]<=0;
                 end
                 renew<=0;
             end else if(dispatch) begin
@@ -278,11 +421,11 @@ module walk_lake_spatial #(
                 else begin
                     beat<=0; hops<=hops-1'b1;
                     offset<=offset==6 ? 0 : offset+1'b1;
-                    open_end<=east2(open_end); occupied<=east2(occupied);
-                    first<=east(first); second<=east(second);
-                    renew<={renew[5:0],renew[6]};
-                    vertical<=east(vertical); temporal<=east(temporal);
-                    sx<=east(sx); sz<=east(sz); sm<=east(sm);
+                    open_end<=next_open; occupied<=next_occupied;
+                    first<=next_first; second<=next_second;
+                    renew<={renew[C-2:0],renew[C-1]};
+                    vertical<=next_vertical; temporal<=next_temporal;
+                    sx<=next_sx; sz<=next_sz; sm<=next_sm;
                 end
             end
         end

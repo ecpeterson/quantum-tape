@@ -3,7 +3,23 @@
 // Each offer is one row. Idle time is intentionally short to stress flow
 // control. Station delays here are measured in acquired rows, not clocks.
 module walk_lake_device_replay;
+`ifdef WALK_LAKE_FLYBY
+    localparam integer M=34*64, TOTAL=5025, WALK=4368;
+    wire [31:0] position;
+    wire contact;
+`elsif WALK_LAKE_TURNOUT
+    localparam integer M=36*64, TOTAL=5025, WALK=4368;
+    wire [31:0] position;
+    wire [1:0] on_loop,exiting;
+`elsif WALK_LAKE_STRIPS
+    localparam integer M=34*64, TOTAL=4937, WALK=4280;
+    wire [63:0] position;
+    wire [3:0] walk;
+    wire [1:0] st_row;
+    wire [15:0] st_x;
+`else
     localparam integer M=28*64, TOTAL=5025, WALK=4368;
+`endif
     reg clk=0,rst=1,load=0,din=0,in_valid=0,source_valid=0,meter_valid=0;
     reg [2*M-1:0] in_pins=0;
     reg [M-1:0] reader_face=0;
@@ -58,8 +74,23 @@ module walk_lake_device_replay;
                 dut.emitter.init_x,dut.emitter.init_z,dut.emitter.read_x,
                 dut.emitter.read_z,dut.emitter.opening,dut.emitter.split,
                 st_valid?st_kind+1:0,st_addr,st_phase,st_tick);
+`ifdef WALK_LAKE_FLYBY
+            if(position[15:0]!==row%128 || position[31:16]!==row%144 ||
+                contact!==0 || ^gates===1'bx || !(|gates))
+                $fatal(1,"bad four-strip plan at %0d",row);
+`elsif WALK_LAKE_TURNOUT
+            if(position[15:0]!==row%128 || position[31:16]!==row%144 ||
+                {on_loop,exiting}!==0 || ^gates===1'bx || !(|gates))
+                $fatal(1,"bad six-row plan at %0d",row);
+`elsif WALK_LAKE_STRIPS
+            $fwrite(plans," %016h %h %0d %0d",position,walk,st_row,st_x);
+`endif
 `ifndef WALK_LAKE_DESCRIPTOR_ONLY
+`ifndef WALK_LAKE_TURNOUT
+`ifndef WALK_LAKE_FLYBY
             $fwrite(plans," %h",gates);
+`endif
+`endif
 `endif
             $fdisplay(plans,"");
         end

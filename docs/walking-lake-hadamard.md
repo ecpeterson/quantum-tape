@@ -1,5 +1,7 @@
 # Changing basis on the walking rings
 
+The [fixed-bridge processor](walking-lake-strips.md) uses the same serial program with independent strip clocks. The common lap, physical layout and timing examples below describe the earlier continuous configuration.
+
 [Compiler](../php/walk_lake_program.py) · [Surgery](../php/walk_lake_machine.py) · [Controller](../rtl/walk_lake_system.sv) · [Toffoli experiment](../php/walk_lake_universal.py) · [Matrix run](walk-lake-universal.json) · [Readout run](walk-lake-toffoli-readout.json)
 
 The missing operation was a data Hadamard. Every previous data program sent each basis vector to one basis vector times a phase. Even CCZ has that property. A standalone H, the existing CX and the existing T injection now give a universal gate set. The machine still has five wires and a bounded program store. The gate set describes what can be composed, without promising that an arbitrarily long circuit fits in one load.
@@ -100,7 +102,7 @@ The walking decoder, feedback, basis masks and output corrections run in RTL. So
 ```sh
 python -m php.walk_lake_universal --protected --output build/toffoli.lake
 python -m php.walk_lake_universal --protected --measure --output build/toffoli-readout.lake
-python -m php.walk_lake_pair build/toffoli-readout.lake --protected --input-label 19 --strike-at 2
+python -m php.walk_lake_pair --continuous build/toffoli-readout.lake --protected --input-label 19 --strike-at 2
 python -m unittest tests.test_walk_lake_universal tests.test_walk_lake_protected
 python -m tests.check_walk_lake_proof
 ```

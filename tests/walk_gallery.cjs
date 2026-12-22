@@ -11,12 +11,14 @@ const {chromium}=require("playwright");
     page.on("pageerror",e=>errors.push(e.message));
     const ready=id=>page.waitForFunction(p=>document.body.dataset.ready?.startsWith(p+"/"),id);
     await page.goto(pathToFileURL("build/walking-lake.html").href);
-    await ready("dirRaw/2944");
+    await ready("carry");
     const ids=await page.locator("#run option").evaluateAll(nodes=>nodes.map(x=>x.value));
-    assert.deepEqual(ids,["dirRaw","dirRetry","auto01","reuse","pass","burst","retry","busy"]);
+    assert.deepEqual(ids.slice(-5).sort(),["burst","busy","carry","pass","retry"]);
+    assert.deepEqual(ids.slice(-9,-5),["dirRaw","dirRetry","auto01","reuse"]);
+    assert.equal(ids.length,9);
     const files=new Set();
     for(const id of ids){
-      if(id!=="dirRaw"){await page.selectOption("#run",id);await ready(id)}
+      await page.selectOption("#run",id);await ready(id);
       const link=page.locator("#download");
       const name=await link.getAttribute("download");
       const bytes=fs.readFileSync("build/programs/"+name);
@@ -28,8 +30,7 @@ const {chromium}=require("playwright");
         assert.match(await page.textContent("#handoffListing"),/PORT.*retry 00/);
       }
       assert.deepEqual(Buffer.from((await link.getAttribute("href")).split(",")[1],"base64"),bytes);
-      if(id.startsWith("dir"))assert.match(await page.innerText("#profile"),/weighted replay .* bounded gate run/);
-      else assert.match(await page.innerText("#profile"),/weighted matching/);
+      assert.match(await page.innerText("#profile"),/weighted matching/);
       if(process.argv.includes("--preview") && id==="dirRaw"){
         await page.evaluate(()=>document.fonts.ready);
         await page.screenshot({path:"docs/walking-processor.png"});
@@ -41,6 +42,6 @@ const {chromium}=require("playwright");
     const [download]=await Promise.all([page.waitForEvent("download"),page.click("#download")]);
     assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync("build/programs/direct-raw.lake"));
     assert.deepEqual(errors,[]);
-    console.log("Eight recordings, five distinct programs, station profiles and exact downloads passed");
+    console.log("Nine forward recordings, five distinct programs, station profiles and exact downloads passed");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

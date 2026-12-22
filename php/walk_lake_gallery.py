@@ -39,8 +39,8 @@ def compile_examples():
 
 
 # Order, display names and the simulation controls are independent of the
-# program. In particular the four handoff experiments load identical bytes.
-GALLERY = (
+# program. In particular the five handoff experiments load identical bytes.
+REFERENCE = (
     ("dirRaw", "direct-raw", "Direct T · raw injection"),
     ("dirRetry", "direct-factory", "Direct T · factory retry"),
     ("auto01", "conditional", "Conditional basis · two CNOTs"),
@@ -52,27 +52,27 @@ GALLERY = (
 )
 
 
+GALLERY = (("carry", "handoff", "Two reset faults · L1 correction"), *REFERENCE)
+
 # The original single-request handoff logs predate the wire field.
 # Run.execute binds limit=3, then RTLRun._execute sends this envelope.
 HANDOFF_WIRE = "a0502d00224cc0800009040400117ecdf0a9"
 
 
-def gallery(saved):
-    compiled = compile_examples()
-    by_id = {r["id"]: r for r in saved["runs"]}
+def gallery(saved=None):
+    from .walk_lake_flyby_archive import attach
+    from .walk_lake_flyby_view import recordings, validate
+    from .walk_lake_view import CHUNK
+
+    runs = recordings() if saved is None else saved["runs"]
     selected = []
-    for key, program, title in GALLERY:
-        r = by_id[key]
-        wire = compiled[program].hex()
-        if (r["kind"] != "processor" or not r.get("rtl")
-                or not r.get("station", {}).get("inputs")
-                or len(r.get("physical", ())) != r["faults"]):
-            raise ValueError(f"missing RTL trace for {key}")
-        recorded = r.get("wire", HANDOFF_WIRE if program == "handoff" else None)
-        if recorded != wire:
-            raise ValueError(f"the {program} compiler disagrees with the saved job")
-        selected.append(dict(r, title=title, example=program, binary=wire))
-    return dict(saved, runs=selected, handoffListing=list(programs()["handoff"][0].listing()))
+    for (key, program, title), r in zip(GALLERY, runs, strict=True):
+        if key != r["id"] or program != r["example"]:
+            raise ValueError("unexpected forward gallery entry")
+        validate(r)
+        selected.append(dict(r, title=title))
+    attach(selected)
+    return dict(chunk=CHUNK, runs=selected, handoffListing=list(programs()["handoff"][0].listing()))
 
 
 def write_examples(folder):

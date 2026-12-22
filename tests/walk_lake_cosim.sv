@@ -1,16 +1,33 @@
 // Interactive Icarus bench. Only the stimuli crossing the device boundary
 // travel towards the DUT. The return path includes internal scoreboarding
 // signals. One line per layer rather than one round trip per comparison.
-module walk_lake_cosim #(parameter integer D=7, PHASE=0, DEPTH=2, READER_DEPTH=2*(2*D+2), parameter ROM_FILE="walk_lake_layers.hex");
+module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DEPTH=2, READER_DEPTH=2*(2*D+2), parameter ROM_FILE="walk_lake_layers.hex");
+`ifdef WALK_LAKE_STRIPS
+    localparam integer LONGEST=(NF>NW ? NF : NW)>(ND>NV ? ND : NV) ?
+        (NF>NW ? NF : NW) : (ND>NV ? ND : NV);
+    localparam integer ALIGN_ROWS=LONGEST*(2*D+2);
+`else
+    localparam integer ALIGN_ROWS=0;
+`endif
     localparam integer N=D*((D+1)/2), STDIN=32'h80000000;
     reg clk=0,rst=1,load=0,din=0;
     reg row_valid=0,source_valid=0,meter_valid=0;
     reg [9:0] row_count=1;
 `ifdef WALK_LAKE_PINS
-    localparam integer PIN_BITS=56*(D+1)*(D+1);
+    localparam integer VIRTUAL_BITS=56*(D+1)*(D+1);
+`ifdef WALK_LAKE_FLYBY
+    localparam integer PIN_BITS=2*(2*NF+2*ND)*(D+1)*(D+1);
+`elsif WALK_LAKE_TURNOUT
+    localparam integer PIN_BITS=2*(2*NF+2*ND+2)*(D+1)*(D+1);
+`elsif WALK_LAKE_STRIPS
+    localparam integer PIN_BITS=2*(NF+NW+ND+NV)*(D+1)*(D+1);
+`else
+    localparam integer PIN_BITS=VIRTUAL_BITS;
+`endif
     reg [PIN_BITS-1:0] pins=0;
     reg [PIN_BITS/2-1:0] reader_face=0,late_face=0;
-    wire [PIN_BITS-1:0] delivered;
+    wire [VIRTUAL_BITS-1:0] delivered,mapped;
+    wire [VIRTUAL_BITS/2-1:0] face;
     wire [$clog2(READER_DEPTH+1)-1:0] reader_fill;
     wire accepting,delivering;
     wire [9:0] delivery_count;
@@ -41,16 +58,16 @@ module walk_lake_cosim #(parameter integer D=7, PHASE=0, DEPTH=2, READER_DEPTH=2
 `ifdef WALK_LAKE_PINS
     walk_lake_reader_input #(.D(D),.DEPTH(READER_DEPTH)) intake(
         .clk(clk),.rst(rst),.kind(kind),.source_ready(source_ready),.source_valid(source_valid),
-        .reader_face(reader_face),.in_valid(row_valid),.in_ready(accepting),
+        .reader_face(face),.in_valid(row_valid),.in_ready(accepting),
         .buffer_inhibit(1'b0),
-        .in_pins(pins),.in_count(row_count),.row_valid(delivering),.row_ready(row_ready),
+        .in_pins(mapped),.in_count(row_count),.row_valid(delivering),.row_ready(row_ready),
         .pins(delivered),.row_count(delivery_count),.fill(reader_fill)
     );
-    walk_lake_system #(.D(D),.PHASE(PHASE),.DEPTH(DEPTH),.ROM_FILE(ROM_FILE)) dut(
+    walk_lake_system #(.NF(NF),.ND(ND),.D(D),.ALIGN_ROWS(ALIGN_ROWS),.PHASE(PHASE),.DEPTH(DEPTH),.ROM_FILE(ROM_FILE)) dut(
         .row_valid(delivering),.row_count(delivery_count),.pins(delivered),.*
     );
 `else
-    walk_lake_system #(.D(D),.PHASE(PHASE),.DEPTH(DEPTH),.ROM_FILE(ROM_FILE)) dut(.*);
+    walk_lake_system #(.D(D),.ALIGN_ROWS(ALIGN_ROWS),.PHASE(PHASE),.DEPTH(DEPTH),.ROM_FILE(ROM_FILE)) dut(.*);
 `endif
 
 `ifdef WALK_LAKE_PINS
@@ -276,6 +293,8 @@ module walk_lake_cosim #(parameter integer D=7, PHASE=0, DEPTH=2, READER_DEPTH=2
             end else if(layer_start || row_ready) begin
                 if(layer_start)
                     $display("L %0d %0d %0d %024h", now,kind,count,ops);
+                else if(dut.state==dut.ALIGN)
+                    $display("A %0d %0d %0d %024h",now,dut.remaining,count,ops);
                 else $display("M %0d %0d %0d",now,dut.remaining,probe);
                 $fflush();
                 {station_payload,source_signs}=number();

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HAVE = all(find_spec(k) for k in ("numpy", "stim", "pymatching"))
 
 
-def stimulus(path, seed):
+def stimulus(path, seed, strips=None, *, turnout=None, flyby=None):
     from php.walk_lake_auto_t import branch_score
     from php.walk_lake_bounded_join import bounded_matching
     from php.walk_lake_buffer_bound import certify
@@ -25,8 +25,8 @@ def stimulus(path, seed):
     from php.walk_lake_program import compile_parity_t, pack_sequence
 
     design = certify(7)["design"]
-    sim = Run(seed=seed, p=2e-6)
-    pins = PinStream(sim.ch)
+    sim = Run(seed=seed, p=2e-6, strips=strips)
+    pins = PinStream(sim.ch, turnout=turnout, flyby=flyby)
     job = pack_sequence(i.to_bytes() for i in compile_parity_t(raw=True, direct=True))
     with bounded_matching():
         result = sim.execute_sequence(job)
@@ -63,12 +63,18 @@ def stimulus(path, seed):
     return sim, pins, result
 
 
-def run_device(path, full):
+def run_device(path, full, *, strips=False, turnout=False, flyby=False):
     from php.walk_lake_rom import write_rom
     from php.walk_lake_station_gates import write_rom as station_rom
 
     write_rom(path / "walk_lake_layers.hex")
     flags = ["-DWALK_LAKE_PROTECTED", "-DWALK_LAKE_PINS", "-DWALK_LAKE_SPATIAL"]
+    if flyby:
+        flags.append("-DWALK_LAKE_FLYBY")
+    if turnout:
+        flags.append("-DWALK_LAKE_TURNOUT")
+    if strips:
+        flags.append('-DWALK_LAKE_STRIPS')
     if full:
         station_rom(path / "walk_lake_station.hex")
     else:
@@ -147,6 +153,57 @@ class DeviceReplay(unittest.TestCase):
             )
             self.assertEqual((path / "results.txt").read_text().splitlines(), expected)
             return sim, pins
+
+    def test_flyby_device(self):
+        # The raw path must keep the aperture closed. Run the full emitter
+        # with station waits and held plans, then check the observations.
+        from php.walk_lake_emission import verify
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            sim, pins, result = stimulus(path, 29, flyby=(8, 9))
+            run_device(path, True, flyby=True)
+            audit = verify(path / "plans.txt", sim.record(), 7, result["terminal_tick"], full=False)
+            self.assertEqual(audit["rows"], 4368)
+            with (path / "comparisons.txt").open() as log:
+                self.assertEqual(pins.verify(self, log)["checked_hits"], result["hits"])
+            self.assertEqual((path / "results.txt").read_text().splitlines()[-1],
+                f"release 2 {result['mid']} {sim.data[1] ^ sim.known_frame}")
+
+    def test_turnout_device(self):
+        # The raw path must keep both loops empty. Run the full emitter
+        # with station waits and held plans, then check the observations.
+        from php.walk_lake_emission import verify
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            sim, pins, result = stimulus(path, 29, turnout=(8, 9))
+            run_device(path, True, turnout=True)
+            audit = verify(path / "plans.txt", sim.record(), 7, result["terminal_tick"], full=False)
+            self.assertEqual(audit["rows"], 4368)
+            with (path / "comparisons.txt").open() as log:
+                self.assertEqual(pins.verify(self, log)["checked_hits"], result["hits"])
+            self.assertEqual((path / "results.txt").read_text().splitlines()[-1],
+                f"release 2 {result['mid']} {sim.data[1] ^ sim.known_frame}")
+
+    def test_strip_device(self):
+        from php.walk_lake_strips import Strips
+        from php.walk_lake_strip_grid import verify
+        from tests.test_walk_lake_direct_rtl import report_errors
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            with report_errors((2, 8)):
+                sim, pins, result = stimulus(path, 3, Strips())
+            self.assertEqual(result["terminal_tick"], 4280)
+            self.assertEqual(len(sim.ch.readers), 1)
+            run_device(path, False, strips=True)
+            audit = verify(path / "plans.txt", sim.record())
+            self.assertEqual(audit["rows"], result["terminal_tick"])
+            with (path / "comparisons.txt").open() as log:
+                self.assertEqual(pins.verify(self, log)["checked_hits"], result["hits"])
+            self.assertEqual((path / "results.txt").read_text().splitlines()[-1],
+                f"release 2 {result['mid']} {sim.data[1] ^ sim.known_frame}")
 
     def test_xy_full_bus(self):
         self.replay(29, full=True, y=True)

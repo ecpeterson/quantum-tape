@@ -1,0 +1,867 @@
+{
+  "chains": [
+    {
+      "changed": 74,
+      "d": 7,
+      "delta": 19,
+      "examples": {
+        "changed": [
+          3,
+          0,
+          0,
+          896
+        ],
+        "fail": [
+          3,
+          0,
+          0,
+          112
+        ],
+        "harmed": [
+          3,
+          0,
+          0,
+          896
+        ],
+        "reach": [
+          3,
+          0,
+          0,
+          112
+        ]
+      },
+      "fail": 314,
+      "fail_below": 192,
+      "harmed": 74,
+      "reach": 226,
+      "reject": 114,
+      "rescued": 0,
+      "shots": 1260,
+      "wrong": 200
+    },
+    {
+      "changed": 2,
+      "d": 9,
+      "delta": 55,
+      "examples": {
+        "changed": [
+          9,
+          0,
+          0,
+          16352
+        ],
+        "fail": [
+          4,
+          0,
+          0,
+          480
+        ],
+        "reach": [
+          4,
+          0,
+          0,
+          480
+        ],
+        "rescued": [
+          9,
+          0,
+          0,
+          16352
+        ]
+      },
+      "fail": 475,
+      "fail_below": 335,
+      "harmed": 0,
+      "reach": 140,
+      "reject": 140,
+      "rescued": 2,
+      "shots": 2052,
+      "wrong": 335
+    },
+    {
+      "changed": 3,
+      "d": 11,
+      "delta": 55,
+      "examples": {
+        "changed": [
+          11,
+          0,
+          0,
+          131008
+        ],
+        "fail": [
+          5,
+          0,
+          0,
+          62
+        ],
+        "reach": [
+          5,
+          0,
+          0,
+          62
+        ],
+        "rescued": [
+          11,
+          0,
+          0,
+          131008
+        ]
+      },
+      "fail": 706,
+      "fail_below": 511,
+      "harmed": 0,
+      "reach": 195,
+      "reject": 195,
+      "rescued": 3,
+      "shots": 3036,
+      "wrong": 511
+    },
+    {
+      "changed": 0,
+      "d": 15,
+      "delta": 55,
+      "examples": {
+        "fail": [
+          5,
+          0,
+          1,
+          7936
+        ],
+        "reach": [
+          5,
+          0,
+          1,
+          7936
+        ]
+      },
+      "fail": 1040,
+      "fail_below": 755,
+      "harmed": 0,
+      "reach": 285,
+      "reject": 283,
+      "rescued": 0,
+      "shots": 5580,
+      "wrong": 757
+    },
+    {
+      "changed": 2,
+      "d": 17,
+      "delta": 55,
+      "examples": {
+        "changed": [
+          13,
+          0,
+          2,
+          1048448
+        ],
+        "fail": [
+          6,
+          0,
+          0,
+          32256
+        ],
+        "harmed": [
+          13,
+          0,
+          2,
+          1048448
+        ],
+        "reach": [
+          6,
+          0,
+          0,
+          32256
+        ]
+      },
+      "fail": 1442,
+      "fail_below": 1124,
+      "harmed": 2,
+      "reach": 320,
+      "reject": 312,
+      "rescued": 0,
+      "shots": 7140,
+      "wrong": 1130
+    },
+    {
+      "changed": 77,
+      "d": 19,
+      "delta": 55,
+      "examples": {
+        "changed": [
+          6,
+          0,
+          1,
+          2016
+        ],
+        "fail": [
+          6,
+          20,
+          2,
+          2016
+        ],
+        "harmed": [
+          6,
+          0,
+          1,
+          2016
+        ],
+        "reach": [
+          6,
+          0,
+          1,
+          2016
+        ],
+        "rescued": [
+          6,
+          20,
+          2,
+          1056964608
+        ]
+      },
+      "fail": 2146,
+      "fail_below": 1808,
+      "harmed": 72,
+      "reach": 421,
+      "reject": 332,
+      "rescued": 5,
+      "shots": 8892,
+      "wrong": 1814
+    },
+    {
+      "changed": 716,
+      "d": 25,
+      "delta": 55,
+      "examples": {
+        "changed": [
+          6,
+          0,
+          1,
+          16128
+        ],
+        "fail": [
+          6,
+          26,
+          2,
+          16128
+        ],
+        "harmed": [
+          6,
+          0,
+          1,
+          16128
+        ],
+        "reach": [
+          6,
+          0,
+          1,
+          16128
+        ],
+        "rescued": [
+          7,
+          26,
+          1,
+          545460846592
+        ]
+      },
+      "fail": 3680,
+      "fail_below": 3188,
+      "harmed": 699,
+      "reach": 1280,
+      "reject": 457,
+      "rescued": 17,
+      "shots": 15300,
+      "wrong": 3223
+    },
+    {
+      "changed": 4,
+      "d": 27,
+      "delta": 163,
+      "examples": {
+        "changed": [
+          27,
+          0,
+          0,
+          2199023239168
+        ],
+        "fail": [
+          6,
+          55,
+          0,
+          32256
+        ],
+        "reach": [
+          8,
+          0,
+          0,
+          261120
+        ],
+        "rescued": [
+          27,
+          0,
+          0,
+          2199023239168
+        ]
+      },
+      "fail": 4251,
+      "fail_below": 3727,
+      "harmed": 0,
+      "reach": 524,
+      "reject": 524,
+      "rescued": 4,
+      "shots": 17820,
+      "wrong": 3727
+    },
+    {
+      "changed": 4,
+      "d": 35,
+      "delta": 163,
+      "examples": {
+        "changed": [
+          35,
+          0,
+          0,
+          9007199254478848
+        ],
+        "fail": [
+          7,
+          36,
+          1,
+          520192
+        ],
+        "reach": [
+          10,
+          0,
+          0,
+          261888
+        ],
+        "rescued": [
+          35,
+          0,
+          0,
+          9007199254478848
+        ]
+      },
+      "fail": 6941,
+      "fail_below": 6270,
+      "harmed": 0,
+      "reach": 671,
+      "reject": 671,
+      "rescued": 4,
+      "shots": 29820,
+      "wrong": 6270
+    }
+  ],
+  "joint": [
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 7,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 30679,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54067,
+      "shots": 98304,
+      "wrong": 0
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 9,
+      "fail": 1,
+      "fail_below": 0,
+      "faults": 30996,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 1,
+      "reject": 1,
+      "rescued": 0,
+      "seed": 54069,
+      "shots": 49152,
+      "wrong": 0
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 17,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 48782,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54077,
+      "shots": 12288,
+      "wrong": 0
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 25,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 75271,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54085,
+      "shots": 6144,
+      "wrong": 0
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 27,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 94832,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54087,
+      "shots": 6144,
+      "wrong": 0
+    },
+    {
+      "batch": 2048,
+      "changed": 9,
+      "d": 7,
+      "fail": 135,
+      "fail_below": 73,
+      "faults": 305885,
+      "harmed": 9,
+      "p": 0.0003,
+      "reach": 88,
+      "reject": 54,
+      "rescued": 0,
+      "seed": 54337,
+      "shots": 98304,
+      "wrong": 81
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 9,
+      "fail": 27,
+      "fail_below": 16,
+      "faults": 311823,
+      "harmed": 0,
+      "p": 0.0003,
+      "reach": 11,
+      "reject": 11,
+      "rescued": 0,
+      "seed": 54339,
+      "shots": 49152,
+      "wrong": 16
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 17,
+      "fail": 2,
+      "fail_below": 2,
+      "faults": 489466,
+      "harmed": 0,
+      "p": 0.0003,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54347,
+      "shots": 12288,
+      "wrong": 2
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 25,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 757027,
+      "harmed": 0,
+      "p": 0.0003,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54355,
+      "shots": 6144,
+      "wrong": 0
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 27,
+      "fail": 1,
+      "fail_below": 1,
+      "faults": 951522,
+      "harmed": 0,
+      "p": 0.0003,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54357,
+      "shots": 6144,
+      "wrong": 1
+    },
+    {
+      "batch": 2048,
+      "changed": 24,
+      "d": 7,
+      "fail": 771,
+      "fail_below": 460,
+      "faults": 255662,
+      "harmed": 22,
+      "p": 0.001,
+      "reach": 454,
+      "reject": 286,
+      "rescued": 1,
+      "seed": 55037,
+      "shots": 24576,
+      "wrong": 485
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 9,
+      "fail": 561,
+      "fail_below": 397,
+      "faults": 521574,
+      "harmed": 0,
+      "p": 0.001,
+      "reach": 164,
+      "reject": 164,
+      "rescued": 0,
+      "seed": 55039,
+      "shots": 24576,
+      "wrong": 397
+    },
+    {
+      "batch": 2048,
+      "changed": 0,
+      "d": 17,
+      "fail": 122,
+      "fail_below": 97,
+      "faults": 816271,
+      "harmed": 0,
+      "p": 0.001,
+      "reach": 25,
+      "reject": 24,
+      "rescued": 0,
+      "seed": 55047,
+      "shots": 6144,
+      "wrong": 98
+    }
+  ],
+  "live": [
+    {
+      "d": 7,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 24892,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "seed": 84137,
+      "shots": 2049,
+      "wrong": 0
+    },
+    {
+      "d": 9,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 20757,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "seed": 84139,
+      "shots": 1026,
+      "wrong": 0
+    },
+    {
+      "d": 17,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 38351,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "seed": 84147,
+      "shots": 513,
+      "wrong": 0
+    },
+    {
+      "d": 25,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 60474,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "seed": 84155,
+      "shots": 129,
+      "wrong": 0
+    },
+    {
+      "d": 27,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 70211,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "seed": 84157,
+      "shots": 129,
+      "wrong": 0
+    },
+    {
+      "d": 7,
+      "fail": 16,
+      "fail_below": 6,
+      "faults": 62677,
+      "p": 0.0003,
+      "reach": 17,
+      "reject": 10,
+      "seed": 84407,
+      "shots": 513,
+      "wrong": 6
+    },
+    {
+      "d": 9,
+      "fail": 8,
+      "fail_below": 2,
+      "faults": 104221,
+      "p": 0.0003,
+      "reach": 6,
+      "reject": 6,
+      "seed": 84409,
+      "shots": 513,
+      "wrong": 2
+    },
+    {
+      "d": 17,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 95982,
+      "p": 0.0003,
+      "reach": 0,
+      "reject": 0,
+      "seed": 84417,
+      "shots": 129,
+      "wrong": 0
+    }
+  ],
+  "pairs": {
+    "d": 7,
+    "locations": 14928,
+    "pairs": 6237723864,
+    "sectors": [
+      {
+        "changed": 0,
+        "effects": 4187,
+        "examples": {},
+        "fail": 0,
+        "fail_below": 0,
+        "harmed": 0,
+        "overlapping": 7991551,
+        "reach": 0,
+        "reject": 0,
+        "rescued": 0,
+        "wrong": 0
+      },
+      {
+        "changed": 1318,
+        "effects": 4391,
+        "examples": {
+          "changed": [
+            1,
+            [
+              0,
+              0,
+              "I",
+              [
+                [
+                  1,
+                  13
+                ]
+              ],
+              "Y"
+            ],
+            [
+              0,
+              1,
+              "CX",
+              [
+                [
+                  0,
+                  10
+                ],
+                [
+                  1,
+                  11
+                ]
+              ],
+              "IY"
+            ]
+          ],
+          "fail": [
+            0,
+            [
+              0,
+              0,
+              "I",
+              [
+                [
+                  1,
+                  13
+                ]
+              ],
+              "Y"
+            ],
+            [
+              3,
+              2,
+              "CX",
+              [
+                [
+                  0,
+                  10
+                ],
+                [
+                  1,
+                  11
+                ]
+              ],
+              "IY"
+            ]
+          ],
+          "harmed": [
+            1,
+            [
+              0,
+              0,
+              "I",
+              [
+                [
+                  1,
+                  13
+                ]
+              ],
+              "Y"
+            ],
+            [
+              0,
+              1,
+              "CX",
+              [
+                [
+                  0,
+                  10
+                ],
+                [
+                  1,
+                  11
+                ]
+              ],
+              "IY"
+            ]
+          ],
+          "reach": [
+            1,
+            [
+              0,
+              0,
+              "I",
+              [
+                [
+                  1,
+                  13
+                ]
+              ],
+              "Y"
+            ],
+            [
+              0,
+              1,
+              "CX",
+              [
+                [
+                  0,
+                  10
+                ],
+                [
+                  1,
+                  11
+                ]
+              ],
+              "IY"
+            ]
+          ]
+        },
+        "fail": 3158,
+        "fail_below": 3158,
+        "harmed": 1318,
+        "overlapping": 8813311,
+        "reach": 1318,
+        "reject": 0,
+        "rescued": 0,
+        "wrong": 3158
+      }
+    ],
+    "singles": 111700
+  },
+  "subsets": {
+    "changed": 32600,
+    "d": 7,
+    "delta": 19,
+    "examples": {
+      "changed": [
+        3,
+        0,
+        0,
+        896
+      ],
+      "fail": [
+        3,
+        0,
+        0,
+        13
+      ],
+      "harmed": [
+        3,
+        0,
+        0,
+        896
+      ],
+      "reach": [
+        3,
+        0,
+        0,
+        13
+      ],
+      "rescued": [
+        5,
+        10,
+        0,
+        1712
+      ]
+    },
+    "fail": 264152,
+    "fail_below": 184354,
+    "harmed": 32198,
+    "reach": 131630,
+    "reject": 72184,
+    "rescued": 402,
+    "shots": 786432,
+    "wrong": 191968
+  }
+}

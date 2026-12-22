@@ -49,6 +49,10 @@ python -m php.walk_lake_universal --protected
 python -m php.walk_lake_universal --protected --measure
 ```
 
+The [strip integration](walking-lake-strips.md) charges actual noisy comparisons while aligning, holding and leaving a bridge. The [parked tests](../tests/test_walk_lake_parked.py) exercise mixed extraction and signed cuts. The threshold argument still requires uniform fault locality through switches and an appropriate error model for inter-module links. A short graphlike-distance test cannot establish these assumptions.
+
+The [continuous Bell port](walking-lake-turnout.md) has separate regression checks for the loop and exit links, wire continuity through the switch, delivery deadlines and signed Bell correlations. These cover the circuit mapping under a reliable switch. The [two-panel experiments](walking-lake-aperture.md) also run in the regression suite. The [one-pitch argument](walking-lake-short.md) gives a conditional extension for the forward contact. Its tests check the skipped-level cutoff, timing of all 32 companion encodings, temporal reset patterns, and both directions of a change in the delayed seam. The [L1 split tests](../tests/test_walk_lake_seam_time.py) check the age rule, actual meter read, and counterexamples to extending all links. Some tests reproduce silent failures. Run the [three-pitch comparisons](walking-lake-seam-time.md#reproduce) separately. The original larger paired sweeps are run separately with the commands in the [reproduction section](walking-lake-short.md#reproduce). The argument excludes westbound gates.
+
 ## What a change can invalidate
 
 | Proof dependency | Regression checks |

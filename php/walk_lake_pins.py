@@ -9,10 +9,21 @@ ROWS = "FWDV"
 
 
 class PinStream:
-    def __init__(self, channel):
+    def __init__(self, channel, *, turnout=None, flyby=None):
         self.channel = channel
         self.pitch = channel.cal.d + 1
-        self.width = 28 * self.pitch**2
+        self.motion = getattr(channel, "motion", None)
+        self.lengths = self.motion.layout.lengths if self.motion else (7,) * 4
+        self.flyby = flyby
+        if flyby is not None:
+            if self.motion or turnout is not None:
+                raise ValueError("expected exactly one physical layout")
+            nf, nd = flyby
+            self.lengths = (nf, nf, nd, nd)
+        self.width = sum(self.lengths) * self.pitch**2
+        self.turnout = turnout
+        if turnout is not None:
+            self.width = (2 * sum(turnout) + 2) * self.pitch**2
         self.rows = defaultdict(set)
         self.counts = [0, 0]
         self.checked = 0
@@ -37,11 +48,56 @@ class PinStream:
                 toggle(self.rows[t], self.address(t, slot, half, x, y))
 
     def address(self, t, slot, half, x, y):
+        """Pack check centers by physical strip, then column, then height.
+
+        After crossing a vertical seam the second patch is on its own
+        ring. Both origins coincide at the same fixed bridge, but the
+        two displacements and circumferences can differ.
+        """
         p = self.pitch
-        X = (int(slot[1]) * p + (t + half) // 2 + x) % (7 * p)
-        Y = ROWS.index(slot[0]) * p + y
-        panel = (Y // p) * 7 + X // p
-        return half * self.width + panel * p * p + (X % p) * p + Y % p
+        row = ROWS.index(slot[0]) + y // p
+        if self.flyby is not None:
+            # Both halves of a vertical joint originate at their own
+            # moving address. During XX those addresses happen to agree.
+            # The logical W6-W0 horizontal seam crosses the factory wrap.
+            j = (int(slot[1]) + x // p) % 7
+            if row == 1 and j >= 5:
+                j += self.lengths[row] - 7
+            col = (j*p + (t + half)//2 + x % p) % (self.lengths[row]*p)
+            return half*self.width + (sum(self.lengths[:row])*p + col)*p + y % p
+        if self.turnout is not None:
+            from .walk_lake_turnout import Port, panel
+
+            f, d = self.turnout
+            # Rectangle coordinates may span a horizontal seam. Split
+            # before assigning the lane so W6 -> W0 wraps on the long strip.
+            j = (int(slot[1]) + x // p) % 7
+            name = ROWS[row] + str(j)
+            _, index = panel(name, self.turnout)
+            base = (0, f, 2*f+2, 2*f+2+d)[row]
+            col = (index*p + (t+half)//2 + x%p) % (self.turnout[row//2]*p)
+            if name in ("W5", "D5") and "W5" in self.channel.active:
+                # Simulated physical pin stimulus only. Neither the
+                # predicted cut nor the lifetime IDs cross into RTL.
+                lives = self.channel.geo.life
+                w = lives[self.channel.active["W5"]]
+                other = self.channel.active.get("D5")
+                if other is not None and lives[other].birth == w.birth:
+                    h = self.channel.h
+                    port = Port(p-1, self.turnout, w.birth, w.birth+h, w.birth+2*h)
+                    start = port.starts[row-1]
+                    u = (t+half-start)//2 + x%p
+                    if t < start or u < p:
+                        base, col = 2*f+row-1, u%p
+            return half*self.width + (base*p + col)*p + y%p
+        cut = self.motion.position(t + half, row) if self.motion else t + half
+        # The occupied W interval is W1...W6,W0. Its seam across W6-W0
+        # must stay contiguous even with extra physical panels in W.
+        j = int(slot[1])
+        if self.motion:
+            j = self.motion.layout.column(row, j)
+        col = (j * p + cut // 2 + x) % (self.lengths[row] * p)
+        return half * self.width + (sum(self.lengths[:row]) * p + col) * p + y % p
 
     def detach_reader(self, shot):
         """Send the stationary face separately, when the matcher finishes."""

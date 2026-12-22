@@ -1,5 +1,8 @@
 # From a serial instruction to physical gates
 
+These timing examples describe an earlier configuration. See the [current
+recordings](gallery.md#factory-retry) for the forward-only port.
+
 In **Lab**, open **Physical gates**. Inspect the resets in the [direct injection](gallery.md#direct-injection) at 4,008, layer 0, or pause the [factory retry](gallery.md#factory-retry) at 401,512, layer 2. See the [local controller](walking-lake-rtl.md) and [recorded buses](walk-lake-gates.json).
 
 The [device](../rtl/walk_lake_device.sv) accepts the same serial jobs as before. The host supplies `load` and `din` after reset. The pin panels, local measurement reducers and station solver drive the other inputs. There is no program line per seam, per physical gate or per time within a lap. The compiler selects the installed operations. The resident controller selects a conditional route using the four local bits, launches each permitted layer and waits for the physical and classical acknowledgements.

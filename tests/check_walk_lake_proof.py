@@ -21,6 +21,18 @@ CHECKS = (
     "test_walk_lake_channel_signed",
     # Adaptive schedules, source interfaces and feedback across live cuts.
     "test_walk_lake_rect",
+    "test_walk_lake_parked",
+    "test_walk_lake_turnout",
+    "test_walk_lake_loop_bell",
+    "test_walk_lake_turnout_connectivity",
+    # Forward Bell aperture, timing controls and the separate reversing experiment.
+    "test_walk_lake_flyby",
+    "test_walk_lake_flyby_decoder",
+    "test_walk_lake_shuttle",
+    "test_walk_lake_short",
+    "test_walk_lake_short_time",
+    "test_walk_lake_seam_time",
+    "test_walk_lake_short_calendar",
     "test_walk_lake_machine",
     "test_walk_lake_flow_check",
     "test_walk_lake_chart",

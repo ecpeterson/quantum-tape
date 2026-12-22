@@ -3,6 +3,79 @@ const violet="#c4afff", dim="#99b6cd";
 let blocks=[], selectedBlock=-1, instruction=0, bandLimits=[], scrubBand, series=[];
 const labelAt=(i,n)=>R.roles[i].findLast(([start])=>start<=n)?.[1]||"";
 const siteName=i=>R.life[i].slot;
+// Physical addresses use the two module lengths at every historical tick.
+const stripRow=i=>slots.indexOf(siteName(i)[0]);
+const stripLength=r=>R.flyby.lengths[r];
+const panelBase=r=>R.flyby.lengths.slice(0,r).reduce((a,b)=>a+b,0);
+const homePanel=(r,j)=>r===1&&j>=5?j+1:j;
+const bankSlot=(r,x)=>{
+  const j=mod(x-Math.floor(Math.min(t,R.terminal)/(2*R.d+2)),stripLength(r));
+  for(let k=0;k<7;k++)if(homePanel(r,k)===j)return slots[r]+k;
+  return "";
+};
+const stripWidth=()=>lab?Math.max(...R.flyby.lengths):7;
+const stripPosition=(r,n)=>clamp(n,0,R.terminal);
+const stripMoving=(r,n)=>n<R.terminal;
+function stripCounter(r,n){
+  const N=stripLength(r),lap=N*2*(R.d+1),position=stripPosition(r,n);
+  return {N,lap,laps:Math.floor(position/lap),offset:mod(position,lap),moving:stripMoving(r,n)};
+}
+function configureStrips(){
+  $("speed").querySelector('[value="lap"]').textContent=word(14*(R.d+1))+" ticks/s";
+  nav.approach=R.flyby.apertures.map(p=>p.join-p.wait);
+  nav.bridge=R.flyby.apertures.map(p=>p.join);
+}
+// The aperture is hardware, including on programs that never request XX.
+// The installed set is the union of actual couplers in a complete transit.
+// Only the current shot's command words can light up a gate in blue.
+const portEdges=new Set(direct.flyby.gates.links.flatMap(a=>a[2].flat()));
+const portGold="#ffcd70";
+function drawBridges(c,at,scale,callout=false){
+  if(!lab)return [];
+  const frame=R.flyby.gates.links.find(a=>a[0]===t);
+  const active=frame?.[2].flat()||[];
+  const pitch=2*(R.d+1),dark="#081827";
+  const a=at(0,2),b=at(2,2),width=clamp(scale*.11,5,10);
+  c.save();
+  c.lineCap="butt";
+  line(c,...a,...b,dark,width+3);
+  line(c,...a,...b,"#72552e",width);
+  line(c,...a,...b,"#172939",width-2);
+  for(const k of portEdges){
+    const x=k|1,y=2*k+1-x,live=active.includes(k);
+    line(c,...at((x+.5)/pitch,1.93),...at((y+.5)/pitch,2.07),
+      live?base[1]:"#dfb769",live?2.5:1);
+  }
+  // A bracket at each end spans the interface only. It stays on the
+  // hardware as the patches, colored bank marks and decoder events move.
+  const theta=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  for(const [i,q] of [a,b].entries()){
+    c.save();
+    c.translate(...q);c.rotate(theta);c.scale(i?-1:1,1);
+    const half=width*.5+3;
+    c.beginPath();
+    c.moveTo(half,-half);c.lineTo(0,-half);c.lineTo(0,half);c.lineTo(half,half);
+    for(const [color,w] of [[dark,5],[portGold,2.5]]){
+      c.lineWidth=w;c.strokeStyle=color;c.stroke();
+    }
+    c.restore();
+  }
+  if(callout&&Math.abs(theta)<.48){
+    // Lead around the row names, keeping the label clear of live data.
+    const left=Math.max(7,Math.min(a[0],at(0,0)[0])-26);
+    const y=Math.min(at(0,0)[1],at(2,0)[1])-35;
+    const size=scale<42?10:12,w=size*7;
+    c.lineJoin="round";
+    c.beginPath();c.moveTo(...a);c.lineTo(left,a[1]);c.lineTo(left,y);c.lineTo(left+9,y);
+    for(const [color,width] of [[dark,3.5],[portGold,1.5]]){
+      c.lineWidth=width;c.strokeStyle=color;c.stroke();
+    }
+    box(c,left+8,y-10,w,20,4,"#352d22",portGold,1.3);
+    text(c,"PORT 0–1",left+8+w/2,y+.5,portGold,size,"center",760);
+  }
+  c.restore();
+  return active;
+}
 const slotPair=a=>siteName(a.a)+"–"+siteName(a.b);
 const jointName=a=>(a.axis?"XX ":"ZZ ")+slotPair(a);
 const group=i=>"FW".includes(siteName(i)[0])?0:1;
@@ -84,8 +157,7 @@ function updateProgram(){
   $("block").value=instruction;
   $("prevBlock").disabled=!instruction;
   $("nextBlock").disabled=instruction+1===blocks.length;
-  $("extent").textContent=curr.start===curr.stop?"Frame update · 0 walking ticks":word(curr.start)+" – "+word(curr.stop-1)+"   ·   "+word(curr.stop-curr.start)+" ticks"+
-    (R.attempts?"   ·   "+(curr.stop-curr.start)/(14*(R.d+1))+" laps":"");
+  $("extent").textContent=curr.start===curr.stop?"Frame update · 0 walking ticks":word(curr.start)+" – "+word(curr.stop-1)+"   ·   "+word(curr.stop-curr.start)+" ticks";
   if(R.requests){
     feedback.render(curr);
     return curr;
@@ -116,6 +188,8 @@ function phaseTitle(step){
     }
     return title;
   }
+  const arrival=R.flyby.apertures.find(p=>p.join-p.wait<=t&&t<p.join);
+  if(arrival)return "Align W5 and D5 · "+tickCount(arrival.join-t)+" left";
   const guard=splitGuard(step);
   if(guard){
     const left=guard.stop-t;
@@ -140,13 +214,16 @@ function phaseTitle(step){
   return step.left+" · walking memory";
 }
 
+function guardEnd(a,step){
+  // The flyby changes the open duration alone. The full split guard
+  // remains in effect for a one-pitch XX as well as ordinary joints.
+  return step.layers?.find(l=>l.start===a.start)?.stop??a.stop+2*(deadline()+1);
+}
 function splitGuard(step){
-  const layer=step.layers?.find(l=>l.start<=t&&t<l.stop);
-  if(layer?.ops[0][0]!=="join")return null;
-  const seams=R.contacts.filter(a=>a.start===layer.start&&a.stop<=t);
+  const seams=R.contacts.filter(a=>step.start<=a.start&&a.stop<=t&&t<guardEnd(a,step));
   if(!seams.length)return null;
   const name=seams.length===1?jointName(seams[0]):seams.length+" seams";
-  return {stop:layer.stop,label:"Split "+name+" · guard"};
+  return {stop:guardEnd(seams[0],step),label:"Split "+name+" · guard"};
 }
 
 function band(){
@@ -181,6 +258,15 @@ function band(){
       c.fillRect(x(n),kind==="hit"?32:25,2,kind==="hit"?6:15);
     }
   }
+  for(const {join:b,wait} of R.flyby.apertures){
+    const a=b-wait;
+    if(a>=stop||b<=start)continue;
+    const affected=new Set();
+    for(const joint of R.contacts)if(joint.axis&&joint.start===b){
+      affected.add(group(joint.a));affected.add(group(joint.b));
+    }
+    for(const i of affected)fill(a,b,i,"#93dfc3","Align");
+  }
   const ops=new Map();
   for(const [i,p] of R.life.entries()){
     if(p.prep&&p.birth>=start&&p.birth<stop)fill(p.birth,p.birth+1,group(i),"#1c9e79");
@@ -197,7 +283,7 @@ function band(){
   for(const [key,list] of ops){
     const a=list[0],col=list.some(b=>b.axis!==a.axis)?"#beb1f3":a.axis?"#86d4fa":"#f3c869";
     fill(a.start,a.stop,key%2,col,list.map(jointName).join(" + "));
-    const end=blocks[instruction].layers?.find(l=>l.start===a.start)?.stop;
+    const end=guardEnd(a,blocks[instruction]);
     if(end>a.stop)fill(a.stop,end,key%2,"#bcd2dc","Guard");
   }
   for(const src of R.sources)fill(src.t-src.rounds,src.t,group(src.i),"#c197ef",src.kind);
@@ -208,7 +294,7 @@ function band(){
   line(c,at,0,at,h,ink,2);dot(c,at,3,3,ink);
 }
 function slotForInspection(){
-  if(R.requests&&t>=R.path.hit&&t<=R.path.exit)return R.path.slot;
+  if(R.requests&&R.path&&t>=R.path.hit&&t<=R.path.exit)return R.path.slot;
   // Keep the W5 demonstration in view during the injection and the delayed read.
   if(R.burst&&t>=R.burst.t-2&&t<=R.focus+clockOf(R.timers.length-1)+4)return R.burst.slot;
   // Prefer upper registers and in-flight charge paths, then recent

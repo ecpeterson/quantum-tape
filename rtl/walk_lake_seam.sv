@@ -28,6 +28,12 @@ module walk_lake_seam_track #(
 `else
     wire [G:0] delta=1;
 `endif
+`ifdef WALK_LAKE_FLYBY
+    wire port_pair=count==1 && ops[11:0]==12'h66c;
+    wire [H-1:0] full=SLOT+(port_pair ? PITCH : SLOT);
+`else
+    wire [H-1:0] full=2*SLOT;
+`endif
     wire [G:0] next_phase={1'b0,phase}+delta;
     function automatic [27:0] east(input [27:0] m);
         integer r;
@@ -63,7 +69,7 @@ module walk_lake_seam_track #(
             if(step || left!=0 || kind==3 || (kind==1 && malformed))
                 invalid<=1;
             else if(kind==1) begin
-                left<=2*SLOT; zz<=z_mask; xx<=x_mask;
+                left<=full; zz<=z_mask; xx<=x_mask;
             end
         end else if(step) begin
             if(next_phase==PITCH) begin
@@ -78,6 +84,9 @@ module walk_lake_seam_track #(
 `ifdef WALK_LAKE_SEAM_SKIP
             if(delta==0 || next_phase>PITCH || (left!=0 && delta>left) ||
                (left>SLOT+1 && left-delta<SLOT+1) ||
+`ifdef WALK_LAKE_FLYBY
+               (left==SLOT+PITCH && |xx[13:7] && delta!=1) ||
+`endif
                ((left==2*SLOT || left==SLOT+1) && delta!=1))
                 $fatal(1,"skipped a physical seam control edge");
 `endif
@@ -148,7 +157,13 @@ module walk_lake_seam #(
 
     wire permit=!rst && !fault;
     assign ready=permit && left==0;
+`ifdef WALK_LAKE_FLYBY
+    // W5 can only use the W-D gap in the standalone aligned joint.
+    // The moving X mask identifies its first tick even after issue.
+    assign opening=permit && (left==2*SLOT || (left==SLOT+PITCH && |x_starts[13:7]));
+`else
     assign opening=permit && left==2*SLOT;
+`endif
     assign split=permit && left==SLOT+1;
     assign guard=permit && left!=0 && left<=SLOT;
     assign guard_last=permit && left==1;

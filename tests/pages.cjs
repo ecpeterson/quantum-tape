@@ -44,7 +44,16 @@ for (const [url, name] of files) {
 
     await page.click('#machines a[href="walking-lake.html"]');
     const ready = at => page.waitForFunction(id => document.body.dataset.ready?.startsWith(id), at);
-    await ready("dirRaw/2944/");
+    await ready("carry/201383/");
+    assert(await page.isVisible("#portBoard"));
+    await page.click("#portExample");
+    await ready("retry/422560/");
+    assert.match(await page.innerText("#portRoutes"),/W5 @ W\[0\]/);
+    const bridge = readme.match(/\[Step through two faults\]\(([^)]+)\)/)[1];
+    await page.goto(bridge);
+    await page.reload();
+    await ready("carry/201383/");
+    assert.equal(await page.getAttribute("#download","download"), "handoff.lake");
     assert.equal(await active(), "Walking surface code");
     assert.match(await page.title(), /Quantum Tape Machine/);
     assert.equal(page.url().split("#")[0], walking);

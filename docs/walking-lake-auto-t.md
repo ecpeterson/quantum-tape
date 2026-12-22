@@ -1,5 +1,10 @@
 # Mid-circuit measurement and an autocorrected T
 
+The [forward-only port](forward-port.md) uses the same serial program on
+eight- and nine-panel modules. Exact ticks and viewing instructions below
+refer to the earlier continuous layout. See the [gallery](gallery.md) for
+the current replay cues.
+
 The [direct schedule](walking-lake-parity.md) keeps T in D4 and uses a relay, two ZZ joins and an adaptive X/Y read. This page describes the original two-CNOT implementation, still available as a comparison.
 
 [Compiler](../php/walk_lake_program.py) · [Experiment](../php/walk_lake_auto_t.py) · [Protected runs](walk-lake-auto-t.json) · [RTL program store](../rtl/walk_lake_program.sv) · [Frame updates](../rtl/walk_lake_frames.sv)
@@ -126,8 +131,8 @@ To run the circuit and check its logical action independently of the viewer, use
 
 ```sh
 python -m php.walk_lake_auto_t --protected --output build/lake-auto-t
-python -m php.walk_lake_pair build/lake-auto-t/auto-t.lake --protected --strike-at 0
-python -m php.walk_lake_pair build/lake-auto-t/reuse.lake --protected --input-label 5 --strike-at 1
+python -m php.walk_lake_pair --continuous build/lake-auto-t/auto-t.lake --protected --strike-at 0
+python -m php.walk_lake_pair --continuous build/lake-auto-t/reuse.lake --protected --input-label 5 --strike-at 1
 python -m unittest tests.test_walk_lake_auto_t tests.test_walk_lake_mid_evolution
 python -m tests.check_walk_lake_proof
 ```

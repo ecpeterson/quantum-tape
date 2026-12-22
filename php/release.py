@@ -51,19 +51,26 @@ def describe(r):
         "seed_strikes", "faults", "hits", "terminal", "ticks", "released", "residual",
         "expected", "fidelity", "mid", "known",
     ) if k in r}
+    port = r["flyby"]
+    gates = port["gates"]
+    # Bind the event record to the actual program, lab geometry and
+    # sampled physical faults, including waits selected by the sequencer.
+    stimulus = (_identity(r), r["binary"], port["lengths"], port["apertures"], r["physical"])
     info.update(
         program=f'programs/{r["example"]}.lake',
-        checks=r.get("checks", r["station"]["summary"].get("checks", [])),
+        checks=r.get("checks", [a["syndrome"] for a in r.get("attempts", [])]),
         struck_source_ticks=[s["t"] for s in r["sources"] if s.get("strike")],
         controller_trial=r["station"].get("upset"),
-        stimulus_sha256=_identity(r),
+        stimulus_sha256=digest(walk_lake_view.serialize(stimulus).encode()),
         replay_solver=r.get("replaySolver", "weighted"),
-        gate_solver=r.get("gateSolver"),
-        gate_evidence={
-            "dirRaw": "full co-simulation bus, separate integrated device regression",
-            "dirRetry": "co-simulation with reuse of identical gate inputs",
-        }.get(r["id"]),
+        gate_solver=r.get("gateSolver", "weighted" if r.get("direct") else None),
+        gate_evidence={k: gates[k] for k in ("frames", "joints", "mapped", "station")},
+        physical_panels=port["lengths"],
+        deliveries=port["apertures"],
+        alignment_rounds=sum(a["wait"] for a in port["apertures"]),
     )
+    if "directed" in r:
+        info["directed"] = r["directed"]
     return info
 
 
@@ -77,18 +84,25 @@ def check_video(meta, video, html, script):
 
 def guide():
     text = (ROOT / "docs/gallery.md").read_text()
-    text = text[text.index("A lap is seven pitches"):]
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = text[text.index("## Two-panel Bell port"):]
+    def local_link(match):
+        label, href = match.groups()
+        if "walking-lake.html#" in href:
+            return f"[{label}](walking-lake.html#{href.split('#', 1)[1]})"
+        return label
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", local_link, text)
     return """# Quantum Tape Machine
 
-Open walking-lake.html to follow the two rings, or play direct.mp4 for a
+Open walking-lake.html to follow the two-panel Bell port, or play direct.mp4 for a
 42-second tour. Choose a recording at the top and download its input there
 or find the same file under programs/. No server or network is required.
 Open index.html for the separate Pattison–Haah–Preskill paper simulator.
 
 These are research simulations. The illustrative runs assume a raw T
-source and an ideal terminal probe. The bounded station solver can miss a
-logical Z on D2 even with a clean seed and just three Y-reader faults.
+source and an ideal terminal probe. These recordings use weighted station
+matching. A separate bounded solver can miss a logical Z on D2 even with
+a clean seed and just three Y-reader faults.
 The full source contains the reproducer in tests/test_walk_lake_reader_witness.py.
 See manifest.json for seeds, selected faults, solver profiles and checksums.
 See NOTICE.md for attribution and the sources of third-party software.
@@ -104,7 +118,7 @@ def bundle():
     paper = files["index.html"] = (BUILD / "index.html").read_bytes()
     if paper != viewer.render(experiments.gallery(seed=7)).encode():
         raise ValueError("rebuild the offline paper viewer with python -S -m php view --seed 7")
-    saved = gallery(walk_lake_view.recordings())
+    saved = gallery()
     tape = files["walking-lake.html"] = walk_lake_view.OUT.read_bytes()
     if tape != walk_lake_view.render(saved).encode():
         raise ValueError("rebuild the gallery with python -S -m php.walk_lake_view")

@@ -41,25 +41,31 @@ const gateDisplay=(()=>{
   function draw(){
     if(!R.gateBus)return;
     const stopped=t>=R.terminal;
-    $("gateRound").textContent=stopped?"Walking stopped":"RTL · round "+word(t)+" · six layers";
+    $("gateRound").textContent=stopped?"Walking stopped":"RTL · 34 physical panels · round "+word(t)+" · six layers";
     if(!panel.open||!R.gateBus.tape)return;
     const [rows,ix,data]=R.gateBus.tape;
     const [c,w,h]=canvas("gateCanvas"),p=2*R.d+2,n=p*p/2;
-    const sx=(w-34)/(7*p), sy=(h-30)/(4*p);
+    const lengths=R.gateBus.lengths;
+    const width=Math.max(...lengths);
+    const sx=(w-34)/(width*p), sy=(h-30)/(4*p);
     const r=Math.min(sx,sy)*.41;
     const X=x=>27+(x+.5)*sx, Y=y=>22+(y+.5)*sy;
-    const frame=stopped?0:rows.getUint16(2*t,true);
+    const frame=j=>stopped?0:rows.getUint16(2*(j*R.terminal+t),true);
+    let crossings=0;
     const counts=new Map();
     sites=[];
     buttons.forEach((b,k)=>b.setAttribute("aria-pressed",k===layer));
-    for(let a=0;a<28;a++){
-      const i=a%7,j=Math.floor(a/7);
+    for(let i=0;i<width;i++)text(c,String(i),X((i+.5)*p-.5),10,"#95bdd3",12);
+    let a=0;
+    for(let j=0;j<4;j++)for(let i=0;i<lengths[j];i++,a++){
       c.fillStyle=(i+j)%2?"#132b40":"#102639";
       c.fillRect(X(i*p-.5),Y(j*p-.5),p*sx,p*sy);
-      if(!j)text(c,String(i),X((i+.5)*p-.5),10,"#95bdd3",12);
+      if(j===2)
+        line(c,X(i*p-.5),Y(2*p-.5),X((i+1)*p-.5),Y(2*p-.5),
+             i<2?"#ffd48a9c":"#081421",i<2?2:4);
       if(!i)text(c,slots[j],10,Y((j+.5)*p-.5),"#95bdd3",12);
       if(stopped)continue;
-      const block=ix.getUint16(2*((frame*6+layer)*28+a),true);
+      const block=ix.getUint16(2*((frame(j)*6+layer)*width+i),true);
       for(let q=0;q<n;q++){
         const code=data.getUint8(n*block+q);
         if(!code)continue;
@@ -67,14 +73,17 @@ const gateDisplay=(()=>{
         const u=X(x),v=Y(y),name=describe(code);
         const dir=code>=20?code-20:code>=6&&code<=13?(code-6)%4:-1;
         const dx=dir&1?1:-1,dy=dir>=2?1:-1;
-        const peer=dir<0?"":" ↔ ("+mod(x+dx,7*p)+", "+(y+dy)+")";
+        const peer=dir<0?"":" ↔ ("+mod(x+dx,lengths[j]*p)+", "+(y+dy)+")";
         sites.push({u,v,code,site:n*a+q,label:slots[j]+i+" · ("+x+", "+y+") · "+name+peer});
         if(code!==1&&!(code>=10&&code<=13)&&!(code>=20&&dir>=2)){
           const k=code>=6&&code<=9?"CX":name;
           counts.set(k,(counts.get(k)||0)+1);
         }
         const color=code===1?"#537083":code<=3?mint:code<=5?rose:code<=13?base[1]:base[0];
-        if(dir>=0)line(c,u,v,X(x+dx*.5),Y(y+dy*.5),color,1.3);
+        // Only the two-panel W–D gap counts as an inter-module link.
+        const across=dir>=0&&Math.max(y,y+dy)===2*p;
+        if(across&&dy>0)crossings++;
+        if(dir>=0)line(c,u,v,X(x+dx*.5),Y(y+dy*.5),across?"#ffd48a":color,across?3:1.3);
         if(code===1||code>=6&&code<=9){dot(c,u,v,code===1?1.1:r*.71,color);continue}
         c.save();c.translate(u,v);c.lineWidth=1.45;c.strokeStyle=color;c.fillStyle=color;
         if(code===4||code===5||code>=14)c.rotate(Math.PI/4);
@@ -87,11 +96,12 @@ const gateDisplay=(()=>{
         c.restore();
       }
     }
+    panel.dataset.crossings=String(crossings);
     const pick=sites.find(s=>s.site===picked);
     if(pick){c.strokeStyle=fg;c.lineWidth=1.3;c.beginPath();c.arc(pick.u,pick.v,r+3,0,Math.PI*2);c.stroke()}
     $("gateCount").textContent=stopped?"No instructions":[...counts].map(([k,v])=>word(v)+" "+k).join(" · ")||"Idle";
     $("gateDetail").textContent=stopped?"Stationary diagnostic · no physical walk":pick?.label||
-      (picked==null?"Lab frame · "+word(sites.length)+" active sites · "+word(sites.filter(s=>s.code===1).length)+" idle":"Selected site is off");
+      (picked==null?"Lab frame · "+word(sites.length)+" active sites · "+word(sites.filter(s=>s.code===1).length)+" idle · "+crossings+" W–D CX":"Selected site is off");
   }
   return {configure,write,load,draw};
 })();

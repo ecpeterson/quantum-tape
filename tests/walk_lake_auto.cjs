@@ -10,22 +10,22 @@ const {pathToFileURL}=require("node:url");
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const ready=prefix=>page.waitForFunction(p=>document.body.dataset.ready?.startsWith(p),prefix,{timeout:6000});
-    await page.goto(pathToFileURL("build/walking-lake.html").href);
+    await page.goto(pathToFileURL("build/walking-lake.html").href+"#lake=dirRaw&cam=lab&span=112");
     await ready("dirRaw/2944/");
-    await page.evaluate(()=>load(new URLSearchParams("lake=auto01&t=424161")));
-    await ready("auto01/424161/1");
+    await page.evaluate(()=>load(new URLSearchParams("lake=auto01&t=431759")));
+    await ready("auto01/431759/1");
     assert.equal(await page.inputValue("#speed"),"story");
     assert.equal(await page.locator("#packets button").count(),7);
     assert.equal(await page.locator("#circuit button").count(),8);
     assert.match(await page.innerText('#packets [aria-current="step"]'),/62 0B 0C A0/);
     assert.match(await page.innerText("#detail"),/D4 X .* → L1/);
     await page.click("#play");
-    await ready("auto01/424162/1");
+    await ready("auto01/431761/1");
     await page.click("#play");
     assert.match(await page.innerText("#readouts"),/Exit ⊕ Z·D4/);
     await page.click("#storyNext");
-    await ready("auto01/426384/1");
-    assert.match(await page.innerText("#narration"),/Z2 and Z4/);
+    await ready("auto01/441280/1");
+    assert.match(await page.innerText("#narration"),/CX24.*(?:D4|Z4)/);
     const read=()=>page.locator("#registers b").allTextContents();
     for(const id of ["auto01","reuse"]){
       if(id!=="auto01"){await page.selectOption("#run",id);await ready(id+"/")}
@@ -34,6 +34,8 @@ const {pathToFileURL}=require("node:url");
         terminal:R.terminal,stop:R.stop,wire:R.wire
       }));
       const [scratch,a,b]=state.ops;
+      // The same compiled conditional executes the two opposite branches.
+      assert.deepEqual([a.value,b.basis,b.value],id==="auto01"?[0,"X",1]:[1,"Z",0]);
       await page.click('#cause [data-kind="hit"]');
       await ready(id+"/"+state.path.hit+"/");
       assert.match(await page.innerText("#detail"),/Hit on/);
@@ -82,7 +84,7 @@ const {pathToFileURL}=require("node:url");
       assert.match(await page.innerText("#decision"),b.value?/toggle Z2/:/skip Z2/);
       await seek(state.stop);
       assert.deepEqual(await read(),[a.value,b.value,scratch.value].map(String).concat("—"));
-      if(id==="reuse")assert.match(await page.innerText("#decision"),/11111 ⊕ 11010 = 00101/);
+      if(id==="reuse")assert.match(await page.innerText("#decision"),/10010 ⊕ 10111 = 00101/);
       // No assumptions about attempts or old 35-block indices at request cuts.
       await page.evaluate(async()=>{
         for(const n of new Set([...R.requests.map(q=>q.start),...nav.story]))await go(n,1);
@@ -91,7 +93,7 @@ const {pathToFileURL}=require("node:url");
       await page.evaluate(()=>document.querySelector("#encoding").open=false);
     }
     await page.click("#registers button:nth-child(1)");
-    await ready("reuse/466816/1");
+    await ready("reuse/267232/1");
     for(const width of [1392,1050,768,390,320]){
       await page.setViewportSize({width,height:855});
       for(const view of ["layers","tracks","trail"]){

@@ -1,5 +1,10 @@
 # Moving a surgery seam and issuing lab-frame gates
 
+The [forward-only port](forward-port.md) uses the same serial program on
+eight- and nine-panel modules. Exact ticks and viewing instructions below
+refer to the earlier continuous layout. See the [gallery](gallery.md) for
+the current replay cues.
+
 [Physical emitter](../rtl/walk_lake_emitter.sv) · [Protected controller](../rtl/walk_lake_system.sv) · [Co-simulation](../tests/walk_lake_seam_observe.svh) · [Tests](../tests/test_walk_lake_gate_grid.py)
 
 In the [raw T replay](gallery.md#direct-injection) in **Lab**, the second ZZ starts on D3 and D4 at tick 3,008. D3 is then at physical column 2. One bit at that panel selects the joined rectangle extending east to column 3. The marker moves one column east on each pitch transfer. At tick 3,072 it selects columns 6 and 0 across the wrap. At 3,088 it selects 0 and 1. The last joined extraction starts at 3,335, at phase 7 of 16. The split reads the bridge **after** that extraction's motion, at phase 8. The markers are already clear when comparison 3,336 starts. The separate walks continue through 3,663. The seam controller acknowledges completion at 3,664.

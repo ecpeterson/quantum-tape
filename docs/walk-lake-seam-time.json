@@ -1,0 +1,2260 @@
+{
+  "extended": {
+    "cross": {
+      "d": 7,
+      "floor": 28,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 11534588800,
+      "part": "cross",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 4187,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 449280,
+          "second": 3926
+        },
+        {
+          "examples": {
+            "harmed": [
+              0,
+              [
+                14,
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    16
+                  ],
+                  [
+                    3,
+                    17
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                16,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_fail": [
+              0,
+              [
+                14,
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    16
+                  ],
+                  [
+                    3,
+                    17
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                16,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reach": [
+              0,
+              [
+                14,
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                19,
+                "D5",
+                2,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reject": [
+              0,
+              [
+                14,
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ]
+          },
+          "first": 4391,
+          "fixed": 0,
+          "harmed": 973,
+          "new_fail": 973,
+          "new_reach": 427,
+          "new_reject": 211,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 475440,
+          "second": 3926
+        }
+      ]
+    },
+    "joint": {
+      "d": 7,
+      "floor": 28,
+      "pairs": 6237723864,
+      "part": "joint",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 4187,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 2366326,
+          "second": 4187
+        },
+        {
+          "examples": {
+            "fixed": [
+              0,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reach": [
+              1,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_reach": [
+              1,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ]
+          },
+          "first": 4391,
+          "fixed": 3158,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 4476,
+          "new_reject": 0,
+          "old_fail": 3158,
+          "old_reach": 1318,
+          "old_reject": 0,
+          "overlapping": 2427380,
+          "second": 4391
+        }
+      ]
+    },
+    "memory": {
+      "d": 7,
+      "floor": 28,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 5331071472,
+      "part": "memory",
+      "sectors": [
+        {
+          "examples": {
+            "new_fail": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "new_reach": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "new_reject": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "old_reach": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "old_reject": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ]
+          },
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 4,
+          "new_reach": 4,
+          "new_reject": 4,
+          "old_fail": 4,
+          "old_reach": 4,
+          "old_reject": 4,
+          "overlapping": 2091011,
+          "second": 3926
+        },
+        {
+          "examples": {
+            "harmed": [
+              1,
+              [
+                16,
+                "D5",
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                18,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_fail": [
+              1,
+              [
+                16,
+                "D5",
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                18,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reach": [
+              0,
+              [
+                16,
+                "W5",
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                19,
+                "D5",
+                2,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reject": [
+              0,
+              [
+                16,
+                "W5",
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ]
+            ]
+          },
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 54,
+          "new_fail": 54,
+          "new_reach": 56,
+          "new_reject": 20,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 2101091,
+          "second": 3926
+        }
+      ]
+    },
+    "opening": {
+      "d": 7,
+      "floor": 28,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 11534588800,
+      "part": "opening",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 466944,
+          "second": 4187
+        },
+        {
+          "examples": {
+            "fixed": [
+              0,
+              [
+                -4,
+                "W5",
+                0,
+                "RX",
+                [
+                  [
+                    14,
+                    14
+                  ]
+                ],
+                "Z"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    12,
+                    10
+                  ],
+                  [
+                    13,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reach": [
+              1,
+              [
+                -7,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                -4,
+                "W5",
+                0,
+                "RX",
+                [
+                  [
+                    14,
+                    14
+                  ]
+                ],
+                "Z"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    12,
+                    10
+                  ],
+                  [
+                    13,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_reach": [
+              1,
+              [
+                -7,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ]
+          },
+          "first": 3926,
+          "fixed": 1662,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 3981,
+          "new_reject": 0,
+          "old_fail": 1662,
+          "old_reach": 2319,
+          "old_reject": 0,
+          "overlapping": 482736,
+          "second": 4391
+        }
+      ]
+    }
+  },
+  "joint": [
+    {
+      "after": 0,
+      "after_reach": 0,
+      "after_reject": 0,
+      "after_wrong": 0,
+      "batch": 2048,
+      "changed": 0,
+      "d": 7,
+      "fail": 0,
+      "fail_below": 0,
+      "faults": 30679,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 0,
+      "reject": 0,
+      "rescued": 0,
+      "seed": 54067,
+      "shots": 98304,
+      "wrong": 0
+    },
+    {
+      "after": 1,
+      "after_reach": 1,
+      "after_reject": 1,
+      "after_wrong": 0,
+      "batch": 2048,
+      "changed": 0,
+      "d": 9,
+      "fail": 1,
+      "fail_below": 0,
+      "faults": 30996,
+      "harmed": 0,
+      "p": 3e-05,
+      "reach": 1,
+      "reject": 1,
+      "rescued": 0,
+      "seed": 54069,
+      "shots": 49152,
+      "wrong": 0
+    },
+    {
+      "after": 94,
+      "after_reach": 88,
+      "after_reject": 54,
+      "after_wrong": 40,
+      "batch": 2048,
+      "changed": 47,
+      "d": 7,
+      "fail": 135,
+      "fail_below": 73,
+      "faults": 305885,
+      "harmed": 3,
+      "p": 0.0003,
+      "reach": 88,
+      "reject": 54,
+      "rescued": 44,
+      "seed": 54337,
+      "shots": 98304,
+      "wrong": 81
+    },
+    {
+      "after": 22,
+      "after_reach": 11,
+      "after_reject": 11,
+      "after_wrong": 11,
+      "batch": 2048,
+      "changed": 5,
+      "d": 9,
+      "fail": 27,
+      "fail_below": 16,
+      "faults": 311823,
+      "harmed": 0,
+      "p": 0.0003,
+      "reach": 11,
+      "reject": 11,
+      "rescued": 5,
+      "seed": 54339,
+      "shots": 49152,
+      "wrong": 16
+    },
+    {
+      "after": 692,
+      "after_reach": 454,
+      "after_reject": 286,
+      "after_wrong": 406,
+      "batch": 2048,
+      "changed": 98,
+      "d": 7,
+      "fail": 771,
+      "fail_below": 460,
+      "faults": 255662,
+      "harmed": 8,
+      "p": 0.001,
+      "reach": 454,
+      "reject": 286,
+      "rescued": 87,
+      "seed": 55037,
+      "shots": 24576,
+      "wrong": 485
+    },
+    {
+      "after": 544,
+      "after_reach": 164,
+      "after_reject": 164,
+      "after_wrong": 380,
+      "batch": 2048,
+      "changed": 21,
+      "d": 9,
+      "fail": 561,
+      "fail_below": 397,
+      "faults": 521574,
+      "harmed": 2,
+      "p": 0.001,
+      "reach": 164,
+      "reject": 164,
+      "rescued": 19,
+      "seed": 55039,
+      "shots": 24576,
+      "wrong": 397
+    }
+  ],
+  "live": [
+    {
+      "after": {
+        "d": 7,
+        "fail": 0,
+        "fail_below": 0,
+        "faults": 24892,
+        "p": 3e-05,
+        "reach": 0,
+        "reject": 0,
+        "seed": 84137,
+        "shots": 2049,
+        "wrong": 0
+      },
+      "before": {
+        "d": 7,
+        "fail": 0,
+        "fail_below": 0,
+        "faults": 24892,
+        "p": 3e-05,
+        "reach": 0,
+        "reject": 0,
+        "seed": 84137,
+        "shots": 2049,
+        "wrong": 0
+      },
+      "harmed": [],
+      "rescued": []
+    },
+    {
+      "after": {
+        "d": 9,
+        "fail": 0,
+        "fail_below": 0,
+        "faults": 20757,
+        "p": 3e-05,
+        "reach": 0,
+        "reject": 0,
+        "seed": 84139,
+        "shots": 1026,
+        "wrong": 0
+      },
+      "before": {
+        "d": 9,
+        "fail": 0,
+        "fail_below": 0,
+        "faults": 20757,
+        "p": 3e-05,
+        "reach": 0,
+        "reject": 0,
+        "seed": 84139,
+        "shots": 1026,
+        "wrong": 0
+      },
+      "harmed": [],
+      "rescued": []
+    },
+    {
+      "after": {
+        "d": 7,
+        "fail": 72,
+        "fail_below": 19,
+        "faults": 249755,
+        "p": 0.0003,
+        "reach": 81,
+        "reject": 49,
+        "seed": 84407,
+        "shots": 2052,
+        "wrong": 23
+      },
+      "before": {
+        "d": 7,
+        "fail": 75,
+        "fail_below": 22,
+        "faults": 249755,
+        "p": 0.0003,
+        "reach": 81,
+        "reject": 49,
+        "seed": 84407,
+        "shots": 2052,
+        "wrong": 26
+      },
+      "harmed": [],
+      "rescued": [
+        147,
+        1118,
+        1353
+      ]
+    },
+    {
+      "after": {
+        "d": 9,
+        "fail": 25,
+        "fail_below": 9,
+        "faults": 418241,
+        "p": 0.0003,
+        "reach": 17,
+        "reject": 16,
+        "seed": 84409,
+        "shots": 2052,
+        "wrong": 9
+      },
+      "before": {
+        "d": 9,
+        "fail": 25,
+        "fail_below": 9,
+        "faults": 418241,
+        "p": 0.0003,
+        "reach": 17,
+        "reject": 16,
+        "seed": 84409,
+        "shots": 2052,
+        "wrong": 9
+      },
+      "harmed": [],
+      "rescued": []
+    }
+  ],
+  "pairs7": {
+    "before": {
+      "d": 7,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 5331071472,
+      "part": "before",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 2091011,
+          "second": 3926
+        },
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 2091011,
+          "second": 3926
+        }
+      ]
+    },
+    "cross": {
+      "d": 7,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 11534588800,
+      "part": "cross",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 4187,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 449280,
+          "second": 3926
+        },
+        {
+          "examples": {},
+          "first": 4391,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 424320,
+          "second": 3926
+        }
+      ]
+    },
+    "joint": {
+      "d": 7,
+      "pairs": 6237723864,
+      "part": "joint",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 4187,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 2366326,
+          "second": 4187
+        },
+        {
+          "examples": {
+            "fixed": [
+              0,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reach": [
+              1,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_reach": [
+              1,
+              [
+                0,
+                0,
+                "I",
+                [
+                  [
+                    1,
+                    13
+                  ]
+                ],
+                "Y"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ]
+          },
+          "first": 4391,
+          "fixed": 3158,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 1318,
+          "new_reject": 0,
+          "old_fail": 3158,
+          "old_reach": 1318,
+          "old_reject": 0,
+          "overlapping": 2427380,
+          "second": 4391
+        }
+      ]
+    },
+    "memory": {
+      "d": 7,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 5331071472,
+      "part": "memory",
+      "sectors": [
+        {
+          "examples": {
+            "new_fail": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "new_reach": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "new_reject": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "old_reach": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ],
+            "old_reject": [
+              0,
+              [
+                18,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    10,
+                    12
+                  ],
+                  [
+                    11,
+                    11
+                  ]
+                ],
+                "XI"
+              ],
+              [
+                20,
+                "D5",
+                1,
+                "CX",
+                [
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ],
+                "XI"
+              ]
+            ]
+          },
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 4,
+          "new_reach": 4,
+          "new_reject": 4,
+          "old_fail": 4,
+          "old_reach": 4,
+          "old_reject": 4,
+          "overlapping": 2091011,
+          "second": 3926
+        },
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 2091011,
+          "second": 3926
+        }
+      ]
+    },
+    "opening": {
+      "d": 7,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 11534588800,
+      "part": "opening",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 466944,
+          "second": 4187
+        },
+        {
+          "examples": {
+            "fixed": [
+              0,
+              [
+                -4,
+                "W5",
+                0,
+                "RX",
+                [
+                  [
+                    14,
+                    14
+                  ]
+                ],
+                "Z"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    12,
+                    10
+                  ],
+                  [
+                    13,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "new_reach": [
+              1,
+              [
+                -7,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                -4,
+                "W5",
+                0,
+                "RX",
+                [
+                  [
+                    14,
+                    14
+                  ]
+                ],
+                "Z"
+              ],
+              [
+                3,
+                2,
+                "CX",
+                [
+                  [
+                    12,
+                    10
+                  ],
+                  [
+                    13,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ],
+            "old_reach": [
+              1,
+              [
+                -7,
+                "W5",
+                2,
+                "CX",
+                [
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    13
+                  ]
+                ],
+                "IY"
+              ],
+              [
+                0,
+                1,
+                "CX",
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ]
+                ],
+                "IY"
+              ]
+            ]
+          },
+          "first": 3926,
+          "fixed": 1662,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 2319,
+          "new_reject": 0,
+          "old_fail": 1662,
+          "old_reach": 2319,
+          "old_reject": 0,
+          "overlapping": 482736,
+          "second": 4391
+        }
+      ]
+    },
+    "outside": {
+      "d": 7,
+      "memory_locations": 14368,
+      "memory_rounds": 16,
+      "memory_variants": 103264,
+      "pairs": 10663453696,
+      "part": "outside",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 0,
+          "second": 3926
+        },
+        {
+          "examples": {},
+          "first": 3926,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 0,
+          "second": 3926
+        }
+      ]
+    }
+  },
+  "pairs9": {
+    "before": {
+      "d": 9,
+      "memory_locations": 28920,
+      "memory_rounds": 20,
+      "memory_variants": 215080,
+      "pairs": 23128318500,
+      "part": "before",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 7610845,
+          "second": 8466
+        },
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 7610845,
+          "second": 8466
+        }
+      ]
+    },
+    "cross": {
+      "d": 9,
+      "memory_locations": 28920,
+      "memory_rounds": 20,
+      "memory_variants": 215080,
+      "pairs": 49168148320,
+      "part": "cross",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 8913,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 1004224,
+          "second": 8466
+        },
+        {
+          "examples": {},
+          "first": 9226,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 978016,
+          "second": 8466
+        }
+      ]
+    },
+    "joint": {
+      "d": 9,
+      "pairs": 26128403280,
+      "part": "joint",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 8913,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 8416623,
+          "second": 8913
+        },
+        {
+          "examples": {
+            "fixed": [
+              0,
+              [
+                0,
+                0,
+                "RX",
+                [
+                  [
+                    0,
+                    18
+                  ]
+                ],
+                "Z"
+              ],
+              [
+                7,
+                0,
+                "RX",
+                [
+                  [
+                    0,
+                    18
+                  ]
+                ],
+                "Z"
+              ]
+            ],
+            "old_fail": [
+              0,
+              [
+                0,
+                0,
+                "RX",
+                [
+                  [
+                    0,
+                    18
+                  ]
+                ],
+                "Z"
+              ],
+              [
+                7,
+                0,
+                "RX",
+                [
+                  [
+                    0,
+                    18
+                  ]
+                ],
+                "Z"
+              ]
+            ]
+          },
+          "first": 9226,
+          "fixed": 150,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 150,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 8501926,
+          "second": 9226
+        }
+      ]
+    },
+    "memory": {
+      "d": 9,
+      "memory_locations": 28920,
+      "memory_rounds": 20,
+      "memory_variants": 215080,
+      "pairs": 23128318500,
+      "part": "memory",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 7610845,
+          "second": 8466
+        },
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 7610845,
+          "second": 8466
+        }
+      ]
+    },
+    "opening": {
+      "d": 9,
+      "memory_locations": 28920,
+      "memory_rounds": 20,
+      "memory_variants": 215080,
+      "pairs": 49168148320,
+      "part": "opening",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 1028424,
+          "second": 8913
+        },
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 1047604,
+          "second": 9226
+        }
+      ]
+    },
+    "outside": {
+      "d": 9,
+      "memory_locations": 28920,
+      "memory_rounds": 20,
+      "memory_variants": 215080,
+      "pairs": 46259406400,
+      "part": "outside",
+      "sectors": [
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 0,
+          "second": 8466
+        },
+        {
+          "examples": {},
+          "first": 8466,
+          "fixed": 0,
+          "harmed": 0,
+          "new_fail": 0,
+          "new_reach": 0,
+          "new_reject": 0,
+          "old_fail": 0,
+          "old_reach": 0,
+          "old_reject": 0,
+          "overlapping": 0,
+          "second": 8466
+        }
+      ]
+    }
+  },
+  "subsets": {
+    "extended": {
+      "after": 194796,
+      "after_reach": 189164,
+      "after_reject": 70276,
+      "after_wrong": 124520,
+      "changed": 81960,
+      "d": 7,
+      "delta": 19,
+      "examples": {
+        "after": [
+          3,
+          0,
+          0,
+          13
+        ],
+        "changed": [
+          3,
+          4,
+          0,
+          11264
+        ],
+        "fail": [
+          3,
+          0,
+          0,
+          13
+        ],
+        "harmed": [
+          3,
+          15,
+          0,
+          67
+        ],
+        "reach": [
+          3,
+          0,
+          0,
+          13
+        ],
+        "rescued": [
+          3,
+          4,
+          0,
+          11264
+        ]
+      },
+      "fail": 264152,
+      "fail_below": 184354,
+      "harmed": 3790,
+      "reach": 131630,
+      "reject": 72184,
+      "rescued": 73146,
+      "shots": 786432,
+      "wrong": 191968
+    },
+    "resident": {
+      "after": 206768,
+      "after_reach": 131630,
+      "after_reject": 72184,
+      "after_wrong": 134584,
+      "changed": 57384,
+      "d": 7,
+      "delta": 19,
+      "examples": {
+        "after": [
+          3,
+          0,
+          0,
+          13
+        ],
+        "changed": [
+          3,
+          4,
+          0,
+          11264
+        ],
+        "fail": [
+          3,
+          0,
+          0,
+          13
+        ],
+        "reach": [
+          3,
+          0,
+          0,
+          13
+        ],
+        "rescued": [
+          3,
+          4,
+          0,
+          11264
+        ]
+      },
+      "fail": 264152,
+      "fail_below": 184354,
+      "harmed": 0,
+      "reach": 131630,
+      "reject": 72184,
+      "rescued": 57384,
+      "shots": 786432,
+      "wrong": 191968
+    }
+  }
+}
