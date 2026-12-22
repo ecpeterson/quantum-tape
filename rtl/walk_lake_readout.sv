@@ -21,8 +21,15 @@ module walk_lake_readout #(
     input wire [2*M-1:0] reports,
     output wire [2*M-1:0] pins
 );
-    wire joined=walk && kind==1 && remaining>SLOT;
-    wire split=joined && remaining==SLOT+1;
+`ifdef WALK_LAKE_FAST
+    wire compact;
+    walk_lake_timing timing(.kind(kind),.count(count),.ops(ops),.compact(compact));
+`else
+    wire compact=0;
+`endif
+    wire [9:0] after_split=compact ? SLOT/2 : SLOT;
+    wire joined=walk && kind==1 && remaining>after_split;
+    wire split=joined && remaining==after_split+1;
     wire delayed=ops[5] && (ops[11:10]==3 || (count>1 && ops[23:22]==3));
     wire readout=walk && kind==2 && remaining==SLOT+1+(delayed ? 2*P : 0);
     wire [2:0] col=(now/(2*P))%7;

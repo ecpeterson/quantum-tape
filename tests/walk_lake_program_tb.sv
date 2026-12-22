@@ -1,6 +1,6 @@
 // Drive only external pins. Report the settled issue after every non-load
 // edge, including the one which commits the full sequence.
-module walk_lake_program_tb;
+module walk_lake_program_tb #(parameter CULTIVATION=0);
     reg clk=0, rst, load, din, advance, abort, head_in, mid_in;
     reg [3:0] checks_in;
     wire ready, fault, done, exhausted, aborted;
@@ -10,7 +10,8 @@ module walk_lake_program_tb;
     wire [1:0] attempt;
     wire [4:0] route;
     wire inverse, is_last, head, head_valid, check_valid;
-    walk_lake_program dut(.*);
+    wire [1:0] cultivation_limit;
+    walk_lake_program #(.CULTIVATION(CULTIVATION)) dut(.*);
     reg [10:0] pins;
     integer fd, n;
     string path;

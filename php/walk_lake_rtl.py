@@ -11,8 +11,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .walk_lake_channel import wire
-from .walk_lake_machine import outputs, packet
-from .walk_lake_pair import ReceiverTimeout, Run
+from .walk_lake_machine import fold_rows, outputs, packet, steps
+from .walk_lake_pair import ReceiverTimeout, Run, installed_timing
 from .walk_lake_pins import PinStream
 from .walk_lake_program import (
     CLIFFORD_ROUTES,
@@ -24,6 +24,7 @@ from .walk_lake_program import (
     Measure,
     Parity,
     Readout,
+    TakeT,
     When,
     issue,
     pack_sequence,
@@ -45,15 +46,22 @@ def compile_rtl(
     protected=False,
     reader_depth=None,
     gates=False,
+    cultivation=None,
     strips=None,
     turnout=None,
     flyby=False,
+    timing=None,
 ):
     if d not in range(7, 18, 2):
         raise ValueError("three upper planes require an odd distance from 7 through 17")
     build = Path(build or ROOT / "build" / "lake-rtl").resolve()
+    timing = installed_timing(timing, flyby=flyby)
+    # A simulator loads its ROM by relative path. Never overwrite the
+    # standard ROM when comparing executables from the same build tree.
+    if timing != "standard":
+        build = build / timing
     build.mkdir(parents=True, exist_ok=True)
-    write_rom(build / "walk_lake_layers.hex")
+    write_rom(build / "walk_lake_layers.hex", packed=timing != "standard")
     if type(depth) is not int or depth < 1:
         raise ValueError("positive FIFO depth required")
     spatial = spatial or protected
@@ -66,6 +74,20 @@ def compile_rtl(
             raise ValueError("forward port needs the protected 8/9-panel device")
         reader_params.append("-DWALK_LAKE_FLYBY")
         target += "-flyby"
+        if timing != "standard":
+            reader_params.append("-DWALK_LAKE_FAST")
+            target += "-" + timing
+        if timing == "short":
+            reader_params.append("-DWALK_LAKE_SHORT_SPLIT")
+    if cultivation is None:
+        cultivation = flyby and timing == "fast" and d == 7
+    if cultivation:
+        if not flyby or timing != "fast" or d != 7:
+            raise ValueError("cultivation requires the d=7 fast forward port")
+        from .walk_lake_cultivator_rtl import write_roms
+        write_roms(build)
+        reader_params.append("-DWALK_LAKE_CULTIVATION")
+        target += "-cultivation"
     if turnout is not None:
         if (not protected or strips is not None or len(turnout) != 2 or
                 any(type(n) is not int or n < 7 or n * (2*d+2) > 65535 for n in turnout)):
@@ -254,6 +276,7 @@ class RTLRun(Run):
         gate_log=None,
         turnout=None,
         flyby=False,
+        timing=None,
         spatial=False,
         protected=False,
         upset=False,
@@ -265,7 +288,7 @@ class RTLRun(Run):
         exact=False,
         **kwargs,
     ):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, timing=installed_timing(timing, flyby=flyby), **kwargs)
         self.flyby = flyby
         if flyby:
             if not protected or turnout is not None or self.ch.motion:
@@ -333,6 +356,9 @@ class RTLRun(Run):
             self.check("prefetch", (valid, prepared), (1, self.prepared[1]))
 
     def _execute(self, images, coins, strikes, *, legacy):
+        cultivated = isinstance(images[0], TakeT) and images[0].supply == "cultivated"
+        if cultivated and (not self.flyby or self.timing != "fast" or self.d != 7):
+            raise ValueError("cultivation requires the d=7 fast forward port")
         executable = self.executable or compile_rtl(
             self.d,
             self.ch.ca.phase,
@@ -341,6 +367,7 @@ class RTLRun(Run):
             protected=self.protected,
             turnout=self.turnout,
             flyby=self.flyby,
+            timing=self.timing,
             strips=self.ch.motion.layout if self.ch.motion else None,
         )
         payload = pack_sequence(im.to_bytes() for im in images)
@@ -526,15 +553,29 @@ class RTLRun(Run):
                 return [value]
         return super().layer(ops)
 
-    def _physical(self, cmd, meters):
+    def _physical(self, cmd, meters, *, folded=False):
         c = self.ch
         first = len(c.hits)
         k = len(c.sources)
         nr = len(c.readers)
         old = len(c.changes)
         ops = list(layer_ops(*cmd))
+        if (self.current[0] == 34 and isinstance(self.image, TakeT)
+                and self.image.supply == "cultivated" and cmd[0] == 0 and cmd[1] == 5):
+            # PREP 0x820 here means attach the open F0, with no new reset
+            # or launch delay. RTL folds the station's reported face into
+            # the first contraction. Undo that XOR on the stimulus side.
+            self.check("station attachment", (cmd[2] >> 48) & 4095, 0x820)
+            self.check("station slot", ops.pop(), ("prep", "T", "F0"))
+            face = self.ch.sources[-1]["correct_checks"]
+            self.pins.capture(c.t, "F0", ((x // 2, y // 2) for x, y in face), ())
         old_meter_count = len(self.local_meters or ())
+        # The hardware obtains this flag from its own installed layer ROM.
+        # Check both halves against the independent reference schedule.
+        self.folded = self.packed and cmd[1] <= 2 and bool(cmd[2] >> 95)
+        self.check("shared split guard", self.folded, folded)
         records = self.layer(ops)
+        self.folded = False
         for op, record in zip(ops, records):
             meters[int(op[2][0] in "DV")].append(record)
         source = 0
@@ -591,6 +632,46 @@ class RTLRun(Run):
         _, cmd = self._read("M")
         self.check("exhaustion probe", cmd[1], 1)
         self._memory(cmd)
+
+    def _cultivated_issue(self, attempt, block, pc):
+        super()._cultivated_issue(attempt, block, pc)
+        self._verify_frames()
+        _, (req, trial, b, addr, regs, route, inv, fid, hv, _, cv, check, dest) = self._read("I")
+        self.check("cultivation issue", (req, trial, b, addr, regs, route, inv, hv, dest),
+                   (0, attempt, block, pc, 0, 0, 0, 0, 0))
+        if block == 34:
+            self.check("accepted port", (cv, check), (1, 0))
+        else:
+            self.check("empty factory", fid, 11)
+        self.current = (b, route, fid)
+
+    def _cultivate(self, i, reports, expected):
+        from .walk_lake_cultivation_live import LAP
+        from .walk_lake_cultivation_source import Readout
+        from .walk_lake_cultivation_install import installed
+        from .walk_lake_cultivator_rtl import compile_station, pin_rows
+
+        _, cmd = self._read("M")
+        self.check("station lap", cmd, [LAP, 0])
+        self._send(pin_rows(reports, compile_station(installed()).taps))
+        self._memory(cmd)
+        if self.ch.ca.rejected:
+            # No station decision may retire after a data-plane abort.
+            raise ReceiverTimeout
+        _, (early, _, _, _) = self._read("P")
+        self.check("station fence", early, 0)
+        _, (value, fix, regs, data, known, prepared, valid, boundary,
+            done, exhausted, mid, face, detectors) = self._read("V")
+        got = Readout(detectors, value >> 1, face)
+        self.check("station reports", got, expected)
+        last = not got.accepted and i + 1 == self.image.limit
+        self.check("station decision", (value & 1, fix, regs, done, exhausted, mid, valid),
+                   (int(got.accepted), 0, 0, last, last, self.mid, 0))
+        self.frames = data, known, prepared, valid
+        self._verify_frames()
+        self.current = None
+        self.attempt_no = i + int(not got.accepted)
+        return got
 
     def _issue(self, block, head, checks=None):
         self._verify_frames()
@@ -699,7 +780,7 @@ class RTLRun(Run):
         block, route, fid = self.current
         # A HOLD on an uninitialized factory has no live signs or inputs.
         factory = "EMPTY" if fid == 11 and left == "EMPTY" else FACTORY[fid]
-        fused = (choose is not None and block != 46) or block == 43
+        fused = (choose is not None and block != 46) or (block == 43 and left == "INIT")
         self.check("factory", factory, "INIT+NARROW" if fused else left)
         if block == 46:
             self.check("parity reader", route, int(self.image.direct))
@@ -725,13 +806,17 @@ class RTLRun(Run):
             else:
                 name = CLIFFORD_ROUTES[route] or "WAIT"
             self.check("data", name, CX04 if right == "CX" else right)
-        left = factory
+        left = "INIT" if self.packed and fused else factory
+        folded = (fold_rows(left, steps(left, packed=True))
+                  if self.packed and right == "WAIT" else set())
+        layer_index = 0
         start = c.t
         meters = [[], []]
         while True:
             tag, cmd = self._read("LMPA")
             if tag == "L":
-                self._physical(cmd, meters)
+                self._physical(cmd, meters, folded=layer_index in folded)
+                layer_index += 1
             elif tag == "A":
                 n, count, word = cmd
                 self.check("strip reservation", n, c.motion.reserve)
@@ -751,8 +836,9 @@ class RTLRun(Run):
                 raise ReceiverTimeout
         self.check("terminal probe", c.terminal_tick is not None, finish)
         packets = []
+        prefetched = "HOLD" if self.packed else "NARROW"
         for name, ms, estimate in zip(
-            ("NARROW" if fused else left, right), meters, (f, d), strict=True
+            (prefetched if fused else left, right), meters, (f, d), strict=True
         ):
             slots = outputs(name)
             masks = [wire(c.active[q], s) for s in (0, 1) for q in slots]
@@ -764,6 +850,7 @@ class RTLRun(Run):
                         [v[lane] for v in ms],
                         dict(zip(slots, bits[: len(slots)], strict=True)),
                         dict(zip(slots, bits[len(slots) :], strict=True)),
+                        packed=self.packed,
                     )
                 )
             self.check(f"{name} packet", estimate, pair[1])

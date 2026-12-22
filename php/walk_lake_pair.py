@@ -10,6 +10,7 @@ from .walk_lake_machine import (
     DIRECT,
     PARITY,
     carry_gate,
+    fold_rows,
     hadamard_byproduct,
     inputs,
     outputs,
@@ -68,12 +69,32 @@ class ReceiverTimeout(Exception):
     """An open chain has no closing face. Its frame is undefined."""
 
 
+TIMINGS = ("standard", "fast", "short")
+
+
+def installed_timing(timing, *, flyby):
+    """Use the same schedule for a new job, its ROM and its live decoder."""
+    if timing is None:
+        return "fast" if flyby else "standard"
+    if timing not in TIMINGS:
+        raise ValueError("unknown timing profile")
+    if timing != "standard" and not flyby:
+        raise ValueError("fast/short timing requires the forward-only port (--flyby)")
+    return timing
+
+
 class Run:
     def __init__(
-        self, d=7, p=2e-6, seed=1, *, phase=0, trace=None, strike=False, input_label=0, strips=None
+        self, d=7, p=2e-6, seed=1, *, phase=0, trace=None, strike=False, input_label=0, strips=None,
+        timing="standard",
     ):
         if type(input_label) is not int or not 0 <= input_label < 32:
             raise ValueError("expected a five-bit simulator input")
+        if timing not in TIMINGS or timing != "standard" and (strips or d not in range(7, 18, 2)):
+            raise ValueError("invalid timing or unsupported fast calendar")
+        self.timing = timing
+        self.packed = timing != "standard"
+        self.folded = False
         self.input_label = input_label
         self.read_raw = None
         self.d, self.p, self.seed = d, p, seed
@@ -104,7 +125,11 @@ class Run:
         kind = ops[0][0]
         self.acquired = None
         if kind == "join":
-            masks = c.join(ops)
+            # In a shared guard the pair stays together through the last
+            # delayed link, then the two separate patches finish the walk
+            # to the preplanned X/Z read. Only 'short' moves other events.
+            half = self.folded or self.timing == "short"
+            masks = c.join(ops, guard=c.h // 2 if half else c.h)
         elif kind == "read":
             # An ordinary final walk on the Y input supplies expansion
             # signs. Retire the upstream X patch at this same cut.
@@ -114,7 +139,8 @@ class Run:
                 wire(c.active[q], "ZX".index(b)) if b != "Y" else None
                 for _, b, q in reads
             ]
-            c.span(c.h, read={q: b for _, b, q in reads if b != "Y"})
+            before = c.h // 2 if self.folded else c.h
+            c.span(before, read={q: b for _, b, q in reads if b != "Y"})
             for i, (_, b, q) in enumerate(reads):
                 if b == "Y":
                     masks[i] = c.read_y(q, self.rng.getrandbits(62))
@@ -140,9 +166,10 @@ class Run:
                     (shot,) = sample(
                         self.d, b, self.p, self.rng.getrandbits(62), seed_z=int(strike)
                     )
-                    if q[0] + str((int(q[1]) + 1) % 7) in c.active or shot.rounds > c.h:
+                    runway = 2 * (self.d + 1) if self.packed else c.h
+                    if q[0] + str((int(q[1]) + 1) % 7) in c.active or shot.rounds > runway:
                         raise ValueError("occupied launch runway")
-                    c.span(c.h)
+                    c.span(runway)
                     c.source(q, b, shot)
                     if strike:
                         self.strike = False
@@ -207,14 +234,17 @@ class Run:
         if set(inputs(left) + inputs(right)) != c.active.keys():
             raise ValueError(f"invalid inputs to {left}/{right}")
         signs = [[], []]
-        layers = [steps(left), physical_steps(right)]
+        layers = [steps(left, packed=self.packed), physical_steps(right)]
+        folded = fold_rows(left, layers[0]) if self.packed and right == "WAIT" else set()
         # Only the common prefix of the consumer exists until choose().
         deadline = 2 if right in DIRECT else 3
         if choose:
             layers[1] = layers[1][:deadline]
         parity = right in PARITY
-        fused = (choose is not None and not parity) or right == "TAKE"
-        if fused:
+        # An exclusive single-state source can deliver D5 without
+        # starting another five-wire factory while TAKE consumes it.
+        fused = (choose is not None and not parity) or (right == "TAKE" and left == "INIT")
+        if fused and not self.packed:
             # Begin the next independent factory as the dock consumes D5.
             # Its first route overlaps the data return, on the other ring.
             layers[0] += [[], []] + steps("NARROW")
@@ -232,7 +262,9 @@ class Run:
                     ops = [op for _, op in queue]
                     if c.motion and kind == "join" and any(op[1] == "X" for op in ops):
                         c.align(ops)
+                    self.folded = index in folded
                     records = self.layer(ops)
+                    self.folded = False
                     if c.ca.rejected:
                         raise ReceiverTimeout
                     if kind != "prep":
@@ -255,7 +287,8 @@ class Run:
         if c.ca.rejected:
             raise ReceiverTimeout
         packets = []
-        for name, ms in zip(("NARROW" if fused else left, right), signs):
+        prefetched = "HOLD" if self.packed else "NARROW"
+        for name, ms in zip((prefetched if fused else left, right), signs):
             x, z = [{q: wire(c.active[q], s) for q in outputs(name)} for s in (0, 1)]
             masks = list(x.values()) + list(z.values())
             pair = []
@@ -266,6 +299,7 @@ class Run:
                         name,
                         [v[lane] for v in ms],
                         *({q: frame[m] for q, m in axis.items()} for axis in (x, z)),
+                        packed=self.packed,
                     )
                 )
             packets.append(pair)
@@ -274,7 +308,7 @@ class Run:
             {
                 "start": start,
                 "stop": stop,
-                "left": "INIT+NARROW" if fused else left,
+                "left": "INIT+NARROW" if fused and not self.packed else left,
                 "right": right,
                 "packets": packets,
             }
@@ -315,16 +349,18 @@ class Run:
                 for lane in (0, 1)
             ]
 
-        if self.prepared is None:
+        if self.prepared is None and not self.packed:
             play("INIT")
             play("NARROW")
         else:
-            # FIX already executed INIT and NARROW on the factory. Keep
-            # issuing the computer's first two instructions, even on a hot
-            # start. The HOLD packets are in post-NARROW coordinates.
-            before = self.prepared
+            # A binary permutation fixes |+>^5. The fast schedule prepares
+            # the five outputs directly, including on a cold start. Attribute
+            # their physical discrepancies to the *output* of route one.
+            # Keep both computer issues, including predicates on retries.
+            cold = self.prepared is None
+            before = [0, 0] if cold else self.prepared
             self.prepared = None
-            first = play("HOLD")
+            first = play("INIT" if cold else "HOLD")
             second = play("HOLD")
             combined = [
                 a ^ b ^ c for a, b, c in zip(before, first, second, strict=True)
@@ -447,6 +483,9 @@ class Run:
                     result = self._adaptive(image, terminal)
                 elif isinstance(image, Clifford):
                     result = self._clifford(image, terminal)
+                elif isinstance(image, TakeT) and image.supply == "cultivated":
+                    from .walk_lake_cultivation_live import acquire
+                    result = acquire(self, terminal)
                 else:
                     result = self._program(coin, terminal=terminal, legacy=legacy)
             except ReceiverTimeout:
@@ -765,6 +804,17 @@ class Run:
                 self.h_meters = None
         return {"exhausted": False, "actual": None, "installed": None}
 
+    def _cultivate(self, attempt, reports, expected):
+        """Advance the data ring through one independent station attempt."""
+        from .walk_lake_cultivation_live import LAP
+        self.ch.span(LAP)
+        return expected
+
+    def _cultivated_issue(self, attempt, block, pc):
+        self.issues.append(dict(t=self.ch.t, block=block, pc=pc, before=0, after=0,
+                                supply="cultivated", attempt=attempt,
+                                checks=0 if block == 34 else None))
+
     def _program(self, coin, *, terminal, legacy):
         for _ in range(self.image.limit):
             out, factory, port, head, syndrome = self.attempt()
@@ -911,7 +961,14 @@ if __name__ == "__main__":
                         default=Strips().lengths, help="physical panel counts, at least seven per strip")
     layout.add_argument("--continuous", action="store_true",
                         help="legacy seven-panel rings with fully coupled rows")
+    parser.add_argument("--timing", choices=TIMINGS,
+                        help="defaults to fast with --flyby and standard elsewhere. "
+                             "Use standard for gallery recordings, short for shorter split waits.")
     args = parser.parse_args()
+    try:
+        args.timing = installed_timing(args.timing, flyby=args.flyby)
+    except ValueError as exc:
+        parser.error(str(exc))
     args.protected |= args.flyby or args.turnout is not None
     args.spatial |= args.protected
     backend = Run
@@ -923,7 +980,7 @@ if __name__ == "__main__":
         backend = partial(RTLRun, spatial=args.spatial, protected=args.protected, flyby=args.flyby,
                           turnout=tuple(args.turnout) if args.turnout else None)
     simulation = backend(
-        p=args.p, seed=args.seed, strike=args.strike, input_label=args.input_label,
+        p=args.p, seed=args.seed, strike=args.strike, input_label=args.input_label, timing=args.timing,
         strips=None if args.continuous or args.turnout or args.flyby else Strips(tuple(args.lengths))
     )
     payload = args.request.read_bytes()
@@ -950,7 +1007,9 @@ if __name__ == "__main__":
         layout_run = dict(simulation.record(), d=simulation.d, timers=c.cal.timers, terminal=c.t)
         ports = apertures(layout_run)
         for port in ports:
-            port["wait"] = port["join"] - port["birth"] - 3*c.h
+            local_guard = c.h // 2 if args.timing == "short" else c.h
+            port["wait"] = port["join"] - port["birth"] - 2*c.h - local_guard
+        summary["timing"] = args.timing
         summary["flyby"] = dict(lengths=[n for n in LENGTHS for _ in range(2)], apertures=ports)
     if args.turnout:
         from .walk_lake_turnout import schedule

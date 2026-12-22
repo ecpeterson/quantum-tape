@@ -9,7 +9,7 @@ How much of a quantum computer can run from a serial program? This repository co
 | Open a simulator | What to try | Guide |
 |---|---|---|
 | [Pattison–Haah–Preskill companion](https://ecpeterson.github.io/quantum-tape/) | Change the noise settings, run a circuit on the ring or teleportation grid and inspect Steane recovery. | [Paper companion](docs/paper.md) |
-| [Walking surface-code processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) | Follow a Bell handoff across a two-panel opening as the factory and computer keep moving. | [Five programs and nine recordings](docs/gallery.md) |
+| [Walking surface-code processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) | Follow a Bell handoff across a two-panel opening as the factory and computer keep moving. | [Six programs and eleven recordings](docs/gallery.md) |
 
 Each page runs locally in your browser after a download of a few tens of megabytes. The paper companion includes a Python runtime for new simulations. The walking viewer replays recorded experiments and lets you download their input programs.
 
@@ -39,6 +39,10 @@ The first simulator accompanies Pattison, Haah and Preskill's [Fault-tolerant qu
 
 At distance seven this layout uses 28 cross-module quantum links. Each site in the walking grid has at most four neighbors. The [connectivity comparison](docs/walking-lake-aperture.md#what-the-switch-costs) explains the tradeoff with the earlier switched loops.
 
+New forward runs default to [fast timing](docs/walking-lake-program-timing.md), which takes 183,792 rounds for this handoff. The recordings retain the original 248,080-round schedule. Both use the same 18-byte program and 15-to-1 factory.
+
+The [cultivation station](docs/walking-lake-cultivation.md) gives the fast distance-seven processor a second way to supply a checked T state. A program can select raw injection, 15-to-1 distillation or cultivation. In the cultivation example the station prepares the state on two existing factory panels, checks 304 local measurements and hands a moving patch to the decoder. [Watch a Y fault reach the walking decoder](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=127&sub=4) or [follow a rejected seed through retry](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=116&sub=3). Both recordings of the [direct T program](docs/walking-lake-cultivation.md#run-the-program) use 9,184 walking rounds.
+
 ## Follow a fault through an autocorrected T
 
 [![The direct T program, its moving patches and the D4 correction at tick 2,944](docs/walking-processor.png)](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRaw&t=2944&view=trail&scale=log&span=112&cam=lab)
@@ -54,7 +58,7 @@ Two [control regressions](docs/walking-lake-protected.md#protecting-raw-measurem
 | Question | Evidence and limits |
 |---|---|
 | What is simulated from the paper? | [Ring and grid scope](docs/paper.md#scope-of-the-simulation) describes the code blocks, control streams and physical faults. Some fault-tolerant gadgets enter as assumptions. |
-| What was checked at the port? | All nine recordings use protected RTL. [Controller tests](tests/test_walk_lake_flyby_control.py) cover all 32 companion instructions. [Physical tests](tests/test_walk_lake_flyby_physical.py) check gates and pin addresses. [Decoder tests](tests/test_walk_lake_flyby_spatial.py) follow live state after the split. |
+| What was checked at the port? | All eleven recordings use protected RTL. [Controller tests](tests/test_walk_lake_flyby_control.py) cover all 32 companion instructions. [Physical tests](tests/test_walk_lake_flyby_physical.py) check gates and pin addresses. [Decoder tests](tests/test_walk_lake_flyby_spatial.py) follow live state after the split. |
 | What runs in software? | The quantum noise model and [station matching](docs/walking-lake-buffer-bound.md) run in Python. The moving decoder, program control and frame updates run in RTL. An ideal terminal probe scores the output. |
 | How can this fail? | [Three faults in the Y reader](docs/walking-lake-reader-witness.md) can leave an undetected Z on D2 with the bounded solver. The weighted solver corrects that record. [Additional witnesses](tests/test_walk_lake_reader_witness.py) reach distance 17. A [paired comparison](docs/walking-lake-reader-witness.md#paired-random-reader-records) covers 16,384 additional reader records. These station tests give no processor error-rate estimate. |
 | Does the design scale? | [The conditional argument](docs/walking-lake-adaptive.md) assumes faithful classical operations and specified noise and geometry. [Fault injection](docs/walking-lake-protected.md) tests particular controller faults. The 100 MHz budget is a simulation assumption. A raw T seed or a single round of distillation leaves a separate error floor. |

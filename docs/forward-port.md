@@ -61,7 +61,7 @@ result leaves the second measurement outstanding. Let $H=328$ rounds.
    F0,W0 and ZZ on W5,W6. Read F0,W0 in Z and W6,W5 in X. The signed
    results determine the frame of D5.
 
-At $d=7$, for example, the two laps take 128 and 144 rounds. If the
+At $d=7$ the two laps take 128 and 144 rounds. With the default [fast schedule](walking-lake-program-timing.md), the reference handoff reaches the port at round 140,320, splits at 140,336 and settles at 140,664. In the original gallery example, if the
 local joins finish their guard at 201,240, both modules walk another
 136 rounds, join at 201,376, split at 201,392 and settle at 201,720.
 

@@ -12,6 +12,15 @@ unittests and fails on a missing suite, a skipped test, or Python with
 assertions disabled. The [scaled decoder tests](../tests/test_walk_lake_proof.py)
 also run under ordinary unittest discovery.
 
+For the [experimental schedules](walking-lake-program-timing.md#evidence-and-limits), this runner also checks [the compiler](../tests/test_walk_lake_compiler_timing.py), [signs and geometry changes](../tests/test_walk_lake_fast_timing.py) and [three rejection witnesses](../tests/test_walk_lake_timing_witness.py). The RTL runner covers [packed ROMs](../tests/test_walk_lake_fast_factory.py) and [both timing profiles](../tests/test_walk_lake_timing_rtl.py). Earlier chart changes remain a proof obligation.
+
+The [cultivation study](walking-lake-cultivation.md) has separate tests for
+[the non-Clifford seed](../tests/test_walk_lake_cultivation_seed.py),
+[the CSS cut](../tests/test_walk_lake_cultivation.py) and
+[scripted arrivals](../tests/test_walk_lake_cultivation_port.py). The [prefix trajectories](../tests/test_walk_lake_cultivation_prefix.py), [escape fault masks](../tests/test_walk_lake_cultivation_masks.py) and [live transfer](../tests/test_walk_lake_cultivation_live.py) run on the installed circuit. The RTL suite also exercises [local commands and voting](../tests/test_walk_lake_cultivator.py), [controller feedback](../tests/test_walk_lake_cultivation_rtl.py) and [uncompressed device pins](../tests/test_walk_lake_device_replay.py). These checks concern one finite device. They give no asymptotic cultivation bound.
+The full escape fault sweep requires the external reference generator and
+runs separately from the proof checks.
+
 For [the spatial RTL](walking-lake-spatial.md), also run the Icarus tests and the live program comparison below. They check the embedding of the same rule into moving banks, including promotion, signs, pitch crossings and FIFO order. Controller waits do not count as noiseless physical memory steps in the argument. Any future schedule that inserts extra comparisons needs an explicit circuit and decoder history for them.
 
 ```sh

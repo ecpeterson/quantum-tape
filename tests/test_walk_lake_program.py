@@ -133,7 +133,7 @@ class RequestTests(unittest.TestCase):
                 (b"\xc5\x00", b"\xc0\x40", b"\xc3\x60", b"\xc4\x80", b"\xc4\x03"),
             ),
             (When, (b"\xdf\x00", b"\xd4\x08")),
-            (TakeT, (b"\xe3", b"\xe4")),
+            (TakeT, (b"\xe3", b"\xe7", b"\xe8")),
         ):
             for body in bodies:
                 with self.assertRaises(ValueError):

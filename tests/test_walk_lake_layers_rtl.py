@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 HAVE = all(find_spec(k) for k in ("stim", "numpy", "pymatching"))
 if HAVE:
+    from php.walk_lake_aperture import PAIR
     from php.walk_lake_machine import columns, inputs, outputs, physical_steps, steps
     from php.walk_lake_program import CLIFFORD_ROUTES, Measure, Readout
     from php.walk_lake_rom import FACTORY, write_rom
@@ -19,15 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SLOTS = [f"{row}{q}" for row in "FWDV" for q in range(7)]
 
 
-def layers(left, right):
+def layers(left, right, *, packed=False):
     """Yield (valid/early/finished, ops, sign bit -> (lane, column))."""
     fused = left == "INIT+NARROW"
     if fused:
-        left = "NARROW"
-    factory = steps(left)
+        left = "HOLD" if packed else "NARROW"
+    factory = steps(left, packed=packed)
     if fused:
-        factory = steps("INIT") + [[], []] + factory
-    maps = [columns(left), columns(right)]
+        factory = steps("INIT") if packed else steps("INIT") + [[], []] + factory
+    maps = [columns(left, packed=packed), columns(right)]
     meters = [iter(m[0]) for m in maps]
     for i, pair in enumerate(zip_longest(factory, physical_steps(right), fillvalue=[])):
         if (right in ("FIX0", "FIX1", "PAR0", "PAR1") and i == 3) or (
@@ -51,7 +52,14 @@ def layers(left, right):
                         for channel in channels:
                             bit = 3 * SLOTS.index(a) + channel
                             inputs[bit] = lane, mask
-            if ops:
+            if packed and PAIR in ops:
+                # Split the port row, retaining the local companions and
+                # their meter columns in their original relative order.
+                bit = 3 * SLOTS.index(PAIR[2]) + 2
+                meter = inputs.pop(bit)
+                yield 1, [op for op in ops if op != PAIR], inputs
+                yield 1, [PAIR], {bit: meter}
+            elif ops:
                 yield 1, ops, inputs
     outputs = {}
     for lane, (_, x, z) in enumerate(maps):
@@ -65,16 +73,20 @@ def layers(left, right):
     HAVE and which("iverilog") and which("vvp"), "walk extras and Icarus"
 )
 class LakeLayersRTL(unittest.TestCase):
+    packed = False
+
     @classmethod
     def setUpClass(cls):
         temp = TemporaryDirectory()
         cls.addClassCleanup(temp.cleanup)
         cls.exe = Path(temp.name) / "layers"
-        rom = write_rom(cls.exe.with_suffix(".hex"))
+        rom = write_rom(cls.exe.with_suffix(".hex"), packed=cls.packed)
+        defines = ["-DWALK_LAKE_FLYBY", "-DWALK_LAKE_FAST"] if cls.packed else []
         subprocess.run(
             [
                 "iverilog",
                 "-g2012",
+                *defines,
                 "-s",
                 "walk_lake_layers_tb",
                 f'-Pwalk_lake_layers_tb.ROM_FILE="{rom}"',
@@ -113,7 +125,15 @@ class LakeLayersRTL(unittest.TestCase):
                 right = CLIFFORD_ROUTES[route] or "WAIT"
             selected = False
             first = 1
-            for state, ops, masks in layers(left, right):
+            plan = list(layers(left, right, packed=self.packed))
+            folded = set()
+            if self.packed and route == 0 and 2 <= block <= 31:
+                # Infer eligible *issued* pairs without consulting any
+                # ROM markers or the compiler's fold selection helper.
+                for i, ((_, a, _), (_, b, _)) in enumerate(zip(plan, plan[1:])):
+                    if a and b and a[0][0] == "join" and b[0][0] == "read":
+                        folded.update((i, i + 1))
+            for i, (state, ops, masks) in enumerate(plan):
                 pins = [
                     block,
                     route,
@@ -136,7 +156,7 @@ class LakeLayersRTL(unittest.TestCase):
                         clear |= 1 << bit
                         if value >> bit & 1:
                             delta[lane] ^= mask
-                    expected.append((left, state, ops, *delta, clear))
+                    expected.append((left, state, ops, *delta, clear, i in folded))
                 if state == 2:
                     selected = True
         path = self.exe.with_suffix(".txt")
@@ -153,6 +173,9 @@ class LakeLayersRTL(unittest.TestCase):
             fid, state, kind, n, data, fs, ds, clear = (
                 int(x, 16) for x in line.split()[1:]
             )
+            folded = bool(n <= 2 and data >> 95)
+            if folded:
+                data ^= 1 << 95
             ops = []
             for _ in range(n):
                 op = ("prep", "join", "read")[kind]
@@ -165,12 +188,12 @@ class LakeLayersRTL(unittest.TestCase):
                     ops.append((op, basis, a, b) if op == "join" else (op, basis, a))
                 data >>= 12
             self.assertEqual(data, 0, row)
-            self.assertEqual((FACTORY[fid], state, ops, fs, ds, clear), target, row)
+            self.assertEqual((FACTORY[fid], state, ops, fs, ds, clear, folded), target, row)
 
     def test_all_factory_data_pairs(self):
         fixtures = [
             (0, 0, 0, 0, "INIT"),
-            (1, 0, 0, 0, "NARROW"),
+            (1, 0, 0, 0, "HOLD" if self.packed else "NARROW"),
             (2, 0, 0, 0, "T+Y"),
             (3, 1, 0, 0, "S+NARROW"),
             (3, 0, 0, 0, "DUMP+NARROW"),
@@ -277,7 +300,7 @@ class LakeLayersRTL(unittest.TestCase):
         ]
         cases += [
             (0, 1, 0, 0, 0, 0, "INIT"),
-            (1, 0, 0, 0, 0, 0, "NARROW"),
+            (1, 0, 0, 0, 0, 0, "HOLD" if self.packed else "NARROW"),
             (3, 0, 0, 0, 0, 0, "DUMP+NARROW"),
             (31, 0, 1, 0, 0, 0, "S"),
             (31, 0, 0, 0, 0, 0, "DUMP"),

@@ -106,7 +106,7 @@ function configureProgram(){
   if(!R.attempts)$("block").parentElement.style.display="none";
   else $("block").parentElement.style.display="";
   feedback.configure();
-  for(const [j,attempt] of (R.attempts||[]).entries()){
+  for(const [j,attempt] of (R.cultivation?[]:R.attempts||[]).entries()){
     const line=document.createElement("div");
     line.className="trip";
     line.innerHTML='<b data-id="A'+(j+1)+'">Try '+(j+1)+'</b>';
@@ -174,6 +174,8 @@ function updateProgram(){
   return curr;
 }
 function phaseTitle(step){
+  if(R.cultivation&&t===R.sources[0].t)return "Cultivation accepted · F0 enters the walking decoder";
+  if(R.cultivation&&step.block===47)return cultivation.title();
   if(R.requests&&t===R.stop)return R.readout?"Readout released after drain":"Final frame after drain";
   if(R.requests&&t===R.terminal)return R.readout?"Walking stops · terminal probe":"Walking stops · known frame updated";
   if(t>R.terminal)return "Final drain";
@@ -266,6 +268,12 @@ function band(){
       affected.add(group(joint.a));affected.add(group(joint.b));
     }
     for(const i of affected)fill(a,b,i,"#93dfc3","Align");
+  }
+  if(blocks[instruction].block===47){
+    const launch=stop-R.cultivation.gates.length/6;
+    fill(start,launch,0,"#c5d7e7","Wait for F0 departure slot");
+    fill(launch,stop,0,violet,"Cultivate");
+    fill(start,stop,1,"#98d9cd","Walking memory");
   }
   const ops=new Map();
   for(const [i,p] of R.life.entries()){

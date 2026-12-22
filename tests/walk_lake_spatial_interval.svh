@@ -63,6 +63,9 @@ task automatic interval;
 `ifdef WALK_LAKE_PINS
                         && !dut.pin_pending
 `endif
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                        && !handoff_pending
+`endif
                         ) begin
                 row_count=limit_rows((next_t<until_t ? next_t : until_t)-now);
                 // All metadata hops still take real RTL edges. Account

@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from .walk_lake_machine import columns, steps
+from .walk_lake_machine import columns, fold_rows, steps
 from .walk_lake_program import H4, ROUTES, Measure, Readout
 
 # Directory addresses shared with walk_lake_layers.sv. The data lane uses
@@ -48,18 +48,22 @@ def _slot(q):
     return 7 * "FWDV".index(q[0]) + int(q[1])
 
 
-def _rows(name):
+def _rows(name, *, packed=False):
+    if packed and name == "INIT+NARROW":
+        name = "INIT"  # Keep directory ID 12 for the outgoing live packet.
     if name == "INIT+NARROW":
         layers = steps("INIT") + [[], []] + steps("NARROW")
         name = "NARROW"  # INIT has no meters
     else:
-        layers = steps(name)
-    masks = iter(columns(name)[0])
-    for layer in layers:
+        layers = steps(name, packed=packed)
+    masks = iter(columns(name, packed=packed)[0])
+    folded = fold_rows(name, layers) if packed else set()
+    for index, layer in enumerate(layers):
         if len(layer) > 5:
             raise ValueError("too many operations on one lane")
         # count[2:0], kind[4:3], 5 x {basis,b,a} then 5 x packet column.
-        row = len(layer)
+        # Bit 135 lies above the five meter columns. Both halves carry it.
+        row = len(layer) | (int(index in folded) << 135)
         for i, (kind, basis, a, *rest) in enumerate(layer):
             if kind != layer[0][0]:
                 raise ValueError("mixed layer kinds")
@@ -77,12 +81,12 @@ def _rows(name):
         raise ValueError("unassigned measurement column")
 
 
-def write_rom(path=DEFAULT_ROM):
+def write_rom(path=DEFAULT_ROM, *, packed=False):
     """Write a fixed 1024 x 136 ROM with a {length[5:0], offset[9:0]} directory."""
     names = FACTORY + DATA
     rom = [0] * len(names)
     for i, name in enumerate(names):
-        rows = list(_rows(name))
+        rows = list(_rows(name, packed=packed))
         if len(rows) >= 64 or len(rom) + len(rows) > 1024:
             raise ValueError("layer ROM overflow")
         if name in ("FIX0", "PAR0"):
@@ -100,4 +104,7 @@ def write_rom(path=DEFAULT_ROM):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-o", "--output", type=Path, default=DEFAULT_ROM)
-    print(write_rom(parser.parse_args().output))
+    parser.add_argument("--packed", action="store_true",
+                        help="install fast/short layers for WALK_LAKE_FAST")
+    args = parser.parse_args()
+    print(write_rom(args.output, packed=args.packed))

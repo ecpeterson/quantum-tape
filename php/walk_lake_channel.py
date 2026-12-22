@@ -398,7 +398,7 @@ class Channel:
         for n, mask in self.motion.plan(ops):
             self.span(n, walk=mask)
 
-    def join(self, ops):
+    def join(self, ops, *, guard=None):
         walk = self.motion.enter(ops) if self.motion else 15
         cs = [
             Contact(
@@ -416,7 +416,7 @@ class Channel:
         self.links.extend(cs)
         self.change(True)
         self.span(self.h, joined=True, walk=walk)
-        self.span(self.h)
+        self.span(self.h if guard is None else guard)
         self.change(False)
         self.geo.contacts = []
         return [meter(c) for c in cs]

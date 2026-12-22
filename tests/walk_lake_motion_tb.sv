@@ -14,6 +14,11 @@ module walk_lake_motion_tb #(parameter integer D=7);
     wire [27:0] live,zz,xx,init_x,init_z,read_x,read_z;
     walk_lake_motion #(.D(D),.SLOT(H)) dut(.*);
 
+`ifdef WALK_LAKE_FAST
+    localparam integer LEAD=P;
+`else
+    localparam integer LEAD=H;
+`endif
     integer t;
     task automatic pulse;
         begin #1 clk=1; #1 clk=0; #1; end
@@ -85,13 +90,40 @@ module walk_lake_motion_tb #(parameter integer D=7);
 
     localparam [27:0] PLUS=DATA|(1<<6)|(1<<8)|(1<<25);
     localparam [27:0] BOTH=(1<<16)|(1<<17);
+`ifdef WALK_LAKE_FAST
+    // A paired read finishes one full slot after the split, even though
+    // the controller moves from the join to the read issue halfway along.
+    // Check absolute ages separately from the receiver's remaining count.
+    task automatic joint(input integer held,settle,input [27:0] z,x);
+        begin
+            if(!opening || !(|{z,x}) || zz!==moved(z) || xx!==moved(x) || max_span!=1)
+                $fatal(1,"bad opening at %0d",t);
+            walk(held-1);
+            pulse(); // hold at the physical split
+            if(!split || guard || zz!==moved(z) || xx!==moved(x) || max_span!=1)
+                $fatal(1,"bad split at %0d",t);
+            walk(1);
+            if(!guard || |{zz,xx,guard_last,ready}) $fatal(1,"bad guard start at %0d",t);
+            walk(settle-1);
+            pulse();
+            if(!guard_last || !guard || ready || max_span!=1) $fatal(1,"bad guard at %0d",t);
+            walk(1);
+            if(!ready || guard || fault) $fatal(1,"bad release at %0d",t);
+        end
+    endtask
+    localparam [27:0] PAIR_F=(1<<1)|(1<<2)|(1<<8)|(1<<9);
+    localparam [27:0] READ_F=(1<<2)|(1<<8);
+    wire compact_full;
+    // The top bit is the eighth operation's basis in this read.
+    walk_lake_timing full(.kind(2'd2),.count(4'd8),.ops({1'b1,95'd0}),.compact(compact_full));
+`endif
     integer cut;
     initial begin
         restart();
         walk(2);
         // T at F6. W1 and V4 are born on the same cut.
         launch(0,3,{op(6,2,0),op(8,1,0),op(25,0,0)});
-        cut=t+H; walk(H-D-1);
+        cut=t+LEAD; walk(LEAD-D-1);
         station_check(0,6,cut,D+1,DATA);
         if(init_x!==moved(1<<8) || init_z!==moved(1<<25) ||
             live!==moved(PLUS) || max_span!==1) $fatal(1,"T output cut");
@@ -122,7 +154,7 @@ module walk_lake_motion_tb #(parameter integer D=7);
         if(live!==moved(PLUS & ~(1<<8)) || |init_z) $fatal(1,"MZ retained");
         walk(H);
         launch(0,1,op(8,3,0));
-        cut=t+H; walk(H-P);
+        cut=t+LEAD; walk(LEAD-P);
         station_check(1,8,cut,P,PLUS & ~(1<<8));
         if(live!==moved(PLUS) || |{init_x,init_z}) $fatal(1,"Y output");
         walk(H);
@@ -135,6 +167,36 @@ module walk_lake_motion_tb #(parameter integer D=7);
         dut.seams.replica[0].track.phase=phase^1'b1;
         stop_check(); pulse(); stop_check();
 
+`ifdef WALK_LAKE_FAST
+        if(compact_full!==0) $fatal(1,"eighth operation interpreted as timing metadata");
+        restart(); walk(2);
+        launch(0,4,{op(9,1,0),op(8,0,0),op(2,1,0),op(1,0,0)}); walk(H);
+        launch(1,2,{1'b1,71'd0,op(8,0,9),op(1,0,2)});
+        // The guard width participates in the same vote as the cut.
+        dut.seams.replica[0].track.short_guard=0;
+        #1;
+        if(isolated!==1 || fault) $fatal(1,"guard timing disagreement escaped vote");
+        joint(H,H/2,(1<<8)|(1<<1),0);
+        launch(2,2,{1'b1,71'd0,op(8,1,0),op(2,1,0)}); walk(H/2-1);
+        if(read_x!==moved(READ_F) || live!==moved(DATA|PAIR_F) || max_span!==1)
+            $fatal(1,"folded read cut at %0d",t);
+        walk(1);
+        if(live!==moved(DATA|(PAIR_F&~READ_F)) || |read_x) $fatal(1,"stale folded data");
+        walk(H);
+        if(!ready) $fatal(1,"folded read shortened retirement");
+
+        // Unmarked joins only get a shorter guard in the opt-in profile.
+        restart(); launch(1,1,op(14,0,15));
+`ifdef WALK_LAKE_SHORT_SPLIT
+        joint(H,H/2,1<<14,0);
+`else
+        joint(H,H,1<<14,0);
+`endif
+        // The W5-D5 port is exempt even if a spare high bit is set.
+        launch(0,2,{op(19,0,0),op(12,0,0)}); walk(H);
+        launch(1,1,{1'b1,83'd0,op(12,1,19)});
+        joint(P,H,0,1<<12);
+`endif
         restart(); launch(0,1,op(14,0,0)); stop_check();
         restart(); launch(2,1,op(0,1,0)); stop_check();
         restart(); launch(2,1,op(15,3,0)); stop_check();

@@ -9,12 +9,14 @@ import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from . import browser_runtime, experiments, viewer, walk_lake_view
+from .walk_lake_flyby_view import RECORDING_TIMING
 from .walk_lake_gallery import compile_examples, gallery
 from .walk_lake_physical import _identity
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 VIDEO = "direct.mp4"
+NOTICES = ("LICENSE", "CITATION.cff", "NOTICE.md", "docs/msc-ls-LICENSE.txt")
 
 
 def digest(data):
@@ -56,7 +58,21 @@ def describe(r):
     # Bind the event record to the actual program, lab geometry and
     # sampled physical faults, including waits selected by the sequencer.
     stimulus = (_identity(r), r["binary"], port["lengths"], port["apertures"], r["physical"])
+    if "cultivation" in r:
+        # The cold station runs before the walking source exists. Its rejected
+        # attempts, physical faults and reports would escape the walking hash.
+        c = r["cultivation"]
+        stimulus += (c,)
+        info["cultivation"] = dict(
+            decision="reject-any-detector", layers=len(c["gates"]), reports=len(c["taps"]),
+            detectors=len(c["detectors"]),
+            attempts=[{k: a[k] for k in (
+                "start", "stop", "accepted", "frame", "fired", "faults", "residual"
+            )} for a in c["attempts"]],
+        )
     info.update(
+        timing=r.get("timing", RECORDING_TIMING),
+        supply=r.get("supply", "raw" if r.get("raw") else "distilled"),
         program=f'programs/{r["example"]}.lake',
         checks=r.get("checks", [a["syndrome"] for a in r.get("attempts", [])]),
         struck_source_ticks=[s["t"] for s in r["sources"] if s.get("strike")],
@@ -84,7 +100,7 @@ def check_video(meta, video, html, script):
 
 def guide():
     text = (ROOT / "docs/gallery.md").read_text()
-    text = text[text.index("## Two-panel Bell port"):]
+    text = text[text.index("\n## ") + 1:]
     def local_link(match):
         label, href = match.groups()
         if "walking-lake.html#" in href:
@@ -99,13 +115,22 @@ Open walking-lake.html to follow the two-panel Bell port, or play direct.mp4 for
 or find the same file under programs/. No server or network is required.
 Open index.html for the separate Pattison–Haah–Preskill paper simulator.
 
-These are research simulations. The illustrative runs assume a raw T
-source and an ideal terminal probe. These recordings use weighted station
-matching. A separate bounded solver can miss a logical Z on D2 even with
-a clean seed and just three Y-reader faults.
+For a side-by-side check, open the [pass](walking-lake.html#lake=cult&t=128&cam=lab)
+and [retry](walking-lake.html#lake=cultRetry&t=128&cam=lab) at tick 128.
+Both run programs/direct-cultivated.lake. Only the first releases F0 on this lap.
+
+These research simulations use an ideal terminal probe. Compare raw injection,
+15-to-1 distillation and cultivation. The cultivated runs use fast timing.
+Their RTL station rejects a batch if any detector fires. Other recordings use
+standard timing. The solver fields in manifest.json refer to the separate
+station matching tasks. A bounded alternative to weighted matching can miss
+a logical Z on D2 even with a clean seed and just three Y-reader faults.
 The full source contains the reproducer in tests/test_walk_lake_reader_witness.py.
 See manifest.json for seeds, selected faults, solver profiles and checksums.
-See NOTICE.md for attribution and the sources of third-party software.
+Each cultivation fault lists the layer, site and Pauli. Numbering starts at
+zero, with F7 sites first and F0 sites next. A rejected frame has no effect.
+See NOTICE.md for attribution and docs/msc-ls-LICENSE.txt for the Apache
+license covering the adapted cultivation circuit.
 
 """ + text
 
@@ -113,7 +138,7 @@ See NOTICE.md for attribution and the sources of third-party software.
 def bundle():
     if not browser_runtime.PYODIDE.is_dir():
         raise ValueError("install the pinned Python runtime with npm ci first")
-    files = {name: (ROOT / name).read_bytes() for name in ("LICENSE", "CITATION.cff", "NOTICE.md")}
+    files = {name: (ROOT / name).read_bytes() for name in NOTICES}
     files["START-HERE.md"] = guide().encode()
     paper = files["index.html"] = (BUILD / "index.html").read_bytes()
     if paper != viewer.render(experiments.gallery(seed=7)).encode():
@@ -138,8 +163,9 @@ def bundle():
         circuit_requirements=(ROOT / "requirements-walk.txt").read_text().splitlines(),
         randomness="Recorded simulation. Python and circuit samplers are seeded. "
                    "Use the archived stimuli for exact playback across platforms.",
-        boundary="RTL control, moving decoder and frame feedback. Python stations and "
-                 "quantum noise. Ideal terminal probe. No placed hardware timing.",
+        boundary="RTL control, cultivation decisions, moving decoder and frame feedback. "
+                 "Software models the quantum circuit, noise and station matching. "
+                 "Ideal terminal probe. No placed hardware timing.",
         recordings=[describe(r) for r in saved["runs"]],
         sha256={k: digest(v) for k, v in files.items()},
     )

@@ -13,6 +13,11 @@ The [adversarial review](walking-lake-review.md) gives attacks on
 several weaker assumptions, a stronger Y sign proof and the certificate
 now used for each source correction.
 
+The optional [cultivated source](walking-lake-cultivation.md) is another
+finite resource preparation. Treat its conditioned logical error and
+the joint distribution of residual errors on its open face as separate
+hypotheses. The 15-to-1 seed argument below does not cover this source.
+
 ## Proposed bound
 
 Use the current [full-resolution hierarchy](walking-lake-density.md),

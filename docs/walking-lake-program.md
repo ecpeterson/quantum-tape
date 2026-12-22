@@ -13,8 +13,8 @@ The [programmable RTL](walking-lake-rtl.md) executes this specification in co-si
 
 ## Compile a gallery program
 
-The [gallery](gallery.md) uses five serial programs. The following
-commands write `direct-raw.lake`, `direct-factory.lake`, `conditional.lake`,
+The [gallery](gallery.md) uses six serial programs. The following
+commands write `direct-cultivated.lake`, `direct-raw.lake`, `direct-factory.lake`, `conditional.lake`,
 `reuse.lake` and `handoff.lake` into `build/programs/`, print their listings
 and run a short protected co-simulation.
 
@@ -22,6 +22,8 @@ and run a short protected co-simulation.
 python -m php.walk_lake_gallery
 python -m php.walk_lake_pair build/programs/direct-raw.lake --flyby --seed 29
 ```
+
+The original examples still use the 15-to-1 factory for checked T states. New forward simulations use [fast timing](walking-lake-program-timing.md). Select `--timing standard` for those original recordings. The same fast distance-seven device supports [a cultivated resource](walking-lake-cultivation.md#run-the-program). Compile the direct T with `python -m php.walk_lake_program --supply cultivated -o build/cultivated.lake`. The programmer can select `raw` or `distilled` with the same flag. Their byte streams are identical to the respective gallery examples.
 
 The viewer build writes the same files. The five [handoff experiments](gallery.md#handoff)
 vary the faults while loading identical bytes.

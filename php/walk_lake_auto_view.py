@@ -63,6 +63,19 @@ class _Capture:
             }
         return tag, values
 
+    def _cultivate(self, i, reports, expected):
+        # Block 47 advances the data memory without a surgery layer or a
+        # terminal fold. Capture its actual I and V records at the two cuts.
+        start = self.ch.t
+        known, frame = self.evolution.known, self.data[1]
+        result = super()._cultivate(i, reports, expected)
+        self.steps.append(dict(**self.issue, start=start, stop=self.ch.t,
+                               left="CULTIVATE", right="WAIT", layers=[],
+                               known=known, frame=frame, mid=self.mid,
+                               outFrame=self.frames[0], outKnown=self.frames[1]))
+        self.issue = None
+        return result
+
     def _retire(self, raw, *, early=False):
         result = super()._retire(raw, early=early)
         # The middle of FIX is a predicate deadline, not a frame boundary.

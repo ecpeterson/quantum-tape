@@ -21,10 +21,15 @@ wire [5*6*PIN_BITS-1:0] gate_words;
 `ifdef WALK_LAKE_FLYBY
 wire [31:0] position;
 wire contact;
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+`include "walk_lake_cultivator_cosim.svh"
+`else
+wire [PIN_BITS-1:0] connected_pins=pins;
+`endif
 walk_lake_flyby_pins #(.D(D),.NF(NF),.ND(ND)) aperture(
     .clk(clk),.rst(rst),.source_ready(source_ready),.source_valid(source_valid),
     .position(position),.bank(seam_bank),.phase(seam_phase),
-    .physical(pins),.late(reader_face),.mapped(mapped),.face(face)
+    .physical(connected_pins),.late(reader_face),.mapped(mapped),.face(face)
 );
 `elsif WALK_LAKE_TURNOUT
 wire [31:0] position;
@@ -85,7 +90,7 @@ walk_lake_seam_sites #(.D(D)) bridges(
 
 // Derive expected coordinates independently from the absolute number
 // of acquired rounds and the original, unshifted logical addresses.
-integer tape_t=0,join_t=-2*SH,hold_ticks=SH;
+integer tape_t=0,join_t=-2*SH,hold_ticks=SH,guard_ticks=SH;
 reg [95:0] join_ops;
 integer join_count;
 task automatic check_seams;
@@ -95,8 +100,8 @@ task automatic check_seams;
     begin
         age=tape_t-join_t;
         if({seam_fault,gate_issue,seam_open,seam_split,seam_guard,seam_last}!==
-            {1'b0,1'b1,age==0,age==hold_ticks-1,age>=hold_ticks && age<hold_ticks+SH,age==hold_ticks+SH-1} ||
-            (age<hold_ticks+SH && seam_ready) ||
+            {1'b0,1'b1,age==0,age==hold_ticks-1,age>=hold_ticks && age<hold_ticks+guard_ticks,age==hold_ticks+guard_ticks-1} ||
+            (age<hold_ticks+guard_ticks && seam_ready) ||
             seam_bank!==tape_t/PITCH%7 || seam_phase!==tape_t%PITCH)
             $fatal(1,"physical surgery calendar mismatch at %0d",tape_t);
 `ifdef WALK_LAKE_FLYBY
@@ -142,6 +147,9 @@ task automatic seam_edge;
     integer n,age,k;
     begin
         #1;
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+        if(rst || cultivation_start) station_pulse();
+`endif
         if(rst || layer_start) begin
             if(!rst) begin
                 if(!seam_ready || seam_step || tape_t!==now)
@@ -150,6 +158,13 @@ task automatic seam_edge;
                     join_ops=ops; join_count=count; join_t=tape_t;
 `ifdef WALK_LAKE_FLYBY
                     hold_ticks=(ops[4:0]==12 && ops[9:5]==19) ? PITCH : SH;
+`ifdef WALK_LAKE_FAST
+                    guard_ticks=(count<=2 && ops[95]) ? SH/2 : SH;
+`ifdef WALK_LAKE_SHORT_SPLIT
+                    if(hold_ticks!=PITCH) guard_ticks=SH/2;
+`endif
+                    if(hold_ticks==PITCH && guard_ticks!=SH) $fatal(1,"short Bell guard");
+`endif
                     if(hold_ticks==PITCH && (count!=1 || tape_t%(72*PITCH)!=58*PITCH))
                         $fatal(1,"misaligned W5/D5 acquisition %0d",tape_t);
 `endif
@@ -157,7 +172,8 @@ task automatic seam_edge;
             end
         end else if(seam_step) begin
 `ifdef WALK_LAKE_FLYBY
-            if(service && |pins) $fdisplay(service,"pins %0d %0h %0h",tape_t,pins,mapped);
+            if(service && |connected_pins)
+                $fdisplay(service,"pins %0d %0h %0h",tape_t,connected_pins,mapped);
 `elsif WALK_LAKE_TURNOUT
             if(service && |pins) $fdisplay(service,"pins %0d %0h %0h",tape_t,pins,mapped);
 `endif
@@ -179,6 +195,9 @@ task automatic seam_edge;
 `endif
                 if(k<1) $fatal(1,"empty instruction run");
                 seam_span=k;
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                station_acquire(tape_t,k);
+`endif
                 if(gate_log) begin
                     $fwrite(gate_log,"%0d %0d %h %h %h %h %h %h %h %b %b %0d %0d %0d %0d",
                         tape_t,k,live,seam_zz,seam_xx,init_x,init_z,read_x,read_z,
@@ -191,7 +210,11 @@ task automatic seam_edge;
                     $fwrite(gate_log," %016h %h %0d %0d",strip_pos,strip_walk,st_row,st_x);
 `endif
 `ifndef WALK_LAKE_DESCRIPTOR_ONLY
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                    $fwrite(gate_log," %h",combined_gates);
+`else
                     $fwrite(gate_log," %h",gate_words);
+`endif
 `endif
                     $fdisplay(gate_log,"");
                 end

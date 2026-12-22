@@ -79,6 +79,7 @@ The entire sequence is checked before issue. The [serial envelope](walking-lake-
 | Request | First byte | Second byte before CRC | Retirement |
 |---|---|---|---|
 | `TakeT(limit)` | `0xe0` plus limit minus one, limit 1–3 | None | Use the ordinary retry loop through PORT. On acceptance use block 43. |
+| `TakeT(limit, "cultivated")` | `0xe4` plus limit minus one, limit 1–3 | None | First request on the [fast d=7 forward device](walking-lake-cultivation.md). Block 47 retries locally. Success issues PORT then block 43 with the factory empty. |
 | `Measure(i, basis, reset, dest, when)` | `0xc0` plus 8 for X plus i | Reset in bits 6–5 (Z, X, Y, raw T = 0, 1, 2, 3), destination in 4–3, low three bits 0 or 4 plus source index | Block 44 writes the corrected bit after reading the old register values. |
 | `Measure(0, "Y", reset, dest, when)` | `0xc0` | Bit 7 set, reset Z or X, destination and predicate as above | Block 44 reads Y, or X if the old predicate is set. D6 stays clear. |
 | `Parity(inverse, direct)` | `0xf0` plus the inverse bit plus twice the direct bit | None | Block 46 writes m0 and m1 together. The direct branch can read Y on D4 when D3 retires. |
@@ -88,7 +89,7 @@ Both loaders reject reserved encodings and reads of unwritten registers. A measu
 
 ### Getting the resource without already executing a T
 
-A successful factory delivers its accepted state to D5 through the Bell port. The fixed TAKE continuation measures old D4 in Z, prepares a fresh $|+\rangle$ there, joins D4–D5 in ZZ and reads D5 in X. The last two meters $u,v$ contribute $X^u Z^v$ on D4. This teleports an arbitrary resource state, including a faulty one. The simulator uses the actual accepted amplitudes. No logical T is applied to $|+\rangle$ to supply the test input. TAKE overlaps the next INIT + NARROW. A failed batch retries before any of these data operations. Exhaustion returns no result.
+A successful factory delivers its accepted state to D5 through the Bell port. The fixed TAKE continuation measures old D4 in Z, prepares a fresh $|+\rangle$ there, joins D4–D5 in ZZ and reads D5 in X. The last two meters $u,v$ contribute $X^u Z^v$ on D4. This teleports an arbitrary resource state, including a faulty one. The simulator uses the actual accepted amplitudes. No logical T is applied to $|+\rangle$ to supply the test input. For the 15-to-1 source, TAKE overlaps the next factory preparation. The cultivated variant leaves the factory empty. A failed batch retries before any of these data operations. Exhaustion returns no result.
 
 ### Which signals feed back
 

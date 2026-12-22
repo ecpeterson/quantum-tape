@@ -3,7 +3,7 @@
 from .walk_lake_aperture import LENGTHS, PAIR, rendezvous
 from .walk_lake_channel import Contact, meter
 from .walk_lake_gallery import compile_examples
-from .walk_lake_pair import Run
+from .walk_lake_pair import Run, installed_timing
 from .walk_lake_turnout import local_join
 
 
@@ -36,8 +36,9 @@ class _Alternating:
 class _FlybyRun(Run):
     """Reschedule just the PORT layer of the handoff experiment."""
 
-    def __init__(self, *, reverse, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, *, reverse, timing=None, **kwargs):
+        super().__init__(timing=installed_timing(timing, flyby=not reverse), **kwargs)
+        self.flyby = not reverse
         self.reverse = reverse
         # Only the forward one-pitch XX contact uses the resident rule.
         # Earlier long joints and the reversing control keep their charts.
@@ -52,8 +53,8 @@ class _FlybyRun(Run):
         if PAIR not in ops:
             return super().layer(ops)
 
-        # The local contacts are disjoint from the pair. Keep their full
-        # duration and guard. Only the forward-only run serializes them.
+        # Local contacts follow the installed split policy. Only the
+        # forward-only run serializes them before the full-guard Bell link.
         c = self.ch
         index = ops.index(PAIR)
         local = ops[:index] + ops[index + 1:]
@@ -107,17 +108,18 @@ def forward_contact(c):
     return contact, value
 
 
-def handoff(*, p=3e-5, seed=4, strike=False, reverse=False):
-    """Run the gallery program on the Python channel and live decoder."""
-    run = _FlybyRun(p=p, seed=seed, strike=strike, reverse=reverse)
+def handoff(*, p=3e-5, seed=4, strike=False, reverse=False, timing=None):
+    """Run the gallery program. Use timing="standard" for the recorded schedule."""
+    run = _FlybyRun(p=p, seed=seed, strike=strike, reverse=reverse, timing=timing)
     result = run.execute_sequence(compile_examples()["handoff"])
     return run, result
 
 
 if __name__ == "__main__":
+    # The aperture comparison holds the factory schedule fixed across both ports.
     for reverse in (False, True):
         for seed, strike in ((4, False), (7, True)):
-            run, result = handoff(seed=seed, strike=strike, reverse=reverse)
+            run, result = handoff(seed=seed, strike=strike, reverse=reverse, timing="standard")
             print("shuttle" if reverse else "forward", "seed", seed,
                   "checks", [a["syndrome"] for a in run.attempts],
                   "wait", run.wait, "joint", run.aperture, "faults", run.ch.faults,

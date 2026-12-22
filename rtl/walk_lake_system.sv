@@ -19,7 +19,7 @@ typedef struct packed {
     logic [83:0] source_word,clear_mask;
     logic begin_block,at_dock,head,head_valid,check_valid,inverse;
     logic [3:0] req,pc,regs,checks,factory_id,value,correction;
-    logic [1:0] attempt;
+    logic [1:0] attempt,cultivation_limit;
     logic [4:0] route;
     logic [5:0] block_index;
     logic [13:0] factory_packet,prepared;
@@ -67,21 +67,47 @@ module walk_lake_control #(
     wire read_all=block_index==42;
     wire h_gate=route==31 && block_index<42;
     wire take_t=block_index==43;
+    wire herald=block_index==47;
+    wire [1:0] cultivation_limit;
+    wire cultivated=|cultivation_limit;
+    // A ROM alone is not enough. Only admit these headers on the
+    // protected d=7 forward device with the full fast split guard.
+`ifndef WALK_LAKE_CULTIVATION
+    localparam CULTIVATION=0;
+`elsif WALK_LAKE_SHORT_SPLIT
+    localparam CULTIVATION=0;
+`elsif WALK_LAKE_FAST
+`ifdef WALK_LAKE_FLYBY
+`ifdef WALK_LAKE_PROTECTED
+    localparam CULTIVATION=(D==7);
+`else
+    localparam CULTIVATION=0;
+`endif
+`else
+    localparam CULTIVATION=0;
+`endif
+`else
+    localparam CULTIVATION=0;
+`endif
     wire mid_measure=block_index==44;
     wire [3:0] mid;
     wire [1:0] mid_dest;
-    wire measure=read_all || (block_index>=2 && block_index<=30 && !block_index[0]) ||
+    wire measure=read_all || herald || (block_index>=2 && block_index<=30 && !block_index[0]) ||
                  block_index==33 || block_index==46;
     wire advance=state==RETIRE && (meter_valid || !measure);
     wire begin_block=state==ISSUE && ready;
-    wire abort=rejected && (state==FOLD || state==FINAL);
-    walk_lake_program control(
+    // A long acquisition has no ordinary FOLD. Finish the outstanding
+    // memory rows, then stop before consuming a herald or issuing a retry.
+    wire lap_end=herald && state==MEMORY && !busy && remaining==0;
+    wire abort=rejected && (state==FOLD || state==FINAL || lap_end);
+    walk_lake_program #(.CULTIVATION(CULTIVATION)) control(
         .clk(clk),.rst(rst),.load(load),.din(din),.advance(advance),.abort(abort),
         .mid_in(value[0]),.mid(mid),.mid_dest(mid_dest),
         .head_in(value[0]),.checks_in(value),.ready(ready),.fault(program_fault),
         .done(done),.exhausted(exhausted),.aborted(aborted),.req(req),.pc(pc),
         .regs(regs),.block_index(block_index),.attempt(attempt),.route(route),
-        .inverse(inverse),.is_last(is_last),.head(head),.head_valid(head_valid),
+        .inverse(inverse),.is_last(is_last),.cultivation_limit(cultivation_limit),
+        .head(head),.head_valid(head_valid),
         .checks(checks),.check_valid(check_valid)
     );
 
@@ -122,9 +148,11 @@ module walk_lake_control #(
         (meter_valid ? raw : 4'd0);
     wire prefetched;
     reg hot;
+    reg [1:0] station_frame;
     always @(posedge clk) begin
-        if(rst) begin hot<=0; h_record<=0; read_low<=0; read_bits<=0; end
+        if(rst) begin hot<=0; h_record<=0; read_low<=0; read_bits<=0; station_frame<=0; end
         else begin
+            if(advance && herald && raw[0]) station_frame<=raw[2:1];
             if(advance && block_index==0) hot<=prefetched;
             if(begin_block) h_record<=0;
             else if(fold_meter && meter_valid) begin
@@ -164,6 +192,14 @@ module walk_lake_control #(
     wire waiting=0, idle_walk=0;
     wire [9:0] join_rows=SLOT;
 `endif
+`ifdef WALK_LAKE_FAST
+    wire compact;
+    walk_lake_timing timing(.kind(kind),.count(count),.ops(ops),.compact(compact));
+    localparam integer LAUNCH_ROWS=2*D+2;
+`else
+    wire compact=0;
+    localparam integer LAUNCH_ROWS=SLOT;
+`endif
     assign layer_start=state==SELECT && valid && !align_request && !waiting;
     always @(posedge clk) begin
         if(rst || layer_start) aligned<=0;
@@ -174,7 +210,8 @@ module walk_lake_control #(
     walk_lake_layers #(.ROM_FILE(ROM_FILE)) layers(
         .clk(clk),.rst(rst),.begin_block(begin_block),.next_layer(next_layer),
         .block_index(block_index),.route(route),.inverse(inverse),.head(head),.checks(checks),
-        .prefetched(block_index==1 ? hot : prefetched),.dock(dock),.signs(signs ^ reader_word),
+        .prefetched(block_index==1 ? hot : prefetched),.cultivated(cultivated),
+        .dock(dock),.signs(signs ^ reader_word),
         .factory_id(factory_id),.valid(valid),.early(early),.finished(finished),
         .kind(kind),.count(count),.ops(ops),.factory_signs(factory_delta),
         .data_signs(data_delta),.clear_mask(clear_mask)
@@ -187,7 +224,8 @@ module walk_lake_control #(
     walk_lake_frames #(.EARLY_WHEN(1)) frames(
         .clk(clk),.rst(rst),.advance(advance),.block_index(block_index),
         .route(route),.factory_packet(factory_packet),.data_packet(data_packet),
-        .raw(frame_raw),.early(choose || frame_issue),.inverse(inverse),.correction(correction),
+        .raw(frame_raw),.early(choose || frame_issue),.inverse(inverse),.cultivated(cultivated),
+        .correction(correction),
         .value(value),.dock(dock),.data_frame(data_frame),.known_frame(known_frame),
         .outframe(outframe),.prepared(prepared),.prefetched(prefetched),
         .head(),.checks()
@@ -202,7 +240,11 @@ module walk_lake_control #(
         has_source=0; has_reader=0;
         source_word=0; reader_input=0;
         for(i=0;i<8;i=i+1)
-            if(i<count && kind==0 && ops[12*i+11]) begin
+            if(i<count && kind==0 && ops[12*i+:12]==12'h820) begin
+                // Frame latched from the local herald, not a second
+                // T-state launch. The outgoing CSS face uses F0 pins.
+                source_word[1:0]=station_frame;
+            end else if(i<count && kind==0 && ops[12*i+11]) begin
                 has_source=1;
                 source_word[3*ops[12*i+:5]+:2]=source_valid ? source_signs : 2'd0;
             end else if(i<count && kind==2 && ops[12*i+10+:2]==3) begin
@@ -254,7 +296,11 @@ module walk_lake_control #(
                 // Previous FINAL has already folded every survivor. No new
                 // rows arrive during a frame XOR. Only the last instruction
                 // still has to run the independent terminal probe.
-                state<=block_index==45 && !is_last ? RETIRE : SELECT;
+                if(herald) begin
+                    // One fixed eight-panel lap. D/V keep walking. No
+                    // decoder FINAL at retry or before PORT's data WAIT.
+                    remaining<=8*(2*D+2); state<=MEMORY;
+                end else state<=block_index==45 && !is_last ? RETIRE : SELECT;
             end else if(done) begin
                 // Keep the same terminal diagnostic on exhaustion. There is
                 // no consumer or released word on this path.
@@ -272,7 +318,7 @@ module walk_lake_control #(
                 end else
 `endif
                 if(align_request) begin remaining<=ALIGN_ROWS; state<=ALIGN; end
-                else if(has_source) begin remaining<=SLOT; state<=RUNWAY; end
+                else if(has_source) begin remaining<=LAUNCH_ROWS; state<=RUNWAY; end
                 else state<=OPEN;
             end else if(finished) state<=PAD;
 `ifdef WALK_LAKE_FLYBY
@@ -281,7 +327,7 @@ module walk_lake_control #(
             ALIGN: if(!busy && remaining==0) state<=SELECT;
             RUNWAY: if(!busy && remaining==0) state<=OPEN;
             OPEN: if(enter) begin
-                remaining<=kind==0 ? SLOT : join_rows+guard_rows;
+                remaining<=kind==0 ? SLOT : join_rows+guard_rows-(compact ? SLOT/2 : 0);
                 state<=WALK;
             end
             WALK: if(!busy && remaining==0) state<=CLOSE;
@@ -299,7 +345,8 @@ module walk_lake_control #(
             end else if(is_last) begin
                 remaining<=1+2*SLOT; state<=PROBE;
             end else state<=FINAL;
-            MEMORY: if(!busy && remaining==0) state<=PAD;
+            MEMORY: if(!busy && remaining==0)
+                state<=abort ? STOP : herald ? RETIRE : PAD;
             PROBE: if(!busy && remaining==0) state<=exhausted ? STOP : FINAL;
             RETIRE: if(advance) state<=ISSUE;
             default: state<=STOP;
@@ -349,6 +396,7 @@ module walk_lake_control #(
     assign command.value=value;
     assign command.correction=correction;
     assign command.attempt=attempt;
+    assign command.cultivation_limit=cultivation_limit;
     assign command.route=route;
     assign command.block_index=block_index;
     assign command.factory_packet=factory_packet;
@@ -387,6 +435,11 @@ module walk_lake_system #(
     input wire meter_valid,
     input wire [3:0] raw,
     output wire row_ready,source_ready,meter_ready,
+`ifdef WALK_LAKE_CULTIVATION
+    // Local, voted start and attempt limit for the F7/F0 appliance.
+    output wire cultivation_start,
+    output wire [1:0] cultivation_limit,
+`endif
     output wire [1:0] kind,
     output wire [3:0] count,
     output wire [95:0] ops,
@@ -543,6 +596,10 @@ module walk_lake_system #(
     assign row_ready=cmd.row_ready;
     assign source_ready=cmd.source_ready;
     assign meter_ready=cmd.meter_ready;
+`ifdef WALK_LAKE_CULTIVATION
+    assign cultivation_start=cmd.begin_block && cmd.block_index==47 && cmd.attempt==0;
+    assign cultivation_limit=cmd.cultivation_limit;
+`endif
     assign layer_start=cmd.layer_start;
     assign probe=cmd.probe;
     assign kind=cmd.kind;

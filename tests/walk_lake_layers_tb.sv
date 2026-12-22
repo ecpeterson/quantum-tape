@@ -2,7 +2,7 @@ module walk_lake_layers_tb #(parameter ROM_FILE="build/walk_lake_layers.hex");
     reg clk=0, rst=1, begin_block=0, next_layer=0;
     reg [5:0] block_index;
     reg [4:0] route;
-    reg head, prefetched, dock, inverse;
+    reg head, prefetched, dock, inverse, cultivated=0;
     reg [3:0] checks;
     reg [83:0] signs;
     wire [3:0] factory_id, count;

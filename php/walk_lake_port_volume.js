@@ -152,7 +152,7 @@ function portVolume(s,{c,info,project,nx,ny,unit,extent,poly,badge,note,seg,dash
       const value=labelAt(id,t);
       const label=value==="T"&&unit>64&&b-a>.72?slot+"·T":slot;
       const q=point(r,(a+b)/2,.5,0);
-      if(unit>=30)badge(q,label,bell?fg:col(r),font);
+      if(unit>=30)badge(q,label,isTState(value)?tState:bell?fg:col(r),font);
       else text(c,slot,...q,fg,Math.min(9,unit*.47),"center",650);
     }
     info.bridges=drawBridges(c,(x,y)=>project(x-nx/2,y-ny/2,0),unit,true);
@@ -160,7 +160,7 @@ function portVolume(s,{c,info,project,nx,ny,unit,extent,poly,badge,note,seg,dash
     for(const {i,t:n,kind} of [...R.sources.filter(a=>a.t-a.rounds<=t&&t<a.t),...parkedReaders()]){
       const parts=slice(i,t-n),[r,a,b]=largest(parts);
       for(const p of parts)poly(quad(p,0),kind?"#493962":"#532d46",kind?purple:rose,2);
-      badge(point(r,(a+b)/2,.5,0),kind==="Y"?"Y+":kind||"MY",fg,font);
+      badge(point(r,(a+b)/2,.5,0),kind==="Y"?"Y+":kind||"MY",isTState(kind)?tState:fg,font);
     }
   }
   function banks(){

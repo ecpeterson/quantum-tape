@@ -3,16 +3,21 @@ import argparse
 import base64
 import gzip
 import json
+import struct
 from functools import partial
 
-from .walk_lake_view import CHUNK, ROOT, Tape, index_decoder, processor, serialize
-from .walk_lake_gallery import GALLERY, compile_examples
+from .walk_lake_view import CHUNK, ROOT, Tape, address, index_decoder, processor, serialize
+from .walk_lake_gallery import CULTIVATION, FORWARD_GALLERY, compile_examples
 from .walk_lake_labels import labels
 
+# Preserve the original gallery clock and use fast for the two station jobs.
+RECORDING_TIMING = "standard"
 BUILD = ROOT / "build" / "forward"
 ARCHIVE = ROOT / "docs" / "walk-lake-flyby.json"
-CASES = {name: program for name, program, _ in GALLERY}
-SEEDS = dict(dirRaw=29, dirRetry=1, auto01=1, reuse=3, retry=7)
+CASES = {name: program for name, program, _ in FORWARD_GALLERY}
+CULTIVATED = {name: title for name, _, title in CULTIVATION}
+CULTIVATION_ARCHIVE = ARCHIVE.with_name("walk-lake-cultivation-view.json")
+SEEDS = dict(dirRaw=29, dirRetry=1, auto01=1, reuse=3, retry=7, cult=1023, cultRetry=1)
 BURST = 203593
 WINDOW = dict(start=201376, stop=201720, p=6e-4, seed=3)
 
@@ -57,6 +62,7 @@ def collect(name, exe):
     program = CASES[name]
     seed = SEEDS.get(name, 4)
     retry = name == "retry"
+    timing = "fast" if name in CULTIVATED else RECORDING_TIMING
     service = BUILD / (name + ".service")
     rows = []
     sim = None
@@ -70,7 +76,7 @@ def collect(name, exe):
     def make(tape, **options):
         nonlocal sim
         cls = Single if program == "handoff" else Replay
-        sim = cls(trace=tape, protected=True, flyby=True, executable=exe,
+        sim = cls(trace=tape, protected=True, flyby=True, timing=timing, executable=exe,
                   service_log=service, gate_log=BUILD / (name + ".log"),
                   upset=retry, **options)
 
@@ -90,8 +96,11 @@ def collect(name, exe):
         capture = partial(make, tape)
         if program.startswith("direct"):
             raw = program == "direct-raw"
-            report, sim = _experiment(compile_parity_t(raw=raw, direct=True), seed=seed,
-                p=2e-6, echo=False, strikes=() if raw else (0,), run_cls=capture, meter_bits=4)
+            supply = "cultivated" if name in CULTIVATED else "raw" if raw else "distilled"
+            report, sim = _experiment(compile_parity_t(supply=supply, direct=True), seed=seed,
+                p=3e-5 if name == "cult" else 2e-6, echo=False,
+                strikes=(0,) if name in ("dirRetry", "cultRetry") else (),
+                run_cls=capture, meter_bits=4)
             report.update(circuit="parity", raw=raw, direct=True, inverse=False)
             r = direct(tape, sim, report)
         else:
@@ -99,6 +108,15 @@ def collect(name, exe):
             r = _pack(tape, sim, report)
     r.update(id=name, example=program, binary=compile_examples()[program].hex(),
              physical=sorted(rows, key=lambda a:(a[0], a[2], a[1])))
+    if name in CULTIVATED:
+        from .walk_lake_cultivation_view import station_trace
+        r.update(supply="cultivated", timing=timing,
+                 cultivation=station_trace(sim, strike=name == "cultRetry"))
+        # JavaScript cannot represent a 269-bit detector mask exactly.
+        # Keep all the bits in hex and use a one-bit reject in CHECK fields.
+        r["attempts"] = [dict(a, detectors=f"{a['syndrome']:068x}",
+                              syndrome=int(not a["accepted"])) for a in sim.attempts]
+        r["checks"] = [a["syndrome"] for a in r["attempts"]]
     path = BUILD / (name + ".json")
     new = costs(service, {**sim.rtl, "ticks":sim.ch.t}, True)
     r["station"] = _station(sim, r, [0]*len(new), new)
@@ -106,9 +124,38 @@ def collect(name, exe):
     print(name, r["ticks"], r["hits"], r["rtl"]["pins"], flush=True)
 
 
+def _pin_events(r):
+    packed = r["station"]["inputs"]["events"]
+    return struct.iter_unpack("<IH", gzip.decompress(base64.b64decode(packed, validate=True)))
+
+
+def _panel(checks):
+    # The F0 cut always lands at its home, one or two whole laps from reset.
+    return {8*(x//2) + y//2 for x, y in checks}
+
+
+def _connected(r):
+    """The service log is downstream of the measured F0 face correction."""
+    pins = _pin_events(r)
+    if r["id"] not in CULTIVATED:
+        yield from pins
+        return
+    shot, = r["sources"]
+    cut = shot["t"]
+    mask = _panel(shot["correct_checks"])
+    for t, i in pins:
+        if t == cut:
+            mask.symmetric_difference_update({i})
+        else:
+            if t > cut and mask:
+                yield from ((cut, bit) for bit in sorted(mask))
+                mask.clear()
+            yield t, i
+    yield from ((cut, bit) for bit in sorted(mask))
+
+
 def verify_trace(r):
     """Bind the compressed gate and service logs to this particular shot."""
-    import struct
     from .walk_lake_emission import verify
     from .walk_lake_flyby_gates import apertures
 
@@ -128,8 +175,7 @@ def verify_trace(r):
             if (len(fields) != 17 or int(fields[15], 16) != pos or
                     int(fields[16]) != active or t % 16 + n > 16):
                 raise ValueError(f"invalid lab position at {t}")
-    inputs = r["station"]["inputs"]
-    pins = struct.iter_unpack("<IH", gzip.decompress(base64.b64decode(inputs["events"])))
+    pins = _connected(r)
     hops, residents = [], []
     with (BUILD / (name + ".service")).open() as log:
         for line in log:
@@ -167,7 +213,7 @@ def validate(r):
         raise ValueError(f"unexpected logical outcome for {name}")
     pins, station = r["rtl"]["pins"], r["station"]
     checks = [a["syndrome"] for a in r["attempts"]]
-    expected = {"dirRaw": [], "reuse": [0, 0], "dirRetry": [3, 0],
+    expected = {"dirRaw": [], "reuse": [0, 0], "dirRetry": [3, 0], "cultRetry": [1, 0],
                 "auto01": [3, 0], "retry": [3, 0]}.get(name, [0])
     if (checks != expected or checks != station["summary"]["checks"] or
             r["rtl"]["control"]["isolated"] != (2 if name == "retry" else 0) or
@@ -213,6 +259,46 @@ def validate(r):
             raise ValueError("incorrect resident commit")
     if name == "carry":
         _check_witness(r)
+    if name in CULTIVATED:
+        from .walk_lake_cultivation_view import validate_station
+        if (r["timing"] != "fast" or r["supply"] != "cultivated" or
+                r["terminal"] != 9184 or r["checks"] != checks or
+                r["seed_strikes"] != ([0] if name == "cultRetry" else []) or
+                r["p"] != (3e-5 if name == "cult" else 2e-6)):
+            raise ValueError("wrong cultivation shot")
+        validate_station(r)
+        _check_cut(r)
+
+
+def _check_cut(r):
+    """Tie the accepted station face to the F0 pins and first decoder row."""
+    shot, = r["sources"]
+    i, cut = shot["i"], shot["t"]
+    attempts = r["attempts"]
+    issued = [(s["block"], s["start"], s["stop"], s["attempt"])
+              for s in r["steps"] if s["left"] == "CULTIVATE"]
+    port = r["steps"][len(attempts)]
+    if (r["life"][i]["slot"] != "F0" or r["life"][i]["birth"] != cut or
+            port["left"] != "PORT" or port["start"] != cut or
+            issued != [(47, a["start"], a["stop"], j) for j, a in enumerate(attempts)]):
+        raise ValueError("wrong station or F0 issue time")
+
+    physical = {pin for t, pin in _pin_events(r) if t == cut and pin < 64}
+    if physical != _panel(shot["raw_checks"]):
+        raise ValueError("wrong physical F0 contraction pins")
+    # Convert the connected F0 inputs to the two checkerboard sectors
+    # independently of the simulation packages.
+    expected = []
+    for bit in physical ^ _panel(shot["correct_checks"]):
+        x, y = divmod(bit, 8)
+        sector = (x + y) % 2
+        u, v = (y, x) if sector else (x, y)
+        expected.append(address((i, sector, u, v // 2)))
+    blob = base64.b64decode(r["chunks"][str(cut // CHUNK)], validate=True)
+    hits = [e[4] for t, edges, _, _ in json.loads(gzip.decompress(blob))
+            if t == cut for e in edges if e[:3] == [0, 0, "in"] and e[4] >> 16 == i]
+    if sorted(hits) != sorted(expected):
+        raise ValueError("F0 cut differs from decoder input")
 
 
 def _check_witness(r):
@@ -249,6 +335,8 @@ def decorate(r, f, gates):
     r["flyby"] = dict(f, gates=gates)
     index_decoder(r, r["chunks"])
     r["station"]["summary"]["checks"] = [a["syndrome"] for a in r["attempts"]]
+    if name in CULTIVATED:
+        r["title"] = CULTIVATED[name]
     if name == "retry":
         r["station"]["upset"] = r["rtl"]["control"]
     if name == "carry":
@@ -261,6 +349,10 @@ def decorate(r, f, gates):
     elif name == "burst":
         from .walk_lake_showcase import metadata
         r.update(burst=dict(metadata(), t=BURST), focus=BURST+95, note=metadata()["note"])
+    elif name == "cult":
+        r.update(focus=127, note="The station accepts. Four F0 check changes enter the walking decoder at the cut.")
+    elif name == "cultRetry":
+        r.update(focus=116, note="The first attempt fails. The station retries one lap later and catches the same Bell window.")
     elif name == "pass":
         r["note"] = "The first batch passes. The two fresh Bell halves meet for one pitch."
     if name in ("dirRaw", "dirRetry", "auto01", "reuse"):
@@ -270,44 +362,57 @@ def decorate(r, f, gates):
     return r
 
 
-def archive():
+def archive(*, cultivation_only=False):
     from .walk_lake_flyby_gates import audit
-    runs = [json.loads((BUILD / (name+".json")).read_text()) for name in CASES]
+    runs = [json.loads((BUILD / (name+".json")).read_text())
+            for name in CASES if not cultivation_only or name in CULTIVATED]
     traces = [verify_trace(r) for r in runs]
     report = audit(BUILD, runs)
     for r, f in zip(runs, traces, strict=True):
         decorate(r, f, report["runs"][r["id"]])
-    ARCHIVE.write_text(serialize(runs) + "\n")
+    if not cultivation_only:
+        ARCHIVE.write_text(serialize([r for r in runs if r["id"] not in CULTIVATED]) + "\n")
+    CULTIVATION_ARCHIVE.write_text(serialize([r for r in runs if r["id"] in CULTIVATED]) + "\n")
     print({k: v for k, v in report.items() if k != "runs"})
 
 
 def recordings():
-    runs = json.loads(ARCHIVE.read_text())
-    if [r["id"] for r in runs] != list(CASES):
-        raise ValueError("incomplete forward gallery")
+    shots = {}
+    for source, cultivated in ((ARCHIVE, False), (CULTIVATION_ARCHIVE, True)):
+        group = json.loads(source.read_text())
+        if [r["id"] for r in group] != [n for n in CASES if (n in CULTIVATED) == cultivated]:
+            raise ValueError(f"incomplete forward gallery in {source}")
+        shots.update({r["id"]: r for r in group})
+    runs = [shots[n] for n in CASES]
     for r in runs:
         validate(r)
     return runs
 
 
-def record(names=(), jobs=2):
+def record(names=(), jobs=2, *, cultivation_only=False):
     from concurrent.futures import ProcessPoolExecutor
     from .walk_lake_rtl import compile_rtl
     BUILD.mkdir(exist_ok=True, parents=True)
-    exe = compile_rtl(protected=True, flyby=True, build=BUILD)
     with ProcessPoolExecutor(max_workers=jobs) as pool:
-        list(pool.map(partial(collect, exe=exe), names or CASES))
+        for timing in (RECORDING_TIMING, "fast"):
+            if cultivation_only and timing != "fast":
+                continue
+            group = [n for n in names or CASES if (n in CULTIVATED) == (timing == "fast")]
+            if group:
+                exe = compile_rtl(protected=True, flyby=True, timing=timing, build=BUILD)
+                list(pool.map(partial(collect, exe=exe), group))
     if not names:
-        archive()
+        archive(cultivation_only=cultivation_only)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--archive", action="store_true", help="check logs and save all nine shots")
+    parser.add_argument("--archive", action="store_true", help="check logs and save gallery shots")
+    parser.add_argument("--cultivation-only", action="store_true", help="only rebuild the cultivation archive")
     args = parser.parse_args()
     if args.archive:
-        archive()
+        archive(cultivation_only=args.cultivation_only)
     else:
-        record(args.ids, args.jobs)
+        record(args.ids, args.jobs, cultivation_only=args.cultivation_only)

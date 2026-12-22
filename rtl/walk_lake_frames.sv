@@ -15,7 +15,7 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
     input wire [13:0] factory_packet,
     input wire [10:0] data_packet,
     input wire [3:0] raw,
-    input wire early, inverse,
+    input wire early, inverse, cultivated,
     output wire [3:0] correction, value,
     output logic head,
     output logic [3:0] checks,
@@ -59,7 +59,7 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
     endfunction
 
     logic [4:0] x, z;
-    logic y_sign, hot_start, dock_inverse;
+    logic y_sign, first_hold, dock_inverse;
     wire t_block = block_index >= 2 && block_index <= 30 && !block_index[0];
     wire fix_block = block_index == 35;
     wire take_block = block_index == 43;
@@ -88,7 +88,11 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
                         mid_block ? {3'b0, mid_sign} :
                         parity_block && early ? {3'b0, par_sign} :
                         select_dock ? {3'b0, zz_sign} : 4'b0;
-    assign value = block_index == 33 ? raw ^ correction :
+    // The local station returns {0,Z,X,accept}. Its accepted signs
+    // enter the decoder on F0 and flow through PORT's packet exactly
+    // once. No data or factory packet retires on a herald.
+    assign value = block_index == 47 ? raw :
+                   block_index == 33 ? raw ^ correction :
                    parity_block ? (early ? {3'b0,raw[0]^raw[1]^par_sign^inverse} :
                                             {2'b0,par_q,dock}) :
                    (t_block || mid_block || select_dock) ?
@@ -126,7 +130,7 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
             x <= 0;
             z <= 0;
             y_sign <= 0;
-            hot_start <= 0;
+            first_hold <= 0;
             prepared <= 0;
             prefetched <= 0;
         end else if (EARLY_WHEN && early && when_block) begin
@@ -135,7 +139,7 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
         end else if (select_dock || (parity_block && early)) begin
             dock <= value[0];
             dock_inverse <= inverse;
-        end else if (advance && block_index != 42) begin
+        end else if (advance && block_index != 42 && block_index != 47) begin
             // Terminal readout uses route as a basis mask, consumes the
             // current frames and has no successor to transport them to.
             if (parity_block) begin
@@ -161,7 +165,14 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
             if (block_index == 0) begin
                 // On a hot start both opening packets are HOLDs already
                 // expressed in post-NARROW coordinates. Consume only once.
-                hot_start <= prefetched;
+`ifdef WALK_LAKE_FAST
+                // A cold INIT now prepares the outputs of the first
+                // route directly. Its Z signs are in those coordinates
+                // too. Never apply the omitted route to these errors.
+                first_hold <= 1;
+`else
+                first_hold <= prefetched;
+`endif
                 x <= prefetched ? prepared[4:0] ^ factory_packet[4:0] : 5'b0;
                 z <= factory_packet[9:5] ^ (prefetched ? prepared[9:5] : 5'b0);
                 prefetched <= 0;
@@ -176,8 +187,8 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
                 z <= z ^ factory_packet[9:5];
             end else if (block_index < 31) begin
                 // Block 1 or S/DUMP + NARROW.
-                x <= (block_index == 1 && hot_start ? x : narrow_x) ^ factory_packet[4:0];
-                z <= (block_index == 1 && hot_start ? z : narrow_z) ^ factory_packet[9:5];
+                x <= (block_index == 1 && first_hold ? x : narrow_x) ^ factory_packet[4:0];
+                z <= (block_index == 1 && first_hold ? z : narrow_z) ^ factory_packet[9:5];
             end else if (block_index == 31) begin
                 x <= x ^ factory_packet[4:0];
                 z <= z ^ factory_packet[9:5] ^ {s_z, 4'b0};
@@ -192,8 +203,12 @@ module walk_lake_frames #(parameter EARLY_WHEN=0) (
             end else if (block_index == 34) begin
                 x[0] <= x[0] ^ factory_packet[0];
                 z[0] <= z[0] ^ factory_packet[1];
+            end else if (take_block && cultivated) begin
+                // Only D-lane operations ran during this transfer.
+                prepared <= 0;
+                prefetched <= 0;
             end else if (fix_block || take_block) begin
-                prepared <= factory_packet;  // concurrent INIT + NARROW
+                prepared <= factory_packet;  // concurrent post-route preparation
                 prefetched <= 1;
             end else begin
                 prepared <= prepared ^ factory_packet;  // tail HOLD

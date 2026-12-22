@@ -16,13 +16,14 @@ const feedback=(()=>{
     if(q.kind==="Parity")return R.direct?"ZZ23 · ZZ34 · X/Y4":"ZZ23 · ZZ34 · XX4V4";
     if(q.kind==="Measure"&&d.reset==="T")return "Raw T → D4";
     if(q.kind==="Measure"&&R.circuit==="parity")return "|+⟩ → D3";
-    if(q.kind==="TakeT")return "Take T → D4";
+    if(q.kind==="TakeT")return R.cultivation?"Cultivate T → D4":"Take T → D4";
     if(q.kind==="Measure")return "M"+(d.when==null?d.basis:"[m"+d.when+"]")+" D"+d.wire+" → m"+d.dest;
     return phaseGate(q);
   };
   function blockName(s){
     const q=R.requests[s.request];
     const prefix="P"+(s.request+1)+" · ";
+    if(s.block===47)return prefix+"A"+(s.attempt+1)+" · CULTIVATE";
     if(s.block<35)return prefix+"A"+(s.attempt+1)+" · "+
       (s.block>=2&&s.block<32?"T"+Math.floor(s.block/2)+" · ":"")+s.left;
     if(s.block===43)return prefix+"TAKE · D5 → D4";
@@ -38,6 +39,7 @@ const feedback=(()=>{
       case "H":return "H4";
       case "WHEN":return d.value?d.axis+d.wire:"Skip";
       case "TAKE":return "T→D4";
+      case "CULTIVATE":return d.value?"Accept":"Reject";
       case "CHECK":return d.value?"Retry":"Pass";
       case "READ":return "Read";
       default:return d.value?"S":"Drop";
@@ -67,7 +69,7 @@ const feedback=(()=>{
     }
     if(s.block===46)return parityPhase(s);
     if(s.block===45)return "Conditional "+when.axis+when.wire+" · frame only";
-    if(s.block===43)return "Teleport T from D5 to D4 · prefetch";
+    if(s.block===43)return "Teleport T from D5 to D4"+(R.cultivation?"":" · prefetch");
     return (s.block<35?s.left:issued(s))+" · walking memory";
   }
   function focus(){
@@ -88,6 +90,7 @@ const feedback=(()=>{
     }
     const input=R.readout?"Start the interference check on 00101.":"Prepare to inject T on D2. D3 and D4 are scratch.";
     add(0,"Start",input+" The entire "+R.bytes+"-byte program is already loaded.");
+    if(R.cultivation)cultivation.stops(add);
     for(const d of R.decisions){
       if(d.kind==="CHECK"){
         add(d.t,d.value?"Factory rejects":"Open the Bell port",
@@ -287,7 +290,7 @@ const feedback=(()=>{
       Parity:R.direct?"F2 applies T, F3 applies T† · local X/Y choice on D4 · store m0 and m1 · CRC8":"F0 applies T, F1 applies T† · local choice on V4 · store m0 and m1 · CRC8",
       Measure:"Opcode, X/Z and slot · reset, destination and basis selector · CRC8",
       When:"Opcode, axis and slot · invert and source · CRC8",
-      TakeT:"Opcode and retry limit minus one · CRC8",
+      TakeT:R.cultivation?"Cultivated T opcode and retry limit minus one · CRC8":"Opcode and retry limit minus one · CRC8",
       Clifford:"Opcode and count · route IDs · CRC8",
       Image:"Phase header, predicate words and route bindings · two CRC8 checks",
       Readout:"Opcode and X mask · CRC8"
@@ -394,7 +397,8 @@ const feedback=(()=>{
   function render(s){
     const q=R.requests[s.request];
     const i=index(), point=story[i];
-    const key=[instruction,i,t===point.n,t===s.start,t>=R.terminal,s.block===46?parityPhase(s):"",
+    const station=cultivation.narration();
+    const key=[instruction,i,station,station?t:"",t===point.n,t===s.start,t>=R.terminal,s.block===46?parityPhase(s):"",
       reads.some(d=>t>d.read&&t<d.latch),$("control").clientWidth].join("/");
     if(lastKey===key)return;
     lastKey=key;
@@ -405,15 +409,20 @@ const feedback=(()=>{
     $("storySelect").value=point.n;
     $("storyBack").disabled=t===R.start;
     $("storyNext").disabled=t===R.stop;
-    $("narration").innerHTML="<b>"+word(point.n)+"</b>   "+point.body;
+    $("narration").innerHTML="<b>"+word(station?t:point.n)+"</b>   "+(station||point.body);
   }
   function decision(box){
     const d=R.decisions.findLast(x=>x.t<=t);
     const s=blocks[instruction];
     let body="";
     if(d){
-      const raw=d.kind==="WHEN"?"":Array.isArray(d.raw)?d.raw.join(""):bits(d.raw,d.kind==="CHECK"?4:d.kind==="READ"?5:1);
-      if(d.kind==="MR"){
+      const raw=d.kind==="WHEN"||d.kind==="CULTIVATE"?"":Array.isArray(d.raw)?d.raw.join(""):bits(d.raw,d.kind==="CHECK"?4:d.kind==="READ"?5:1);
+      if(d.kind==="CULTIVATE"){
+        const shot=R.cultivation.attempts[d.attempt];
+        body=short(d)+" · "+shot.fired.length+" / 269 fired<br>"+(d.value?
+          "F0 · "+["I","X","Z","XZ"][shot.frame]+" frame · "+shot.residual.length+" residual checks":
+          "No patch released · retry P1");
+      }else if(d.kind==="MR"){
         body="D"+d.wire+" · "+d.basis+" read → "+reg(d.dest)+"<br>"+raw+" ⊕ "+d.known+" ⊕ "+d.frame+" ⊕ "+d.packet+" = "+d.value;
       }else if(d.kind==="BASIS"){
         body="Raw ZZ ⊕ signs = "+d.raw+" ⊕ "+d.correction+" → "+short(d)+"<br>Basis latched · m0 and m1 pending";

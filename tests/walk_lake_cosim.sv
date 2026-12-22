@@ -43,6 +43,17 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
     reg [1:0] source_signs=0;
     reg [3:0] raw=0,station_payload=0;
     wire row_ready,source_ready,meter_ready,layer_start,probe;
+`ifdef WALK_LAKE_CULTIVATION
+    wire cultivation_start;
+    wire [1:0] cultivation_limit;
+    // The receiver rejects station packets when either physical feature
+    // is absent. Such builds can still run the ordinary program bench.
+`ifdef WALK_LAKE_PROTECTED
+`ifdef WALK_LAKE_FLYBY
+`define WALK_LAKE_CULTIVATION_BENCH
+`endif
+`endif
+`endif
     wire [1:0] kind;
     wire [3:0] count;
     wire [95:0] ops;
@@ -234,6 +245,9 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
     reg [1:0] reader_signs;
     reg [3:0] val,cor;
     reg [3:0] old_req;
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+    reg was_herald;
+`endif
 `ifdef WALK_LAKE_SPATIAL
 `include "walk_lake_spatial_interval.svh"
 `ifdef WALK_LAKE_PINS
@@ -297,13 +311,16 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
                     $display("A %0d %0d %0d %024h",now,dut.remaining,count,ops);
                 else $display("M %0d %0d %0d",now,dut.remaining,probe);
                 $fflush();
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                if(herald && !probe) read_station();
+`endif
                 {station_payload,source_signs}=number();
 `ifdef WALK_LAKE_PINS
                 late_face=0;
                 if(layer_start)
                     for(n=0;n<count;n=n+1) if(
                         (kind==2 && ops[12*n+10+:2]==3) ||
-                        (kind==0 && source_extra>0 && ops[12*n+11])) begin
+                        (kind==0 && source_extra>0 && ops[12*n+11] && !ops[12*n+5])) begin
                         nh=number();
                         for(idx=0;idx<nh;idx=idx+1) begin
                             k=number();
@@ -379,10 +396,34 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
                 $display("P %0d %0d %0d %0d %0d",now,dut.at_dock,dut.factory_packet,
                          dut.data_packet,dut.active);
                 $fflush();
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                was_herald=herald;
+                if(herald) begin
+                    if($test$plusargs("delay_meters")) begin
+                        raw=4'hf; pulse();
+                        if(!meter_ready || dut.state!=dut.RETIRE || dut.settle)
+                            $fatal(1,"herald consumed while invalid");
+                    end
+                    if(!meter_ready || !station_valid || station_tick!=now || station_fault)
+                        $fatal(1,"station unavailable at cut");
+                    raw={1'b0,station_frame,station_accepted};
+                end else
+`endif
                 if(meter_ready) supply_raw(); else raw=0;
                 meter_valid=meter_ready; #1;
                 val=dut.value; cor=dut.correction; old_req=dut.req;
                 pulse(); meter_valid=0;
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                if(was_herald) begin
+                    if(exhausted!==station_exhausted || station_busy!==(dut.begin_block && herald))
+                        $fatal(1,"station and CPU disagree on retry");
+                    if($test$plusargs("upset") && upset<0 && station_accepted) begin
+                        upset=now;
+                        dut.replica[1].engine.station_frame[1]=~dut.replica[1].engine.station_frame[1];
+                        #1;
+                    end
+                end
+`endif
 `ifdef WALK_LAKE_PROTECTED
                 // Simulate a storage upset between the first T measurement
                 // and use of its result by the conditional factory block.
@@ -392,9 +433,13 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
                     #1;
                 end
 `endif
-                $display("V %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",val,cor,
+                $write("V %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d %0d",val,cor,
                     dut.regs,dut.data_frame,dut.known_frame,dut.prepared,dut.prefetched,
                     dut.req!=old_req,dut.done,exhausted,dut.mid);
+`ifdef WALK_LAKE_CULTIVATION_BENCH
+                if(was_herald) $write(" %0d %0d",station_face,station_detectors);
+`endif
+                $display("");
                 $fflush();
             end else pulse();
         end
@@ -421,3 +466,4 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
         $finish;
     end
 endmodule
+`undef WALK_LAKE_CULTIVATION_BENCH

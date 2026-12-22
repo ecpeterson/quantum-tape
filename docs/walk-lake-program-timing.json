@@ -1,0 +1,485 @@
+[
+  {
+    "case": "dirRaw",
+    "timing": "standard",
+    "program": "direct-raw",
+    "bytes": 16,
+    "seed": 29,
+    "p": 2e-06,
+    "first_seed_z": false,
+    "checks": [],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 4368,
+    "comparisons": 5025,
+    "residual": 0,
+    "max_entry_error": 7.465474612560172e-17,
+    "correct": true,
+    "port_starts": []
+  },
+  {
+    "case": "pass",
+    "timing": "standard",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 4,
+    "p": 3e-05,
+    "first_seed_z": false,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 248080,
+    "comparisons": 248737,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      201376
+    ]
+  },
+  {
+    "case": "carry",
+    "timing": "standard",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 4,
+    "p": 3e-05,
+    "first_seed_z": false,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 248080,
+    "comparisons": 248737,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      201376
+    ]
+  },
+  {
+    "case": "dirRetry",
+    "timing": "standard",
+    "program": "direct-factory",
+    "bytes": 15,
+    "seed": 1,
+    "p": 2e-06,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 420224,
+    "comparisons": 420881,
+    "residual": 0,
+    "max_entry_error": 2.7755575615628914e-17,
+    "correct": true,
+    "port_starts": [
+      402976
+    ]
+  },
+  {
+    "case": "auto01",
+    "timing": "standard",
+    "program": "conditional",
+    "bytes": 26,
+    "seed": 1,
+    "p": 2e-06,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 442960,
+    "comparisons": 443617,
+    "residual": 0,
+    "max_entry_error": 1.1381618350722657e-16,
+    "correct": true,
+    "port_starts": [
+      402976
+    ]
+  },
+  {
+    "case": "reuse",
+    "timing": "standard",
+    "program": "reuse",
+    "bytes": 56,
+    "seed": 3,
+    "p": 2e-06,
+    "first_seed_z": false,
+    "checks": [
+      0,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 543872,
+    "comparisons": 544529,
+    "readout": 5,
+    "correct": true,
+    "port_starts": [
+      227872,
+      468640
+    ]
+  },
+  {
+    "case": "retry",
+    "timing": "standard",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 7,
+    "p": 3e-05,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 449904,
+    "comparisons": 450561,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      422560
+    ]
+  },
+  {
+    "case": "dirRaw",
+    "timing": "fast",
+    "program": "direct-raw",
+    "bytes": 16,
+    "seed": 29,
+    "p": 2e-06,
+    "first_seed_z": false,
+    "checks": [],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 4032,
+    "comparisons": 4689,
+    "residual": 0,
+    "max_entry_error": 7.465474612560172e-17,
+    "correct": true,
+    "port_starts": []
+  },
+  {
+    "case": "pass",
+    "timing": "fast",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 4,
+    "p": 3e-05,
+    "first_seed_z": false,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 183792,
+    "comparisons": 184449,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      140320
+    ]
+  },
+  {
+    "case": "carry",
+    "timing": "fast",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 4,
+    "p": 3e-05,
+    "first_seed_z": false,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 183792,
+    "comparisons": 184449,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      140320
+    ]
+  },
+  {
+    "case": "dirRetry",
+    "timing": "fast",
+    "program": "direct-factory",
+    "bytes": 15,
+    "seed": 1,
+    "p": 2e-06,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 288288,
+    "comparisons": 288945,
+    "residual": 0,
+    "max_entry_error": 2.7755575615628914e-17,
+    "correct": true,
+    "port_starts": [
+      280864
+    ]
+  },
+  {
+    "case": "auto01",
+    "timing": "fast",
+    "program": "conditional",
+    "bytes": 26,
+    "seed": 1,
+    "p": 2e-06,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 310688,
+    "comparisons": 311345,
+    "residual": 0,
+    "max_entry_error": 1.1381618350722657e-16,
+    "correct": true,
+    "port_starts": [
+      280864
+    ]
+  },
+  {
+    "case": "reuse",
+    "timing": "fast",
+    "program": "reuse",
+    "bytes": 44,
+    "seed": 3,
+    "p": 2e-06,
+    "first_seed_z": false,
+    "checks": [
+      0,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 375536,
+    "comparisons": 376193,
+    "readout": 5,
+    "correct": true,
+    "port_starts": [
+      165664,
+      322336
+    ]
+  },
+  {
+    "case": "retry",
+    "timing": "fast",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 7,
+    "p": 3e-05,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 324576,
+    "comparisons": 325233,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      300448
+    ]
+  },
+  {
+    "case": "dirRaw",
+    "timing": "short",
+    "program": "direct-raw",
+    "bytes": 16,
+    "seed": 29,
+    "p": 2e-06,
+    "first_seed_z": false,
+    "checks": [],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 3696,
+    "comparisons": 4353,
+    "residual": 0,
+    "max_entry_error": 7.465474612560172e-17,
+    "correct": true,
+    "port_starts": []
+  },
+  {
+    "case": "pass",
+    "timing": "short",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 4,
+    "p": 3e-05,
+    "first_seed_z": false,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 174720,
+    "comparisons": 175377,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      135712
+    ]
+  },
+  {
+    "case": "carry",
+    "timing": "short",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 4,
+    "p": 3e-05,
+    "first_seed_z": false,
+    "checks": [
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 174720,
+    "comparisons": 175377,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      135712
+    ]
+  },
+  {
+    "case": "dirRetry",
+    "timing": "short",
+    "program": "direct-factory",
+    "bytes": 15,
+    "seed": 1,
+    "p": 2e-06,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 278320,
+    "comparisons": 278977,
+    "residual": 0,
+    "max_entry_error": 2.7755575615628914e-17,
+    "correct": true,
+    "port_starts": [
+      271648
+    ]
+  },
+  {
+    "case": "auto01",
+    "timing": "short",
+    "program": "conditional",
+    "bytes": 26,
+    "seed": 1,
+    "p": 2e-06,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 298592,
+    "comparisons": 299249,
+    "residual": 0,
+    "max_entry_error": 1.1381618350722657e-16,
+    "correct": true,
+    "port_starts": [
+      271648
+    ]
+  },
+  {
+    "case": "reuse",
+    "timing": "short",
+    "program": "reuse",
+    "bytes": 44,
+    "seed": 3,
+    "p": 2e-06,
+    "first_seed_z": false,
+    "checks": [
+      0,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 355936,
+    "comparisons": 356593,
+    "readout": 5,
+    "correct": true,
+    "port_starts": [
+      158752,
+      308512
+    ]
+  },
+  {
+    "case": "retry",
+    "timing": "short",
+    "program": "handoff",
+    "bytes": 18,
+    "seed": 7,
+    "p": 3e-05,
+    "first_seed_z": true,
+    "checks": [
+      3,
+      0
+    ],
+    "released": true,
+    "rejected": false,
+    "exhausted": false,
+    "rounds": 310576,
+    "comparisons": 311233,
+    "residual": 0,
+    "fidelity": 1.0,
+    "correct": true,
+    "port_starts": [
+      288928
+    ]
+  }
+]

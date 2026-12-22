@@ -21,6 +21,7 @@ if HAVE:
 BENCH = """
 module bench;
     reg clk = 0, rst, advance, early, inverse;
+    wire cultivated = 0;
     reg [5:0] block_index;
     reg [4:0] route;
     reg [13:0] factory_packet;
@@ -63,7 +64,7 @@ def basis_vectors():
             yield (0, 1, 1, route, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, q, 0, q, 0, 0)
 
 
-def sequence_vectors():
+def sequence_vectors(*, packed=False):
     rng = Random(43750)
     bits = rng.getrandbits
     evolution = Evolution()
@@ -94,6 +95,11 @@ def sequence_vectors():
             if prepared is not None:
                 folded[:2] = [0, prepared ^ packets[0] ^ packets[1]]
                 prepared = None
+            elif packed:
+                # The cold preparation ends at the omitted route output.
+                # INIT discards X on the five X+ stabilizers. Its Z signs
+                # are already in the coordinates of the following HOLD.
+                folded[:2] = [0, (packets[0] & 0x3E0) ^ packets[1]]
             branches = bits(15)
             sig = signature(folded + [0], branches)
             syndrome = request if retry else 0
@@ -142,7 +148,10 @@ def sequence_vectors():
     HAVE and which("iverilog") and which("vvp"), "walk extras and Icarus"
 )
 class LakeFrameTests(unittest.TestCase):
+    packed = False
+
     def check_vectors(self, vectors):
+        defines = ["-DWALK_LAKE_FLYBY", "-DWALK_LAKE_FAST"] if self.packed else []
         rows = list(vectors)
         with TemporaryDirectory() as tmp:
             Path(tmp, "bench.sv").write_text(BENCH)
@@ -150,7 +159,7 @@ class LakeFrameTests(unittest.TestCase):
                 "".join(" ".join(f"{x:x}" for x in row) + "\n" for row, _ in rows)
             )
             subprocess.run(
-                ["iverilog", "-g2012", "-Wall", "-o", "sim", RTL, "bench.sv"],
+                ["iverilog", "-g2012", "-Wall", *defines, "-o", "sim", RTL, "bench.sv"],
                 cwd=tmp,
                 check=True,
             )
@@ -166,4 +175,4 @@ class LakeFrameTests(unittest.TestCase):
         self.check_vectors(basis_vectors())
 
     def test_feedback_retries_prefetch_and_tail(self):
-        self.check_vectors(sequence_vectors())
+        self.check_vectors(sequence_vectors(packed=self.packed))

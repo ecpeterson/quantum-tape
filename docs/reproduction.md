@@ -12,17 +12,17 @@ python3 -SB -m php.walk_lake_view
 python3 -S -m php.walk_lake_gallery
 python3 -S -m tests.check_public
 python3 -S -m unittest tests.test_state tests.test_tiles tests.test_steane
-python3 -S -m unittest tests.test_walk_lake_gallery tests.test_walk_lake_gate_archive
+python3 -S -m unittest tests.test_walk_lake_gallery tests.test_walk_lake_flyby_archive tests.test_walk_lake_cultivation_view
 ~~~
 
-Open `build/index.html` for the paper companion or `build/walking-lake.html` for the walking processor. The third command prints the listings for the five binaries under `build/programs/`. Building the walking viewer checks the serial inputs, saved control and detector records and the [forward port traces](../php/walk_lake_flyby_view.py). For the two direct T recordings the [gate archive](../php/walk_lake_flyby_archive.py) is checked against all 2,821 walking fault locations, including both ends of each CX. The separate stationary instrument simulations do not expose every fault location.
+Open `build/index.html` for the paper companion or `build/walking-lake.html` for the walking processor. The third command prints the listings for the six binaries under `build/programs/`. Building the walking viewer checks the serial inputs, saved control and detector records and the [forward port traces](../php/walk_lake_flyby_view.py). For the four direct T recordings the [gate archive](../php/walk_lake_flyby_archive.py) is checked against all 3,399 walking fault locations, including both ends of each CX. The cultivated recordings also include the station gate faults, 304 reports per attempt and the 269 parity masks. Other stationary instruments do not expose every fault location.
 
 For broad discovery run `python3 -S -m unittest discover -v`. Optional tests announce skips when dependencies are missing. The required circuit and RTL runners below fail on skips. The walking viewer never needs an external Y archive. Some historical comparisons with the original dataset require [additional files](walking-y-scaling.md).
 
 ## Simulate a program
 
 Install `iverilog` and `vvp` for the [forward-only port](forward-port.md).
-On macOS the Homebrew formula is `icarus-verilog`. Build the five inputs
+On macOS the Homebrew formula is `icarus-verilog`. Build the six inputs
 as above, then run the following commands.
 
 ~~~sh
@@ -35,10 +35,12 @@ python -m unittest -v tests.test_walk_lake_reader_comparison
 ~~~
 
 The `--flyby` flag selects the protected Icarus controller, physical pins
-and moving decoder on the 8/9-panel device. The raw program bypasses the
-factory. At seed 29 the recording has 4,368 moving rounds, 12 walking
-faults, 28 hits and zero residual. A final ideal comparison and 656
-drain rows bring the total to 5,025 ticks.
+and moving decoder on the 8/9-panel device. New runs default to
+[`fast`](walking-lake-program-timing.md). The raw program bypasses the
+factory. At seed 29 it takes 4,032 moving rounds with 12 walking faults,
+31 hits and zero residual. An ideal comparison and 656 drain rounds
+bring the total to 4,689 ticks. Add `--timing standard` to reproduce
+the original 4,368-round schedule shown in the viewer.
 
 To see the two-panel connection, run the following command. The
 `flyby.apertures` list in the JSON summary gives the preparation,
@@ -56,6 +58,8 @@ controls set the input and noise. Append these options to
 
 | File | Options | Effect |
 |---|---|---|
+| `direct-cultivated.lake` | `--seed 1023 --p 3e-5` | Four checks enter the walking decoder |
+| `direct-cultivated.lake` | `--seed 1 --p 2e-6 --strike-at 0` | Reject and repeat the station attempt |
 | `direct-raw.lake` | `--seed 29 --p 2e-6` | Raw resource |
 | `direct-factory.lake` | `--seed 1 --p 2e-6 --strike-at 0` | Strike the first T seed |
 | `conditional.lake` | `--seed 1 --p 2e-6 --strike-at 0` | Strike the first T seed |
@@ -63,15 +67,22 @@ controls set the input and noise. Append these options to
 | `handoff.lake` | `--seed 4 --p 3e-5` | Reference handoff |
 | `handoff.lake` | `--seed 7 --p 3e-5 --strike-at 0` | Reject the first attempt and retry |
 
-### Reproduce the nine gallery recordings
+The original five examples support all three [timing options](walking-lake-program-timing.md). A separate `--optimized` compiler option shortens the reuse example. For the [cultivation example](walking-lake-cultivation.md#run-the-program) use the fast forward port and the same Icarus dependencies. No external circuit generator is required.
+
+~~~sh
+python -m php.walk_lake_program --supply cultivated -o build/programs/direct-cultivated.lake
+python -m php.walk_lake_pair build/programs/direct-cultivated.lake --flyby --p 3e-5 --seed 1023
+~~~
+
+### Reproduce the eleven gallery recordings
 
 Run `python -m php.walk_lake_view --record-rtl` in the environment
 above to regenerate the full set. This replaces
-`docs/walk-lake-flyby.json` and `docs/walk-lake-flyby-gates.json`.
+`docs/walk-lake-flyby.json`, `docs/walk-lake-flyby-gates.json`, `docs/walk-lake-cultivation-view.json` and `docs/walk-lake-cultivation-gates.json`.
 The [recorder](../php/walk_lake_flyby_view.py) adds the paired reset
 faults, three-site burst, high-noise window and single-controller upset
 for the respective experiments. The table above omits these interventions.
-The [gate recorder](../php/walk_lake_flyby_archive.py) covers the two
+The [gate recorder](../php/walk_lake_flyby_archive.py) covers the three
 direct programs. To set the worker count or repeat just one stage,
 run the equivalent sequence below.
 
@@ -80,6 +91,12 @@ python -m php.walk_lake_flyby_view --jobs 4
 python -m php.walk_lake_flyby_archive --build build/forward
 python -SB -m php.walk_lake_view
 ~~~
+
+To regenerate only the two cultivation recordings, run
+`python -m php.walk_lake_flyby_view --cultivation-only` and
+`python -m php.walk_lake_flyby_archive --cultivation`, then rebuild the viewer.
+Use `python -m php.walk_lake_flyby_archive --verify-full` for a separate
+comparison against every site command on both full RTL runs.
 
 The first step stores per-run logs in `build/forward/`. Use
 `python -m php.walk_lake_flyby_view --archive` to check those logs and
@@ -132,7 +149,7 @@ python3 -S -m php.release
 
 The browser checks run a new paper simulation with network access disabled, then check walking playback, lab coordinates, fault and correction overlays, gate layers, local writes, responsive layout and binary downloads. Use `npm run preview` to replace the tracked README screenshot. The movie command writes `build/direct.mp4`, a capture record and temporary PNG frames in a new subdirectory of `build/`.
 
-The [packager](../php/release.py) compares both pages with fresh renders, checks every program, and binds the clip to the viewer, capture script and video digest. It writes `build/processor-demo.zip` with the two offline pages, five input files, clip, guide, license, credits, citation and a manifest. Only the named files enter the ZIP. The manifest identifies the packaging checkout separately from the earlier archived experiments. Original recording commit IDs are unavailable for the pre-Git records. The manifest includes their content hashes, seeds, interventions and solver profiles.
+The [packager](../php/release.py) compares both pages with fresh renders, checks every program, and binds the clip to the viewer, capture script and video digest. It writes `build/processor-demo.zip` with the two offline pages, six input files, clip, guide, license, credits, citation and a manifest. Only the named files enter the ZIP. The manifest identifies the packaging checkout separately from the earlier archived experiments. Original recording commit IDs are unavailable for the pre-Git records. The manifest includes their content hashes, seeds, interventions and solver profiles.
 
 The browser job uploads a workflow artifact named with the commit SHA. It does not publish a site or create a release. To distribute a checked build, use the inner `processor-demo.zip` from the matching successful workflow run.
 

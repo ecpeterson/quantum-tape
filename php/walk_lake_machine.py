@@ -140,7 +140,7 @@ def _windows(name):
         yield from windows(7, _factory(name))
 
 
-def steps(name):
+def steps(name, *, packed=False):
     """Ordered layers of disjoint ('prep'|'join'|'read', axis, *slots).
 
     Joins run west to east (ZZ, including W6 to W0) or north to south
@@ -193,7 +193,33 @@ def steps(name):
             result.append([("read", b, _slot(i, row)) for i, b in win.read.items()])
     if name == "T+Y":
         result.append([("prep", "Y", "F5")])
+    if packed and name in ("S+NARROW", "DUMP+NARROW"):
+        # Slide the F5 read past the independent F0/F1 joint, and prepare
+        # W2 alongside F1 before F1/W1. No operation crosses its own wire.
+        def combine(i, j, moving):
+            crossed = range(min(i, j), max(i, j) + 1)
+            if (result[j] != [moving] or result[i][0][0] != moving[0]
+                    or any(moving[2] in op[2:] for k in crossed if k != j
+                           for op in result[k])):
+                raise ValueError("incompatible factory schedule")
+            result[i] = result[i] + result[j] if i < j else result[j] + result[i]
+            del result[j]
+
+        combine(5, 7, ("prep", "X", "W2"))
+        combine(4, 2, ("read", "X", "F5"))
     return result
+
+
+def fold_rows(name, layers):
+    """Pairs sharing a split guard, enabled only with the data lane idle."""
+    indices = set()
+    if name in ("T+Y", "S+NARROW", "DUMP+NARROW", "S"):
+        for i, (joint, read) in enumerate(zip(layers, layers[1:])):
+            if joint[0][0] == "join" and read[0][0] == "read":
+                if max(len(joint), len(read)) > 2 or any(b not in "ZX" for _, b, _ in read):
+                    raise ValueError("unsupported shared guard")
+                indices.update((i, i + 1))
+    return indices
 
 
 def physical_steps(name):
@@ -329,14 +355,14 @@ def _flows(name):
         )
 
 
-def _compile(name):
+def _compile(name, *, packed=False):
     # Validate before caching. For example, False and 0 are equal tuple keys.
     _computer(name)
-    return _cached_compile(name)
+    return _cached_compile(name, packed)
 
 
 @cache
-def _cached_compile(name):
+def _cached_compile(name, packed=False):
     def pauli(terms):
         p = stim.PauliString(len(_ROWS) * SLOTS)
         for b, q in terms:
@@ -344,7 +370,7 @@ def _cached_compile(name):
         return p
 
     circuit = stim.Circuit()
-    for layer in steps(name):
+    for layer in steps(name, packed=packed):
         for op, b, *qs in layer:
             # Leave the arbitrary T seed open. The compiler only needs
             # the Clifford part of its channel, including both seed Paulis.
@@ -392,13 +418,13 @@ def _cached_compile(name):
     return tuple(meters), x, z
 
 
-def columns(name):
+def columns(name, *, packed=False):
     """Meter masks in read/join order and X and Z masks by output slot."""
-    meters, x, z = _compile(name)
+    meters, x, z = _compile(name, packed=packed)
     return meters, x.copy(), z.copy()
 
 
-def packet(name, m, x, z):
+def packet(name, m, x, z, *, packed=False):
     """Fold local discrepancies into a walk_pair packet.
 
     Each m bit already includes the frame on the patches at measurement.
@@ -406,7 +432,7 @@ def packet(name, m, x, z):
     Start each block with zero discrepancies. The caller propagates packets
     from earlier blocks using signature(), carry_gate() or walk_pair.transport().
     """
-    meters, xm, zm = _compile(name)
+    meters, xm, zm = _compile(name, packed=packed)
     out = 0
     for value, mask in zip(m, meters, strict=True):
         if value:

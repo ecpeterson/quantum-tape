@@ -318,7 +318,7 @@ const space=(()=>{
       else if(t-z>=R.start)targets.push({x:left/2,y,w:left/2,h:17,n:t-z});
     }
     line(c,left-6,top,left-6,bottom,"#4a657b",1);
-    guides.forEach((z,k)=>guide(z,live?k:null));
+    guides.forEach((z,k)=>{if(Math.abs(H)>135||!k)guide(z,live?k:null)});
     if(lab&&!port){
       // An anchored ruler, independent of the arrival of a patch or
       // station instruction. The diamond follows the slot-zero origin.
@@ -492,9 +492,9 @@ const space=(()=>{
           const mid=P(x,y,0);
           if(pin&&unit>118){
             badge(P(x-.29,y-.30,0),p.slot,fg,font+1);
-            if(value)badge(mid,value,value==="T"?base[0]:col,clamp(unit*.07,12,16));
-          }else if(value==="T"&&unit>=50)caption(x,y,0,p.slot,p.slot+" · T","#122638",clamp(unit*.15,10,14),base[0]);
-          else caption(x,y,0,p.slot,label,col,clamp(unit*.137,10,13));
+            if(value)badge(mid,value,isTState(value)?tState:col,clamp(unit*.07,12,16));
+          }else if(value==="T"&&unit>=50)caption(x,y,0,p.slot,p.slot+" · T","#122638",clamp(unit*.15,10,14),tState);
+          else caption(x,y,0,p.slot,label,isTState(value)?tState:col,clamp(unit*.137,10,13));
         }
       }
 
@@ -541,10 +541,11 @@ const space=(()=>{
         if(lab){const [dx,dy]=parkedAt(s.t,s.i);x+=dx/radius;y+=dy/radius}
         poly(quad(x,y,0,.465,stripRow(s.i)),"#433960",purple);
         const label=s.kind==="Y"?"Y+":"T";
-        caption(x,y,0,label,label,fg,12);
+        caption(x,y,0,label,label,isTState(label)?tState:fg,12);
         note(P(x,y,0),siteName(s.i)+" launch",tickCount(s.t-t),purple,s.t-s.rounds,75);
       }
       for(const [i,z,read] of faces)if(z===0&&read)boundary(i,0,read);
+      cultivation.overlay(c,(x,y)=>project(x-nx/2,y-ny/2,0),unit);
       info.bridges=drawBridges(c,(x,y)=>project(x-nx/2,y-ny/2,0),unit);
       for(const a of contacts)seamCut(a,0,0);
       // A Y reader occupies the patch at the capture cut and stays there
@@ -730,6 +731,13 @@ const space=(()=>{
       if(field&&selected(k))message(id,z,field,age,k);
     info.events=events.map(([id,q,kind,k,n,sub,mask])=>({id,n,sub,kind,k,mask,q}));
     for(const row of ground)drawFault(row);
+    if(lab&&!port)for(const m of cultivation.historyMarks(live?t:start)){
+      const q=project(m.x-nx/2,m.y-ny/2,t-m.n);
+      faultMark(c,...q,6,m.pauli,m.n===t);
+      target(q,m.n);
+      info.faults.push({...m,q});
+      if(m.n===t||sparse)note(q,m.pauli+" fault · F"+m.panel,word(m.n)+" · layer "+m.k,"#ffab74",m.n,m.n===t?109:58);
+    }
     for(const args of events)if(!args[6])mark(...args);
     for(const [x,y,id,k,age] of charges){
       const pt0=[x,y],s=sectorIndex(id),r=clamp(unit/radius*.38,5,10);
@@ -751,7 +759,8 @@ const space=(()=>{
     for(const a of notes.sort((a,b)=>b.priority-a.priority||b.n-a.n)){
       const key=a.title+(a.n===t?"/"+a.detail:"");
       if(used.has(key)||a.priority<40&&labels.length>=3)continue;
-      if(labels.length>=(narrow?5:7))break;
+      const capacity=Math.floor((h-margin-(lab?43:27))/gap)+1;
+      if(labels.length>=Math.min(capacity,narrow?5:7))break;
       used.add(key);labels.push(a);
     }
     info.labels=labels;

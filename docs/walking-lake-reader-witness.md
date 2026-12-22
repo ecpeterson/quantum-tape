@@ -121,7 +121,7 @@ Stim 1.16.0 with seeds 2901 and 2902 respectively.
 
 ## What the viewer shows
 
-The two direct examples in the walking viewer are successful shots. They
+The original two direct examples in the walking viewer are successful shots. They
 use weighted matching for the replay and its queue timing. The physical
 gate panel uses the [bounded execution](walking-lake-emission.md) of each
 program. The examples above explain why solver identity matters even

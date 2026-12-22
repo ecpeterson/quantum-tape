@@ -17,7 +17,7 @@ module walk_lake_seam_track #(
     output reg [2:0] bank,
     output reg [H-1:0] left,
     output reg [27:0] zz,xx,
-    output reg invalid
+    output reg invalid,short_guard
 );
     wire issue=layer[102];
     wire [1:0] kind=layer[101:100];
@@ -28,9 +28,16 @@ module walk_lake_seam_track #(
 `else
     wire [G:0] delta=1;
 `endif
+`ifdef WALK_LAKE_FAST
+    wire compact;
+    walk_lake_timing timing(.kind(kind),.count(count),.ops(ops),.compact(compact));
+`else
+    wire compact=0;
+`endif
+    wire [H-1:0] after_split=short_guard ? SLOT/2 : SLOT;
 `ifdef WALK_LAKE_FLYBY
     wire port_pair=count==1 && ops[11:0]==12'h66c;
-    wire [H-1:0] full=SLOT+(port_pair ? PITCH : SLOT);
+    wire [H-1:0] full=(compact ? SLOT/2 : SLOT)+(port_pair ? PITCH : SLOT);
 `else
     wire [H-1:0] full=2*SLOT;
 `endif
@@ -64,12 +71,12 @@ module walk_lake_seam_track #(
     end
     always @(posedge clk) begin
         if(rst) begin
-            phase<=0; bank<=0; left<=0; zz<=0; xx<=0; invalid<=0;
+            phase<=0; bank<=0; left<=0; zz<=0; xx<=0; invalid<=0; short_guard<=0;
         end else if(issue) begin
             if(step || left!=0 || kind==3 || (kind==1 && malformed))
                 invalid<=1;
             else if(kind==1) begin
-                left<=full; zz<=z_mask; xx<=x_mask;
+                left<=full; zz<=z_mask; xx<=x_mask; short_guard<=compact;
             end
         end else if(step) begin
             if(next_phase==PITCH) begin
@@ -80,14 +87,14 @@ module walk_lake_seam_track #(
             if(left!=0) left<=left-delta;
             // Clear both sets of markers immediately after the last
             // joined extraction, including a cut on a transfer edge.
-            if(left==SLOT+1) begin zz<=0; xx<=0; end
+            if(left==after_split+1) begin zz<=0; xx<=0; end
 `ifdef WALK_LAKE_SEAM_SKIP
             if(delta==0 || next_phase>PITCH || (left!=0 && delta>left) ||
-               (left>SLOT+1 && left-delta<SLOT+1) ||
+               (left>after_split+1 && left-delta<after_split+1) ||
 `ifdef WALK_LAKE_FLYBY
                (left==SLOT+PITCH && |xx[13:7] && delta!=1) ||
 `endif
-               ((left==2*SLOT || left==SLOT+1) && delta!=1))
+               ((left==after_split+SLOT || left==after_split+1) && delta!=1))
                 $fatal(1,"skipped a physical seam control edge");
 `endif
         end
@@ -102,7 +109,7 @@ endmodule
 module walk_lake_seam #(
     parameter integer D=7, SLOT=328,
     localparam integer PITCH=2*D+2,G=$clog2(PITCH),H=$clog2(2*SLOT+1),
-    localparam integer W=1+G+3+H+56
+    localparam integer W=2+G+3+H+56
 ) (
     input wire clk,rst,step,
 `ifdef WALK_LAKE_SEAM_SKIP
@@ -125,29 +132,30 @@ module walk_lake_seam #(
         wire [2:0] col;
         wire [H-1:0] n;
         wire [27:0] z,x;
-        wire error;
+        wire error,short;
         (* keep_hierarchy="yes", dont_touch="yes" *)
         walk_lake_seam_track #(.D(D),.SLOT(SLOT)) track(
             .clk(clk),.rst(rst),.step(step),.layer(layers[103*i+:103]),
 `ifdef WALK_LAKE_SEAM_SKIP
             .span(span),
 `endif
-            .phase(ph),.bank(col),.left(n),.zz(z),.xx(x),.invalid(error)
+            .phase(ph),.bank(col),.left(n),.zz(z),.xx(x),.invalid(error),.short_guard(short)
         );
-        assign trajectory[i]={error,ph,col,n,z,x};
+        assign trajectory[i]={error,short,ph,col,n,z,x};
     end endgenerate
     reg [2:0] bad;
     reg lost;
     wire [2:0] pairs;
     wire [H-1:0] left;
     wire [27:0] z_starts,x_starts;
-    wire invalid;
+    wire invalid,short_guard;
+    wire [H-1:0] after_split=short_guard ? SLOT/2 : SLOT;
     wire [W-1:0] chosen;
     walk_lake_control_vote #(.WIDTH(W)) endpoint(
         .a(trajectory[0]),.b(trajectory[1]),.c(trajectory[2]),
         .bad(bad|excluded),.pairs(pairs),.word(chosen)
     );
-    assign {invalid,phase,bank,left,z_starts,x_starts}=chosen;
+    assign {invalid,short_guard,phase,bank,left,z_starts,x_starts}=chosen;
     assign isolated=~{pairs[1]||pairs[2],pairs[0]||pairs[2],pairs[0]||pairs[1]};
     assign fault=lost || inhibit || !(|pairs) || invalid;
     always @(posedge clk) begin
@@ -160,12 +168,12 @@ module walk_lake_seam #(
 `ifdef WALK_LAKE_FLYBY
     // W5 can only use the W-D gap in the standalone aligned joint.
     // The moving X mask identifies its first tick even after issue.
-    assign opening=permit && (left==2*SLOT || (left==SLOT+PITCH && |x_starts[13:7]));
+    assign opening=permit && (left==after_split+SLOT || (left==SLOT+PITCH && |x_starts[13:7]));
 `else
     assign opening=permit && left==2*SLOT;
 `endif
-    assign split=permit && left==SLOT+1;
-    assign guard=permit && left!=0 && left<=SLOT;
+    assign split=permit && left==after_split+1;
+    assign guard=permit && left!=0 && left<=after_split;
     assign guard_last=permit && left==1;
     assign zz=permit ? z_starts : 28'd0;
     assign xx=permit ? x_starts : 28'd0;

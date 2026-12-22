@@ -10,7 +10,7 @@ module walk_lake_layers #(
     input wire [4:0] route,
     input wire head,
     input wire [3:0] checks,
-    input wire prefetched, dock, inverse,
+    input wire prefetched, dock, inverse, cultivated,
     input wire [83:0] signs,
     output reg [3:0] factory_id,
     output wire valid, early, finished,
@@ -27,12 +27,20 @@ module walk_lake_layers #(
     always @* begin
         case(block_index)
             0: factory_id=prefetched ? HOLD : INIT;
+`ifdef WALK_LAKE_FAST
+            // The first route fixes the five X+ inputs. Even a cold
+            // attempt starts in post-route coordinates. The fast ROM
+            // uses INIT alone at address 12, retaining both live signs.
+            1: factory_id=HOLD;
+`else
             1: factory_id=prefetched ? HOLD : NARROW;
+`endif
             31: factory_id=head ? S : DUMP;
             32: factory_id=CHECK;
             33: factory_id=WAIT_OUT;
             34: factory_id=checks==0 ? PORT : REJECT;
-            35,43: factory_id=INIT_NARROW;
+            35: factory_id=INIT_NARROW;
+            43: factory_id=cultivated ? HOLD : INIT_NARROW;
             default: factory_id=block_index>35 ? HOLD : !block_index[0] ? TY :
                                 head ? S_NARROW : DUMP_NARROW;
         endcase
@@ -111,7 +119,12 @@ module walk_lake_layers #(
     wire emit_d=data_selected && !port_second;
     // Slice the meter column together with the operation. Each FOLD
     // consumes exactly the first endpoint of the join just completed.
-    wire [135:0] issued_f=port_row ?
+    // At the accepted cut F0 inherits an existing CSS lifetime. Append
+    // a fifth entry to the four PORT preparations. The reserved b=1 on
+    // a T prep means attach the input, with no reset or source runway.
+    wire attach=cultivated && factory_id==PORT && index==0;
+    wire [135:0] issued_f=attach ?
+        {frow[135:65],12'h820,frow[52:3],3'd5} : port_row ?
         {57'd0, (port_second ? frow[92:79] : frow[78:65]),
          48'd0, (port_second ? frow[28:17] : frow[16:5]), fk, 3'd1} : frow;
 `else
@@ -122,8 +135,19 @@ module walk_lake_layers #(
     wire [2:0] nd=emit_d ? drow[2:0] : 3'd0;
     assign count={1'b0,nf}+{1'b0,nd};
     assign kind=emit_f ? fk : emit_d ? dk : 2'd0;
+`ifdef WALK_LAKE_FAST
+    // Disjoint CSS reads can finish on the last row of the preceding
+    // split guard. Keep two issues and their separate meter columns.
+    // Bit 95 is available only in a short layer. Neither a data route
+    // nor a PORT joint may participate, even on the same ROM index.
+    wire fold_css=block_index>=2 && block_index<=31 && route==0 &&
+        emit_f && !d_live && count<=2 && frow[135];
+`else
+    wire fold_css=0;
+`endif
     // Each operation is {basis[1:0], b[4:0], a[4:0]}, first in low bits.
-    assign ops=(emit_f ? {36'd0,issued_f[64:5]} : 96'd0) |
+    assign ops={fold_css,95'd0} |
+               (emit_f ? {36'd0,issued_f[64:5]} : 96'd0) |
                (emit_d ? ({36'd0,drow[64:5]} << (nf*12)) : 96'd0);
     always @(posedge clk) begin
         if(rst || begin_block) begin
@@ -203,6 +227,10 @@ module walk_lake_layers #(
                 PORT: begin
                     clear_mask[57+:2]=2'b11;
                     factory_signs[1:0]=signs[57+:2];
+                    // No following INIT overwrites F0 on a cultivated
+                    // request. Consume its unused readout sign too, so
+                    // the empty lane cannot leak it into a later HOLD.
+                    if(cultivated) clear_mask[1:0]=2'b11;
                 end
                 REJECT: begin end
                 default: begin

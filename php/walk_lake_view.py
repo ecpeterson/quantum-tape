@@ -425,13 +425,16 @@ def render(saved):
     template = template.replace("__LAKE_STYLE__", (src / "walk_lake.css").read_text())
     for name in (
         "program", "history", "port_circuit", "port_volume", "port", "wiring",
-        "space", "feedback", "parity", "gates",
+        "space", "feedback", "parity", "gates", "cultivation",
     ):
         script = script.replace(
             f"/* {name} */", (src / f"walk_lake_{name}.js").read_text()
         )
     template = template.replace("__LAKE_JS__", script)
-    template = template.replace("<!-- LICENSE -->", "<!--\n" + (ROOT / "LICENSE").read_text() + "-->")
+    notices = "\n".join((ROOT / path).read_text() for path in (
+        "LICENSE", "NOTICE.md", "docs/msc-ls-LICENSE.txt",
+    ))
+    template = template.replace("<!-- LICENSE -->", "<!--\n" + notices + "-->")
     return template.replace("__LAKE_DATA__", serialize(saved).replace("<", "\\u003c"))
 
 
@@ -449,7 +452,7 @@ if __name__ == "__main__":
     ap.add_argument(
         "--record-rtl",
         action="store_true",
-        help="drive the nine forward gallery recordings from Icarus RTL",
+        help="drive the forward gallery recordings from Icarus RTL",
     )
     args = ap.parse_args()
     if args.record_rtl:

@@ -66,7 +66,7 @@ function drawHistory(){
     const retired=hot&&R.life.some(p=>p.slot===s&&p.read&&p.end<=t);
     const value=i>=0?labelAt(i,t):retired?"read":"";
     const size=Math.min(11,Math.floor((left-33)/(.62*Math.max(1,value.length))));
-    if(value!==s&&size>=9)text(c,value,left-7,y,hot?fg:dim,size,"right");
+    if(value!==s&&size>=9)text(c,value,left-7,y,isTState(value)?tState:hot?fg:dim,size,"right");
   }
   c.save();c.beginPath();c.rect(left,top-10,right-left,boundary-top+10);c.clip();
   for(const [i,p] of R.life.entries()){
@@ -88,7 +88,12 @@ function drawHistory(){
     if(s.t-s.rounds>=b||s.t<a)continue;
     const y=Y(siteName(s.i));
     if(y<top)continue;
-    line(c,X(s.t-s.rounds),y,X(s.t),y,s.strike?rose:base[0],7);
+    if(s.kind==="accepted"){
+      box(c,X(s.t)-6,y-6,12,12,2,tState);
+      text(c,"T",X(s.t),y,"#122638",10,"center",700);
+      continue;
+    }
+    line(c,X(s.t-s.rounds),y,X(s.t),y,s.strike?rose:isTState(s.kind)?tState:base[0],7);
     if(X(s.t)-left>21)text(c,s.kind,X(s.t)-9,y,"#241e21",11,"center",700);
   }
   for(const v of R.contacts){

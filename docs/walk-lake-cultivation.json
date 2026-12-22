@@ -1,0 +1,139 @@
+{
+  "reference": "e4c90b0236bf42e65d243772f3ca62e04bf9e449",
+  "layout": {
+    "sites": 116,
+    "panel7": 16,
+    "panel0": 100,
+    "edges": 197,
+    "degree": 4,
+    "gates": {
+      "RX": 194,
+      "R": 168,
+      "CX": 1060,
+      "S_DAG": 8,
+      "MX": 153,
+      "M": 151,
+      "S": 7
+    },
+    "layers": 77,
+    "directions": 216,
+    "reversed_edges": [
+      [
+        [
+          126,
+          0
+        ],
+        [
+          125,
+          1
+        ]
+      ],
+      [
+        [
+          126,
+          0
+        ],
+        [
+          127,
+          1
+        ]
+      ]
+    ],
+    "x": [
+      -6,
+      14
+    ],
+    "y": [
+      0,
+      14
+    ]
+  },
+  "checks": 48,
+  "seed": {
+    "layers": 35,
+    "sites": 16,
+    "rotations": 15,
+    "postselections": 15,
+    "acceptance": 0.9999999999999958,
+    "codespace": 0.9999999999999999,
+    "t_fidelity": 0.9999999999999998,
+    "conjugate_t_fidelity": 0.5000000000000001,
+    "seed_z_acceptance": 1.1501803732245288e-32,
+    "rotation_faults": 45,
+    "rejected": 17,
+    "accepted_outside_code": 28,
+    "fault_sweep": {
+      "active": {
+        "locations": 145,
+        "faults": 1365,
+        "rejected": 1131,
+        "accepted_ideal": 88,
+        "accepted_outside_code": 114,
+        "half_accepted_outside_code": 32
+      },
+      "idle": {
+        "locations": 242,
+        "faults": 726,
+        "rejected": 421,
+        "accepted_ideal": 179,
+        "accepted_outside_code": 84,
+        "half_accepted_outside_code": 42
+      }
+    }
+  },
+  "extra_stationary_rounds": 0,
+  "tests": {
+    "X": {
+      "detectors": 1070,
+      "signatures": 18934,
+      "silent_single": false,
+      "conflicting_patterns": 0,
+      "steane_patterns_by_round": [
+        1,
+        32,
+        64
+      ]
+    },
+    "Z": {
+      "detectors": 1070,
+      "signatures": 18934,
+      "silent_single": false,
+      "conflicting_patterns": 0,
+      "steane_patterns_by_round": [
+        1,
+        32,
+        64
+      ]
+    },
+    "Y": {
+      "detectors": 1085,
+      "signatures": 19261,
+      "silent_single": false,
+      "conflicting_patterns": 0
+    }
+  },
+  "lake": {
+    "internal_patterns": 4129,
+    "distinct_single_outputs": 171,
+    "local_replay": [
+      {
+        "phase": 0,
+        "outputs": 13971,
+        "rejected": 0,
+        "wrong": 0
+      },
+      {
+        "phase": 1,
+        "outputs": 13971,
+        "rejected": 0,
+        "wrong": 0
+      },
+      {
+        "phase": 2,
+        "outputs": 13971,
+        "rejected": 0,
+        "wrong": 0
+      }
+    ]
+  }
+}

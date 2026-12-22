@@ -373,3 +373,48 @@ body[data-plan] #portMap{cursor:default;touch-action:pan-y}
  #portRoutes>div span:nth-child(3){grid-column:1/-1}
  #portDecoder button{font-size:11px;padding:3px 5px}
 }
+
+/* Lab close-up of the two adjacent physical panels at the factory wrap. */
+#tryCult{color:var(--a);font-size:13px}
+#cultRoute:not([hidden]){display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:4px 0}
+#cultRoute b{font:600 12px var(--mono);color:var(--sub);padding:0 7px}
+#cultRoute button{flex:auto;font:600 12px var(--mono);padding:3px 6px;min-height:28px;background:var(--paper);border:1px solid transparent}
+#cultRoute button[data-result=retry]{color:#98284d;background:#ffebef}
+#cultRoute button[data-result=pass]{color:#046657;background:#d7f3eb}
+#cultRoute button:hover{border-color:var(--a)}
+#cultRoute button[aria-current=step]{background:#126359;color:white}
+body.adaptive.stationOpen #space{height:230px}
+#stationView:not([hidden]){background:#0d2135;border-block:1px solid #344d67;display:grid;align-items:center;
+ grid-template-columns:minmax(0,1.13fr) minmax(330px,1fr);padding:9px 14px;gap:12px;color:#d1e5f5;font:12px/1.45 var(--mono)}
+#stationControls{display:grid;gap:5px;min-width:0}
+#stationView button{background:#1c364c;border-color:#35536c;color:#d5e7f5;padding:4px 9px;min-height:27px;font:600 12px var(--mono)}
+#stationView button:hover:enabled,#stationView button[aria-pressed=true]{color:#fff;background:#4e4477;border-color:#c6abff}
+#stationView #stationPlay{color:#d9caff;min-width:88px}
+#stationLayer{width:100%;margin:0;padding:0;accent-color:#bc9cf9;min-height:16px}
+#stationPhases{display:flex;gap:3px;margin-top:3px}
+#stationPhases button{padding:4px;flex:1 0 auto}
+#stationPhase{color:#dbcaff;font:600 14px system-ui,sans-serif}
+#stationIndex,#stationPick{color:white}
+#stationMap{min-width:0;text-align:center}
+#stationPick{overflow-wrap:anywhere}
+#stationSites{width:100%;height:243px;display:block;cursor:crosshair}
+#stationLegend,#stationClock{color:#adc6dc}
+#stationResult{background:#1e354a;padding:5px 8px;border-radius:5px;color:#d2deed}
+#stationResult[data-state=flag]{color:#ffbad2;background:#502e44}
+#stationResult[data-state=accept]{color:#8bf3d4;background:#104544}
+@media (max-width:1140px) and (min-width:901px), (max-width:710px){
+ #stationView:not([hidden]){grid-template-columns:1fr}
+ #stationControls{grid-row:1}
+ #stationSites{height:clamp(165px,53vw,264px)}
+}
+@media (max-width:540px){
+ #stationView:not([hidden]){padding:9px;gap:4px;font-size:11px}
+ #stationView button{padding-inline:6px}
+ #stationPhase{font-size:12px}
+ #stationPhases button{font-size:10px;padding-inline:1px}
+}
+@media(min-width:1120px) and (max-width:1530px){
+ header h1{font-size:clamp(20px,1.7vw,26px)}
+ header .gallery{gap:6px}
+ header .gallery button{padding-inline:7px}
+}

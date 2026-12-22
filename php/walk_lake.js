@@ -19,6 +19,9 @@ let running=false,clock=0,fraction=0,drag=false,pos=[],landmarks=[],view={},nav;
 const selected=k=>active<0||active===k;
 const slots="FWDV";
 const base=["#ffcf78","#83d7ff"], mint="#86f2d2", purple="#c6abff", rose="#ff99c2", fg="#f2f8ff";
+// Keep the resource label distinct from a gold ZZ seam, even at patch scale.
+const tState="#e4a7ff";
+const isTState=role=>role==="T"||role==="T?";
 const color=id=>base[(id>>15)&1];
 const plane=k=>k===0?"Fine":k===R.timers.length?"Receiver":"L"+k;
 const bits=(x,w=1)=>x.toString(2).padStart(w,"0");
@@ -75,7 +78,7 @@ function seekSignal(key,n){
 }
 function signalBar(e,taps){
   const live={
-    fault:find(faultTicks,t)<find(faultTicks,t+1),
+    fault:find(faultTicks,t)<find(faultTicks,t+1)||cultivation.faultNow(),
     hit:e.some(([k,b,kind])=>!k&&kind==="in"&&b<=pass),
     write:taps.length>0||e.some(row=>row[1]<=pass&&row[6])
   };
@@ -98,7 +101,7 @@ function signalBar(e,taps){
       el.onclick=()=>seekSignal(key,n);
     }
   }
-  $("physicalKey").hidden=$("truth").hidden=!physical.length;
+  $("physicalKey").hidden=$("truth").hidden=!nav.fault.length;
   $("truth").setAttribute("aria-pressed",String(showFaults));
 }
 function activityButton(){
@@ -110,7 +113,7 @@ function activityButton(){
 // rows may hold only charges or messages, so never rely on hit times to
 // advance a running decoder. go() keeps the following tick paged in.
 function advanceActivity(){
-  const occupied=n=>rows.get(n)?.some(v=>v.length)||faultTicks[find(faultTicks,n)]===n;
+  const occupied=n=>rows.get(n)?.some(v=>v.length)||nav.fault[find(nav.fault,n)]===n;
   if(pass<3&&occupied(t))return advance(1,true);
   if(t===R.stop)return stop();
   let next=R.stop;
@@ -145,7 +148,7 @@ function load(link){
   input.href="data:application/octet-stream;base64,"+btoa(String.fromCharCode(...R.binary.match(/../g).map(x=>parseInt(x,16))));
   input.textContent="↓ "+input.download+" · "+(R.binary.length/2)+" B";
   $("model").textContent="Forward RTL + simulated quantum noise  ·  seed "+R.seed+"  ·  "+word(R.terminal)+" rounds";
-  $("profile").textContent="Station solver in software  ·  weighted matching";
+  $("profile").textContent=R.cultivation?"Fast timing  ·  strict cultivation in RTL":"Station solver in software  ·  weighted matching";
   $("model").dataset.original=$("model").textContent;
   nav={...R.nav,merge:unique(R.contacts.flatMap(c=>[c.start,c.stop]).filter(i=>i>=R.start&&i<=R.stop)),
        branch:R.decisions.map(d=>d.t)};
@@ -155,10 +158,11 @@ function load(link){
     burst.layer,burst.op,[site],burst.pauli
   ]):[]);
   faultTicks=physical.map(e=>e[0]);
-  nav.fault=unique(faultTicks);
+  nav.fault=unique([...faultTicks,...cultivation.faultTicks()]);
   showFaults=link.get("faults")!=="0";
   configureStrips();
   bellPort.configure(link);
+  cultivation.configure();
   configureProgram();
   gateDisplay.configure(link);
   for(const o of $("event").options)o.disabled=!nav[o.value]?.length;
@@ -184,14 +188,14 @@ function load(link){
   $("expand").textContent=enlarged?"Show history":"Enlarge tape";
   active=link.has("plane")?clamp(+link.get("plane")||0,-1,R.timers.length):-1;
   fields=link.get("fields")!=="0";
-  lab=link.get("cam")==="lab";
+  lab=link.get("cam")==="lab"||!!R.cultivation&&!link.has("cam")&&!link.get("pin");
   if(lab){pin="";track=""}
   $("note").textContent=R.note+(R.rtl?" RTL simulation · all three motion passes checked.":"");
   $("faultKey").hidden=!R.burst;
   $("timeoutKey").hidden=!R.nav.reject?.length;
   const rate=R.stress?"p = "+R.p.toExponential()+"  ·  window p = "+R.stress.p.toExponential()+"  ·  logical failure  ·  ":
     R.p?"p = "+R.p.toExponential()+"  ·  ":"";
-  $("meta").textContent="d = "+R.d+"  ·  "+rate+(physical.length?word(physical.length)+" gate faults  ·  ":"")+
+  $("meta").textContent="d = "+R.d+"  ·  "+rate+(physical.length?word(physical.length)+(R.cultivation?" walking faults  ·  "+cultivation.faultTicks().length+" station fault  ·  ":" gate faults  ·  "):"")+
     word(R.hits)+" detections  ·  drift phase "+R.phase;
   landmarks=[[focus(),"Key moment"],[R.start,"Start of run"]];
   if(R.stress)landmarks.push([R.stress.start,"Begin 20× noise"],[R.stress.stop,"End 20× noise"]);
@@ -222,12 +226,13 @@ function load(link){
   $("chapter").replaceChildren(option("","Jump to moment…"),...landmarks.map(([n,l])=>option(n,l)));
   $("chapter").value="";
   const at=link.has("t")?+link.get("t"):bellPort.on()?bellPort.focus():focus();
-  return go(at, +(link.get("pass")|| 1));
+  return go(at, +(link.get("pass")|| 1),false,-1,link.get("sub")??link.get("gates"));
 }
 function updateLink(){
   const h=new URLSearchParams({lake:R.id,t,pass,pin});
   space.write(h);
   gateDisplay.write(h);
+  cultivation.write(h);
   if(track)h.set("track",track);
   if(enlarged)h.set("large",1);
   if($("span").value!=="240"||R.burst||R.requests)h.set("span",$("span").value);
@@ -237,7 +242,7 @@ function updateLink(){
   if(lab)h.set("cam","lab");
   history.replaceState(null,"","#"+h);
 }
-async function go(n,s=pass,playing=false,block=-1){
+async function go(n,s=pass,playing=false,block=-1,sub=null){
   if(!playing)stop();
   const ticket=++serial, dest=clamp(Math.round(n)||0,R.start,R.stop);
   const [lo,hi]=windowRange(dest);
@@ -257,6 +262,7 @@ async function go(n,s=pass,playing=false,block=-1){
     s=row?.[2].length?1:row?.[0].find(e=>e[6])?.[1]||1;
   }
   selectedBlock=block;
+  cultivation.sync(dest,sub);
   t=dest; pass=clamp(Math.round(s)||1,1,3);
   if(!drag){
     const radius=Math.min(90,Math.ceil((R.stop-R.start)/2));
@@ -274,6 +280,7 @@ function advance(n,play=false){
   return go(Math.floor(v/3),1+v%3,play);
 }
 function stop(){
+  cultivation.pause();
   if(!running)return;
   running=false;$("play").textContent="▶ Play";activityButton();updateLink();
 }
@@ -293,6 +300,7 @@ async function animate(now){
   if(running)requestAnimationFrame(animate);
 }
 async function play(){
+  cultivation.pause();
   if(running)return stop();
   if(t===R.stop)await go(R.start,1);
   running=true;$("play").textContent="Ⅱ Pause";activityButton();
@@ -333,6 +341,7 @@ function arrow(c,x,y,X,Y,col,w=2,size=5){
   for(const s of [-.6,.6])line(c,X,Y,X-size*Math.cos(a+s),Y-size*Math.sin(a+s),col,w);
 }
 /* gates */
+/* cultivation */
 /* program */
 /* history */
 /* port_circuit */
@@ -493,12 +502,12 @@ function patch(c,i,p,ghost,source){
       const tw=fs*.62*role.length+5;
       if(tw<w){
         box(c,xx+(pitch-tw)/2,y+pitch*.57-fs*.66,tw,fs*1.32,3,"#0d2339cb");
-        text(c,role,xx+pitch*.5,y+pitch*.57,["T","T?","Y+"].includes(role)?base[0]:toneOf(p.slot),fs,"center",650);
+        text(c,role,xx+pitch*.5,y+pitch*.57,isTState(role)?tState:role==="Y+"?base[0]:toneOf(p.slot),fs,"center",650);
       }
     }
     if(ghost&&p.slot===sight&&w>42)text(c,"read",xx+pitch/2,y+pitch*.79,rose,11);
     if(source){
-      text(c,source.kind==="Y"?"Y+":"T",xx+pitch/2,y+pitch/2,"#e6bdff",18,"center",700);
+      text(c,source.kind==="Y"?"Y+":"T",xx+pitch/2,y+pitch/2,source.kind==="Y"?"#e6bdff":tState,18,"center",700);
       if(pitch>85)text(c,tickCount(p.birth-t),xx+pitch/2,y+pitch*.73,"#e6bdff",11);
     }
     c.restore();
@@ -626,6 +635,7 @@ function renderTape(edges,states){
   }
   for(const s of R.sources)if(s.t-s.rounds<=t&&t<s.t)patch(c,s.i,R.life[s.i],false,s);
   for(const reader of parkedReaders())parkedRead(c,reader);
+  cultivation.overlay(c,(x,y)=>[view.left+x*pitch,view.top+y*pitch],pitch,true);
   view.bridges=drawBridges(c,(x,y)=>[view.left+x*pitch,view.top+y*pitch],pitch);
   for(const a of borders)seam(c,...a);
   // The camera cuts the periodic grid, including moving checks at the
@@ -708,6 +718,7 @@ function inspect(edges,states,taps,seen){
     for(let i=0;i<a.length;i+=3)counts[k][+(a[i+1]!==0)]++;
   if(!space.on())miniatures(edges,states,counts);
   const events=[],xors=[];
+  if(cultivation.faultNow())events.push(cultivation.faultLabel());
   for(const r of parkedReaders())
     events.push("Stationary MY · "+siteName(r.i)+" · "+tickCount(r.t+r.rounds-t)+" left");
   for(const fault of faultWindow(t)){
@@ -883,6 +894,7 @@ function draw(){
   const [e,s,a]=rows.get(t)||[[],[],[]];
   signalBar(e,a);
   const step=updateProgram();
+  cultivation.draw();
   gateDisplay.draw();
   // Don't leave the camera following an empty slot on a program jump.
   if(space.on()&&pin&&!R.life.some(p=>p.slot===pin&&p.birth<=t&&endOf(p)>=t-Math.max(spanTicks(),deadline()))&&
@@ -921,6 +933,7 @@ for(const [title,group] of [["Programs",runs.filter(r=>r.requests)],["Same hando
   menu.append(...group.map(r=>option(r.id,r.title)));
   $("run").append(menu);
 }
+$("tryCult").onclick=()=>load(new URLSearchParams({lake:R.id==="cult"?"cultRetry":"cult"}));
 $("tryT").onclick=()=>load(new URLSearchParams({
   lake:"dirRaw",cam:"lab",span:"112"
 }));
@@ -928,6 +941,7 @@ $("run").onchange=e=>{
   const lake=e.target.value, next=runs.find(r=>r.id===lake);
   const link=new URLSearchParams({lake});
   if(lab)link.set("cam","lab");
+  if(next.cultivation)return load(link);
   if(lab||!next.requests||R.requests){
     link.set("view",space.mode());
     link.set("scale",$("depthScale").value);

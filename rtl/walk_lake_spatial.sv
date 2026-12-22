@@ -318,6 +318,12 @@ module walk_lake_spatial #(
             assign touched[g]=|(seen & commit);
         end
     endgenerate
+`ifdef WALK_LAKE_FAST
+    wire compact;
+    walk_lake_timing timing(.kind(kind),.count(count),.ops(ops),.compact(compact));
+`else
+    wire compact=0;
+`endif
     integer j,a,b,x,y;
     reg [1:0] basis;
     reg par;
@@ -346,7 +352,11 @@ module walk_lake_spatial #(
                     renew<=0;
                     birth<=now+SLOT+((ops[11:10]==3 || (count>1 && ops[23:22]==3)) ? PITCH : 0);
                 end
-                epoch<=now; recharted<=0;
+                // A folded read enters after the first half of its
+                // pre-read walk. Its temporal wall opens at the actual
+                // measurement cut plus the ordinary per-plane delay.
+                epoch<=enter && kind==2 && compact ? now-SLOT/2 : now;
+                recharted<=0;
                 preparing<=enter && kind==0; reading<=enter && kind==2;
                 first<=0; second<=0; temporal<=0;
                 for(j=0;j<8;j=j+1) if(j<count) begin

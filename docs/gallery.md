@@ -1,8 +1,8 @@
-# Five programs on the walking processor
+# Six programs on the walking processor
 
 [Open the walking processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) · [Overview](../README.md) · [Run the programs](reproduction.md) · [Compiler](../php/walk_lake_gallery.py) · [Instruction format](walking-lake-program.md)
 
-All nine recordings run the distance-seven [forward-only Bell port](forward-port.md) with protected RTL control and a moving decoder. The recording menu changes the experiment. The download link beside it saves the exact serial job. For offline playback, run `python3 -m php.walk_lake_view` from the repository root and open `build/walking-lake.html`. This also writes all five files to `build/programs/`.
+All eleven recordings use the distance-seven [forward-only Bell port](forward-port.md) with protected RTL control and a moving decoder. The two cultivated T recordings use [`fast`](walking-lake-program-timing.md), the current simulation default. The original nine use `standard`. The recording menu changes the experiment. The download link beside it saves the exact serial job. For offline playback, run `python3 -m php.walk_lake_view` from the repository root and open `build/walking-lake.html`. This also writes all six files to `build/programs/`.
 
 ## Two-panel Bell port
 
@@ -22,11 +22,13 @@ For a comparison, open the [reference shot](https://ecpeterson.github.io/quantum
 
 ## Choose a recording
 
-Each link opens a cue in the program. Seeds identify simulation runs. The handoff experiments share a single input file permitting up to three factory attempts. Walking rounds exclude the ideal probe and the 656 drain rows. A factory check of 3 causes a retry and 0 accepts a batch.
+Each link opens a cue in the program. Seeds identify simulation runs. The handoff experiments share a single input file permitting up to three factory attempts. Walking rounds exclude the ideal probe and the 656 drain rows. For 15-to-1 distillation a factory check of 3 causes a retry and 0 accepts a batch. For cultivation the table counts failed strict checks.
 
 | Program | Bytes | Recording | Seed | Factory checks | Walking rounds |
 |---|---:|---|---:|---|---:|
 | `handoff.lake` | 18 | [Two reset faults](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=carry&view=port&cam=lab&t=201383) | 4 | 0 | 248,080 |
+| `direct-cultivated.lake` | 15 | [Cultivation](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=127&sub=4) | 1023 | 0 | 9,184 |
+| `direct-cultivated.lake` | 15 | [Cultivation retry](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=116&sub=3) | 1 | 7, 0 | 9,184 |
 | `direct-raw.lake` | 16 | [Direct T](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRaw&t=2944&view=trail&span=112&scale=log&cam=lab) | 29 | Bypassed | 4,368 |
 | `direct-factory.lake` | 15 | [Factory retry](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=dirRetry&view=port&cam=lab&t=402976) | 1 | 3, 0 | 420,224 |
 | `conditional.lake` | 26 | [Conditional basis](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=auto01&t=431761&pass=1&pin=D4&view=trail&span=40) | 1 | 3, 0 | 442,960 |
@@ -42,7 +44,19 @@ The serial input, logical circuit and decoder share a round cursor. Select a gat
 
 Gold brackets mark the fixed port on panels 0 and 1, even while the link is off. Blue shows the active XX merge. The decoder state moves once per pitch of 16 rounds, so its bank can lag the leading edge of a patch. A classical connection between banks can outlive the quantum links. Logarithmic time expands recent events. It changes the spacing on screen only.
 
-For the two direct programs, inspect **Physical gates** for the six gate layers on 34 panels. The [bus replay](../php/walk_lake_flyby_archive.py) reuses identical commands with the appropriate panel rotation. The [port audit](../php/walk_lake_flyby_gates.py) independently checks the cross-module edges during each joint. The quantum noise and station matching run in software. The RTL receives measurements and comparison data. Only the simulator knows the physical fault locations.
+For the three direct programs, inspect **Physical gates** for the six gate layers on 34 panels. The [bus replay](../php/walk_lake_flyby_archive.py) reuses identical commands with the appropriate panel rotation. The [port audit](../php/walk_lake_flyby_gates.py) independently checks the cross-module edges during each joint. The quantum noise and matching for ordinary launches and Y readout run in software. The cultivation station checks its reports in RTL. The RTL receives measurements and comparison data. Only the simulator knows the physical fault locations.
+
+## Cultivation
+
+Select **Cultivate T** or either cultivation recording. Both use the same 15 bytes. The fixed station straddles the periodic edge of the F strip. The close-up puts the rightmost panel F7 beside the leftmost panel F0. The label F0 also names the moving patch that leaves from panel 0. In **Lab** you can see the patch leave the station.
+
+**Layers** plays the station circuit through its decision. Use the small arrows beside it to advance one physical gate layer. The station starts at tick 115, layer 1 of 6 (numbered 0–5). The 77 station layers are numbered 0–76. **Physical gates** shows the same slice over the entire device. The pass selector is independent and steps the decoder.
+
+* [Seven T gates](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=119&sub=0) act in parallel. Follow the **ZZ** and **Grow** steps to see the state move onto the surface code.
+* [A Y fault](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=127&sub=4) lands on a CX control in layer 75. Step through the last measurements to [the decision](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=128). The 269 internal parities all pass. Four outgoing checks disagree. [Follow F0](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=129&pin=F0&view=trail&scale=log&span=40) to see the decoder cancel them in two pairs.
+* [A deliberate Z on the seed](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=116&sub=3) makes seven checks odd. Select any check on the rejection grid to inspect the report bits in its parity. [At tick 128](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=128) the hardware rejects the attempt. P1 stays current, with no F0 patch released. [At 256](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=256) the second attempt succeeds.
+
+The extra 128 rounds reduce the later alignment wait from 968 to 840. Both shots catch [the same XX window](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=2080&view=port&cam=lab) at 2,080–2,095. The state reaches D4 at 6,160. At 8,480 the first recording selects [X](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=8480) and the retry selects [Y](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=8480). The two selected outcomes illustrate timing and control. They do not estimate the logical error rate. [Circuit, noise and assumptions](walking-lake-cultivation.md).
 
 ## Direct injection
 

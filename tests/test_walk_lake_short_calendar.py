@@ -26,7 +26,8 @@ class ShortCalendarTests(unittest.TestCase):
         from php.walk_lake_channel import meter
         from php.walk_lake_flyby import _FlybyRun
 
-        run = _FlybyRun(d=d, p=0, reverse=False)
+        # This proof also covers distances above the installed fast calendar.
+        run = _FlybyRun(d=d, p=0, reverse=False, timing="standard")
         ch = run.ch
         p, h = 2 * (d + 1), ch.h
         # W5 and D5 arrive at (58 + 72k)P. Before the rendezvous

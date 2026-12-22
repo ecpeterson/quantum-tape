@@ -8,39 +8,51 @@ from .walk_lake_program import (
 )
 
 
-def interference():
-    """Copy D2 onto both recycled slots and undo the copies before readout."""
+def interference(*, direct=False, use_copy=False):
+    """Copy D2 onto both recycled slots and undo the copies before readout.
+
+    The T injection returns D3 and D4 to zero. On the support of the state
+    after the two CXs, D2, D3 and D4 have identical Z labels. Therefore a
+    phase on D4 acts exactly like one on D2, including on a superposition.
+    Selecting D4 avoids the outward and return SWAPs. Neither continuation
+    inspects the injection's local measurement records.
+    """
+    if type(use_copy) is not bool:
+        raise ValueError("expected a boolean use_copy flag")
     copy = (("CX", 2, 3), ("CX", 3, 4))
     return (
         compile_h(2),
-        *compile_auto_t(2),
+        *compile_auto_t(2, direct=direct),
         Clifford(copy),
-        compile_phase(4, inverse=True),
+        compile_phase(1 << (4 if use_copy else 2), inverse=True),
         Clifford(tuple(reversed(copy))),
         Readout(4),
     )
 
 
-def programs():
+def programs(*, optimized=False):
+    """Optimize reuse on request. Keep conditional as the two-CNOT control."""
     return {
         "direct-raw": compile_parity_t(raw=True, direct=True),
         "direct-factory": compile_parity_t(direct=True),
+        "direct-cultivated": compile_parity_t(supply="cultivated", direct=True),
         "conditional": compile_auto_t(2),
-        "reuse": interference(),
+        "reuse": interference(direct=optimized, use_copy=optimized),
         "handoff": (Image.bind(limit=3),),
     }
 
 
-def compile_examples():
+def compile_examples(*, optimized=False):
     return {
         name: pack_sequence(op.to_bytes() for op in ops)
-        for name, ops in programs().items()
+        for name, ops in programs(optimized=optimized).items()
     }
 
 
 # Order, display names and the simulation controls are independent of the
 # program. In particular the five handoff experiments load identical bytes.
-REFERENCE = (
+GALLERY = (
+    ("carry", "handoff", "Two reset faults · L1 correction"),
     ("dirRaw", "direct-raw", "Direct T · raw injection"),
     ("dirRetry", "direct-factory", "Direct T · factory retry"),
     ("auto01", "conditional", "Conditional basis · two CNOTs"),
@@ -52,7 +64,12 @@ REFERENCE = (
 )
 
 
-GALLERY = (("carry", "handoff", "Two reset faults · L1 correction"), *REFERENCE)
+CULTIVATION = (
+    ("cult", "direct-cultivated", "Direct T · cultivation"),
+    ("cultRetry", "direct-cultivated", "Direct T · cultivation retry"),
+)
+# The historical turnout recordings also import GALLERY.
+FORWARD_GALLERY = (GALLERY[0], *CULTIVATION, *GALLERY[1:])
 
 # The original single-request handoff logs predate the wire field.
 # Run.execute binds limit=3, then RTLRun._execute sends this envelope.
@@ -66,7 +83,7 @@ def gallery(saved=None):
 
     runs = recordings() if saved is None else saved["runs"]
     selected = []
-    for (key, program, title), r in zip(GALLERY, runs, strict=True):
+    for (key, program, title), r in zip(FORWARD_GALLERY, runs, strict=True):
         if key != r["id"] or program != r["example"]:
             raise ValueError("unexpected forward gallery entry")
         validate(r)
@@ -75,15 +92,24 @@ def gallery(saved=None):
     return dict(chunk=CHUNK, runs=selected, handoffListing=list(programs()["handoff"][0].listing()))
 
 
-def write_examples(folder):
+def write_examples(folder, *, optimized=False):
     folder.mkdir(exist_ok=True, parents=True)
-    for name, wire in compile_examples().items():
+    for name, wire in compile_examples(optimized=optimized).items():
         (folder / f"{name}.lake").write_bytes(wire)
 
 
 if __name__ == "__main__":
-    write_examples(Path("build/programs"))
-    for name, ops in programs().items():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--optimized", action="store_true",
+        help="compile reuse with direct T and the D4 copy into build/programs-optimized",
+    )
+    args = parser.parse_args()
+    folder = Path("build/programs-optimized" if args.optimized else "build/programs")
+    write_examples(folder, optimized=args.optimized)
+    for name, ops in programs(optimized=args.optimized).items():
         print(f"{name}.lake")
         for op in ops:
             print(*op.listing(), sep="\n")

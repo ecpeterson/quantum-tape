@@ -35,14 +35,24 @@ module walk_lake_lifetimes #(
     wire [1:0] form=layer[101:100];
     wire [3:0] count=layer[99:96];
     wire [95:0] ops=layer[95:0];
+`ifdef WALK_LAKE_FAST
+    wire compact;
+    walk_lake_timing timing(.kind(form),.count(count),.ops(ops),.compact(compact));
+    // The launch circuit ends at the walking birth. A stationary Y
+    // measurement still starts one whole slot after a read issue.
+    wire [9:0] lead=form==0 ? P : SLOT;
+`else
+    wire compact=0;
+    localparam integer lead=SLOT;
+`endif
 
     integer i,a,b,u,x;
-    reg [27:0] select_m,select_x,select_s,select_r;
+    reg [27:0] select_m,select_x,select_s,select_r,attach;
     reg [4:0] anchor;
     reg [1:0] instrument;
     reg malformed;
     always @* begin
-        select_m=0; select_x=0; select_s=0; select_r=0;
+        select_m=0; select_x=0; select_s=0; select_r=0; attach=0;
         anchor=0; instrument=0;
         a=0; b=0; u=0; x=0;
         malformed=count==0 || count>8 || form==3;
@@ -57,12 +67,17 @@ module walk_lake_lifetimes #(
                 select_m[x]=1;
                 if(u==1) select_x[x]=1;
                 if(form==2 && b[0]) select_r[x]=1;
-                if(u>=2) begin
+                if(form==0 && b!=0) begin
+                    // Only the F0 marker is a pre-existing input at
+                    // this cut. It never activates a launch appliance.
+                    if(a!=0 || u!=2 || b!=1) malformed=1;
+                    attach[x]=1;
+                end else if(u>=2) begin
                     if(|select_s || (form==2 && u!=3)) malformed=1;
                     select_s[x]=1;
                     instrument=form==2 ? 2 : u-2;
-                    anchor=place(x,(phase+SLOT)/P);
-                    if((phase+SLOT)%2) malformed=1;
+                    anchor=place(x,(phase+lead)/P);
+                    if((phase+lead)%2) malformed=1;
                 end
             end
         end
@@ -84,9 +99,12 @@ module walk_lake_lifetimes #(
             if(step || left!=0 || malformed) invalid<=1;
             else begin
                 kind<=form;
-                members<=select_m; x_basis<=select_x; station<=select_s; restart<=select_r;
-                st_kind<=instrument; st_addr<=anchor; st_phase<=(phase+SLOT)%P;
-                if(form==0 && !(|select_s)) left<=SLOT;
+                present<=present | attach;
+                members<=select_m & ~attach;
+                x_basis<=select_x; station<=select_s; restart<=select_r;
+                st_kind<=instrument; st_addr<=anchor; st_phase<=(phase+lead)%P;
+                if(form==0) left<=SLOT+(|select_s ? lead : 0);
+                else if(compact) left<=SLOT+SLOT/2;
 `ifdef WALK_LAKE_FLYBY
                 else if(form==1 && count==1 && ops[11:0]==12'h66c) left<=P+SLOT;
 `endif
@@ -209,6 +227,12 @@ module walk_lake_motion #(
         if(left!=0 && left<max_span) max_span=left;
         if(kind==1 && left>SLOT+1 && left-SLOT-1<max_span)
             max_span=left-SLOT-1;
+`ifdef WALK_LAKE_FAST
+        // A compact joint can reach its cut with SLOT/2 rows left.
+        // Also stopping here on long guards is harmless.
+        if(kind==1 && left>SLOT/2+1 && left-SLOT/2-1<max_span)
+            max_span=left-SLOT/2-1;
+`endif
         if(kind==1 && left>1 && left-1<max_span) max_span=left-1;
         if(kind==2 && left>boundary+1 && left-boundary-1<max_span)
             max_span=left-boundary-1;

@@ -157,6 +157,17 @@ class FlybyDecoderTests(unittest.TestCase):
             self.assertEqual(short, long)
             self.assertEqual(short[:2], (int(phase != 2), 0))
 
+    def test_forward_and_reverse_defaults(self):
+        from php.walk_lake_flyby import handoff
+
+        run, result = handoff(p=0)
+        self.assertEqual((run.timing, run.aperture.start, result["terminal_tick"]),
+                         ("fast", 140320, 183792))
+        reverse, _ = handoff(p=0, reverse=True)
+        self.assertEqual((reverse.timing, reverse.aperture.start), ("standard", 201376))
+        with self.assertRaises(ValueError):
+            handoff(p=0, reverse=True, timing="fast")
+
     def test_program(self):
         from php.walk_lake_flyby import handoff
 
@@ -165,7 +176,8 @@ class FlybyDecoderTests(unittest.TestCase):
             (True, 4, 201376, 792), (True, 7, 421408, 184),
         ):
             with self.subTest(reverse=reverse, seed=seed):
-                run, result = handoff(reverse=reverse, seed=seed, strike=seed == 7)
+                run, result = handoff(reverse=reverse, seed=seed, strike=seed == 7,
+                                      timing="standard")
                 self.assertEqual([a["syndrome"] for a in run.attempts],
                                  [3, 0] if seed == 7 else [0])
                 self.assertTrue(result["released"])
@@ -183,7 +195,8 @@ class FlybyDecoderTests(unittest.TestCase):
         for seed, checks, deadline in ((4, [0], 248737), (7, [3, 0], 450561)):
             counts = []
             for revised in (False, True):
-                run = _FlybyRun(p=3e-5, seed=seed, reverse=False, strike=seed == 7)
+                run = _FlybyRun(p=3e-5, seed=seed, reverse=False, strike=seed == 7,
+                                timing="standard")
                 ch = run.ch
                 if not revised:
                     ch.geo.resident = False

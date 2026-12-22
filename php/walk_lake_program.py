@@ -520,9 +520,10 @@ _TAKE_PREFIX = Image.bind(Program.compile(run(34), port(0), fix()))
 
 @dataclass(frozen=True)
 class TakeT:
-    """Run the fixed factory with stationary logical labels, then transfer to D4."""
+    """Request one heralded resource and transfer it to D4."""
 
     limit: int = 3
+    supply: str = "distilled"
     program = _TAKE_PREFIX.program
     routes = _TAKE_PREFIX.routes
     tail = ()
@@ -530,14 +531,17 @@ class TakeT:
     def __post_init__(self):
         if type(self.limit) is not int or not 1 <= self.limit <= 3:
             raise ValueError("expected 1 to 3 attempts")
+        if self.supply not in ("distilled", "cultivated"):
+            raise ValueError("unknown heralded T supply")
 
     def to_bytes(self):
-        body = bytes([0xE0 | (self.limit - 1)])
+        header = 0xE4 if self.supply == "cultivated" else 0xE0
+        body = bytes([header | (self.limit - 1)])
         return body + bytes([crc8(body)])
 
     @staticmethod
     def byte_count(data):
-        if not isinstance(data, bytes) or not data or not 0xE0 <= data[0] <= 0xE2:
+        if not isinstance(data, bytes) or not data or (data[0] & 0xFB) not in range(0xE0, 0xE3):
             raise ValueError("invalid TakeT header")
         return 2
 
@@ -545,10 +549,11 @@ class TakeT:
     def from_bytes(cls, data):
         if cls.byte_count(data) != len(data) or crc8(data[:-1]) != data[-1]:
             raise ValueError("TakeT length or CRC mismatch")
-        return cls(1 + (data[0] & 3))
+        return cls(1 + (data[0] & 3), "cultivated" if data[0] & 4 else "distilled")
 
     def listing(self):
-        return [f"TAKE T D4, limit {self.limit}"]
+        mode = " cultivated" if self.supply == "cultivated" else ""
+        return [f"TAKE T{mode} D4, limit {self.limit}"]
 
 
 @dataclass(frozen=True)
@@ -614,7 +619,9 @@ def _request(data, *, final=True):
 
 def _validate_registers(images):
     written = set()
-    for image in images:
+    for i, image in enumerate(images):
+        if i and isinstance(image, TakeT) and image.supply == "cultivated":
+            raise ValueError("cultivation requires the initial empty factory")
         if isinstance(image, Parity):
             written.update((0, 1))
         elif isinstance(image, Measure):
@@ -687,30 +694,43 @@ def compile_y_read(wire, *, reset="Z", dest=0, when=None):
     return (*move, Measure(0, "Y", reset, dest, when), *move)
 
 
-def compile_parity_t(*, raw=False, inverse=False, limit=3, direct=False):
+def compile_parity_t(*, raw=False, inverse=False, limit=3, direct=False, supply=None):
     """Inject on D2 with D3/D4 scratch. Raw bypass is an explicit opt-in."""
     if type(raw) is not bool:
         raise ValueError("expected boolean raw")
+    if raw and supply is not None:
+        raise ValueError("specify only one of raw and supply")
+    if supply is None:
+        supply = "raw" if raw else "distilled"
     return (
-        Measure(4, reset="T", dest=2) if raw else TakeT(limit),
+        Measure(4, reset="T", dest=2) if supply == "raw" else TakeT(limit, supply),
         Measure(3, reset="X", dest=2),
         Parity(inverse, direct),
         When(2, "Z", 1),
     )
 
 
-def compile_auto_t(target=2, *, inverse=False, limit=3):
-    """Auto-correct T using two scratch wires and three persistent outcomes.
+def compile_auto_t(target=2, *, inverse=False, limit=3, direct=False):
+    """Auto-correct a factory T with two disposable scratch wires.
 
     The two highest numbered wires other than target are scratch, replaced
-    by |0> at exit. m0 receives the T read, m1 the Y read and m2 the
-    discarded scratch read. m3 is preserved. No conditional entangling
-    operation or adaptive dock is used.
+    by |0> at exit. m3 is preserved. The two-CNOT program stores the T
+    and helper reads in m0 and m1, and a discarded scratch read in m2.
+
+    Set direct=True when the X/Y reader is available and the caller does
+    not need these particular measurement records. The direct program
+    stores the basis selector, Z predicate and scratch read in m0..m2.
+    D2 is the physical target of the two ZZ measurements.
     """
     if type(target) is not int or target not in range(5) or type(inverse) is not bool:
         raise ValueError("expected a data wire and a boolean inverse")
-    i = min(target, 2)
-    move = () if target == i else (Clifford((("SWAP", i, target),)),)
+    if type(direct) is not bool:
+        raise ValueError("expected a boolean direct flag")
+    i = 2 if direct else min(target, 2)
+    move = () if target == i else (Clifford((("SWAP", *sorted((i, target))),)),)
+    if direct:
+        body = compile_parity_t(inverse=inverse, limit=limit, direct=True)
+        return (*move, *body, *move)
     # The two CNOTs entangle both resources before either is measured.
     # For T dagger the S branch must supply S dagger, hence an extra
     # Z when the first bit is zero.
@@ -741,7 +761,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Compile and check a Lake parity phase."
     )
-    parser.add_argument("mask", type=lambda s: int(s, 0), help="D0 is the low bit")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("mask", nargs="?", type=lambda s: int(s, 0), help="D0 is the low bit")
+    mode.add_argument("--supply", choices=("raw", "distilled", "cultivated"),
+                      help="compile a direct adaptive T on D2 with D3 and D4 as scratch")
     parser.add_argument("--inverse", action="store_true", help="request T dagger")
     parser.add_argument("--limit", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("-o", "--output", type=Path, help="write the binary request")
@@ -749,12 +772,18 @@ if __name__ == "__main__":
         "--rom", type=Path, help="write the shared 30-route command table"
     )
     args = parser.parse_args()
-    compiled = compile_phase(args.mask, inverse=args.inverse, limit=args.limit)
-    wire = compiled.to_bytes()
-    print(*compiled.listing(), sep="\n")
-    print(
-        f"{len(wire) * 8} bits, {compiled.limit} attempts, checked success and exhaustion"
-    )
+    if args.supply:
+        ops = compile_parity_t(supply=args.supply, direct=True, inverse=args.inverse, limit=args.limit)
+        wire = pack_sequence(op.to_bytes() for op in ops)
+        for op in unpack_sequence(wire):
+            print(*op.listing(), sep="\n")
+    else:
+        compiled = compile_phase(args.mask, inverse=args.inverse, limit=args.limit)
+        wire = compiled.to_bytes()
+        print(*compiled.listing(), sep="\n")
+        print(
+            f"{len(wire) * 8} bits, {compiled.limit} attempts, checked success and exhaustion"
+        )
     print(wire.hex())
     if args.output:
         args.output.write_bytes(wire)

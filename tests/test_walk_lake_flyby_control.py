@@ -34,6 +34,25 @@ def _groups(right):
 
 @unittest.skipUnless(HAVE and which("iverilog") and which("vvp"), "walk extras and Icarus")
 class FlybyControlTests(unittest.TestCase):
+    def test_default_forward_cli(self):
+        from php.walk_lake_gallery import compile_examples
+
+        with TemporaryDirectory() as tmp:
+            request = Path(tmp, "direct-raw.lake")
+            request.write_bytes(compile_examples()["direct-raw"])
+            command = [sys.executable, "-B", "-m", "php.walk_lake_pair", request]
+            rejected = subprocess.run([*command, "--timing", "fast"], cwd=ROOT,
+                                      capture_output=True, text=True)
+            self.assertEqual(rejected.returncode, 2)
+            self.assertIn("--flyby", rejected.stderr)
+            data = subprocess.check_output(
+                [*command, "--flyby", "--seed", "29"], cwd=ROOT, text=True,
+            )
+            summary = json.loads(data)
+        self.assertEqual(summary["timing"], "fast")
+        self.assertEqual(summary["terminal_tick"], 4032)
+        self.assertTrue(summary["released"])
+
     def test_flyby_program_cli(self):
         # Delay the factory with a legal Clifford prefix. At the next
         # handoff the two modules have just missed the port and the
@@ -50,11 +69,13 @@ class FlybyControlTests(unittest.TestCase):
             self.assertEqual(clash.returncode, 2)
             self.assertIn("--flyby", clash.stderr)
             data = subprocess.check_output(
-                [*command, "--p", "0", "--seed", "4", "--trace", trace], cwd=ROOT, text=True,
+                [*command, "--timing", "standard", "--p", "0", "--seed", "4", "--trace", trace],
+                cwd=ROOT, text=True,
             )
             summary = json.loads(data)
             trace_data = json.loads(trace.read_text())
         self.assertEqual(trace_data["summary"], summary)
+        self.assertEqual(summary["timing"], "standard")
         self.assertIn("control", summary["rtl"])
         self.assertTrue(summary["released"])
         self.assertEqual(summary["residual"], 0)

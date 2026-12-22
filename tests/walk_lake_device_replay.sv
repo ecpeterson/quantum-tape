@@ -2,9 +2,9 @@
 // drive the DUT. The bench never supplies a schedule, syndrome or gate plan.
 // Each offer is one row. Idle time is intentionally short to stress flow
 // control. Station delays here are measured in acquired rows, not clocks.
-module walk_lake_device_replay;
+module walk_lake_device_replay #(parameter integer FLYBY_WALK=4368);
 `ifdef WALK_LAKE_FLYBY
-    localparam integer M=34*64, TOTAL=5025, WALK=4368;
+    localparam integer M=34*64, WALK=FLYBY_WALK, TOTAL=WALK+657;
     wire [31:0] position;
     wire contact;
 `elsif WALK_LAKE_TURNOUT
@@ -33,6 +33,18 @@ module walk_lake_device_replay;
     wire [9:0] outframe;
     wire [6:0] fill;
     wire [60*M-1:0] gates;
+`ifdef WALK_LAKE_CULTIVATION
+    wire cult_ready;
+    wire [2:0] cult_slice;
+    wire [1279:0] cult_gates;
+    reg cult_valid=0;
+    reg [255:0] cult_pins;
+    reg [1279:0] expected_gate;
+    integer station_file,slices=0,joins=0;
+    localparam EXT=5;
+`else
+    localparam EXT=3;
+`endif
     walk_lake_device dut(.*);
 
     integer prog,rows,stations,meters,plans,comparisons,results;
@@ -48,7 +60,7 @@ module walk_lake_device_replay;
             #2 clk=1; #2 clk=0; #2;
             cycles=cycles+1;
             if(!rst && (fault!==0 || aborted!==0 || exhausted!==0 ||
-                dut.core.control_bad!==0 || cycles>20000))
+                dut.core.control_bad!==0 || cycles>60000))
                 $fatal(1,"device stopped at row %0d, cycle %0d",row,cycles);
         end
     endtask
@@ -76,8 +88,14 @@ module walk_lake_device_replay;
                 st_valid?st_kind+1:0,st_addr,st_phase,st_tick);
 `ifdef WALK_LAKE_FLYBY
             if(position[15:0]!==row%128 || position[31:16]!==row%144 ||
-                contact!==0 || ^gates===1'bx || !(|gates))
+                ^gates===1'bx || !(|gates))
                 $fatal(1,"bad four-strip plan at %0d",row);
+`ifdef WALK_LAKE_CULTIVATION
+            if(contact!==(row>=2080 && row<2096)) $fatal(1,"wrong Bell window at %0d",row);
+            if(contact) joins=joins+1;
+`else
+            if(contact!==0) $fatal(1,"unexpected contact at %0d",row);
+`endif
 `elsif WALK_LAKE_TURNOUT
             if(position[15:0]!==row%128 || position[31:16]!==row%144 ||
                 {on_loop,exiting}!==0 || ^gates===1'bx || !(|gates))
@@ -95,6 +113,36 @@ module walk_lake_device_replay;
             $fdisplay(plans,"");
         end
     endtask
+
+`ifdef WALK_LAKE_CULTIVATION
+    task local_slice;
+        begin
+            if(in_ready || !gate_valid || probe || meter_ready || source_ready ||
+               cult_slice!==slices%6 || row!=slices/6)
+                $fatal(1,"unexpected local acquisition at %0d",row);
+            if(!cult_slice) plan=gates;
+            // One memory upset in the local counter must not shift the
+            // gate schedule or any subsequent report acquisition.
+            if(slices==112) begin
+                dut.acquisition[1].track.slice[0]=~dut.acquisition[1].track.slice[0];
+                #1;
+            end
+            if(slices>112 && dut.bad!==3'b010) $fatal(1,"lost rail isolation");
+            if(slices%768<691) begin expected_gate=0; cult_pins='x; end
+            else if($fscanf(station_file,"%b %h",cult_pins,expected_gate)!=2)
+                $fatal(1,"missing local instruments");
+            // Hold the offer on the last layer, and keep the physical
+            // input invalid during quiet and active portions of the lap.
+            if(slices%768==767 || slices%37==0) begin
+                pulse();
+                if(!cult_ready || cult_slice!==slices%6) $fatal(1,"lost local plan");
+            end
+            if(cult_gates!==expected_gate || plan!==gates) $fatal(1,"wrong gate at %0d",slices);
+            cult_valid=1; pulse(); cult_valid=0; cult_pins='x;
+            slices=slices+1;
+        end
+    endtask
+`endif
 
     task acquire;
         begin
@@ -141,6 +189,9 @@ module walk_lake_device_replay;
     endtask
 
     initial begin
+`ifdef WALK_LAKE_CULTIVATION
+        station_file=$fopen("cult.txt","r");
+`endif
         prog=$fopen("job.txt","r"); rows=$fopen("pins.txt","r");
         stations=$fopen("stations.txt","r"); meters=$fopen("meters.txt","r");
         plans=$fopen("plans.txt","w"); comparisons=$fopen("comparisons.txt","w");
@@ -155,6 +206,10 @@ module walk_lake_device_replay;
         end
         load=0; din=0; pulse();
         while(!released) begin
+`ifdef WALK_LAKE_CULTIVATION
+            if(cult_ready) local_slice();
+            else
+`endif
             if(source_ready) station();
             else if(in_ready) acquire();
             else if(meter_ready) begin
@@ -178,7 +233,10 @@ module walk_lake_device_replay;
                 $fdisplay(results," %0d %0d %0d",dut.core.mid,dut.core.data_frame,dut.core.known_frame);
             end else pulse();
         end
-        if(row!=TOTAL || delivered!=TOTAL || external!=3 || fill!=0 ||
+`ifdef WALK_LAKE_CULTIVATION
+        if(joins!=16 || slices!=2*768) $fatal(1,"incorrect contact or retry count");
+`endif
+        if(row!=TOTAL || delivered!=TOTAL || external!=EXT || fill!=0 ||
            released!==1 || dut.core.active!==0 || read_valid!==0)
             $fatal(1,"bad completion at %0d/%0d",row,delivered);
         $fdisplay(results,"release %0d %0d %0d",returns,dut.core.mid,outframe);

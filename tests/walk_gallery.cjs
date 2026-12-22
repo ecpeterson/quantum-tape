@@ -14,8 +14,8 @@ const {chromium}=require("playwright");
     await ready("carry");
     const ids=await page.locator("#run option").evaluateAll(nodes=>nodes.map(x=>x.value));
     assert.deepEqual(ids.slice(-5).sort(),["burst","busy","carry","pass","retry"]);
-    assert.deepEqual(ids.slice(-9,-5),["dirRaw","dirRetry","auto01","reuse"]);
-    assert.equal(ids.length,9);
+    assert.deepEqual(ids.slice(0,-5),["cult","cultRetry","dirRaw","dirRetry","auto01","reuse"]);
+    assert.equal(ids.length,11);
     const files=new Set();
     for(const id of ids){
       await page.selectOption("#run",id);await ready(id);
@@ -30,18 +30,18 @@ const {chromium}=require("playwright");
         assert.match(await page.textContent("#handoffListing"),/PORT.*retry 00/);
       }
       assert.deepEqual(Buffer.from((await link.getAttribute("href")).split(",")[1],"base64"),bytes);
-      assert.match(await page.innerText("#profile"),/weighted matching/);
+      assert.match(await page.innerText("#profile"),id.startsWith("cult")?/strict cultivation in RTL/:/weighted matching/);
       if(process.argv.includes("--preview") && id==="dirRaw"){
         await page.evaluate(()=>document.fonts.ready);
         await page.screenshot({path:"docs/walking-processor.png"});
       }
     }
-    assert.equal(files.size,5);
+    assert.equal(files.size,6);
     await page.click("#tryT");
     await ready("dirRaw/2944");
     const [download]=await Promise.all([page.waitForEvent("download"),page.click("#download")]);
     assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync("build/programs/direct-raw.lake"));
     assert.deepEqual(errors,[]);
-    console.log("Nine forward recordings, five distinct programs, station profiles and exact downloads passed");
+    console.log("Eleven forward recordings, six distinct programs, station profiles and exact downloads passed");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

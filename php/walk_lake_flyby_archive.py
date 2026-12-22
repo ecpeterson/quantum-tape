@@ -2,7 +2,9 @@
 
 Generate after collecting the RTL gallery with
 python -m php.walk_lake_flyby_archive --build build/forward.
-Only recording needs simulation tools. Browser tables use the same layout
+Pass --cultivation to update only the two fast shots. --verify-full replays
+the saved cultivated programs with the uncompressed combined RTL output.
+Only recording and full verification need simulation tools. Browser tables use the same layout
 as walk_lake_strip_gates. Each row addresses an entire six-layer strip
 frame padded on the right to the longest strip.
 """
@@ -23,8 +25,24 @@ from .walk_lake_turnout import panel
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVED = ROOT / "docs" / "walk-lake-flyby-gates.json"
+CULTIVATION = ROOT / "docs" / "walk-lake-cultivation-gates.json"
 DIRECT = ("dirRaw", "dirRetry")
+CULTIVATED = ("cult", "cultRetry")
 WIDTH = tuple(n for n in LENGTHS for _ in range(2))
+
+
+def _station(run):
+    """Decode the local F7,F0 output in RTL site order, one byte per gate."""
+    if run["id"] not in CULTIVATED:
+        return ()
+    c = run["cultivation"]
+    gates = [bytes(int(code, 36) for code in row) for row in c["gates"]]
+    if (len(gates) != 77 or any(len(row) != 256 or max(row) > 25 for row in gates)
+            or [(a["start"], a["stop"]) for a in c["attempts"]]
+            != [(128*i, 128*(i+1)) for i in range(len(run["attempts"]))]
+            or run["sources"][0]["t"] != len(c["attempts"]) * 128):
+        raise ValueError("invalid cultivation gate trace")
+    return gates
 
 
 def check_faults(run, data):
@@ -37,11 +55,23 @@ def check_faults(run, data):
         tuple(data["lengths"]) != WIDTH or data["timers"] != run["timers"]
         or data["checked"]["rows"] != terminal or len(rows) != 4 * terminal
         or len(index) != 6 * max(WIDTH) * data["distinct"]
-        or len(panels) % sites or max(panels) > 23
+        or len(panels) % sites or max(panels) > (25 if run["id"] in CULTIVATED else 23)
         or max(rows) >= data["distinct"] or max(index) >= len(panels) // sites
         or len(run["physical"]) != run["faults"]
     ):
         raise ValueError(f"invalid forward gate tables for {run['id']}")
+
+    if gates := _station(run):
+        # Check every site against the independent station trace, including
+        # the empty interval of each retry. These panels have fixed addresses.
+        blank = bytes(256)
+        for t in range(run["sources"][0]["t"]):
+            for k in range(6):
+                base = (rows[t]*6 + k)*max(WIDTH)
+                a, b = (sites * index[base + panel_id] for panel_id in (7, 0))
+                layer = 6*(t % 128) + k - 691
+                if panels[a:a+sites] + panels[b:b+sites] != (gates[layer] if layer >= 0 else blank):
+                    raise ValueError(f"station command mismatch at {t}, layer {k}")
 
     def command(t, layer, r, x, y):
         col, x = divmod(x % (WIDTH[r] * pitch), pitch)
@@ -92,14 +122,16 @@ def check_faults(run, data):
             raise ValueError(f"{run['id']} {t=} {layer=} {op=} wanted {want}, got {actual}")
 
 
-def attach(runs, path=SAVED):
+def attach(runs, path=SAVED, *, cultivation=CULTIVATION):
     """Attach only the checked direct recordings. No simulator imports."""
-    selected = [r for r in runs if r["id"] in DIRECT]
-    if not selected:
-        return
-    saved = json.loads(path.read_text())
-    for run in selected:
-        data = saved[run["id"]]
+    saved = {}
+    for run in runs:
+        if run["id"] not in DIRECT + CULTIVATED:
+            continue
+        source = cultivation if run["id"] in CULTIVATED else path
+        if source not in saved:
+            saved[source] = json.loads(source.read_text())
+        data = saved[source][run["id"]]
         if identity(run, data) != data.get("identity"):
             raise ValueError(f"stale forward gate stream for {run['id']}")
         check_faults(run, data)
@@ -170,6 +202,18 @@ def record(run, log):
     checked["representatives"] = check(d, LENGTHS, table, capture=save)
     # Preserve the emitted bytes. Only complete panels change address.
     # Check every distinct physical arrangement with the circuit sampler.
+    # During a trial F7 and F0 are stationary in the lab. Never rotate
+    # these commands with the otherwise equivalent walking descriptor.
+    local = _station(run)
+    if local:
+        from .walk_lake_cultivator_rtl import compile_station, installed
+
+        words = tuple(sum(op << (5*j) for j, op in enumerate(row)) for row in local)
+        if words != compile_station(installed()).gates:
+            raise ValueError("station replay differs from installed circuit")
+        local = tuple(w.to_bytes(2*size, "little") for w in words)
+        departure = run["sources"][0]["t"]
+        checked["station_layers"] = len(local) * len(run["attempts"])
     refs = {}
     frames = {}
     blocks = {bytes(size): 0}
@@ -179,6 +223,8 @@ def record(run, log):
         req = table[key][1]
         advance = (t - req.t) // pitch
         state = (key, *(advance % w for w in LENGTHS))
+        if local and t < departure:
+            state += (t % 128,)
         if state not in refs:
             image = captured[req.t]
             pieces = [[] for _ in WIDTH]
@@ -194,6 +240,14 @@ def record(run, log):
                     start = stop
             if int.from_bytes(result, "little") != expected(d, LENGTHS, replace(req, t=t)):
                 raise ValueError(f"gate word mismatch after physical rotation at {t}")
+            if local and t < departure:
+                for k, row in enumerate(pieces[0]):
+                    if any(row):
+                        raise ValueError(f"occupied factory during cultivation at {t}")
+                    layer = 6*(t % 128) + k - 691
+                    if layer >= 0:
+                        command = local[layer]
+                        pieces[0][k] = command[size:] + row[size:-size] + command[:size]
             labels = []
             for r, strip in enumerate(pieces):
                 label = tuple(strip)
@@ -225,10 +279,9 @@ def record(run, log):
     return data
 
 
-def record_all(build, output=SAVED):
-    """Generate both direct archives after the main RTL recorder finishes."""
+def _record_group(build, cases, output):
     archive = {}
-    for key in DIRECT:
+    for key in cases:
         run = json.loads((build / f"{key}.json").read_text())
         archive[key] = record(run, build / f"{key}.log")
         print(key, archive[key]["checked"], flush=True)
@@ -236,12 +289,70 @@ def record_all(build, output=SAVED):
     return archive
 
 
+def record_all(build, output=SAVED, *, cultivation=CULTIVATION):
+    """Record legacy and fast jobs separately after collecting their traces."""
+    archive = _record_group(build, DIRECT, output)
+    archive.update(_record_group(build, CULTIVATED, cultivation))
+    return archive
+
+
+def compare_full(path, data):
+    """Match every archived site to the uncompressed RTL log, including F7/F0."""
+    rows, index, panels = unpack(data)
+    terminal = len(rows) // 4
+    # This reference uses the d=7 address order of the physical bus.
+    blocks = [sum(c << (5*i) for i, c in enumerate(panels[a:a+128])).to_bytes(80, "little")
+              for a in range(0, len(panels), 128)]
+    with path.open() as stream:
+        for t, line in zip(range(terminal), stream, strict=True):
+            fields = line.split()
+            if len(fields) != 18 or int(fields[0]) != t or int(fields[1]) != 1:
+                raise ValueError(f"expected one complete gate word at {t}")
+            frame = [rows[r*terminal+t] for r in range(4)]
+            stored = b"".join(blocks[index[9*(6*frame[r]+k)+j]]
+                              for k in range(6) for r, n in enumerate(WIDTH) for j in range(n))
+            if int(fields[-1], 16) != int.from_bytes(stored, "little"):
+                raise ValueError(f"combined RTL gate mismatch at {t}")
+    return terminal * 6 * sum(WIDTH) * 128
+
+
+def verify_full(build, archive):
+    """Repeat each live fast run. Its 300 MB gate log is discarded after comparison."""
+    from tempfile import TemporaryDirectory
+    from .walk_lake_flyby_view import recordings
+    from .walk_lake_rtl import RTLRun, compile_rtl
+
+    build.mkdir(parents=True, exist_ok=True)
+    runs = [r for r in recordings() if r["id"] in CULTIVATED]
+    attach(runs, cultivation=archive)
+    with TemporaryDirectory(dir=build) as tmp:
+        path = Path(tmp) / "combined.log"
+        exe = compile_rtl(build=tmp, protected=True, flyby=True, timing="fast", gates=True)
+        for r in runs:
+            sim = RTLRun(executable=exe, protected=True, flyby=True, timing="fast",
+                         gate_log=path, p=r["p"], seed=r["seed"], input_label=r["input_label"])
+            result = sim.execute_sequence(bytes.fromhex(r["binary"]), strikes=r["seed_strikes"])
+            if any(result[k] != r[k] for k in ("released", "residual", "hits", "terminal_tick")):
+                raise ValueError("full RTL replay changed trajectory")
+            words = compare_full(path, r["gateBus"])
+            print(r["id"], words, "combined RTL site commands verified", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, default=ROOT / "build" / "forward")
     parser.add_argument("--output", type=Path, default=SAVED)
+    parser.add_argument("--cultivation", action="store_true", help="rebuild only the fast cultivated jobs")
+    parser.add_argument("--cultivation-output", type=Path, default=CULTIVATION)
+    parser.add_argument("--verify-full", action="store_true",
+                        help="independently replay both fast jobs and compare every saved gate")
     args = parser.parse_args()
-    record_all(args.build, args.output)
+    if args.verify_full:
+        verify_full(args.build, args.cultivation_output)
+    elif args.cultivation:
+        _record_group(args.build, CULTIVATED, args.cultivation_output)
+    else:
+        record_all(args.build, args.output, cultivation=args.cultivation_output)
 
 
 if __name__ == "__main__":

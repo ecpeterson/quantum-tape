@@ -230,6 +230,8 @@ def select(run, lengths):
     seen = set()
     for name in ("sources", "readers"):
         for visit in run.get(name, ()):
+            if visit["kind"] == "accepted" and not visit["rounds"]:
+                continue  # F7/F0 has a dedicated gate port, separate from the T/Y station.
             kind = 2 if name == "readers" else ("T", "Y").index(visit["kind"])
             slot, cut, n = slots[visit["i"]], visit["t"], visit["rounds"]
             for tick in range(n):

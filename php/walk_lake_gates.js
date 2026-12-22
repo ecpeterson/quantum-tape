@@ -6,11 +6,11 @@ const gateDisplay=(()=>{
   const labels=["0 · Reset","1","2","3","4","5 · Read"];
   const names=["off","idle","RZ","RX","MZ","MX","CX control","CX target",
     "raw T","H","C_XYZ","C_ZYX","√X","√X†","CZ"];
-  const describe=code=>names[code<6?code:code<10?6:code<14?7:Math.min(14,code-6)];
+  const describe=code=>code===24?"T":code===25?"T†":names[code<6?code:code<10?6:code<14?7:Math.min(14,code-6)];
   const buttons=labels.map((name,k)=>{
     const b=document.createElement("button");
     b.textContent=name;
-    b.onclick=()=>{layer=k;draw();updateLink()};
+    b.onclick=()=>{cultivation.pause();layer=k;redraw()};
     $("gateLayers").append(b);
     return b;
   });
@@ -54,7 +54,10 @@ const gateDisplay=(()=>{
     let crossings=0;
     const counts=new Map();
     sites=[];
-    buttons.forEach((b,k)=>b.setAttribute("aria-pressed",k===layer));
+    buttons.forEach((b,k)=>{
+      b.textContent=cultivation.active()?String(k):labels[k];
+      b.setAttribute("aria-pressed",k===layer);
+    });
     for(let i=0;i<width;i++)text(c,String(i),X((i+.5)*p-.5),10,"#95bdd3",12);
     let a=0;
     for(let j=0;j<4;j++)for(let i=0;i<lengths[j];i++,a++){
@@ -71,7 +74,7 @@ const gateDisplay=(()=>{
         if(!code)continue;
         const y=j*p+Math.floor(q/(p/2)),x=i*p+2*(q%(p/2))+y%2;
         const u=X(x),v=Y(y),name=describe(code);
-        const dir=code>=20?code-20:code>=6&&code<=13?(code-6)%4:-1;
+        const dir=code>=20&&code<=23?code-20:code>=6&&code<=13?(code-6)%4:-1;
         const dx=dir&1?1:-1,dy=dir>=2?1:-1;
         const peer=dir<0?"":" ↔ ("+mod(x+dx,lengths[j]*p)+", "+(y+dy)+")";
         sites.push({u,v,code,site:n*a+q,label:slots[j]+i+" · ("+x+", "+y+") · "+name+peer});
@@ -103,5 +106,5 @@ const gateDisplay=(()=>{
     $("gateDetail").textContent=stopped?"Stationary diagnostic · no physical walk":pick?.label||
       (picked==null?"Lab frame · "+word(sites.length)+" active sites · "+word(sites.filter(s=>s.code===1).length)+" idle · "+crossings+" W–D CX":"Selected site is off");
   }
-  return {configure,write,load,draw};
+  return {configure,write,load,draw,describe,get layer(){return layer},set layer(k){layer=k}};
 })();

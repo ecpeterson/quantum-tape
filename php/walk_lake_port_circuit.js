@@ -122,7 +122,7 @@ const portCircuit=(()=>{
       const source=sources.find(s=>s.i===i);
       const input=bell&&q==="F0"?"T":source?.kind||(a.birth>=start&&a.prep?(a.prep==="Z"?"0":"+"):null);
       if(input){
-        chip(x(l),v,"|"+input+"⟩",col,source?l-source.rounds:l,l<=t);
+        chip(x(l),v,"|"+input+"⟩",isTState(input)?tState:col,source?l-source.rounds:l,l<=t);
         notes.push(q+" input "+input);
       }
       if(a.read&&a.end<=stop){
@@ -153,7 +153,7 @@ const portCircuit=(()=>{
       notes.push(label+" "+siteName(a)+"–"+siteName(b)+" at "+word(n));
     }
     if(bell&&t>=end){
-      chip(x(stop),y("D5"),"|T⟩",mint,end,true);
+      chip(x(stop),y("D5"),"|T⟩",tState,end,true);
       notes.push("D5 carries T up to frame");
     }
     face.setAttribute("aria-label",[title,phase,"Tick "+word(t),...notes].filter(Boolean).join(". "));

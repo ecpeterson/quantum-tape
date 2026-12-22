@@ -16,8 +16,8 @@ class GalleryTests(unittest.TestCase):
 
     def test_public_programs(self):
         expected = compile_examples()
-        self.assertEqual(len(expected), 5)
-        self.assertEqual(len(self.runs), 9)
+        self.assertEqual(len(expected), 6)
+        self.assertEqual(len(self.runs), 11)
         self.assertEqual({r["example"] for r in self.runs.values()}, set(expected))
         for run in self.runs.values():
             wire = bytes.fromhex(run["binary"])
@@ -29,7 +29,7 @@ class GalleryTests(unittest.TestCase):
             self.assertEqual(run["rtl"]["pins"]["checked_hits"], run["hits"])
             self.assertEqual(run["rtl"]["spatial"]["stall_clocks"], 0)
             self.assertEqual(run["terminal"] % 112, 0)
-            if run["id"].startswith("dir"):
+            if run["example"].startswith("direct-"):
                 self.assertEqual(run["gateBus"]["format"], "flyby")
             if run["example"] == "handoff":
                 self.assertEqual(run["steps"][-1]["right"][:3], "FIX")
@@ -41,6 +41,36 @@ class GalleryTests(unittest.TestCase):
         self.assertTrue(self.runs["busy"]["residual"])
         self.assertEqual(self.runs["reuse"]["requests"][-1]["kind"], "Readout")
 
+    def test_cultivation_and_feedback(self):
+        self.assertEqual(self.data["runs"][0]["id"], "carry")
+        a, b = self.runs["cult"], self.runs["cultRetry"]
+        self.assertEqual(a["binary"], b["binary"])
+        self.assertEqual(a["binary"], compile_examples()["direct-cultivated"].hex())
+        for r, checks, wait, basis in ((a, [0], 968, 0), (b, [1, 0], 840, 1)):
+            self.assertEqual(r["timing"], "fast")
+            self.assertEqual(r["checks"], checks)
+            self.assertEqual(r["terminal"], 9184)
+            self.assertEqual(r["requests"][0]["args"]["supply"], "cultivated")
+            port, = r["flyby"]["apertures"]
+            self.assertEqual((port["birth"], port["wait"], port["join"]),
+                             (128 * len(checks), wait, 2080))
+            tail = r["decisions"][len(checks):]
+            self.assertEqual([d["kind"] for d in tail], ["TAKE", "MR", "BASIS", "PARITY", "WHEN"])
+            _, _, choose, measure, action = tail
+            self.assertEqual(choose["value"], basis)
+            self.assertEqual(measure["samples"], [8808, 8808 + 16 * basis])
+            self.assertEqual(action["before"], measure["after"])
+            self.assertEqual(action["value"], measure["after"] >> action["source"] & 1)
+
+    def test_station_handoff_binds_pins_and_decoder(self):
+        r, other = self.runs["cult"], self.runs["cultRetry"]
+        station = dict(r["station"], inputs=dict(r["station"]["inputs"],
+                       events=other["station"]["inputs"]["events"]))
+        with self.assertRaisesRegex(ValueError, "F0 contraction"):
+            validate(dict(r, station=station))
+        with self.assertRaisesRegex(ValueError, "decoder input"):
+            validate(dict(r, chunks=other["chunks"]))
+
     def test_release_metadata(self):
         meta = {key: describe(r) for key, r in self.runs.items()}
         self.assertEqual(meta["dirRaw"]["gate_solver"], "weighted")
@@ -51,7 +81,7 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(meta["retry"]["controller_trial"]["upset_tick"], 12880)
         self.assertEqual(meta["retry"]["checks"], [3, 0])
         self.assertEqual(meta["burst"]["burst"]["t"], 203593)
-        self.assertEqual(len({row["stimulus_sha256"] for row in meta.values()}), 9)
+        self.assertEqual(len({row["stimulus_sha256"] for row in meta.values()}), 11)
 
     def test_forward_gates_and_decoder(self):
         r = self.runs["carry"]

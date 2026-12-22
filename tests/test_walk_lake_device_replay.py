@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HAVE = all(find_spec(k) for k in ("numpy", "stim", "pymatching"))
 
 
-def stimulus(path, seed, strips=None, *, turnout=None, flyby=None):
+def stimulus(path, seed, strips=None, *, turnout=None, flyby=None, timing="standard", cultivation=False):
     from php.walk_lake_auto_t import branch_score
     from php.walk_lake_bounded_join import bounded_matching
     from php.walk_lake_buffer_bound import certify
@@ -25,9 +25,14 @@ def stimulus(path, seed, strips=None, *, turnout=None, flyby=None):
     from php.walk_lake_program import compile_parity_t, pack_sequence
 
     design = certify(7)["design"]
-    sim = Run(seed=seed, p=2e-6, strips=strips)
+    if cultivation:
+        from php.walk_lake_flyby import _FlybyRun
+        sim = _FlybyRun(seed=seed, p=2e-6, reverse=False, timing="fast", strike=True)
+    else:
+        sim = Run(seed=seed, p=2e-6, strips=strips, timing=timing)
     pins = PinStream(sim.ch, turnout=turnout, flyby=flyby)
-    job = pack_sequence(i.to_bytes() for i in compile_parity_t(raw=True, direct=True))
+    ops = compile_parity_t(supply="cultivated" if cultivation else "raw", direct=True)
+    job = pack_sequence(i.to_bytes() for i in ops)
     with bounded_matching():
         result = sim.execute_sequence(job)
     if (
@@ -37,9 +42,21 @@ def stimulus(path, seed, strips=None, *, turnout=None, flyby=None):
         or branch_score(sim, meter_bits=4)["max_entry_error"] > 1e-10
     ):
         raise ValueError("invalid reference shot")
-    first, second, basis, parity, _ = sim.decisions
+    if cultivation:
+        from php.walk_lake_cultivator_rtl import write_roms, pin_rows
+        program = write_roms(path)
+        reject, accepted, take, second, basis, parity, _ = sim.decisions
+        raw = take["raw"]
+        with (path / "cult.txt").open("w") as stream:
+            for attempt in (reject, accepted):
+                reports = pin_rows(int(attempt["reports"], 16), program.taps)
+                for row, gate in zip(reports.splitlines(), program.gates, strict=True):
+                    print(row, f"{gate:x}", file=stream)
+    else:
+        first, second, basis, parity, _ = sim.decisions
+        raw = [first["raw"]]
     zz = basis["meters"][0] | (basis["meters"][1] << 1)
-    (path / "meters.txt").write_text(f"{first['raw']} {second['raw']} {zz}\n")
+    (path / "meters.txt").write_text(" ".join(map(str, (*raw, second["raw"], zz))) + "\n")
     # Give only the correct bit on the matching acquisition edge. The
     # physical port is poisoned at all other times, even on a held plan.
     life = sim.ch.geo.life
@@ -52,6 +69,10 @@ def stimulus(path, seed, strips=None, *, turnout=None, flyby=None):
     (path / "job.txt").write_text(f"{poison:x} {len(job)} {job.hex(' ')}\n")
     with (path / "stations.txt").open("w") as stations:
         for shot in sim.ch.sources + sim.ch.readers:
+            if shot["kind"] == "accepted":
+                # The local endpoint adds this face at the first contraction.
+                pins.capture(shot["t"], "F0", ((x // 2, y // 2) for x, y in shot["correct_checks"]), ())
+                continue
             k = "launch_rows" if shot["kind"] == "T" else "reader_rows"
             signs = shot["correct_x"] | shot["correct_z"] << 1
             face = sum(1 << i for i in pins.detach_reader(shot)[1:])
@@ -63,14 +84,21 @@ def stimulus(path, seed, strips=None, *, turnout=None, flyby=None):
     return sim, pins, result
 
 
-def run_device(path, full, *, strips=False, turnout=False, flyby=False):
+def run_device(path, full, *, strips=False, turnout=False, flyby=False, timing="standard", cultivation=False):
     from php.walk_lake_rom import write_rom
     from php.walk_lake_station_gates import write_rom as station_rom
 
-    write_rom(path / "walk_lake_layers.hex")
+    write_rom(path / "walk_lake_layers.hex", packed=timing != "standard")
     flags = ["-DWALK_LAKE_PROTECTED", "-DWALK_LAKE_PINS", "-DWALK_LAKE_SPATIAL"]
+    if cultivation:
+        flags.append("-DWALK_LAKE_CULTIVATION")
     if flyby:
         flags.append("-DWALK_LAKE_FLYBY")
+        if timing != "standard":
+            walk = 9184 if cultivation else {"fast": 4032, "short": 3696}[timing]
+            flags += ["-DWALK_LAKE_FAST", f"-Pwalk_lake_device_replay.FLYBY_WALK={walk}"]
+            if timing == "short":
+                flags.append("-DWALK_LAKE_SHORT_SPLIT")
     if turnout:
         flags.append("-DWALK_LAKE_TURNOUT")
     if strips:
@@ -95,7 +123,7 @@ def run_device(path, full, *, strips=False, turnout=False, flyby=False):
         check=True,
         timeout=120,
     )
-    subprocess.run(["vvp", "-N", "device.vvp"], cwd=path, check=True, timeout=600)
+    subprocess.run(["vvp", "-N", "device.vvp"], cwd=path, check=True, timeout=1200 if cultivation else 600)
 
 
 @unittest.skipUnless(
@@ -153,6 +181,16 @@ class DeviceReplay(unittest.TestCase):
             )
             self.assertEqual((path / "results.txt").read_text().splitlines(), expected)
             return sim, pins
+
+    def test_cultivation_device(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            sim, pins, r = stimulus(path, 1, flyby=(8, 9), cultivation=True)
+            run_device(path, True, flyby=True, timing="fast", cultivation=True)
+            with (path / "comparisons.txt").open() as log:
+                self.assertEqual(pins.verify(self, log)["checked_hits"], r["hits"])
+            self.assertEqual((path / "results.txt").read_text().splitlines()[-1],
+                             f"release {len(sim.ch.readers)} {r['mid']} {sim.data[1] ^ sim.known_frame}")
 
     def test_flyby_device(self):
         # The raw path must keep the aperture closed. Run the full emitter

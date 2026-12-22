@@ -42,7 +42,7 @@ const {chromium}=require("playwright");
       }
       return count;
     });
-    assert.equal(check,9);
+    assert.equal(check,11);
     for(const camera of ["layers","trail","tracks"]){
       await page.click('[data-view="'+camera+'"]');
       for(const n of [n0,n0+1,at.join-1,at.join,at.join+7,at.split-1,at.split,at.guard-1,at.guard]){
@@ -89,6 +89,6 @@ const {chromium}=require("playwright");
       assert(check);
     }
     assert.deepEqual(errors,[]);
-    console.log("All nine apertures, local adjacency, continuous motion and unequal bank wraps passed");
+    console.log("All eleven apertures, local adjacency, continuous motion and unequal bank wraps passed");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

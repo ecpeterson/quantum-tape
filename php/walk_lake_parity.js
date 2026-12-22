@@ -61,7 +61,7 @@ function parityCircuit(layers){
   const names=R.direct?["D2","D3","D4"]:["D2","D3","D4","V4"];
   const y=i=>R.direct?23+43*i:16+33*i, mx=known(basis)?(R.direct?"XY":"XZ")[basis.value]:"?";
   const gates=[
-    [0,R.raw?"Raw T":"Take T",[[2,"T"]]],
+    [0,R.raw?"Raw T":R.cultivation?"Cultivate T":"Take T",[[2,"T"]]],
     [R.requests[1].start,"Relay",[[1,"+"]]],
     [layers[0].start,"ZZ23",[[0,"Z"],[1,"Z"]]],
     [layers[1].start,"ZZ34",[[1,"Z"],[2,"Z"]]],
@@ -75,7 +75,7 @@ function parityCircuit(layers){
       [layers.at(-1).start,"Z+ D4",[[2,"0"]]]]),
     [when.start,"Z2 if m1",[[0,t<when.start?"Z?":when.value?"Z":"I"]]]
   ];
-  $("gateStatus").textContent=(R.raw?"Raw seed":"Factory")+" · "+(R.flyby?word(R.terminal)+" ticks":word(R.laps)+" laps");
+  $("gateStatus").textContent=(R.raw?"Raw seed":R.cultivation?"Cultivated":"Factory")+" · "+(R.flyby?word(R.terminal)+" ticks":word(R.laps)+" laps");
   const dx=(w-27)/gates.length, x=i=>27+dx*(i+.5), cw=Math.min(dx-3,30);
   const text=(u,v,s,c)=>'<text x="'+u+'" y="'+(v+4)+'" fill="'+c+'">'+s+'</text>';
   const line=(u,v,X,Y,c)=>'<path d="M'+u+' '+v+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="1.5"/>';
@@ -108,7 +108,8 @@ function parityPanel(){
   parityCircuit(layers);
   const j=known(basis)?basis.value:"·", q=known(parity)?bit(parity.value,1):"·";
   $("memoryUse").textContent=known(parity)?"m1 → "+(when.value?"enable":"skip")+" Z2":
-    known(basis)?"Dock j = "+j+" → M"+(R.direct?"XY"[j]+" D4":"XZ"[j]+" V4"):"Waiting for ZZ signs";
+    known(basis)?"Dock j = "+j+" → M"+(R.direct?"XY"[j]+" D4":"XZ"[j]+" V4"):
+    R.cultivation&&t<take.t?(t<R.sources[0].t?"P1 · awaiting acceptance":"P1 · accepted, transferring"):"Waiting for ZZ signs";
   const cells=$("registers");
   cells.replaceChildren();
   for(let i=0;i<4;i++){

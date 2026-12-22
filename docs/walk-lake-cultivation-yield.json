@@ -1,0 +1,66 @@
+[
+  {
+    "p": 2e-06,
+    "idle": 2e-07,
+    "seed": 1,
+    "trials": 4096,
+    "accepted": 4090,
+    "rejected": 6,
+    "accepted_with_faults": 1,
+    "nonempty_cut": 0,
+    "fraction": 0.99853515625,
+    "wilson95": [
+      0.996807555216906,
+      0.9993284906244748
+    ],
+    "iid_delivery_within_three": 0.9999999968567863
+  },
+  {
+    "p": 3e-05,
+    "idle": 3e-06,
+    "seed": 1,
+    "trials": 4096,
+    "accepted": 3879,
+    "rejected": 217,
+    "accepted_with_faults": 11,
+    "nonempty_cut": 4,
+    "fraction": 0.947021484375,
+    "wilson95": [
+      0.9397333398332961,
+      0.9534719000959735
+    ],
+    "iid_delivery_within_three": 0.9998513039754471
+  },
+  {
+    "p": 0.0001,
+    "idle": 1e-05,
+    "seed": 1,
+    "trials": 4096,
+    "accepted": 3449,
+    "rejected": 647,
+    "accepted_with_faults": 34,
+    "nonempty_cut": 10,
+    "fraction": 0.842041015625,
+    "wilson95": [
+      0.8305521382483365,
+      0.8528889000590947
+    ],
+    "iid_delivery_within_three": 0.9960587589448551
+  },
+  {
+    "p": 0.001,
+    "idle": 0.0001,
+    "seed": 1,
+    "trials": 4096,
+    "accepted": 675,
+    "rejected": 3421,
+    "accepted_with_faults": 60,
+    "nonempty_cut": 26,
+    "fraction": 0.164794921875,
+    "wilson95": [
+      0.15374826176774584,
+      0.17646976421647756
+    ],
+    "iid_delivery_within_three": 0.4173880628513871
+  }
+]

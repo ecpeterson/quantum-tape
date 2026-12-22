@@ -4,6 +4,7 @@ import subprocess
 import unittest
 from functools import cache
 from importlib.util import find_spec
+from itertools import product
 from pathlib import Path
 from shutil import which
 from tempfile import TemporaryDirectory
@@ -107,8 +108,10 @@ def trace(d, h):
 @unittest.skipUnless(ICARUS, "requires Icarus")
 class SeamTest(unittest.TestCase):
     def test_live_lifetimes_and_station_holds(self):
-        for d in (7, 9, 17):
-            with self.subTest(d=d), TemporaryDirectory() as path:
+        fast = ("-DWALK_LAKE_FLYBY", "-DWALK_LAKE_FAST")
+        modes = ((), fast, (*fast, "-DWALK_LAKE_SHORT_SPLIT"))
+        for d, mode in product((7, 9, 17), modes):
+            with self.subTest(d=d, mode=mode), TemporaryDirectory() as path:
                 subprocess.run(
                     [
                         "iverilog",
@@ -116,11 +119,13 @@ class SeamTest(unittest.TestCase):
                         "-Wall",
                         "-s",
                         "walk_lake_motion_tb",
+                        *mode,
                         f"-Pwalk_lake_motion_tb.D={d}",
                         "-o",
                         "motion",
                         ROOT / "rtl/walk_lake_control_vote.sv",
                         ROOT / "rtl/walk_lake_seam.sv",
+                        ROOT / "rtl/walk_lake_timing.sv",
                         ROOT / "rtl/walk_lake_motion.sv",
                         ROOT / "tests/walk_lake_motion_tb.sv",
                     ],

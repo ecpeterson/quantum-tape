@@ -5,8 +5,10 @@
 // Block 42 uses route for a terminal X-basis mask. Block 43 transfers
 // the accepted T. Blocks 44 and 45 use route for a measurement/reset
 // and a conditional Pauli respectively. Block 46 selects the parity
-// instrument. Its two results retire together into mid[1:0].
-module walk_lake_program(
+// instrument. Its two results retire together into mid[1:0]. Block 47
+// waits one factory revolution for a local herald. Only a cold start
+// has both free F panels and the required lab alignment.
+module walk_lake_program #(parameter CULTIVATION=0) (
     input wire clk, rst, load, din, advance, abort, head_in, mid_in,
     input wire [3:0] checks_in,
     output wire ready,
@@ -16,6 +18,7 @@ module walk_lake_program(
     output reg [1:0] attempt,
     output wire [4:0] route,
     output wire inverse, is_last,
+    output wire [1:0] cultivation_limit,
     output reg head, head_valid,
     output reg [3:0] checks,
     output reg check_valid,
@@ -30,7 +33,8 @@ module walk_lake_program(
     reg [4:0] bindings[0:255], tails[0:127];
     // Clifford and terminal packets reuse the tail store. Measure and
     // When use the first instruction word in their request slot.
-    localparam [2:0] FACTORY=0, CLIFFORD=1, TERMINAL=2, TAKE=3, MEASURE=4, WHEN=5, PARITY=6;
+    localparam [2:0] FACTORY=0, CLIFFORD=1, TERMINAL=2, TAKE=3, MEASURE=4, WHEN=5,
+                     PARITY=6, CULTIVATE=7;
     reg [2:0] format[0:15];
     reg [3:0] written; // load-time definite assignment, separate from mid
     reg [2:0] tail_count[0:15];
@@ -60,7 +64,7 @@ module walk_lake_program(
     wire [7:0] octet=incoming[7:0];
     wire clifford_header=octet[7:3]==5'b01100;
     wire readout_header=octet[7:5]==3'b100;
-    wire take_header=octet[7:2]==6'b111000;
+    wire take_header=octet[7:3]==5'b11100;
     wire parity_header=octet[7:2]==6'b111100;
     wire measure_header=octet[7:4]==4'hc;
     wire when_header=octet[7:4]==4'hd;
@@ -90,6 +94,7 @@ module walk_lake_program(
             MEASURE: first_block=44;
             WHEN: first_block=45;
             PARITY: first_block=46;
+            CULTIVATE: first_block=47;
             default: first_block=0;
         endcase
     endfunction
@@ -100,7 +105,9 @@ module walk_lake_program(
     assign ready=state==EXEC && !fault && !done;
     // TakeT uses the same all-WAIT RUN 34 and PORT retry 0 as a
     // factory program. Its success path skips FIX and goes to TAKE.
-    wire take_t=format[req]==TAKE;
+    wire cultivated=CULTIVATION && ready && format[req]==CULTIVATE;
+    assign cultivation_limit=cultivated ? last_attempt[req]+2'd1 : 2'd0;
+    wire take_t=format[req]==TAKE || cultivated;
     wire [15:0] word=take_t ? (pc==0 ? 16'h0022 : pc==1 ? 16'h4000 : 16'h8000)
                             : words[{req,pc}];
     wire [2:0] src=word[13:11], dst=word[9:7];
@@ -110,7 +117,8 @@ module walk_lake_program(
     reg [5:0] remaining;
     wire [5:0] count=remaining!=0 ? remaining : word[5:0];
     wire [2:0] tail_index=block_index[2:0]-3'd4; // (block - 36) mod 8
-    wire request_end=block_index>=42 || block_index==6'd35+{3'b0,tail_count[req]};
+    wire request_end=block_index!=47 &&
+        (block_index>=42 || block_index==6'd35+{3'b0,tail_count[req]});
     // The effective basis uses the previous register value even if
     // this same instruction also writes that register on advance.
     assign mid_dest=ready && block_index==44 ? word[4:3] : 2'b00;
@@ -159,7 +167,17 @@ module walk_lake_program(
                         checks<=checks_in;
                         check_valid<=1;
                     end
-                    if(block_index<34) begin
+                    if(block_index==47) begin
+                        // A rejected herald leaves both the live data
+                        // decoder and the local PC untouched. On success
+                        // enter the ordinary PORT -> TAKE continuation.
+                        if(checks_in[0]) begin
+                            checks<=0; check_valid<=1;
+                            block_index<=34; pc<=1;
+                        end else if(attempt==last_attempt[req]) begin
+                            exhausted<=1; done<=1;
+                        end else attempt<=attempt+1'b1;
+                    end else if(block_index<34) begin
                         block_index<=block_index+1'b1;
                         remaining<=count-1'b1;
                         if(count==1) pc<=pc+1'b1;
@@ -214,7 +232,8 @@ module walk_lake_program(
                         end else if(measure_header || when_header) begin
                             if(octet[2:0]>4) fault<=1;
                         end else if(take_header) begin
-                            if(octet[1:0]==3) fault<=1;
+                            if(octet[1:0]==3 || (octet[2] && (!CULTIVATION || slot!=0)))
+                                fault<=1;
                         end else if(readout_header) begin
                             // 0x80..0x9f contain the entire five-wire
                             // readout mask. Only a CRC8 follows.
@@ -225,7 +244,7 @@ module walk_lake_program(
                         end else if(octet[7:5]!=2 || octet[4:3]==3 || octet[2:0]==7)
                             fault<=1;
                         format[slot]<=parity_header ? PARITY : measure_header ? MEASURE : when_header ? WHEN :
-                            take_header ? TAKE : readout_header ? TERMINAL :
+                            take_header ? (octet[2] ? CULTIVATE : TAKE) : readout_header ? TERMINAL :
                             clifford_header ? CLIFFORD : FACTORY;
                         last_attempt[slot]<=take_header ? octet[1:0] : octet[4:3];
                         tail_count[slot]<=octet[2:0];

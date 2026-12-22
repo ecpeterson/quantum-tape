@@ -53,6 +53,32 @@ class FlybyGateArchive(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "physical port"):
             gates.check_faults(run, stale)
 
+    def test_fixed_station_pulses_and_retry(self):
+        archive = json.loads(gates.CULTIVATION.read_text())
+        runs = [r for r in recordings() if r["id"] in gates.CULTIVATED]
+        self.assertEqual(set(archive), {r["id"] for r in runs})
+        gates.attach(runs)
+        for run in runs:
+            rows, index, ops = gates.unpack(run["gateBus"])
+            # F7 and F0 use fixed addresses through the lap wrap. Each
+            # attempt starts with a single T, then seven T and seven T†.
+            pulses = []
+            for t in range(run["sources"][0]["t"] + 1):
+                for layer in range(6):
+                    offset = 9*(6*rows[t] + layer)
+                    blocks = [128 * index[offset + p] for p in (7, 0)]
+                    current = b"".join(ops[a:a+128] for a in blocks)
+                    if max(current) >= 24:
+                        pulses.append((t, layer, current.count(24), current.count(25)))
+            expected = [(116, 3, 1, 0), (119, 0, 7, 0), (120, 5, 0, 7)]
+            if run["id"] == "cultRetry":
+                expected += [(t+128, *rest) for t, *rest in expected]
+            self.assertEqual(pulses, expected)
+            changed = deepcopy(run)
+            changed["cultivation"]["gates"][8] = "0"*256
+            with self.assertRaisesRegex(ValueError, "station command mismatch"):
+                gates.check_faults(changed, archive[run["id"]])
+
     def test_stale_program_and_misplaced_panel(self):
         run = deepcopy(self.runs["dirRaw"])
         run["binary"] += "00"
