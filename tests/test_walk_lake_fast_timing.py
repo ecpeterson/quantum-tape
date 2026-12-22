@@ -111,19 +111,25 @@ class FastTiming(unittest.TestCase):
 
     def test_optimized_jobs(self):
         for timing, expected in (
-            ("fast", (4032, 288288, 310688, 375536, 183792)),
-            ("short", (3696, 278320, 298592, 355936, 174720)),
+            ("fast", (4032, 288288, 310688, 375536, 183792, 9184)),
+            ("short", (3696, 278320, 298592, 355936, 174720, None)),
         ):
             images = compile_examples(optimized=True)
-            names = ("direct-raw", "direct-factory", "conditional", "reuse", "handoff")
+            names = ("direct-raw", "direct-factory", "conditional", "reuse", "handoff", "direct-cultivated")
             self.assertEqual(set(names), images.keys())
-            for name, seed, target in zip(names, (29, 1, 1, 3, 4), expected, strict=True):
+            for name, seed, target in zip(names, (29, 1, 1, 3, 4, 1), expected, strict=True):
                 with self.subTest(name=name, timing=timing):
                     sim = _FlybyRun(reverse=False, p=0, timing=timing, seed=seed, input_label=5)
+                    if target is None:
+                        with self.assertRaisesRegex(ValueError, "cultivation needs a cold d=7 fast forward port"):
+                            sim.execute_sequence(images[name])
+                        continue
                     result = sim.execute_sequence(images[name], strikes=(0,) if seed == 1 else ())
                     self.assertTrue(result["released"])
                     self.assertEqual(sim.ch.terminal_tick, target)
-                    if seed == 1:
+                    if name == "direct-cultivated":
+                        self.assertEqual([a["syndrome"].bit_count() for a in sim.attempts], [7, 0])
+                    elif seed == 1:
                         self.assertEqual([a["syndrome"] for a in sim.attempts], [3, 0])
                     if name == "reuse":
                         self.assertEqual(result["readout"]["value"], 5)

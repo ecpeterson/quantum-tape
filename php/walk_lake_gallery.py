@@ -51,8 +51,7 @@ def compile_examples(*, optimized=False):
 
 # Order, display names and the simulation controls are independent of the
 # program. In particular the five handoff experiments load identical bytes.
-GALLERY = (
-    ("carry", "handoff", "Two reset faults · L1 correction"),
+REFERENCE = (
     ("dirRaw", "direct-raw", "Direct T · raw injection"),
     ("dirRetry", "direct-factory", "Direct T · factory retry"),
     ("auto01", "conditional", "Conditional basis · two CNOTs"),
@@ -68,8 +67,11 @@ CULTIVATION = (
     ("cult", "direct-cultivated", "Direct T · cultivation"),
     ("cultRetry", "direct-cultivated", "Direct T · cultivation retry"),
 )
-# The historical turnout recordings also import GALLERY.
-FORWARD_GALLERY = (GALLERY[0], *CULTIVATION, *GALLERY[1:])
+# The continuous tapes precede the reset-fault example. The switched
+# loops add that example, and only the forward port supports cultivation.
+CARRY = ("carry", "handoff", "Two reset faults · L1 correction")
+GALLERY = (CARRY, *REFERENCE)
+FORWARD_GALLERY = (CARRY, *CULTIVATION, *REFERENCE)
 
 # The original single-request handoff logs predate the wire field.
 # Run.execute binds limit=3, then RTLRun._execute sends this envelope.
