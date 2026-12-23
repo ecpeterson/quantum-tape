@@ -10,7 +10,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "test:browser": "node tests/paper_gallery.cjs && node tests/walk_gallery.cjs && node tests/walk_lake.cjs && node tests/walk_lake_auto.cjs && node tests/walk_lake_direct.cjs && node tests/walk_lake_gates.cjs && node tests/walk_lake_cultivation.cjs && node tests/walk_lake_lab.cjs && node tests/walk_lake_strips.cjs && node tests/walk_lake_port.cjs",
+    "test:browser": "node tests/paper_gallery.cjs && node tests/walk_gallery.cjs && node tests/walk_lake.cjs && node tests/walk_lake_auto.cjs && node tests/walk_lake_direct.cjs && node tests/walk_lake_gates.cjs && node tests/walk_lake_cultivation.cjs && node tests/walk_lake_lab.cjs && node tests/walk_lake_strips.cjs && node tests/walk_lake_port.cjs && node tests/walk_lake_pipeline.cjs",
     "preview": "node tests/walk_gallery.cjs --preview && node tests/walk_lake_port.cjs --preview",
     "movie": "node examples/walk_lake_auto_movie.cjs --direct --mp4"
   }

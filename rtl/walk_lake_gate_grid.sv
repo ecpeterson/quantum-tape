@@ -6,7 +6,7 @@
 // group of four points to the partner in order NW, NE, SW, SE.
 // Both ends carry the direction, including across a physical wrap.
 module walk_lake_gate_grid #(
-    parameter integer D=7,
+    parameter integer D=7, PORT_D4=0,
     localparam integer P=D+1,A=2*P,G=$clog2(A),N=A*P,B=5*N,F=6*B
 ) (
     input wire [G-1:0] phase,
@@ -125,7 +125,10 @@ module walk_lake_gate_grid #(
         for(genvar i=0;i<28;i=i+1) begin: panels
             localparam integer WEST=i/7*7+(i+6)%7;
             assign second_z[i]=zz[WEST];
+            // In the experimental W5/D4 grid, D[j] sees W[j+1].
+            // This is a fixed wiring permutation before physical placement.
             if(i<7) assign second_x[i]=0;
+            else if(PORT_D4 && i>=14 && i<21) assign second_x[i]=xx[7+(i+1)%7];
             else assign second_x[i]=xx[i-7];
             wire [B-1:0] reset_bits=init_x[i] ? PREP_X : init_z[i] ? PREP_Z : 0;
             wire [B-1:0] read_bits=read_x[i] ? (phase[0] ? END_X1 : END_X0) :
@@ -179,6 +182,7 @@ module walk_lake_gate_grid #(
         for(genvar i=0;i<28;i=i+1) begin: placement
             wire [R-1:0] north;
             if(i<7) assign north=0;
+            else if(PORT_D4 && i>=14 && i<21) assign north=aligned[7+(i+1)%7][B-R+:R];
             else assign north=aligned[i-7][B-R+:R];
             assign selected[i]=phase[0] ? {aligned[i][0+:B-R],north} : aligned[i];
         end

@@ -10,9 +10,19 @@ LENGTHS = (8, 9)
 PAIR = ("join", "X", "W5", "D5")
 
 
-def rendezvous(earliest, pitch, lengths=LENGTHS):
-    """First common arrival at column zero, measured in forward steps."""
-    homes = [panel(slot, lengths)[1] for slot in PAIR[2:]]
+def check_phase(data_phase, lengths=LENGTHS):
+    """D and V share a reset displacement in whole physical panels."""
+    if type(data_phase) is not int or not 0 <= data_phase < lengths[1]:
+        raise ValueError(f"data_phase must be a panel number in 0..{lengths[1]-1}")
+    return data_phase
+
+
+def rendezvous(earliest, pitch, lengths=LENGTHS, *, data_phase=0, receiver="D5"):
+    """First common arrival of W5 and the receiver at physical panel zero."""
+    if receiver not in ("D4", "D5"):
+        raise ValueError("unknown Bell receiver")
+    homes = [panel("W5", lengths)[1],
+             panel(receiver, lengths)[1] + check_phase(data_phase, lengths)]
     first = (earliest + pitch - 1) // pitch
     for k in range(first, first + lcm(*lengths)):
         if all((k + x) % n == 0 for x, n in zip(homes, lengths, strict=True)):

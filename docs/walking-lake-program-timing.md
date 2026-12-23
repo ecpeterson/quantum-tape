@@ -7,6 +7,10 @@ experimental `short` schedule also allows a new operation half a slot
 after a local split. Neither schedule changes the serial instruction
 set, the ring lengths, or the [two-panel port](forward-port.md).
 
+For the cultivated source, see [the two-strip pipeline study](walking-lake-pipeline.md).
+It compares reset phases, disjoint operations, direct D4 delivery and
+a one-state buffer using the fast calendar.
+
 ## Program time
 
 These are surface-code rounds through the last physical operation at

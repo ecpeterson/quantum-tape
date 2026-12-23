@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HAVE = all(find_spec(k) for k in ("numpy", "stim", "pymatching"))
 
 
-def stimulus(path, seed, strips=None, *, turnout=None, flyby=None, timing="standard", cultivation=False):
+def stimulus(path, seed, strips=None, *, turnout=None, flyby=None, timing="standard",
+             cultivation=False, data_phase=0):
     from php.walk_lake_auto_t import branch_score
     from php.walk_lake_bounded_join import bounded_matching
     from php.walk_lake_buffer_bound import certify
@@ -27,10 +28,11 @@ def stimulus(path, seed, strips=None, *, turnout=None, flyby=None, timing="stand
     design = certify(7)["design"]
     if cultivation:
         from php.walk_lake_flyby import _FlybyRun
-        sim = _FlybyRun(seed=seed, p=2e-6, reverse=False, timing="fast", strike=True)
+        sim = _FlybyRun(seed=seed, p=2e-6, reverse=False, timing="fast", strike=True,
+                        data_phase=data_phase)
     else:
         sim = Run(seed=seed, p=2e-6, strips=strips, timing=timing)
-    pins = PinStream(sim.ch, turnout=turnout, flyby=flyby)
+    pins = PinStream(sim.ch, turnout=turnout, flyby=flyby, data_phase=data_phase)
     ops = compile_parity_t(supply="cultivated" if cultivation else "raw", direct=True)
     job = pack_sequence(i.to_bytes() for i in ops)
     with bounded_matching():
@@ -84,7 +86,8 @@ def stimulus(path, seed, strips=None, *, turnout=None, flyby=None, timing="stand
     return sim, pins, result
 
 
-def run_device(path, full, *, strips=False, turnout=False, flyby=False, timing="standard", cultivation=False):
+def run_device(path, full, *, strips=False, turnout=False, flyby=False, timing="standard",
+               cultivation=False, data_phase=0):
     from php.walk_lake_rom import write_rom
     from php.walk_lake_station_gates import write_rom as station_rom
 
@@ -93,9 +96,15 @@ def run_device(path, full, *, strips=False, turnout=False, flyby=False, timing="
     if cultivation:
         flags.append("-DWALK_LAKE_CULTIVATION")
     if flyby:
-        flags.append("-DWALK_LAKE_FLYBY")
+        flags += ["-DWALK_LAKE_FLYBY", f"-Pwalk_lake_device_replay.DATA_PHASE={data_phase}"]
         if timing != "standard":
-            walk = 9184 if cultivation else {"fast": 4032, "short": 3696}[timing]
+            if cultivation:
+                from php.walk_lake_aperture import rendezvous
+                joint = rendezvous(256 + 3*328, 16, data_phase=data_phase)
+                flags.append(f"-Pwalk_lake_device_replay.FLYBY_JOIN={joint}")
+                walk = ((joint + 1656 + 111) // 112) * 112 + 5376
+            else:
+                walk = {"fast": 4032, "short": 3696}[timing]
             flags += ["-DWALK_LAKE_FAST", f"-Pwalk_lake_device_replay.FLYBY_WALK={walk}"]
             if timing == "short":
                 flags.append("-DWALK_LAKE_SHORT_SPLIT")

@@ -1,17 +1,19 @@
 // Two continuous displacements. Only an accepted quantum round
 // advances them. No phase correction, loop or parking is available.
 module walk_lake_flyby_track #(
-    parameter integer D=7,NF=8,ND=9,
+    parameter integer D=7,NF=8,ND=9,DATA_PHASE=0,
     localparam integer P=2*D+2,G=$clog2(P)
 )(
     input wire clk,rst,step,
     input wire [G:0] delta,
     output wire [31:0] state
 );
+    // Shift both D and V once at reset. F and W retain the station origin.
+    initial if(DATA_PHASE<0 || DATA_PHASE>=ND) $fatal(1,"invalid computer reset panel");
     reg [15:0] f,d;
     assign state={d,f};
     always @(posedge clk) begin
-        if(rst) begin f<=0; d<=0; end
+        if(rst) begin f<=0; d<=DATA_PHASE*P; end
         else if(step) begin
             f<=f+delta==NF*P ? 0 : f+delta;
             d<=d+delta==ND*P ? 0 : d+delta;
@@ -22,7 +24,7 @@ endmodule
 // Voted lab address of the fixed two-panel port. Check the two local
 // displacements every round independently of the program's wait logic.
 module walk_lake_flyby #(
-    parameter integer D=7,NF=8,ND=9,
+    parameter integer D=7,NF=8,ND=9,DATA_PHASE=0,
     localparam integer P=2*D+2,G=$clog2(P)
 )(
     input wire clk,rst,step,opening,split,
@@ -47,7 +49,7 @@ module walk_lake_flyby #(
     wire [31:0] trajectory[0:2];
     for(genvar i=0;i<3;i=i+1) begin: replica
         (* keep_hierarchy="yes", dont_touch="yes" *)
-        walk_lake_flyby_track #(.D(D),.NF(NF),.ND(ND)) track(
+        walk_lake_flyby_track #(.D(D),.NF(NF),.ND(ND),.DATA_PHASE(DATA_PHASE)) track(
             .state(trajectory[i]),.*
         );
     end
@@ -84,7 +86,7 @@ endmodule
 // A held cycle is not a second gate. Diagnostic rows have step=0.
 // No gate lists enter this interface. Only the stationary library is ROM.
 module walk_lake_flyby_emitter #(
-    parameter integer D=7,SLOT=328,NF=8,ND=9,
+    parameter integer D=7,SLOT=328,NF=8,ND=9,DATA_PHASE=0,
     parameter STATION_ROM="walk_lake_station.hex",
     localparam integer G=$clog2(2*D+2), WIDTH=5*6*(2*NF+2*ND)*2*(D+1)*(D+1)
 )(
@@ -122,7 +124,7 @@ module walk_lake_flyby_emitter #(
 `else
     wire [G:0] delta=1;
 `endif
-    walk_lake_flyby #(.D(D),.NF(NF),.ND(ND)) port(
+    walk_lake_flyby #(.D(D),.NF(NF),.ND(ND),.DATA_PHASE(DATA_PHASE)) port(
         .excluded(first_bad),.fault(port_fault),.*
     );
     assign fault=motion_fault || port_fault;

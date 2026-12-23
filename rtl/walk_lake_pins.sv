@@ -14,6 +14,12 @@ module walk_lake_pins #(
     input wire [3:0] count,
     input wire [95:0] ops,
     input wire [2*M-1:0] pins,
+`ifdef WALK_LAKE_PIPELINE
+    // Unlike the serialized profile, a B cut can mix a preparation,
+    // destructive readout and a change of seam on disjoint panels.
+    input wire [27:0] pipe_px,pipe_pz,pipe_mx,pipe_mz,
+    input wire pipe_open,pipe_split,
+`endif
     output wire [56*N-1:0] hits,
     output wire pending
 );
@@ -29,6 +35,12 @@ module walk_lake_pins #(
         else if(accept) carry<=expansion & ~discard;
     end
 
+    wire [2:0] col=(now/(2*P))%7;
+    wire [$clog2(P)-1:0] phase=(now>>1)%P;
+    wire [$clog2(P):0] ahead={1'b0,phase}+now[0];
+`ifdef WALK_LAKE_PIPELINE
+    wire born=pipe_open,split=pipe_split;
+`else
     // Control for the two temporal boundaries. T/Y launch signs already
     // include their own preparation. Derive cut positions from rows left
     // after each cut. A new joint has no old seam constraint.
@@ -52,9 +64,6 @@ module walk_lake_pins #(
 `endif
     wire split=walk && kind==1 && remaining==after_split+1;
     wire readout=walk && kind==2 && remaining==SLOT+1+(delayed ? 2*P : 0);
-    wire [2:0] col=(now/(2*P))%7;
-    wire [$clog2(P)-1:0] phase=(now>>1)%P;
-    wire [$clog2(P):0] ahead={1'b0,phase}+now[0];
 
     reg [27:0] measure_x,measure_z;
     integer k,a;
@@ -71,6 +80,7 @@ module walk_lake_pins #(
         end
     end
 
+`endif
     // Constant checkerboard masks. The only valid boundary checks at
     // x=0,d in the Z chart or y=0,d in the X chart are the extra seam
     // checks. All simultaneous joints share their start and split times.
@@ -88,20 +98,28 @@ module walk_lake_pins #(
     wire [2*B-1:0] drop[0:27];
     generate for(genvar g=0;g<28;g=g+1) begin: panel
         localparam integer E=(g/7)*7+(g+1)%7, W=(g/7)*7+(g+6)%7;
+`ifdef WALK_LAKE_PIPELINE
+        // W5 and D4 meet at one physical column even though their
+        // virtual addresses differ by one. F/W and D/V stay aligned.
+        localparam integer S=g>=7 && g<14 ? 14+(g+6)%7 : g+7<28 ? g+7 : g;
+        wire [4:0] slot=(g/7)*7+(g+7-col)%7;
+        wire px=pipe_px[slot],pz=pipe_pz[slot],mx=pipe_mx[slot],mz=pipe_mz[slot];
+`else
         localparam integer S=g+7<28 ? g+7 : g;
+        wire px=prep && measure_x[g],pz=prep && measure_z[g];
+        wire mx=readout && measure_x[g],mz=readout && measure_z[g];
+`endif
         // Only this panel and the adjacent one can contain a patch.
         wire [2*B-1:0] in_pair={old[E*B+:B],old[g*B+:B]};
         wire [2*B-1:0] out_pair={expansion[E*B+:B],expansion[g*B+:B]};
         wire [B-1:0] incoming=in_pair[phase*P+:B];
         wire [B-1:0] outgoing=out_pair[ahead*P+:B];
-        wire named=measure_x[g] || measure_z[g];
-        wire [B-1:0] basis=measure_x[g] ? X : Z;
-        wire [B-1:0] keep=born ? ~SEAM : prep && named ? basis : {B{1'b1}};
+        wire [B-1:0] keep=px ? X : pz ? Z : born ? ~SEAM : {B{1'b1}};
         // A retiring patch compares its last expansion to the data
         // reports on this edge. It contributes no later comparison.
         assign tile[g]=(incoming & keep) ^
-                       (readout && named ? (outgoing & basis) : {B{1'b0}});
-        wire [B-1:0] end_mask=split ? SEAM : {B{readout && named}};
+                       (outgoing & (mx ? X : mz ? Z : {B{1'b0}}));
+        wire [B-1:0] end_mask=(mx || mz) ? {B{1'b1}} : split ? SEAM : {B{1'b0}};
         assign drop[g]={{B{1'b0}},end_mask} << (ahead*P);
         assign discard[g*B+:B]=drop[g][0+:B] | drop[W][B+:B];
 

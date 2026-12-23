@@ -1,3 +1,44 @@
+// The fixed-Y profile has one instrument on each computer lane. Their
+// physical panel addresses stay put even when no launch or read is due.
+const fixedYInk="#aadc72";
+function drawFixedY(c,at,scale,info){
+  if(!R.pipeline||!lab)return [];
+  const launch=R.sources.find(v=>v.kind==="Y"&&v.t-v.rounds<=t&&t<v.t);
+  const read=parkedReaders()[0],active=launch||read;
+  const panels=[];
+  c.save();
+  c.lineJoin="round";c.lineCap="round";
+  for(const row of [2,3]){
+    const busy=active&&stripRow(active.i)===row;
+    const mode=busy?(launch?"launch":"read"):"idle";
+    const points=[[7,row],[8,row],[8,row+1],[7,row+1]].map(p=>at(...p));
+    panels.push({row,panel:7,points,mode,slot:busy?siteName(active.i):null});
+    c.beginPath();for(const p of points)c.lineTo(...p);c.closePath();
+    c.fillStyle=busy?"#9ddb6822":"#9ddb680c";c.fill();
+    c.strokeStyle="#091f30";c.lineWidth=3;c.stroke();
+    c.strokeStyle=busy?fixedYInk:"#aadc72a6";c.lineWidth=busy?2:1.25;c.stroke();
+    for(const x of [7,8])for(const y of [row,row+1]){
+      c.beginPath();
+      c.moveTo(...at(x+(x===7?.18:-.18),y));c.lineTo(...at(x,y));
+      c.lineTo(...at(x,y+(y===row?.24:-.24)));
+      c.lineWidth=scale<38?1.65:2.6;c.strokeStyle=fixedYInk;c.stroke();
+    }
+  }
+  const [x,y]=at(7.5,4),[u,v]=at(7.5,3);
+  const d=Math.max(.01,Math.hypot(x-u,y-v));
+  const X=x+10*(x-u)/d,Y=y+10*(y-v)/d;
+  const label=scale<37?"Y7":scale<68?"Y · 7":"Y SITE · 7";
+  const font=scale<43?9:11,w=label.length*font*.62+7;
+  // Leave the near edge clear when it would cover the receding MY face.
+  if(!read||info?.tracks){
+    box(c,X-w/2,Y-7,w,14,3,"#1c352b",fixedYInk,1);
+    text(c,label,X,Y+.2,fixedYInk,font,"center",750);
+  }
+  c.restore();
+  if(info)info.fixedY=panels;
+  return panels;
+}
+
 // Axonometric projection of x, y and time. Physical tubes are shared by two
 // clocks. Never add the layer delay to a historical event's timestamp.
 const space=(()=>{
@@ -88,8 +129,12 @@ const space=(()=>{
     if(!pin){
       // Lab always cuts between fixed columns 6 and 0, even during PORT.
       const center=lab?3:blocks[instruction].left==="PORT"?6:2;
-      for(let i=0;i<nr;i++)for(let j=-3;j<=3;j++)
-        put(slots[i]+mod(center+j,7),lab?homePanel(i,j+3)-3:j,i-(nr-1)/2);
+      // In Follow, align the virtual slots on the actual joint. For
+      // W5–D4 this leaves W5,W6,W0 and D2,D3,D4 contiguous as well.
+      for(let i=0;i<nr;i++)for(let j=-3;j<=3;j++){
+        const mid=R.pipeline&&!lab?(i<2?4:3):center;
+        put(slots[i]+mod(mid+j,7),lab?homePanel(i,j+3)-3:j,i-(nr-1)/2);
+      }
       return {all,nx:stripWidth(),ny:nr};
     }
     const port=R.attempts&&blocks[instruction].left==="PORT";
@@ -98,13 +143,21 @@ const space=(()=>{
       const pair=runway(r.i);
       if(pair.includes(pin))partner=pair.find(q=>q!==pin);
     }
-    if(port&&["W5","D5"].includes(pin))partner=pin==="W5"?"D5":"W5";
+    if(R.pipeline){
+      const launch=R.sources.find(s=>s.kind==="Y"&&s.t-s.rounds<=t&&t<s.t);
+      if(launch){
+        const slot=siteName(launch.i),next=slot[0]+(+slot[1]+1);
+        if(pin===slot||pin===next)partner=pin===slot?next:slot;
+      }
+      if(["W5","D4"].includes(pin)&&R.flyby.apertures.some(p=>p.birth<=t&&t<p.guard))
+        partner=pin==="W5"?"D4":"W5";
+    }else if(port&&["W5","D5"].includes(pin))partner=pin==="W5"?"D5":"W5";
     const joint=focusContact(pin);
     if(joint&&(!partner||t<joint.stop)){
       partner=siteName(joint.a)===pin?siteName(joint.b):siteName(joint.a);
     }
     if(!partner){put(pin,0,0);return {all,nx:1,ny:1}}
-    const dx=mod(+partner[1]-pin[1]+3,7)-3;
+    const dx=partner[0]!==pin[0]?0:mod(+partner[1]-pin[1]+3,7)-3;
     const dy=slots.indexOf(partner[0])-slots.indexOf(pin[0]);
     put(pin,-dx/2,-dy/2);
     put(partner,dx/2,dy/2);
@@ -122,7 +175,7 @@ const space=(()=>{
     const delays=[...timers,0].map((_,k)=>clockOf(k));
     const extent=live?deadline():Math.min(spanTicks(),Math.max(1,R.stop-R.start));
     const start=Math.max(t-extent,R.start);
-    const info=scene={targets:[],tiles:[],events:[],faults:[],readers:[],registers:[],seams:[],start,extent};
+    const info=scene={targets:[],tiles:[],events:[],faults:[],readers:[],launches:[],registers:[],seams:[],start,extent};
     const targets=info.targets,tiles=info.tiles;
     const charges=[],crosses=[],notes=[];
     const alive=timers.map(()=>[0,0]);
@@ -327,7 +380,7 @@ const space=(()=>{
       for(let j=0;j<=nx;j++){
         const x=x0+j*p;
         line(c,x,y-3,x,y+4,"#7798ab");
-        if(j<nx)text(c,j,x+p/2,y-6,dim,font);
+        if(j<nx)text(c,j,x+p/2,y-6,R.pipeline&&j===7?fixedYInk:dim,font);
       }
       text(c,narrow?"PITCH":"LAB PITCH",10,y,dim,font,"left",600);
       {
@@ -362,6 +415,7 @@ const space=(()=>{
     const lives=R.life.map((p,i)=>({p,i})).filter(({p})=>
       all.has(p.slot)&&p.birth<=t&&endOf(p)>=t-extent);
     const hot=i=>siteName(i)===sight;
+    const resourceInk=(name,ink)=>isTState(name)?tState:R.pipeline&&name==="Y+"?fixedYInk:ink;
     const snapshot=states.filter(([,s])=>s===pass);
     const occupied=new Set();
     for(const [k,,vs] of snapshot)for(let j=0;j<vs.length;j+=3){
@@ -492,9 +546,11 @@ const space=(()=>{
           const mid=P(x,y,0);
           if(pin&&unit>118){
             badge(P(x-.29,y-.30,0),p.slot,fg,font+1);
-            if(value)badge(mid,value,isTState(value)?tState:col,clamp(unit*.07,12,16));
+            if(value)badge(mid,value,resourceInk(value,col),clamp(unit*.07,12,16));
           }else if(value==="T"&&unit>=50)caption(x,y,0,p.slot,p.slot+" · T","#122638",clamp(unit*.15,10,14),tState);
-          else caption(x,y,0,p.slot,label,isTState(value)?tState:col,clamp(unit*.137,10,13));
+          else if(R.pipeline&&value==="Y+"&&unit>=50)
+            caption(x,y,0,p.slot,p.slot+"·Y+","#122638",clamp(unit*.15,10,14),fixedYInk);
+          else caption(x,y,0,p.slot,label,resourceInk(value,col),clamp(unit*.137,10,13));
         }
       }
 
@@ -535,14 +591,20 @@ const space=(()=>{
             text(c,slot,...P(x,y,0),"#7d9aac",11);
         }
       }
+      drawFixedY(c,(x,y)=>project(x-nx/2,y-ny/2,0),unit,info);
       for(const s of R.sources)if(s.t-s.rounds<=t&&t<s.t&&coord(s.i)){
         let [x,y]=coord(s.i);
-        // The independent launch is stationary at its future departure.
-        if(lab){const [dx,dy]=parkedAt(s.t,s.i);x+=dx/radius;y+=dy/radius}
-        poly(quad(x,y,0,.465,stripRow(s.i)),"#433960",purple);
-        const label=s.kind==="Y"?"Y+":"T";
-        caption(x,y,0,label,label,isTState(label)?tState:fg,12);
-        note(P(x,y,0),siteName(s.i)+" launch",tickCount(s.t-t),purple,s.t-s.rounds,75);
+        const fixed=R.pipeline&&s.kind==="Y",ink=fixed?fixedYInk:purple;
+        // In Follow the Y site moves from the empty downstream runway
+        // to the helper slot during the 16-round preparation.
+        if(lab||fixed){const [dx,dy]=parkedAt(s.t,s.i);x+=dx/radius;y+=dy/radius}
+        poly(quad(x,y,0,.465,stripRow(s.i)),fixed?"#2d503b":"#433960",ink,2);
+        const label=s.kind==="Y"?"Y+":"T",q=P(x,y,0);
+        info.launches.push({i:s.i,n:s.t,leftTicks:s.t-t,q});
+        if(fixed)seg(P(x-.44,y+.38,0),P(x+.44-.88*(s.t-t)/s.rounds,y+.38,0),ink,3);
+        const name=fixed&&unit>=58?siteName(s.i)+"·Y+":label;
+        caption(x,y,0,label,name,resourceInk(label,fg),unit<36?10:12);
+        note(q,siteName(s.i)+" launch",tickCount(s.t-t),ink,s.t-s.rounds,fixed?105:75);
       }
       for(const [i,z,read] of faces)if(z===0&&read)boundary(i,0,read);
       cultivation.overlay(c,(x,y)=>project(x-nx/2,y-ny/2,0),unit);
@@ -731,7 +793,7 @@ const space=(()=>{
       if(field&&selected(k))message(id,z,field,age,k);
     info.events=events.map(([id,q,kind,k,n,sub,mask])=>({id,n,sub,kind,k,mask,q}));
     for(const row of ground)drawFault(row);
-    if(lab&&!port)for(const m of cultivation.historyMarks(live?t:start)){
+    if(lab&&(!port||R.pipeline))for(const m of cultivation.historyMarks(live?t:start)){
       const q=project(m.x-nx/2,m.y-ny/2,t-m.n);
       faultMark(c,...q,6,m.pauli,m.n===t);
       target(q,m.n);
@@ -808,10 +870,11 @@ const space=(()=>{
       b.setAttribute("aria-label","Isolate "+plane(k)+(k<last?", "+alive[k][0]+" charges and "+alive[k][1]+" messages":""));
     }
     const idle=live&&!alive.some(a=>a.some(Boolean))&&!events.length&&!info.faults.length;
-    $("spaceHint").textContent=port?"Gold marks the fixed port · blue shows XX":idle?"No live charges or messages":lab?"F/W · 128 rounds per lap     D/V · 144":
+    $("spaceHint").textContent=R.pipeline&&lab?"Gold port · lime Y site":port?"Gold marks the fixed port · blue shows XX":idle?"No live charges or messages":lab?"F/W · 128 rounds per lap     D/V · 144":
       live||still?"Charges / messages across tape":"Click an event to rewind";
     face.setAttribute("aria-label",[$("heading").textContent,word(t),live?"Live layers":log?"History, log time":"History, linear time",
-      port?"Four forward strips. Fixed port on panels 0 and 1. "+(port.joined?"XX active. ":"Quantum link off. ")+info.banks.map((a,i)=>(i?"D5":"W5")+" bank "+a.label).join(". "):lab?"Lab frame, independent strips":"Moving frame",
+      port?"Four forward strips. Fixed port on panels 0 and 1. "+(port.joined?"XX active. ":"Quantum link off. ")+info.banks.map(a=>a.slot+" bank "+a.label).join(". "):lab?"Lab frame, independent strips":"Moving frame",
+      ...(info.fixedY||[]).map(a=>"Y station "+slots[a.row]+"[7] "+a.mode),
       ...labels.map(a=>a.title+" "+a.detail)].join(". "));
     return {charges,crosses};
   }

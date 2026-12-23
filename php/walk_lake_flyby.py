@@ -1,6 +1,6 @@
 """Two-panel Bell aperture. The RTL and Python controllers share a contact model."""
 
-from .walk_lake_aperture import LENGTHS, PAIR, rendezvous
+from .walk_lake_aperture import LENGTHS, PAIR, check_phase, rendezvous
 from .walk_lake_channel import Contact, meter
 from .walk_lake_gallery import compile_examples
 from .walk_lake_pair import Run, installed_timing
@@ -36,8 +36,11 @@ class _Alternating:
 class _FlybyRun(Run):
     """Reschedule just the PORT layer of the handoff experiment."""
 
-    def __init__(self, *, reverse, timing=None, **kwargs):
+    def __init__(self, *, reverse, timing=None, data_phase=0, **kwargs):
         super().__init__(timing=installed_timing(timing, flyby=not reverse), **kwargs)
+        if reverse and data_phase:
+            raise ValueError("data_phase requires the forward port")
+        self.data_phase = check_phase(data_phase)
         self.flyby = not reverse
         self.reverse = reverse
         # Only the forward one-pitch XX contact uses the resident rule.
@@ -62,7 +65,7 @@ class _FlybyRun(Run):
             raise ValueError("overlapping joints")
         result = super().layer(local) if local and not self.reverse else []
         pitch = 2 * (self.d + 1)
-        start = rendezvous(c.t, pitch)
+        start = rendezvous(c.t, pitch, data_phase=self.data_phase)
         self.wait = start - c.t
         for offset in range(0, self.wait, 1022):
             c.span(min(self.wait - offset, 1022))  # even 10-bit row counts
@@ -82,18 +85,18 @@ class _FlybyRun(Run):
             self.aperture = c.links[first + index]
             return result
 
-        self.aperture, value = forward_contact(c)
+        self.aperture, value = forward_contact(c, data_phase=self.data_phase)
         result.insert(index, value)
         return result
 
 
-def forward_contact(c):
-    """Sample the standalone W5/D5 operation issued at the aperture."""
+def forward_contact(c, *, data_phase=0, receiver="D5"):
+    """Sample a fresh W5/receiver operation issued at the aperture."""
     pitch = 2 * (c.cal.d + 1)
     start = c.t
-    if start != rendezvous(start, pitch):
-        raise ValueError("W5 and D5 are outside the two-panel port")
-    a, b = (c.active[q] for q in PAIR[2:])
+    if start != rendezvous(start, pitch, data_phase=data_phase, receiver=receiver):
+        raise ValueError(f"W5 and {receiver} are outside the two-panel port")
+    a, b = c.active["W5"], c.active[receiver]
     contact = Contact(start, start + pitch, a, b, 1)
     c.geo.contacts = [contact]
     c.links.append(contact)
@@ -108,9 +111,10 @@ def forward_contact(c):
     return contact, value
 
 
-def handoff(*, p=3e-5, seed=4, strike=False, reverse=False, timing=None):
+def handoff(*, p=3e-5, seed=4, strike=False, reverse=False, timing=None, data_phase=0):
     """Run the gallery program. Use timing="standard" for the recorded schedule."""
-    run = _FlybyRun(p=p, seed=seed, strike=strike, reverse=reverse, timing=timing)
+    run = _FlybyRun(p=p, seed=seed, strike=strike, reverse=reverse, timing=timing,
+                    data_phase=data_phase)
     result = run.execute_sequence(compile_examples()["handoff"])
     return run, result
 

@@ -2,7 +2,9 @@
 // drive the DUT. The bench never supplies a schedule, syndrome or gate plan.
 // Each offer is one row. Idle time is intentionally short to stress flow
 // control. Station delays here are measured in acquired rows, not clocks.
-module walk_lake_device_replay #(parameter integer FLYBY_WALK=4368);
+module walk_lake_device_replay #(
+    parameter integer FLYBY_WALK=4368, DATA_PHASE=0, FLYBY_JOIN=2080
+);
 `ifdef WALK_LAKE_FLYBY
     localparam integer M=34*64, WALK=FLYBY_WALK, TOTAL=WALK+657;
     wire [31:0] position;
@@ -45,7 +47,7 @@ module walk_lake_device_replay #(parameter integer FLYBY_WALK=4368);
 `else
     localparam EXT=3;
 `endif
-    walk_lake_device dut(.*);
+    walk_lake_device #(.DATA_PHASE(DATA_PHASE)) dut(.*);
 
     integer prog,rows,stations,meters,plans,comparisons,results;
     integer n,i,cycles=0,delivered=0,row=0,returns=0,input_byte,external=0;
@@ -87,11 +89,12 @@ module walk_lake_device_replay #(parameter integer FLYBY_WALK=4368);
                 dut.emitter.read_z,dut.emitter.opening,dut.emitter.split,
                 st_valid?st_kind+1:0,st_addr,st_phase,st_tick);
 `ifdef WALK_LAKE_FLYBY
-            if(position[15:0]!==row%128 || position[31:16]!==row%144 ||
+            if(position[15:0]!==row%128 || position[31:16]!==(row+16*DATA_PHASE)%144 ||
                 ^gates===1'bx || !(|gates))
                 $fatal(1,"bad four-strip plan at %0d",row);
 `ifdef WALK_LAKE_CULTIVATION
-            if(contact!==(row>=2080 && row<2096)) $fatal(1,"wrong Bell window at %0d",row);
+            if(contact!==(row>=FLYBY_JOIN && row<FLYBY_JOIN+16))
+                $fatal(1,"wrong Bell window at %0d",row);
             if(contact) joins=joins+1;
 `else
             if(contact!==0) $fatal(1,"unexpected contact at %0d",row);

@@ -9,13 +9,17 @@ ROWS = "FWDV"
 
 
 class PinStream:
-    def __init__(self, channel, *, turnout=None, flyby=None):
+    def __init__(self, channel, *, turnout=None, flyby=None, data_phase=0):
         self.channel = channel
         self.pitch = channel.cal.d + 1
         self.motion = getattr(channel, "motion", None)
         self.lengths = self.motion.layout.lengths if self.motion else (7,) * 4
         self.flyby = flyby
+        if data_phase and flyby is None:
+            raise ValueError("data_phase requires the forward port")
         if flyby is not None:
+            from .walk_lake_aperture import check_phase
+            self.data_phase = check_phase(data_phase, flyby)
             if self.motion or turnout is not None:
                 raise ValueError("expected exactly one physical layout")
             nf, nd = flyby
@@ -63,6 +67,8 @@ class PinStream:
             j = (int(slot[1]) + x // p) % 7
             if row == 1 and j >= 5:
                 j += self.lengths[row] - 7
+            if row >= 2:
+                j += self.data_phase
             col = (j*p + (t + half)//2 + x % p) % (self.lengths[row]*p)
             return half*self.width + (sum(self.lengths[:row])*p + col)*p + y % p
         if self.turnout is not None:
@@ -122,12 +128,14 @@ class PinStream:
         self.rows.clear()
         return n, stream
 
-    def verify(self, run, monitor):
+    def verify(self, run, monitor, *, stop=None):
         """Check hardware outputs, including events that die on entry."""
         d = self.pitch - 1
         h = self.pitch // 2
         life = self.channel.geo.life
         for t, items in groupby(self.channel.hits, key=lambda e: e[0]):
+            if stop is not None and t >= stop:
+                break
             line = monitor.readline().split()
             if len(line) != 2:
                 raise AssertionError(f"missing hardware comparison at {t}")
@@ -150,6 +158,29 @@ class PinStream:
             "checked_hits": self.checked,
             "seam_hits": self.seam,
         }
+
+
+class PipelinePins(PinStream):
+    """Two-strip B profile. W5 lands on D4 at the same physical aperture."""
+
+    def __init__(self, channel, *, data_phase=5):
+        super().__init__(channel, flyby=(8, 9), data_phase=data_phase)
+
+    def address(self, t, slot, half, x, y):
+        # W5 is the chart origin for the whole joined rectangle. Only
+        # coordinates beyond its lower edge belong to the D4 half.
+        if slot == "W5" and y >= self.pitch:
+            slot, y = "D4", y - self.pitch
+        return super().address(t, slot, half, x, y)
+
+    def remove_cultivation(self):
+        """Keep only the raw F0 samples. RTL supplies the correction face."""
+        for shot in self.channel.sources:
+            if shot["kind"] == "accepted":
+                if shot["t"] % 128 or self.channel.geo.life[shot["i"]].slot != "F0":
+                    raise ValueError("cultivation face outside the station")
+                self.capture(shot["t"], "F0",
+                             ((x // 2, y // 2) for x, y in shot["correct_checks"]), ())
 
 
 def recording(name):

@@ -24,6 +24,14 @@ function visibleWires(a,b){
     pins.add(siteName(v.a));pins.add(siteName(v.b));
   }
   for(const p of R.life)if(p.birth<b&&endOf(p)>a)pins.add(p.slot);
+  // Keep the runway on screen during the instrument interval outside
+  // the walking patch lifetime. Neighboring wires share a surgery.
+  if(R.pipeline){
+    for(const s of R.sources)if(s.t-s.rounds<b&&s.t>=a)pins.add(siteName(s.i));
+    for(const s of R.readers||[])if(s.t<b&&s.t+s.rounds>a)pins.add(siteName(s.i));
+    const order=["F0","W0","W6","W5","D4","D3","D2","V2","D1","D0"];
+    return order.filter(q=>pins.has(q));
+  }
   const path=["F5","F4","F3","F2","F1","F0","W0","W6","W5","D5","D4"];
   const rest=["W1","W2","W3","W4","D0","D1","D2","D3","V0","V1","V2","V3","V4"];
   const port=blocks[instruction].left==="PORT";
@@ -66,7 +74,8 @@ function drawHistory(){
     const retired=hot&&R.life.some(p=>p.slot===s&&p.read&&p.end<=t);
     const value=i>=0?labelAt(i,t):retired?"read":"";
     const size=Math.min(11,Math.floor((left-33)/(.62*Math.max(1,value.length))));
-    if(value!==s&&size>=9)text(c,value,left-7,y,isTState(value)?tState:hot?fg:dim,size,"right");
+    const ink=isTState(value)?tState:R.pipeline&&value==="Y+"?fixedYInk:hot?fg:dim;
+    if(value!==s&&size>=9)text(c,value,left-7,y,ink,size,"right");
   }
   c.save();c.beginPath();c.rect(left,top-10,right-left,boundary-top+10);c.clip();
   for(const [i,p] of R.life.entries()){
@@ -93,8 +102,23 @@ function drawHistory(){
       text(c,"T",X(s.t),y,"#122638",10,"center",700);
       continue;
     }
+    if(R.pipeline&&s.kind==="Y"){
+      const u=X(s.t-s.rounds),v=X(s.t);
+      box(c,u,y-6,Math.max(2,v-u),12,2,fixedYInk);
+      if(v-u>=19)text(c,"Y+",(u+v)/2,y,"#112628",11,"center",700);
+      continue;
+    }
     line(c,X(s.t-s.rounds),y,X(s.t),y,s.strike?rose:isTState(s.kind)?tState:base[0],7);
     if(X(s.t)-left>21)text(c,s.kind,X(s.t)-9,y,"#241e21",11,"center",700);
+  }
+  if(R.pipeline)for(const s of R.readers||[]){
+    if(s.t>=b||s.t+s.rounds<=a)continue;
+    const y=Y(siteName(s.i)),u=X(s.t),v=X(s.t+s.rounds);
+    // The MY cap marks the input cut. The right edge of this bar
+    // marks the arrival of the delayed instrument face.
+    box(c,u,y-5,Math.max(2,v-u),10,2,"#653652",rose,1.25);
+    if(v-u>=58)text(c,"Y result",(u+v)/2,y,fg,10,"center",650);
+    line(c,v,y-7,v,y+7,rose,2);
   }
   for(const v of R.contacts){
     if(v.start>=b||v.stop<=a)continue;

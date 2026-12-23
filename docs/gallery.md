@@ -1,8 +1,22 @@
-# Six programs on the walking processor
+# Eight programs on the walking processor
 
 [Open the walking processor](https://ecpeterson.github.io/quantum-tape/walking-lake.html) · [Overview](../README.md) · [Run the programs](reproduction.md) · [Compiler](../php/walk_lake_gallery.py) · [Instruction format](walking-lake-program.md)
 
-All eleven recordings use the distance-seven [forward-only Bell port](forward-port.md) with protected RTL control and a moving decoder. The two cultivated T recordings use [`fast`](walking-lake-program-timing.md), the current simulation default. The original nine use `standard`. The recording menu changes the experiment. The download link beside it saves the exact serial job. For offline playback, run `python3 -m php.walk_lake_view` from the repository root and open `build/walking-lake.html`. This also writes all six files to `build/programs/`.
+All thirteen recordings use the distance-seven [forward-only Bell port](forward-port.md) with protected RTL control and a moving decoder. The four recordings with cultivation use [`fast`](walking-lake-program-timing.md), the current simulation default. The original nine use `standard`. The recording menu changes the experiment. The download link beside it saves the exact serial job. For offline playback, run `python3 -m php.walk_lake_view` from the repository root and open `build/walking-lake.html`. This also writes all eight files to `build/programs/`.
+
+## Fixed Y and local H
+
+The [local Hadamard](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=tht&t=6328&cam=lab) opens halfway through a Y+ launch on V2. Choose **Lab** to see two lime outlines at the same physical column. D[7] prepares and reads. V[7] only prepares. D3 and V2 are moving slots, so the numbers on the patches need not match the panel underneath. The computer starts five panels ahead of the factory. The lap counters count distance traveled since that reset.
+
+| Tick | Cross-check in T–H–T† |
+|---:|---|
+| [1,440](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=tht&t=1440&view=port&cam=lab) | W5 and D4 open XX at panel 0. The link closes at 1,456. The two data parities overlap the Bell projections. |
+| 4,576 / 6,320 / 8,032 | D3, V2 and D3 take turns at panel 7 for 16 ticks each. Select the three Y+ buttons to visit their midpoints. D2 stays on its wire. The joint sequence is ZZ, XX, ZZ. |
+| [9,216](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=tht&t=9216&cam=lab) | Seven strict checks fire during the final D3 read. P6 retries while P5 keeps running. At 9,344 the next state passes and F0 walks until H finishes at 10,080. |
+| [13,792](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=tht&t=13792&cam=lab) | D4 stops at the Y reader. The buffer fills as D3 and the tape continue. Click it to jump to the result at 13,808. The decoder volume dates each sample by the quantum tick it describes. The buffer gives the measured delay to decoder issue in RTL clocks. |
+| 14,224 | The final conditional Z takes zero extra rounds. The ideal probe and decoder drain end at 14,880. |
+
+To compare with a stream of requests, choose [Four T gates](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=train&t=3328&cam=lab). Jump to 3,424 to see another attempt run while the receiver buffers D4 readout. Both examples use the [fixed Y instruction profile](walking-lake-pipeline.md). The simulator supplies the quantum samples and local Y matching results.
 
 ## Two-panel Bell port
 
@@ -26,6 +40,8 @@ Each link opens a cue in the program. Seeds identify simulation runs. The handof
 
 | Program | Bytes | Recording | Seed | Factory checks | Walking rounds |
 |---|---:|---|---:|---|---:|
+| `fixed-y-tht.lake` | 31 | [T · local H · T†](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=tht&t=6328&cam=lab) | 1023 | 0, 7, 0 | 14,224 |
+| `fixed-y-train.lake` | 46 | [Four T gates](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=train&t=3328&cam=lab) | 1 | 0, 7, 0, 0, 2, 0 | 14,224 |
 | `handoff.lake` | 18 | [Two reset faults](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=carry&view=port&cam=lab&t=201383) | 4 | 0 | 248,080 |
 | `direct-cultivated.lake` | 15 | [Cultivation](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cult&t=127&sub=4) | 1023 | 0 | 9,184 |
 | `direct-cultivated.lake` | 15 | [Cultivation retry](https://ecpeterson.github.io/quantum-tape/walking-lake.html#lake=cultRetry&t=116&sub=3) | 1 | 7, 0 | 9,184 |
@@ -44,11 +60,11 @@ The serial input, logical circuit and decoder share a round cursor. Select a gat
 
 Gold brackets mark the fixed port on panels 0 and 1, even while the link is off. Blue shows the active XX merge. The decoder state moves once per pitch of 16 rounds, so its bank can lag the leading edge of a patch. A classical connection between banks can outlive the quantum links. Logarithmic time expands recent events. It changes the spacing on screen only.
 
-For the three direct programs, inspect **Physical gates** for the six gate layers on 34 panels. The [bus replay](../php/walk_lake_flyby_archive.py) reuses identical commands with the appropriate panel rotation. The [port audit](../php/walk_lake_flyby_gates.py) independently checks the cross-module edges during each joint. The quantum noise and matching for ordinary launches and Y readout run in software. The cultivation station checks its reports in RTL. The RTL receives measurements and comparison data. Only the simulator knows the physical fault locations.
+For the two fixed Y and three direct programs, inspect **Physical gates** for the six gate layers on 34 panels. The [bus replay](../php/walk_lake_flyby_archive.py) reuses identical commands with the appropriate panel rotation. The [port audit](../php/walk_lake_flyby_gates.py) independently checks the cross-module edges during each joint. The quantum noise and matching for ordinary launches and Y readout run in software. The cultivation station checks its reports in RTL. The RTL receives measurements and comparison data. Only the simulator knows the physical fault locations.
 
 ## Cultivation
 
-Select **Cultivate T** or either cultivation recording. Both use the same 15 bytes. The fixed station straddles the periodic edge of the F strip. The close-up puts the rightmost panel F7 beside the leftmost panel F0. The label F0 also names the moving patch that leaves from panel 0. In **Lab** you can see the patch leave the station.
+Select **Cultivate T** or either single-request cultivation recording. Both use the same 15 bytes. The fixed station straddles the periodic edge of the F strip. The close-up puts the rightmost panel F7 beside the leftmost panel F0. The label F0 also names the moving patch that leaves from panel 0. In **Lab** you can see the patch leave the station.
 
 **Layers** plays the station circuit through its decision. Use the small arrows beside it to advance one physical gate layer. The station starts at tick 115, layer 1 of 6 (numbered 0–5). The 77 station layers are numbered 0–76. **Physical gates** shows the same slice over the entire device. The pass selector is independent and steps the decoder.
 

@@ -13,7 +13,7 @@ integer half_id,src_panel,dst_panel;
 always @(posedge clk) if(!rst) begin
     if(dut.decoder.dispatch && !probe &&
             (dut.decoder.fcol!==(dut.decoder.stamp/PITCH)%NF ||
-             dut.decoder.dcol!==(dut.decoder.stamp/PITCH)%ND))
+             dut.decoder.dcol!==(dut.decoder.stamp/PITCH+DATA_PHASE)%ND))
         $fatal(1,"flyby bank mismatch at %0d",dut.decoder.stamp);
     if(dut.decoder.hop && dut.decoder.paired && service)
         for(half_id=0;half_id<2;half_id=half_id+1) begin
@@ -65,40 +65,9 @@ function automatic integer logical_lane(input integer lane_id);
     logical_lane=14*(lane_id/14)+(lane_id%14+14-2*dut.decoder.offset)%14;
 endfunction
 `endif
-for(genvar station=0;station<UNITS;station=station+1) begin: scope
-    wire lane_clk=dut.decoder.unit[station].local_clk;
-    wire [$clog2(UNITS)-1:0] other=dut.decoder.unit[station].other;
-    wire [6*N-1:0] fine=dut.decoder.unit[station].lane.new_f;
-    wire [1:0] sub=dut.decoder.unit[station].lane.snapshot;
-    wire complete=dut.decoder.unit[station].lane.complete[0];
-    integer pass;
-    always @(posedge lane_clk) if(snapshots && !rst) begin
-        #1;
-        if(sub || complete) for(pass=sub ? sub : 1;pass<=(sub ? sub : 3);pass=pass+1) begin
-            if(|fine[0+:3*N])
-                $fdisplay(snapshots,"%0d 0 %0d %0d %0h",dut.decoder.work_time,pass,
-                          logical_lane(station),fine[0+:3*N]);
-            if(|fine[3*N+:3*N])
-                $fdisplay(snapshots,"%0d 0 %0d %0d %0h",dut.decoder.work_time,pass,
-                          logical_lane(other),fine[3*N+:3*N]);
-        end
-    end
-    for(genvar level=1;level<=3;level=level+1) begin: plane
-        integer at;
-        wire [1:0] phase=dut.decoder.unit[station].lane.stack[level].plane.phase;
-        wire [64*N-1:0] word_out=dut.decoder.unit[station].lane.after_u[level];
-        always @(posedge lane_clk) if(snapshots && phase && !rst) begin
-            at=phase;
-            #1;
-            if(|word_out[0+:32*N])
-                $fdisplay(snapshots,"%0d %0d %0d %0d %0h",dut.decoder.work_time,level,at,
-                          logical_lane(station),word_out[0+:32*N]);
-            if(|word_out[32*N+:32*N])
-                $fdisplay(snapshots,"%0d %0d %0d %0d %0h",dut.decoder.work_time,level,at,
-                          logical_lane(other),word_out[32*N+:32*N]);
-        end
-    end
-end
+`define OBSERVED_DECODER dut.decoder
+`include "walk_lake_spatial_snapshot.svh"
+`undef OBSERVED_DECODER
 
 // 'wall_clock' includes the idle clock edges between detector reports.
 // 'cycles' only counts simulated rising edges. Use 64 bits for long jobs.

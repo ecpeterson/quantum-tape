@@ -14,10 +14,10 @@ function portDetail(s){
   tag("FIXED PORT 0–1",x0,19,portGold);
   tag(frame?cx.length+" / "+edges.size+" CX links":"Quantum link off",w-x0,19,frame?blue:soft,600,"right");
   const seamY=lower*.48,th=Math.min(46,lower*.16),gap=lower*.084;
-  const labels=["W5","D5"];
+  const labels=p.ids.map(siteName);
   for(const i of [0,1]){
     const y=seamY+(i?gap:-gap-th),color=i?mint:purple;
-    const x=s.origin(i+1,5),len=P*s.lengths[i+1];
+    const x=s.origin(i+1,+labels[i][1]),len=P*s.lengths[i+1];
     for(const j of [0,1]){
       box(c,x0+j*P*cell,y,P*cell,th,2,"#162f45",grid);
       if(x>=2*P||x+P<=0||x+P<=j*P||x>=(j+1)*P)tag((i?"D":"W")+"["+j+"]",x0+(j+.5)*P*cell,y+th/2,soft,500,"center");

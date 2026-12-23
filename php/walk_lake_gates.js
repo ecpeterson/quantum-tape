@@ -99,6 +99,11 @@ const gateDisplay=(()=>{
         c.restore();
       }
     }
+    if(R.pipeline){
+      c.strokeStyle=fixedYInk;c.lineWidth=1.5;
+      for(const j of [2,3])c.strokeRect(X(7*p-.5),Y(j*p-.5),p*sx,p*sy);
+      text(c,"Y",X(7*p),10,fixedYInk,12);
+    }
     panel.dataset.crossings=String(crossings);
     const pick=sites.find(s=>s.site===picked);
     if(pick){c.strokeStyle=fg;c.lineWidth=1.3;c.beginPath();c.arc(pick.u,pick.v,r+3,0,Math.PI*2);c.stroke()}

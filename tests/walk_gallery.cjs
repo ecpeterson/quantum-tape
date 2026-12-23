@@ -11,11 +11,11 @@ const {chromium}=require("playwright");
     page.on("pageerror",e=>errors.push(e.message));
     const ready=id=>page.waitForFunction(p=>document.body.dataset.ready?.startsWith(p+"/"),id);
     await page.goto(pathToFileURL("build/walking-lake.html").href);
-    await ready("carry");
+    await ready("tht");
     const ids=await page.locator("#run option").evaluateAll(nodes=>nodes.map(x=>x.value));
     assert.deepEqual(ids.slice(-5).sort(),["burst","busy","carry","pass","retry"]);
-    assert.deepEqual(ids.slice(0,-5),["cult","cultRetry","dirRaw","dirRetry","auto01","reuse"]);
-    assert.equal(ids.length,11);
+    assert.deepEqual(ids.slice(0,-5),["tht","train","cult","cultRetry","dirRaw","dirRetry","auto01","reuse"]);
+    assert.equal(ids.length,13);
     const files=new Set();
     for(const id of ids){
       await page.selectOption("#run",id);await ready(id);
@@ -30,18 +30,18 @@ const {chromium}=require("playwright");
         assert.match(await page.textContent("#handoffListing"),/PORT.*retry 00/);
       }
       assert.deepEqual(Buffer.from((await link.getAttribute("href")).split(",")[1],"base64"),bytes);
-      assert.match(await page.innerText("#profile"),id.startsWith("cult")?/strict cultivation in RTL/:/weighted matching/);
+      assert.match(await page.innerText("#profile"),(name.includes("cultivated")||name.startsWith("fixed-y"))?/strict cultivation in RTL/:/weighted matching/);
       if(process.argv.includes("--preview") && id==="dirRaw"){
         await page.evaluate(()=>document.fonts.ready);
         await page.screenshot({path:"docs/walking-processor.png"});
       }
     }
-    assert.equal(files.size,6);
+    assert.equal(files.size,8);
     await page.click("#tryT");
     await ready("dirRaw/2944");
     const [download]=await Promise.all([page.waitForEvent("download"),page.click("#download")]);
     assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync("build/programs/direct-raw.lake"));
     assert.deepEqual(errors,[]);
-    console.log("Eleven forward recordings, six distinct programs, station profiles and exact downloads passed");
+    console.log("Thirteen forward recordings, eight distinct programs, station profiles and exact downloads passed");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

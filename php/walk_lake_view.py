@@ -425,7 +425,7 @@ def render(saved):
     template = template.replace("__LAKE_STYLE__", (src / "walk_lake.css").read_text())
     for name in (
         "program", "history", "port_circuit", "port_volume", "port", "wiring",
-        "space", "feedback", "parity", "gates", "cultivation",
+        "space", "pipeline", "feedback", "parity", "gates", "cultivation",
     ):
         script = script.replace(
             f"/* {name} */", (src / f"walk_lake_{name}.js").read_text()
@@ -457,7 +457,9 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.record_rtl:
         from .walk_lake_flyby_view import record as forward
-        from .walk_lake_flyby_archive import record_all
+        from .walk_lake_flyby_archive import record_all, record_pipeline
+        from .walk_lake_pipeline_view import record as fixed
         forward()
         record_all(ROOT / "build" / "forward")
+        record_pipeline(fixed())
     print(build())

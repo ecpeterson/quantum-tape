@@ -3,7 +3,7 @@
 // Waiting rows retain their virtual comparison addresses until dispatch.
 // Only the decoder state walks. No historical input is copied on a hop.
 module walk_lake_spatial #(
-    parameter integer D=7, PHASE=0, DEPTH=2, NF=8, ND=9,
+    parameter integer D=7, PHASE=0, DEPTH=2, NF=8, ND=9, DATA_PHASE=0,
 `ifdef WALK_LAKE_FLYBY
     localparam integer PORT=1, SWITCHED=0,
 `elsif WALK_LAKE_TURNOUT
@@ -24,6 +24,13 @@ module walk_lake_spatial #(
     input wire [95:0] ops,
     input wire [83:0] source_word,clear_mask,
     input wire [56*N-1:0] hits,
+`ifdef WALK_LAKE_PIPELINE
+    // B cuts can open a temporal wall independently of a disjoint
+    // contact. The contact epoch still times the delayed split.
+    input wire [31:0] wall_epoch,
+    input wire [27:0] wall_px,wall_pz,wall_mx,wall_mz,create,
+    input wire my_face,
+`endif
     output wire busy,active,can_push,
     output reg rejected,geometry_fault,
     output wire [83:0] signs,
@@ -31,6 +38,11 @@ module walk_lake_spatial #(
     output reg [3:0] reached,
     output reg received
 );
+`ifdef WALK_LAKE_PIPELINE
+    localparam [4:0] RECEIVER=18; // D4
+`else
+    localparam [4:0] RECEIVER=19; // D5
+`endif
     // Each waiting row has a timestamp and a stripe of N detector bits
     // at each station. The FIFO does not cross a change of geometry.
     localparam integer PTR=DEPTH<2 ? 1 : $clog2(DEPTH);
@@ -105,7 +117,7 @@ module walk_lake_spatial #(
             end
     end
 `ifdef WALK_LAKE_FLYBY
-    wire start_pair=enter && kind==1 && count==1 && ops[11:0]=={2'd1,5'd19,5'd12};
+    wire start_pair=enter && kind==1 && count==1 && ops[11:0]=={2'd1,RECEIVER,5'd12};
 `else
     wire start_pair=PORT && &births;
 `endif
@@ -116,7 +128,7 @@ module walk_lake_spatial #(
         loops & {dcol==C-5,fcol==2} : 0;
     always @(posedge clk) begin
         if(rst) begin
-            fcol<=0; dcol<=0; loops<=0; next_pitch<=PITCH;
+            fcol<=0; dcol<=DATA_PHASE; loops<=0; next_pitch<=PITCH;
             paired<=0; release_at<=0;
         end else begin
 `ifdef WALK_LAKE_FLYBY
@@ -182,7 +194,10 @@ module walk_lake_spatial #(
         end
     endfunction
     wire [I-1:0] w5=physical(12,fcol,dcol,loops);
-    wire [I-1:0] d5=physical(19,fcol,dcol,loops);
+    wire [I-1:0] receiver=physical(RECEIVER,fcol,dcol,loops);
+`ifndef WALK_LAKE_PIPELINE
+    wire [I-1:0] d5=receiver; // A-profile observation point
+`endif
     wire [B-1:0] next_first,next_second,next_vertical,next_temporal,next_sx,next_sz,next_sm;
     wire [L-1:0] next_open,next_occupied;
     wire [L*N-1:0] physical_hits;
@@ -228,11 +243,11 @@ module walk_lake_spatial #(
         localparam integer A=g/2, S=g%2;
         localparam integer EAST=2*neighbor(A,1)+S;
         wire [I-1:0] WEST=2*panel[A].upstream+S;
-        // F/W and D/V have fixed vertical neighbors. The W5-D5 engine
+        // F/W and D/V have fixed vertical neighbors. The W5 port engine
         // remains paired until the split guard ends, even after one or
         // both halves leave. Only this pair needs a variable peer link.
         wire [I-1:0] SOUTH=A<F ? g+2*F :
-            A<DATA ? (PORT ? 2*d5+S : g+14) : A<SPARE ? g+2*C : g;
+            A<DATA ? (PORT ? 2*receiver+S : g+14) : A<SPARE ? g+2*C : g;
         wire [I-1:0] NORTH=A<F ? g : A<LOOP ? g-2*F :
             A<SPARE ? (PORT ? 2*w5+S : g-14) : g-2*C;
         wire fresh=A>=SPARE && renew[(A+C-(DATA%C))%C];
@@ -260,15 +275,29 @@ module walk_lake_spatial #(
 `else
         wire local_clk=clk;
 `endif
+`ifdef WALK_LAKE_PIPELINE
+        // split-prep and read-after-join guards can coexist. A new
+        // D3/D4 lifetime uses its spare bank and its own birth cut.
+        wire [4:0] slot=panel[A].route.slot;
+        wire px=slot<28 && wall_px[slot],pz=slot<28 && wall_pz[slot];
+        wire mx=slot<28 && wall_mx[slot],mz=slot<28 && wall_mz[slot];
+        wire opposite=fresh ? S==1 : S==1 ? (pz || mz) : (px || mx);
+        wire is_prep=fresh || px || pz;
+        wire is_read=!fresh && (mx || mz);
+        wire [31:0] since=fresh ? birth : (px || pz || mx || mz) ? wall_epoch : epoch;
+`else
+        wire opposite=fresh ? S==1 : temporal[A] && vertical[A]!=S;
+        wire is_prep=preparing || fresh,is_read=reading && !fresh;
+        wire [31:0] since=fresh ? birth : epoch;
+`endif
         walk_lake_lane #(.D(D),.PHASE(PHASE)) lane(
             .clk(local_clk),.rst(rst),.start(launch && pending[g]),
             .joint(joint),.axis(joint && vertical[A]==S),
 `ifdef WALK_LAKE_FLYBY
             .flyby(paired && joint && A==w5),
 `endif
-            .opposite(fresh ? S==1 : temporal[A] && vertical[A]!=S),
-            .preparing(preparing || fresh),.reading(reading && !fresh),
-            .now(work_time),.elapsed(work_time-(fresh ? birth : epoch)),
+            .opposite(opposite),.preparing(is_prep),.reading(is_read),
+            .now(work_time),.elapsed(work_time-since),
             .incoming(events),.state_in(both),.done(done[g]),.state_out(result[g]),
             .open_end(result_odd[g]),.occupied(result_live[g]),.flip_a(flip_a[g]),
             .flip_b(flip_b[g]),.flip_m(flip_m[g]),.rejected(failed[g]),
@@ -339,13 +368,26 @@ module walk_lake_spatial #(
 `ifdef WALK_LAKE_FLYBY
             // The decoder advances its own bank positions on completed
             // transfers. Check the physical rendezvous at the input cut.
-            if(start_pair && (now%PITCH!=0 || w5!=F || d5!=DATA))
+            if(start_pair && (now%PITCH!=0 || w5!=F || receiver!=DATA))
                 geometry_fault<=1;
             if(leave && paired && now!=release_at) geometry_fault<=1;
 `else
             if(leave && paired && |loops) geometry_fault<=1;
             if(shifting && ((divert[0] && |occupied[2*F+:2]) ||
                             (divert[1] && |occupied[2*DATA+:2]))) geometry_fault<=1;
+`endif
+`ifdef WALK_LAKE_PIPELINE
+            // Independent station verdicts may arrive during a data
+            // read. Only the newly vacated bank may be initialized.
+            if(my_face) begin
+                a=physical(18,fcol,dcol,loops);
+                sx[a]<=sx[a]^source_word[3*18]; sz[a]<=sz[a]^source_word[3*18+1];
+            end
+            for(j=0;j<28;j=j+1) if(create[j]) begin
+                a=physical(j,fcol,dcol,loops);
+                if(|occupied[2*a+:2]) geometry_fault<=1;
+                sx[a]<=source_word[3*j]; sz[a]<=source_word[3*j+1]; sm[a]<=0;
+            end
 `endif
             if(enter || leave) begin
                 if(enter) begin
@@ -368,7 +410,7 @@ module walk_lake_spatial #(
                             geometry_fault<=1;
 `endif
                         if(basis>1 || x>=28 || y>=28 ||
-                           (basis[0] ? y!=x+7 : b!=neighbor(a,1))) geometry_fault<=1;
+                           (basis[0] ? y!=(x==12 ? RECEIVER : x+7) : b!=neighbor(a,1))) geometry_fault<=1;
                         if(enter) begin
                             first[a]<=1; second[b]<=1;
                             vertical[a]<=basis[0]; vertical[b]<=basis[0];

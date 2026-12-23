@@ -2,6 +2,8 @@
 
 These timing examples describe an earlier configuration. See the [current
 recordings](gallery.md#three-x-faults) for the forward-only port.
+The [fixed Y B processor](walking-lake-pipeline.md#fixed-y-processor-in-rtl)
+implements direct D4 delivery, repeated cultivation and a local H on D2.
 
 The [six-row processor](walking-lake-turnout.md) adds two short loops, two independently clocked exits and physical decoder banks to the continuous circuit. The [fixed-bridge processor](walking-lake-strips.md) uses the same serial program with independent strip clocks. The common lap, physical layout and timing examples below describe the earlier continuous configuration.
 

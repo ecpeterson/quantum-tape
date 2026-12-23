@@ -14,6 +14,19 @@ also run under ordinary unittest discovery.
 
 For the [experimental schedules](walking-lake-program-timing.md#evidence-and-limits), this runner also checks [the compiler](../tests/test_walk_lake_compiler_timing.py), [signs and geometry changes](../tests/test_walk_lake_fast_timing.py) and [three rejection witnesses](../tests/test_walk_lake_timing_witness.py). The RTL runner covers [packed ROMs](../tests/test_walk_lake_fast_factory.py) and [both timing profiles](../tests/test_walk_lake_timing_rtl.py). Earlier chart changes remain a proof obligation.
 
+The [pipeline study](walking-lake-pipeline.md) adds signed checks for
+[shared operations](../tests/test_walk_lake_fusion.py) and [direct D4
+landing](../tests/test_walk_lake_landing.py). [Continuous-program
+checks](../tests/test_walk_lake_pipeline.py) exercise buffer faults,
+retry and exhaustion. The RTL suite checks [reset alignment and
+physical gate placements](../tests/test_walk_lake_data_phase.py) and
+station rearming. [Local H checks](../tests/test_walk_lake_fixed_y.py)
+reconstruct signed flows and exercise all nine reset offsets.
+[Fixed Y RTL checks](../tests/test_walk_lake_pipeline_rtl.py) compare
+the entire two-strip execution through feedback, including aborts and
+a failed control rail. The new combined schedule still needs an argument
+for the joint packet boundaries and control protection.
+
 The [cultivation study](walking-lake-cultivation.md) has separate tests for
 [the non-Clifford seed](../tests/test_walk_lake_cultivation_seed.py),
 [the CSS cut](../tests/test_walk_lake_cultivation.py) and

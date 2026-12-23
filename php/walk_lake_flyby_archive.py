@@ -2,8 +2,9 @@
 
 Generate after collecting the RTL gallery with
 python -m php.walk_lake_flyby_archive --build build/forward.
-Pass --cultivation to update only the two fast shots. --verify-full replays
-the saved cultivated programs with the uncompressed combined RTL output.
+Pass --cultivation for the two single-request A shots or --pipeline for
+the two B jobs. --verify-full replays the cultivated A programs with the
+uncompressed combined RTL output.
 Only recording and full verification need simulation tools. Browser tables use the same layout
 as walk_lake_strip_gates. Each row addresses an entire six-layer strip
 frame padded on the right to the longest strip.
@@ -28,21 +29,31 @@ SAVED = ROOT / "docs" / "walk-lake-flyby-gates.json"
 CULTIVATION = ROOT / "docs" / "walk-lake-cultivation-gates.json"
 DIRECT = ("dirRaw", "dirRetry")
 CULTIVATED = ("cult", "cultRetry")
+PIPELINE = ROOT / "docs" / "walk-lake-pipeline-gates.json"
 WIDTH = tuple(n for n in LENGTHS for _ in range(2))
 
 
 def _station(run):
     """Decode the local F7,F0 output in RTL site order, one byte per gate."""
-    if run["id"] not in CULTIVATED:
+    if "cultivation" not in run:
         return ()
     c = run["cultivation"]
     gates = [bytes(int(code, 36) for code in row) for row in c["gates"]]
     if (len(gates) != 77 or any(len(row) != 256 or max(row) > 25 for row in gates)
-            or [(a["start"], a["stop"]) for a in c["attempts"]]
-            != [(128*i, 128*(i+1)) for i in range(len(run["attempts"]))]
-            or run["sources"][0]["t"] != len(c["attempts"]) * 128):
+            or [(a["start"], a["stop"], a["accepted"]) for a in c["attempts"]]
+            != [(a["start"], a["stop"], a["accepted"]) for a in run["attempts"]]
+            or any(a["start"] % 128 or a["stop"] != a["start"] + 128 for a in c["attempts"])
+            or [s["t"] for s in run["sources"] if s["kind"] == "accepted"]
+            != [a["stop"] for a in c["attempts"] if a["accepted"]]):
         raise ValueError("invalid cultivation gate trace")
     return gates
+
+
+def _reserved(run):
+    # After a herald, F0 walks with the accepted state. A later reservation
+    # starts a new station job, possibly during a read on the other strip.
+    return {t for a in run.get("cultivation", {}).get("attempts", ())
+            for t in range(a["start"], a["stop"])}
 
 
 def check_faults(run, data):
@@ -55,7 +66,7 @@ def check_faults(run, data):
         tuple(data["lengths"]) != WIDTH or data["timers"] != run["timers"]
         or data["checked"]["rows"] != terminal or len(rows) != 4 * terminal
         or len(index) != 6 * max(WIDTH) * data["distinct"]
-        or len(panels) % sites or max(panels) > (25 if run["id"] in CULTIVATED else 23)
+        or len(panels) % sites or max(panels) > (25 if "cultivation" in run else 23)
         or max(rows) >= data["distinct"] or max(index) >= len(panels) // sites
         or len(run["physical"]) != run["faults"]
     ):
@@ -65,7 +76,7 @@ def check_faults(run, data):
         # Check every site against the independent station trace, including
         # the empty interval of each retry. These panels have fixed addresses.
         blank = bytes(256)
-        for t in range(run["sources"][0]["t"]):
+        for t in _reserved(run):
             for k in range(6):
                 base = (rows[t]*6 + k)*max(WIDTH)
                 a, b = (sites * index[base + panel_id] for panel_id in (7, 0))
@@ -81,6 +92,8 @@ def check_faults(run, data):
 
     def word(t, i, layer, x, y):
         r, home = panel(run["life"][i]["slot"], LENGTHS)
+        if r >= 2:
+            home += run.get("data_phase", 0)
         # Use the upper patch's lab origin on *both* sides of a joint.
         # At the forward port W5 and D5 coincide for exactly one pitch.
         origin = (home * pitch + t) % (WIDTH[r] * pitch)
@@ -171,7 +184,7 @@ def _collect(path, run, pitch):
                 observed = (position + (k - t) * 0x10001, bank, k % pitch,
                             *(int(v, 16) for v in fields[2:11]),
                             *((1, code - 1, addr, offset, tick) if code else (0,) * 5))
-                req = Request(k, *masks, *edges, station)
+                req = Request(k, *masks, *edges, station, data_phase=run.get("data_phase", 0))
                 if observed != req.descriptor(pitch, LENGTHS):
                     raise ValueError(f"physical inputs disagree at {k}")
                 key = (k % pitch, masks, edges, station)
@@ -189,11 +202,16 @@ def record(run, log):
 
     d, terminal = run["d"], run["terminal"]
     pitch = 2 * (d + 1)
-    sites = pitch * pitch // 2
-    size = 5 * sites // 8
     checked = verify(log, run, d, terminal, full=False)
     table, trace = _collect(log, run, pitch)
-    print(run["id"], len(table), "RTL inputs", flush=True)
+    return _pack(run, table, trace, checked)
+
+
+def _pack(run, table, trace, checked):
+    d, terminal = run["d"], run["terminal"]
+    pitch = 2 * (d + 1)
+    sites = pitch * pitch // 2
+    size = 5 * sites // 8
     captured = {}
 
     def save(req, word):
@@ -212,7 +230,7 @@ def record(run, log):
         if words != compile_station(installed()).gates:
             raise ValueError("station replay differs from installed circuit")
         local = tuple(w.to_bytes(2*size, "little") for w in words)
-        departure = run["sources"][0]["t"]
+        reserved = _reserved(run)
         checked["station_layers"] = len(local) * len(run["attempts"])
     refs = {}
     frames = {}
@@ -223,7 +241,7 @@ def record(run, log):
         req = table[key][1]
         advance = (t - req.t) // pitch
         state = (key, *(advance % w for w in LENGTHS))
-        if local and t < departure:
+        if local and t in reserved:
             state += (t % 128,)
         if state not in refs:
             image = captured[req.t]
@@ -240,7 +258,7 @@ def record(run, log):
                     start = stop
             if int.from_bytes(result, "little") != expected(d, LENGTHS, replace(req, t=t)):
                 raise ValueError(f"gate word mismatch after physical rotation at {t}")
-            if local and t < departure:
+            if local and t in reserved:
                 for k, row in enumerate(pieces[0]):
                     if any(row):
                         raise ValueError(f"occupied factory during cultivation at {t}")
@@ -277,6 +295,42 @@ def record(run, log):
     check_faults(run, data)
     data["identity"] = identity(run, data)
     return data
+
+
+def record_pipeline(runs, output=PIPELINE):
+    """Expand the checked B descriptors. Keep each Y visit and Bell row
+    absolute. Memory templates are identical under whole-panel rotation.
+    """
+    from .walk_lake_flyby_gates import select
+
+    buses = {}
+    for run in runs:
+        requests, _ = select(run, LENGTHS, full=True)
+        if len(requests) != run["pipeline"]["rows"]:
+            raise ValueError("incomplete B command stream")
+        pitch = 2 * (run["d"] + 1)
+        keys, table, trace = {}, [], []
+        for t in range(run["terminal"]):
+            q = requests[t]
+            key = t if q.xx & PORT or q.appliance else (
+                t % pitch, q.live, q.zz, q.xx, q.px, q.pz, q.mx, q.mz, q.opening, q.split)
+            if key not in keys:
+                keys[key] = len(table)
+                table.append((q.descriptor(pitch, LENGTHS), q))
+            trace.append(keys[key])
+        buses[run["id"]] = _pack(run, table, trace, dict(rows=len(trace)))
+    output.write_text(json.dumps(buses, separators=(",", ":")) + "\n")
+
+
+def attach_pipeline(runs, path=PIPELINE):
+    buses = json.loads(path.read_text())
+    for run in runs:
+        data = buses[run["id"]]
+        if identity(run, data) != data["identity"]:
+            raise ValueError(f"stale B gate stream for {run['id']}")
+        check_faults(run, data)
+        run["gateBus"] = {"format": "flyby", "lengths": data["lengths"],
+                          **{key: data[key] for key in TABLES}}
 
 
 def _record_group(build, cases, output):
@@ -342,12 +396,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, default=ROOT / "build" / "forward")
     parser.add_argument("--output", type=Path, default=SAVED)
+    parser.add_argument("--pipeline", action="store_true", help="rebuild only the fixed Y gate tables")
     parser.add_argument("--cultivation", action="store_true", help="rebuild only the fast cultivated jobs")
     parser.add_argument("--cultivation-output", type=Path, default=CULTIVATION)
     parser.add_argument("--verify-full", action="store_true",
                         help="independently replay both fast jobs and compare every saved gate")
     args = parser.parse_args()
-    if args.verify_full:
+    if args.pipeline:
+        from .walk_lake_pipeline_view import recordings
+        record_pipeline(recordings())
+    elif args.verify_full:
         verify_full(args.build, args.cultivation_output)
     elif args.cultivation:
         _record_group(args.build, CULTIVATED, args.cultivation_output)

@@ -54,7 +54,7 @@ endmodule
 // Purely combinational expansion. Equal descriptors imply equal lab buses.
 // No history, clocks or controller state are inputs to this module.
 module walk_lake_expand #(
-    parameter integer D=7,
+    parameter integer D=7, PORT_D4=0,
     parameter STATION_ROM="walk_lake_station.hex",
     localparam integer G=$clog2(2*D+2), WIDTH=5*6*28*2*(D+1)*(D+1)
 )(
@@ -69,7 +69,7 @@ module walk_lake_expand #(
 );
     wire conflict,invalid,overlap;
     wire [WIDTH-1:0] walking;
-    walk_lake_gate_grid #(.D(D)) grid(.gates(walking),.*);
+    walk_lake_gate_grid #(.D(D),.PORT_D4(PORT_D4)) grid(.gates(walking),.*);
     walk_lake_station_overlay #(.D(D),.ROM(STATION_ROM)) overlay(
         .walking_gates(walking),.fault(invalid),.conflict(overlap),.*
     );

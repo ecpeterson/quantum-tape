@@ -39,6 +39,11 @@ def acquire(sim, terminal):
     port, data = sim.block("PORT", "WAIT")
     sim.evolution.route(None, data)
     sim._cultivated_issue(i, 43, 2)
+    return take(sim, trial, port, terminal)
+
+
+def take(sim, trial, port, terminal):
+    """Move a delivered D5 to D4, leaving the factory clear."""
     sim.local_meters = []
     _, pair = sim.block("EMPTY", "TAKE", finish=terminal)
 

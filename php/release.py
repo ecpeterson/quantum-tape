@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from . import browser_runtime, experiments, viewer, walk_lake_view
 from .walk_lake_flyby_view import RECORDING_TIMING
-from .walk_lake_gallery import compile_examples, gallery
+from .walk_lake_gallery import gallery, public_examples as compile_examples
 from .walk_lake_physical import _identity
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +58,12 @@ def describe(r):
     # Bind the event record to the actual program, lab geometry and
     # sampled physical faults, including waits selected by the sequencer.
     stimulus = (_identity(r), r["binary"], port["lengths"], port["apertures"], r["physical"])
+    evidence = ("frames", "joints", "mapped", "station")
+    if "pipeline" in r:
+        evidence = ("expanded",)
+        stimulus += (r["data_phase"], r["receiver"], r["pipeline"])
+        info.update(receiver=r["receiver"], data_phase=r["data_phase"],
+                    pipeline=r["pipeline"])
     if "cultivation" in r:
         # The cold station runs before the walking source exists. Its rejected
         # attempts, physical faults and reports would escape the walking hash.
@@ -67,8 +73,9 @@ def describe(r):
             decision="reject-any-detector", layers=len(c["gates"]), reports=len(c["taps"]),
             detectors=len(c["detectors"]),
             attempts=[{k: a[k] for k in (
+                "request", "attempt",
                 "start", "stop", "accepted", "frame", "fired", "faults", "residual"
-            )} for a in c["attempts"]],
+            ) if k in a} for a in c["attempts"]],
         )
     info.update(
         timing=r.get("timing", RECORDING_TIMING),
@@ -80,7 +87,7 @@ def describe(r):
         stimulus_sha256=digest(walk_lake_view.serialize(stimulus).encode()),
         replay_solver=r.get("replaySolver", "weighted"),
         gate_solver=r.get("gateSolver", "weighted" if r.get("direct") else None),
-        gate_evidence={k: gates[k] for k in ("frames", "joints", "mapped", "station")},
+        gate_evidence={k: gates[k] for k in evidence},
         physical_panels=port["lengths"],
         deliveries=port["apertures"],
         alignment_rounds=sum(a["wait"] for a in port["apertures"]),
@@ -110,7 +117,7 @@ def guide():
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", local_link, text)
     return """# Quantum Tape Machine
 
-Open walking-lake.html to follow the two-panel Bell port, or play direct.mp4 for a
+Open walking-lake.html to follow a local H between two T requests, or play direct.mp4 for a
 42-second tour. Choose a recording at the top and download its input there
 or find the same file under programs/. No server or network is required.
 Open index.html for the separate Pattison–Haah–Preskill paper simulator.

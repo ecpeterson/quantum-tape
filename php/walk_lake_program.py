@@ -617,10 +617,10 @@ def _request(data, *, final=True):
     return Image
 
 
-def _validate_registers(images):
+def _validate_registers(images, *, repeat_cultivation=False):
     written = set()
     for i, image in enumerate(images):
-        if i and isinstance(image, TakeT) and image.supply == "cultivated":
+        if i and not repeat_cultivation and isinstance(image, TakeT) and image.supply == "cultivated":
             raise ValueError("cultivation requires the initial empty factory")
         if isinstance(image, Parity):
             written.update((0, 1))
@@ -655,9 +655,11 @@ def unpack_sequence(wire):
         or crc32(wire[:-4]) != int.from_bytes(wire[-4:], "big")
     ):
         raise ValueError("bad sequence header or CRC")
-    body = wire[1:-4]
+    return _decode_requests(wire[1:-4], wire[0] & 15)
+
+
+def _decode_requests(body, last, *, repeat_cultivation=False):
     images = []
-    last = wire[0] & 15
     for i in range(last + 1):
         request = _request(body, final=i == last)
         size = request.byte_count(body)
@@ -665,7 +667,7 @@ def unpack_sequence(wire):
         body = body[size:]
     if body:
         raise ValueError("extra bytes at end of sequence")
-    _validate_registers(images)
+    _validate_registers(images, repeat_cultivation=repeat_cultivation)
     return tuple(images)
 
 

@@ -37,9 +37,59 @@ round. After $k$ complete pitches each home advances by $k$ modulo its
 lane length. W5 and D5 must both enter panel zero, so
 $k+6=0\pmod 8$ and $k+5=0\pmod 9$. Thus the first joined round $J$
 is the next cut at $58P\pmod{72P}$, including the current cut if
-aligned. The RTL fixes these lengths and reset phases. For other lengths
+aligned. The RTL fixes these lengths and defaults to offset zero. For other lengths
 the [alignment calculation](../php/walk_lake_aperture.py) requires
 compatible offsets modulo their greatest common divisor.
+
+## Choosing the reset panel
+
+The forward RTL has a build parameter `DATA_PHASE` in $0,\ldots,8$.
+Use `--flyby --data-phase 3` with `python -m php.walk_lake_pair` to
+try it on a compiled A-format job. This places both computer lanes
+three panels farther along their rings at reset. The F and W lanes,
+cultivation station, physical aperture and walk speeds stay fixed.
+The choice adds no program bits and applies for the entire job.
+
+With offset $s$, the D5 condition becomes $k+5+s=0\pmod 9$.
+Each increment of $s$ adds eight pitches to the target modulo 72 since
+$8=-1\pmod 9$. The sequencer uses $(58+8s)\bmod 72$. The protected
+emitter checks the actual positions independently. The gate grid and
+pin router use the physical displacement, while the spatial decoder
+starts at the same offset and advances on its own committed hops.
+
+Here are the first usable XX rounds for the fast cultivated-T program
+at distance seven. An acceptance on attempt $n$ makes the patches
+ready at $128n+984$. Missing a meeting adds 1,152 rounds before the next
+opening. The terminal times include block padding.
+
+| Offset | XX after one attempt | XX after two | XX after three | Finish after one / two |
+|---:|---:|---:|---:|---:|
+| 0 | 2080 | 2080 | 2080 | 9184 / 9184 |
+| 2 | 1184 | 2336 | 2336 | 8288 / 9408 |
+| 3 | 1312 | 1312 | 2464 | 8400 / 8400 |
+| 4 | 1440 | 1440 | 1440 | 8512 / 8512 |
+
+The [phase regression](../tests/test_walk_lake_data_phase.py) checks
+the calendar and both gallery trajectories at offset 3 through the
+protected controller, physical pin router and moving decoder. The retry
+uses MY on D4. The instrument origin at the cut is
+$(8024+16(4+3))\bmod 144=72$, held stationary for 16 rounds. The
+[station library](walking-lake-station-gates.md) assumes a programmable
+origin for each visit. A device restricted to one permanent Y site would
+need a separate alignment constraint.
+
+The [experimental schedule](../php/walk_lake_pipeline.py) can also receive
+on a fresh D4. To preserve the D5 meeting time, advance the reset panel
+by one more, modulo nine. In the [gate grid](../rtl/walk_lake_gate_grid.sv)
+the `PORT_D4` build connects each virtual D column $j$ to W column
+$j+1$ modulo seven before mapping to physical panels. Both the XX
+template and its odd-round boundary wires use that permutation. The
+[gate audit](../php/walk_lake_flyby_gates.py) supplies the simulated
+descriptors to this combinational grid and checks absolute placements
+against circuit rectangles, including all 28 physical cross-strip
+couplers. It excludes the separate F7/F0 station. The A controller addresses D5. The [fixed Y B
+controller](walking-lake-pipeline.md#fixed-y-processor-in-rtl) issues the
+D4 schedule and fixes the Y origin at 112 on both computer lanes.
 
 ## What happens during PORT
 

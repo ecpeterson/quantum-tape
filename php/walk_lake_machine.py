@@ -10,7 +10,8 @@ the Bell port. H4 borrows D5 and V4 outside the factory cycle. The string
 and "EMPTY" has no live factory slots. A terminal Readout consumes D0..D4
 in one layer, with a separate X/Z basis choice per wire. Measure retires
 one data patch and prepares a new lifetime in its place. TAKE replaces
-D4 with the accepted state from D5.
+D4 with the accepted state from D5. LOCAL_H takes D3,D4 after a
+direct T reset, uses D3 and V2 for Y launches, and returns D3,D4 in Z+.
 
 For each name we compile the old instrument's signed Pauli flows against the
 new ordering of the elementary meters once, off board. Runtime transport is
@@ -33,7 +34,8 @@ _ROWS = "FWDV"
 _FIX = ("FIX0", "FIX1")
 DIRECT = ("DIR0", "DIR1")
 PARITY = ("PAR0", "PAR1", *DIRECT)
-_COMPUTER = ("WAIT", "CX", "TAKE", *_FIX, *PARITY)
+LOCAL_H = "LOCAL_H"
+_COMPUTER = ("WAIT", "CX", "TAKE", LOCAL_H, *_FIX, *PARITY)
 
 
 def _slot(i, row=0):
@@ -98,6 +100,8 @@ def inputs(name):
         )
     if name == "EMPTY":
         return ()
+    if name == "LAND4":
+        return ("F0", "D4")
     if name == "PORT":
         return ("F0",)
     op = _factory(name)
@@ -147,6 +151,28 @@ def steps(name, *, packed=False):
     (XX). FIX0 and FIX1 begin with the same ZZ, X read and Y launch.
     The first ZZ gives their selector. Pure memory returns no layers.
     """
+    if name == "LAND4":
+        # Retire the old D4 during W0/W6 preparation. The W5 and D4
+        # births move together into the W6/W0 split guard. The contact
+        # order and Pauli signs of the rest of PORT are unchanged.
+        prep, (local, _), joints, reads = steps("PORT")
+        return [
+            [*prep[:2], ("read", "Z", "D4")],
+            [local],
+            [("prep", "Z", "W5"), ("prep", "Z", "D4")],
+            [("join", "X", "W5", "D4")],
+            joints, reads,
+        ]
+    if name == LOCAL_H:
+        # D4 is the vacant downstream runway for a D3 launch. The
+        # input pair is known scratch. Never infer this from a slot ID.
+        layers = [[("read", "Z", "D3"), ("read", "Z", "D4")]]
+        for q, joint, read in (("D3", "Z", "X"), ("V2", "X", "Z"), ("D3", "Z", "X")):
+            layers.extend([
+                [("prep", "Y", q)], [("join", joint, "D2", q)], [("read", read, q)]
+            ])
+        layers.append([("prep", "Z", "D3"), ("prep", "Z", "D4")])
+        return layers
     if name in DIRECT:
         return [
             [("join", "Z", "D2", "D3")],
@@ -286,9 +312,12 @@ def _flows(name):
                 pre += [("X", "D3"), ("Y" if name in ("PAR1", "DIR1") else "X", "D4")]
             yield i + 5, pre, [("X", q)], i == 2 and name == "PAR1"
         return
-    if name == "PORT":
+    if name in ("PORT", "LAND4"):
+        receiver = "D4" if name == "LAND4" else "D5"
+        if name == "LAND4":
+            yield 10, [("Z", "D4")], [], False
         for bit, b in enumerate("ZX"):
-            yield bit, [(b, "F0")], [(b, "D5")], False
+            yield bit, [(b, "F0")], [(b, receiver)], False
         return
     if isinstance(name, Readout):
         for i in DATA:
@@ -313,13 +342,16 @@ def _flows(name):
             for b, bit in (("Z", i), ("X", i + 5)):
                 after = [(b, _slot(i, 2))]
                 before = after.copy()
-                if name == H4:
+                if name in (H4, LOCAL_H):
                     # At zero meter outcomes the three rotations give
-                    # S (H S† H) S = Z H Z up to global phase. Both
-                    # D4 flows acquire a minus sign and exchange axes.
-                    if i == 4:
-                        before = [("X" if b == "Z" else "Z", "D4")]
-                    yield bit, before, after, i == 4
+                    # Z H Z up to global phase. Both Pauli flows on the
+                    # target acquire a minus sign and exchange axes.
+                    if name == LOCAL_H and i in (3, 4):
+                        continue
+                    target = 4 if name == H4 else 2
+                    if i == target:
+                        before = [("X" if b == "Z" else "Z", _slot(i, 2))]
+                    yield bit, before, after, i == target
                     continue
                 if kind == "SWAP":
                     if i in (src, dst):
@@ -409,11 +441,11 @@ def _cached_compile(name, packed=False):
             raise ValueError(f"{name} has no signed preparation flow")
         x[slot] = 1 << name.wire
         z[slot] = 1 << (name.wire + 5)
-    if name in PARITY:
+    if name in PARITY or name == LOCAL_H:
         for i in (3, 4):
             q = "D" + str(i)
             if not circuit.has_flow(stim.Flow(output=pauli([("Z", q)]))):
-                raise ValueError("missing parity scratch reset")
+                raise ValueError("missing scratch reset")
             x[q], z[q] = 1 << i, 32 << i
     return tuple(meters), x, z
 
@@ -454,3 +486,11 @@ def hadamard_byproduct(meters):
     if len(meters) != 6 or any(m not in (0, 1) for m in meters):
         raise ValueError("H4 requires six binary logical outcomes")
     return (1 << 4 | 1 << 9) ^ packet(H4, meters, {}, {})
+
+
+def local_h_byproduct(meters):
+    """Six physical H meters on D2. Initial MZ3, MZ4 have zero weight."""
+    meters = tuple(meters)
+    if len(meters) != 6 or any(m not in (0, 1) for m in meters):
+        raise ValueError("local H requires six binary logical outcomes")
+    return (1 << 2 | 1 << 7) ^ packet(LOCAL_H, (0, 0, *meters), {}, {})

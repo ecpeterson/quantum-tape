@@ -22,7 +22,10 @@ const {chromium}=require("playwright");
           const home=i=>{
             const slot=run.life[i].slot;
             const r="FWDV".indexOf(slot[0]),col=+slot[1]+(r===1&&+slot[1]>=5);
-            return [r,col,r<2?8:9];
+            // Read the B reset phase directly from the serial image. A
+            // images reset all four lanes at the same laboratory origin.
+            const phase=run.binary[0]==="b"?parseInt(run.binary[3],16):0;
+            return [r,(col+(r>=2?phase:0))%(r<2?8:9),r<2?8:9];
           };
           const [r,x,m]=home(a.a),[s,y,N]=home(a.b);
           if(a.axis){
@@ -42,7 +45,7 @@ const {chromium}=require("playwright");
       }
       return count;
     });
-    assert.equal(check,11);
+    assert.equal(check,17);
     for(const camera of ["layers","trail","tracks"]){
       await page.click('[data-view="'+camera+'"]');
       for(const n of [n0,n0+1,at.join-1,at.join,at.join+7,at.split-1,at.split,at.guard-1,at.guard]){
@@ -89,6 +92,6 @@ const {chromium}=require("playwright");
       assert(check);
     }
     assert.deepEqual(errors,[]);
-    console.log("All eleven apertures, local adjacency, continuous motion and unequal bank wraps passed");
+    console.log("All seventeen apertures, local adjacency, continuous motion and unequal bank wraps passed");
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

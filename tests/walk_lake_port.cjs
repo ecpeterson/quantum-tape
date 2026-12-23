@@ -24,7 +24,7 @@ const {chromium}=require("playwright");
         pins:routes.map(r=>r.pins.map(v=>v.pin)),join:p.join
       };
     });
-    await page.goto(pathToFileURL("build/walking-lake.html").href);
+    await page.goto(pathToFileURL("build/walking-lake.html").href+"#lake=carry");
     await ready("carry/201383");
     assert.match(page.url(),/view=port/);
     for(const id of ["portMap","portZoom","portRoutes","portCircuit","portScope"])

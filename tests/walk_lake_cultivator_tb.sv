@@ -27,9 +27,11 @@ module walk_lake_cultivator_tb;
     initial forever begin
         if($fscanf(STDIN,"%d",command)!=1) $finish;
         case(command)
-            1: begin
+            1,4: begin
                 if($fscanf(STDIN,"%d",limit)!=1) $fatal(1,"limit");
-                rst=1; advance(); rst=0;
+                if(command==1) begin
+                    rst=1; advance(); rst=0;
+                end else if(busy || fault) $fatal(1,"unsafe rearm");
                 start=1; advance(); start=0;
                 if({fault,busy,valid,tick,isolated}!=={3'b010,19'b0}) $fatal(1,"reset");
                 $display("READY");

@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from php.release import describe
-from php.walk_lake_gallery import compile_examples, gallery, programs
+from php.walk_lake_gallery import compile_examples, gallery, programs, public_examples
 from php.walk_lake_program import pack_sequence, unpack_sequence
 from php.walk_lake_flyby_view import validate
 
@@ -15,19 +15,25 @@ class GalleryTests(unittest.TestCase):
         cls.runs = {r["id"]: r for r in cls.data["runs"]}
 
     def test_public_programs(self):
-        expected = compile_examples()
-        self.assertEqual(len(expected), 6)
-        self.assertEqual(len(self.runs), 11)
+        expected = public_examples()
+        self.assertEqual(len(expected), 8)
+        self.assertEqual(len(self.runs), 13)
         self.assertEqual({r["example"] for r in self.runs.values()}, set(expected))
         for run in self.runs.values():
             wire = bytes.fromhex(run["binary"])
             self.assertEqual(wire, expected[run["example"]])
-            self.assertEqual(wire, pack_sequence(i.to_bytes() for i in unpack_sequence(wire)))
+            if "pipeline" in run:
+                self.assertEqual(wire[:2], bytes((0xB8 if run["id"] == "tht" else 0xBF, 0xF5)))
+                self.assertEqual(run["rtl"]["snapshots"], run["pipeline"]["snapshots"])
+                self.assertEqual(run["gateBus"]["format"], "flyby")
+                self.assertLess(run["pipeline"]["max_row_gap"], 100)
+            else:
+                self.assertEqual(wire, pack_sequence(i.to_bytes() for i in unpack_sequence(wire)))
+                self.assertEqual(run["rtl"]["spatial"]["stall_clocks"], 0)
             self.assertEqual(run["kind"], "processor")
             self.assertTrue(run["station"]["inputs"])
             self.assertEqual(run["flyby"]["lengths"], [8, 8, 9, 9])
             self.assertEqual(run["rtl"]["pins"]["checked_hits"], run["hits"])
-            self.assertEqual(run["rtl"]["spatial"]["stall_clocks"], 0)
             self.assertEqual(run["terminal"] % 112, 0)
             if run["example"].startswith("direct-"):
                 self.assertEqual(run["gateBus"]["format"], "flyby")
@@ -86,6 +92,9 @@ class GalleryTests(unittest.TestCase):
 
     def test_release_metadata(self):
         meta = {key: describe(r) for key, r in self.runs.items()}
+        self.assertEqual(meta["tht"]["receiver"], "D4")
+        self.assertEqual(meta["train"]["data_phase"], 5)
+        self.assertEqual(meta["tht"]["cultivation"]["attempts"][1]["request"], 5)
         self.assertEqual(meta["dirRaw"]["gate_solver"], "weighted")
         self.assertEqual(meta["dirRaw"]["replay_solver"], "weighted")
         self.assertEqual(meta["dirRetry"]["seed_strikes"], [0])
@@ -94,7 +103,7 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(meta["retry"]["controller_trial"]["upset_tick"], 12880)
         self.assertEqual(meta["retry"]["checks"], [3, 0])
         self.assertEqual(meta["burst"]["burst"]["t"], 203593)
-        self.assertEqual(len({row["stimulus_sha256"] for row in meta.values()}), 11)
+        self.assertEqual(len({row["stimulus_sha256"] for row in meta.values()}), 13)
 
     def test_forward_gates_and_decoder(self):
         r = self.runs["carry"]

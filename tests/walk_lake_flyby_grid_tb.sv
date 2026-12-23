@@ -1,5 +1,5 @@
 module walk_lake_flyby_grid_tb #(
-    parameter integer D=7,NF=8,ND=9,
+    parameter integer D=7,NF=8,ND=9,PORT_D4=0,
     localparam integer G=$clog2(2*D+2), W=60*(D+1)*(D+1)
 );
     reg [31:0] position;
@@ -12,7 +12,7 @@ module walk_lake_flyby_grid_tb #(
     wire [28*W-1:0] walking;
     wire [(2*NF+2*ND)*W-1:0] gates;
     wire fault;
-    walk_lake_expand #(.D(D),.STATION_ROM("station.hex")) expand(.gates(walking),.*);
+    walk_lake_expand #(.D(D),.STATION_ROM("station.hex"),.PORT_D4(PORT_D4)) expand(.gates(walking),.*);
     walk_lake_flyby_grid #(.D(D),.NF(NF),.ND(ND)) dut(.*);
     integer f,status;
     initial begin

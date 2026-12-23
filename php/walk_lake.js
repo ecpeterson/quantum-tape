@@ -140,6 +140,8 @@ function load(link){
   stop();
   R=runs.find(x=>x.id===link.get("lake"))||runs[0];
   $("run").value=R.id;
+  document.body.classList.toggle("pipeline",!!R.pipeline);
+  $("readBuffer").hidden=true;
   const input=$("download");
   $("handoffInput").hidden=R.example!=="handoff";
   $("handoffBytes").textContent=R.binary.match(/../g).join(" ").toUpperCase();
@@ -148,7 +150,7 @@ function load(link){
   input.href="data:application/octet-stream;base64,"+btoa(String.fromCharCode(...R.binary.match(/../g).map(x=>parseInt(x,16))));
   input.textContent="↓ "+input.download+" · "+(R.binary.length/2)+" B";
   $("model").textContent="Forward RTL + simulated quantum noise  ·  seed "+R.seed+"  ·  "+word(R.terminal)+" rounds";
-  $("profile").textContent=R.cultivation?"Fast timing  ·  strict cultivation in RTL":"Station solver in software  ·  weighted matching";
+  $("profile").textContent=R.pipeline?"Fixed Y · W5 → D4 · strict cultivation in RTL":R.cultivation?"Fast timing  ·  strict cultivation in RTL":"Station solver in software  ·  weighted matching";
   $("model").dataset.original=$("model").textContent;
   nav={...R.nav,merge:unique(R.contacts.flatMap(c=>[c.start,c.stop]).filter(i=>i>=R.start&&i<=R.stop)),
        branch:R.decisions.map(d=>d.t)};
@@ -190,13 +192,13 @@ function load(link){
   fields=link.get("fields")!=="0";
   lab=link.get("cam")==="lab"||!!R.cultivation&&!link.has("cam")&&!link.get("pin");
   if(lab){pin="";track=""}
-  $("note").textContent=R.note+(R.rtl?" RTL simulation · all three motion passes checked.":"");
+  $("note").textContent=R.note+(R.pipeline?" Gates, feedback and all three decoder passes checked against RTL.":R.rtl?" RTL simulation · all three motion passes checked.":"");
   $("faultKey").hidden=!R.burst;
   $("timeoutKey").hidden=!R.nav.reject?.length;
   const rate=R.stress?"p = "+R.p.toExponential()+"  ·  window p = "+R.stress.p.toExponential()+"  ·  logical failure  ·  ":
     R.p?"p = "+R.p.toExponential()+"  ·  ":"";
-  $("meta").textContent="d = "+R.d+"  ·  "+rate+(physical.length?word(physical.length)+(R.cultivation?" walking faults  ·  "+cultivation.faultTicks().length+" station fault  ·  ":" gate faults  ·  "):"")+
-    word(R.hits)+" detections  ·  drift phase "+R.phase;
+  $("meta").textContent="d = "+R.d+"  ·  "+rate+(physical.length?word(physical.length)+(R.cultivation?" walking faults  ·  "+cultivation.faultTicks().length+" station fault"+(cultivation.faultTicks().length===1?"":"s")+"  ·  ":" gate faults  ·  "):"")+
+    word(R.hits)+" detections  ·  "+(R.pipeline?"D/V reset +"+R.data_phase+" panels":"drift phase "+R.phase);
   landmarks=[[focus(),"Key moment"],[R.start,"Start of run"]];
   if(R.stress)landmarks.push([R.stress.start,"Begin 20× noise"],[R.stress.stop,"End 20× noise"]);
   for(const [n,slot] of R.directed||[])landmarks.push([n,slot+" · Z on reset"]);
@@ -219,8 +221,8 @@ function load(link){
     }
     landmarks.push([R.decisions.at(-1).t,"Dock decision"]);
   }
-  if(R.station)landmarks.push([R.station.peak,"Peak decoder load"]);
-  if(R.station?.inputs)landmarks.push([R.station.inputs.peak,"Most parity changes"]);
+  if(R.station?.peak!=null)landmarks.push([R.station.peak,"Peak decoder load"]);
+  if(R.station?.inputs?.peak!=null)landmarks.push([R.station.inputs.peak,"Most parity changes"]);
   if(R.station?.upset)landmarks.push([R.station.upset.upset_tick,"T result flipped in controller B"]);
   landmarks.push([R.stop,"End of run"]);
   $("chapter").replaceChildren(option("","Jump to moment…"),...landmarks.map(([n,l])=>option(n,l)));
@@ -349,6 +351,7 @@ function arrow(c,x,y,X,Y,col,w=2,size=5){
 /* port */
 /* wiring */
 /* space */
+/* pipeline */
 /* feedback */
 
 // These symbols encode different events. None is a proposed recovery.
@@ -391,12 +394,13 @@ function frame(){
   const [c,w,h]=canvas("scene");
   const nr=R.attempts?4:2,d=R.d;
   const hpad=w<520?12:25;
-  const dual=pin&&(R.attempts&&["W5","D5"].includes(pin));
+  const dual=pin&&(R.attempts&&["W5",R.receiver||"D5"].includes(pin));
   const reader=pin&&parkedReaders().find(r=>runway(r.i).includes(pin));
   const scale=pin?(dual?2.19:1.19):nr;
   const nx=stripWidth(),pitch=Math.min((w-2*hpad)/(reader?2.19:pin?1.66:nx),(h-34)/scale);
   const unit=pitch/(d+1),period=nx*pitch;
-  const org=reader?+siteName(reader.i)[1]-.5:pin?+pin[1]:(blocks[instruction]?.left==="PORT"?6:2);
+  const relative=r=>R.pipeline&&r<2?1:0;
+  const org=reader?+siteName(reader.i)[1]-.5:pin?+pin[1]-relative(slots.indexOf(pin[0])):(blocks[instruction]?.left==="PORT"?6:2);
   const center=pin?(dual&&R.attempts?1.5:slots.indexOf(pin[0])):(nr-1)/2;
   const left=pin?0:(w-period)/2,right=w-left;
   const top=h/2-(center+.5)*pitch;
@@ -404,7 +408,7 @@ function frame(){
     const distance=stripPosition(r,t),span=lab?stripLength(r)*pitch:period;
     const y=top+r*pitch+(lab?distance%2*unit/2:0);
     const X=lab?col=>left+mod(homePanel(r,col)+.5+distance/(2*d+2),stripLength(r))*pitch:
-      col=>w/2+mod((col-org)*pitch+period/2,period)-period/2;
+      col=>w/2+mod((col-relative(r)-org)*pitch+period/2,period)-period/2;
     return {r,distance,span,right:pin?right:left+span,y,X};
   });
   pos=R.life.map(p=>{
@@ -465,13 +469,14 @@ function patch(c,i,p,ghost,source){
   const d=R.d,g=unit*.41,w=pitch-2*g;
   const busy=p.birth<=t&&t<p.birth+8&&p.prep;
   const retiring=p.end&&t>=p.end-8&&t<p.end;
-  const tone=p.slot===sight&&!source&&!ghost?"#b5ffea":source?"#e4b3ff":retiring?"#fda2be":busy?mint:ghost?purple:"#7495aa";
+  const ySource=R.pipeline&&source?.kind==="Y";
+  const tone=ySource?fixedYInk:p.slot===sight&&!source&&!ghost?"#b5ffea":source?"#e4b3ff":retiring?"#fda2be":busy?mint:ghost?purple:"#7495aa";
   clipStrip(c,row);
   for(let xx of [x-period,x,x+period]){
     if(xx+pitch<view.left||xx>row.right||y+pitch<0||y>view.h)continue;
     c.save();
     if(ghost)c.setLineDash([4,4]);
-    box(c,xx+g,y+g,w,w,Math.min(7,w*.08),ghost?"#342f5133":source?"#432e59":"#19394e",tone,source||busy?1.6:.9);
+    box(c,xx+g,y+g,w,w,Math.min(7,w*.08),ghost?"#342f5133":ySource?"#2d503b":source?"#432e59":"#19394e",tone,source||busy?1.6:.9);
     c.setLineDash([]);
     const r=clamp(unit*.077,.65,1.85);
     if(!ghost&&!source){
@@ -490,9 +495,9 @@ function patch(c,i,p,ghost,source){
       }
     }
     const caption=p.slot+(retiring?" M"+p.read:busy?" +"+p.prep:ghost?" ◌":"");
-    const label=source?source.kind+(source.kind==="Y"?"+":"")+" launch":caption;
+    const label=ySource?p.slot+" Y+":source?source.kind+(source.kind==="Y"?"+":"")+" launch":caption;
     const size=pitch<70?10:12;
-    if(!source||pitch>70){
+    if(!source||pitch>70||ySource&&pitch>43){
       box(c,xx+g+2,y+g+2,label.length*size*.61+7,size+5,3,"#11283af5");
       text(c,label,xx+g+5,y+g+size*.5+5,ghost?purple:source||retiring||busy?tone:"#bfd7e5",size,"left",600);
     }
@@ -502,7 +507,7 @@ function patch(c,i,p,ghost,source){
       const tw=fs*.62*role.length+5;
       if(tw<w){
         box(c,xx+(pitch-tw)/2,y+pitch*.57-fs*.66,tw,fs*1.32,3,"#0d2339cb");
-        text(c,role,xx+pitch*.5,y+pitch*.57,isTState(role)?tState:role==="Y+"?base[0]:toneOf(p.slot),fs,"center",650);
+        text(c,role,xx+pitch*.5,y+pitch*.57,isTState(role)?tState:role==="Y+"?(R.pipeline?fixedYInk:base[0]):toneOf(p.slot),fs,"center",650);
       }
     }
     if(ghost&&p.slot===sight&&w>42)text(c,"read",xx+pitch/2,y+pitch*.79,rose,11);
@@ -633,6 +638,7 @@ function renderTape(edges,states){
     const visible=p.birth<=t&&(p.end==null||p.end>t)&&t<=R.terminal;
     if(visible||retained.has(i))patch(c,i,p,!visible);
   }
+  if(R.pipeline)drawFixedY(c,(x,y)=>[view.left+x*pitch,view.top+y*pitch],pitch,view);
   for(const s of R.sources)if(s.t-s.rounds<=t&&t<s.t)patch(c,s.i,R.life[s.i],false,s);
   for(const reader of parkedReaders())parkedRead(c,reader);
   cultivation.overlay(c,(x,y)=>[view.left+x*pitch,view.top+y*pitch],pitch,true);
@@ -840,14 +846,25 @@ function banks(states){
   const timing=station.summary.spatial, pitch=2*R.d+2, fixed=t>=R.terminal;
   const left=pitch-t%pitch;
   const cost=station.words.getUint16(2*t,true);
-  $("budget").textContent=(cost>>9)+" / "+timing.period+" clocks"+
-                         "   ·   FIFO peak "+timing.peak_fill+"/"+timing.depth;
+  const lag=R.pipeline?.decoder_lag.find(([tick])=>tick===t);
+  $("budget").textContent=(cost>>9)+" / "+timing.period+" clocks"+(R.pipeline?
+    "   ·   Peak "+R.pipeline.max_row_gap+(lag?"   ·   Decoder +"+lag[1]+" clocks":""):
+    "   ·   FIFO peak "+timing.peak_fill+"/"+timing.depth);
   $("transfer").textContent=fixed?"Stationary probe":left===1?"Shifts after pass 3":"Shifts in "+left+" ticks";
   $("hop").disabled=fixed||(pass===3&&t===R.terminal-1);
   if(bellPort.on())return;
   const occupied=new Map(), spares=new Map();
   // Fresh D histories temporarily live on V while old D drains. Both
   // hardware banks rotate together. Physical pins remain on the D row.
+  if(R.pipeline){
+    const stage=R.pipeline.stages.find(a=>a.start<=t&&t<a.stop);
+    if(stage && (stage.stage==="RESET"||stage.stage==="PAD") && blocks[instruction].right!=="LOCAL_H"){
+      for(const s of ["3","4"]){
+        const id=R.life.findIndex(p=>p.slot==="D"+s&&p.birth<=t&&t<endOf(p));
+        if(id>=0)spares.set("V"+s,id);
+      }
+    }
+  }
   const readLayer=blocks[instruction]?.layers?.find(l=>l.start<=t&&t<l.stop&&l.ops[0][0]==="read");
   for(const [, ,slot,reset] of readLayer?.ops||[]){
     if(reset!=="Z")continue;
@@ -926,7 +943,7 @@ function redraw(){
   if(t==null||!view.key?.startsWith(R.id+"/"))return;
   draw();updateLink();
 }
-for(const [title,group] of [["Programs",runs.filter(r=>r.requests)],["Same handoff input",runs.filter(r=>!r.requests)]]){
+for(const [title,group] of [["Fixed Y · direct D4",runs.filter(r=>r.pipeline)],["Programs",runs.filter(r=>r.requests&&!r.pipeline)],["Same handoff input",runs.filter(r=>!r.requests)]]){
   if(!group.length)continue;
   const menu=document.createElement("optgroup");
   menu.label=title;
@@ -1005,7 +1022,7 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("resize",redraw);
 window.addEventListener("hashchange",()=>load(new URLSearchParams(location.hash.slice(1))));
-const homeShot="lake=carry";
+const homeShot="lake=tht";
 load(new URLSearchParams(location.hash.slice(1)||homeShot)).catch(e=>{
   $("heading").textContent="Trace unavailable";
   $("detail").textContent=e.message;

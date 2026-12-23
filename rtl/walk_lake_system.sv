@@ -32,7 +32,7 @@ typedef struct packed {
 // geometry sequencer and both frame registers. Only raw local inputs,
 // detector handshakes and settled decoder signs are common to all copies.
 module walk_lake_control #(
-    parameter integer D=7, ALIGN_ROWS=0,
+    parameter integer D=7, ALIGN_ROWS=0, DATA_PHASE=0,
     parameter ROM_FILE="build/walk_lake_layers.hex",
     localparam integer SLOT=328, REV=7*(2*D+2)
 ) (
@@ -176,11 +176,11 @@ module walk_lake_control #(
     wire align_request=ALIGN_ROWS!=0 && state==SELECT && valid &&
                        kind==1 && vertical && !aligned;
 `ifdef WALK_LAKE_FLYBY
-    // Two equal-length lanes per module. W5 is column 6 of 8 and D5
-    // column 5 of 9. They reach the start of the two-panel aperture at
-    // pitch 58 modulo 72. Only acquired rows advance now. An empty
-    // waiting interval consumes no rows or external instruction bits.
-    localparam integer PITCH=2*D+2, PERIOD=72*PITCH, TARGET=58*PITCH;
+    // W5 starts at 6 of 8 and D5 at 5 + DATA_PHASE of 9. Adding
+    // eight pitches preserves the factory position and moves D back
+    // one panel modulo nine. Only acquired rounds advance now.
+    localparam integer PITCH=2*D+2, PERIOD=72*PITCH,
+        TARGET=((58+8*DATA_PHASE)%72)*PITCH;
     localparam [3:0] PORT_WAIT=14;
     wire port_joint=kind==1 && count==1 && ops[11:0]=={2'd1,5'd19,5'd12};
     wire [31:0] port_phase=now%PERIOD;
@@ -413,7 +413,7 @@ endmodule
 // Each ready/valid handshake transfers its input on one edge. row_count=1 for
 // normal streaming. A run of known zeros may skip time only when quiescent.
 module walk_lake_system #(
-    parameter integer D=7, PHASE=0, DEPTH=2, ALIGN_ROWS=0, NF=8, ND=9,
+    parameter integer D=7, PHASE=0, DEPTH=2, ALIGN_ROWS=0, NF=8, ND=9, DATA_PHASE=0,
     parameter ROM_FILE="build/walk_lake_layers.hex",
     localparam integer N=D*((D+1)/2)
 ) (
@@ -461,8 +461,10 @@ module walk_lake_system #(
     localparam [3:0] ISSUE=0, SELECT=1, RUNWAY=2, OPEN=3, WALK=4, CLOSE=5,
         FOLD=6, PAD=7, MEMORY=8, PROBE=9, FINAL=10, RETIRE=11, STOP=12, ALIGN=13;
 `ifdef WALK_LAKE_FLYBY
-    initial if(NF!=8 || ND!=9 || ALIGN_ROWS!=0)
-        $fatal(1,"forward aperture requires 8/9 panels and no parking");
+    initial if(NF!=8 || ND!=9 || ALIGN_ROWS!=0 || DATA_PHASE<0 || DATA_PHASE>=ND)
+        $fatal(1,"forward aperture requires 8/9 panels, a valid reset panel and no parking");
+`else
+    initial if(DATA_PHASE!=0) $fatal(1,"computer reset panel requires forward aperture");
 `endif
     wire busy,active,can_push,rejected,received,geometry_fault;
     wire [83:0] signs;
@@ -515,7 +517,8 @@ module walk_lake_system #(
     generate for(genvar g=0;g<COPIES;g=g+1) begin: replica
         wire [WIDTH-1:0] word;
         (* keep_hierarchy="yes", dont_touch="yes" *)
-        walk_lake_control #(.D(D),.ALIGN_ROWS(ALIGN_ROWS),.ROM_FILE(ROM_FILE)) engine(
+        walk_lake_control #(.D(D),.ALIGN_ROWS(ALIGN_ROWS),.ROM_FILE(ROM_FILE),
+                            .DATA_PHASE(DATA_PHASE)) engine(
             .clk(clk),.rst(rst),.load(load),.din(din),
             .row_valid(row_valid),.row_count(row_count),.has_hits(has_hits),
             .source_valid(source_valid),.source_signs(source_signs),
@@ -650,7 +653,8 @@ module walk_lake_system #(
 
 `ifdef WALK_LAKE_SPATIAL
     // Fixed physical comparison ports, one FIFO stripe at each station.
-    walk_lake_spatial #(.NF(NF),.ND(ND),.D(D),.PHASE(PHASE),.DEPTH(DEPTH)) decoder(
+    walk_lake_spatial #(.NF(NF),.ND(ND),.D(D),.PHASE(PHASE),.DEPTH(DEPTH),
+                        .DATA_PHASE(DATA_PHASE)) decoder(
         .clk(clk),.rst(rst),.enter(local_cmd.enter),.leave(local_cmd.state==CLOSE),
         .settle(local_cmd.settle),.accept(local_cmd.accept && !local_cmd.invalid),
         .probe(local_cmd.probe),.now(local_cmd.now),

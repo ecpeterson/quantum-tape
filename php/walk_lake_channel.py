@@ -398,7 +398,20 @@ class Channel:
         for n, mask in self.motion.plan(ops):
             self.span(n, walk=mask)
 
-    def join(self, ops, *, guard=None):
+    def join(self, ops, *, guard=None, read=None, split_prep=None):
+        # A disjoint X/Z read can end at the split. Its retirement
+        # then shares the post-split walk, with both guards intact.
+        if read and (self.motion or guard not in (None, self.h)
+                     or any(q not in self.active or b not in ("X", "Z") for q, b in read.items())
+                     or any(q in read for op in ops for q in op[2:])):
+            raise ValueError("concurrent read requires disjoint patches and a full guard")
+        # A new disjoint CSS lifetime can also start at the split. It
+        # must already be vacant before the join, even with a parallel
+        # retirement, and its preparation guard may not be shortened.
+        if split_prep and (self.motion or guard not in (None, self.h)
+                           or any(q in self.active or b not in ("X", "Z")
+                                  for q, b in split_prep.items())):
+            raise ValueError("split preparation requires vacant slots and a full guard")
         walk = self.motion.enter(ops) if self.motion else 15
         cs = [
             Contact(
@@ -415,8 +428,10 @@ class Channel:
         self.geo.contacts = cs
         self.links.extend(cs)
         self.change(True)
-        self.span(self.h, joined=True, walk=walk)
-        self.span(self.h if guard is None else guard)
+        self.span(self.h, joined=True, walk=walk, read=read)
+        for q, b in (split_prep or {}).items():
+            self.prep(q, b)
+        self.span(self.h if guard is None else guard, prep=split_prep)
         self.change(False)
         self.geo.contacts = []
         return [meter(c) for c in cs]

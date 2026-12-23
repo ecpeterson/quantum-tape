@@ -9,15 +9,16 @@ const stripLength=r=>R.flyby.lengths[r];
 const panelBase=r=>R.flyby.lengths.slice(0,r).reduce((a,b)=>a+b,0);
 const homePanel=(r,j)=>r===1&&j>=5?j+1:j;
 const bankSlot=(r,x)=>{
-  const j=mod(x-Math.floor(Math.min(t,R.terminal)/(2*R.d+2)),stripLength(r));
+  const j=mod(x-Math.floor(stripPosition(r,t)/(2*R.d+2)),stripLength(r));
   for(let k=0;k<7;k++)if(homePanel(r,k)===j)return slots[r]+k;
   return "";
 };
 const stripWidth=()=>lab?Math.max(...R.flyby.lengths):7;
-const stripPosition=(r,n)=>clamp(n,0,R.terminal);
+// Distance travelled and position in the lab differ by the reset phase.
+const stripPosition=(r,n)=>clamp(n,0,R.terminal)+(r>=2?(R.data_phase||0)*2*(R.d+1):0);
 const stripMoving=(r,n)=>n<R.terminal;
 function stripCounter(r,n){
-  const N=stripLength(r),lap=N*2*(R.d+1),position=stripPosition(r,n);
+  const N=stripLength(r),lap=N*2*(R.d+1),position=clamp(n,0,R.terminal);
   return {N,lap,laps:Math.floor(position/lap),offset:mod(position,lap),moving:stripMoving(r,n)};
 }
 function configureStrips(){
@@ -106,7 +107,7 @@ function configureProgram(){
   if(!R.attempts)$("block").parentElement.style.display="none";
   else $("block").parentElement.style.display="";
   feedback.configure();
-  for(const [j,attempt] of (R.cultivation?[]:R.attempts||[]).entries()){
+  for(const [j,attempt] of (R.cultivation||R.pipeline?[]:R.attempts||[]).entries()){
     const line=document.createElement("div");
     line.className="trip";
     line.innerHTML='<b data-id="A'+(j+1)+'">Try '+(j+1)+'</b>';
@@ -174,6 +175,7 @@ function updateProgram(){
   return curr;
 }
 function phaseTitle(step){
+  if(R.pipeline)return pipeline.title(step);
   if(R.cultivation&&t===R.sources[0].t)return "Cultivation accepted · F0 enters the walking decoder";
   if(R.cultivation&&step.block===47)return cultivation.title();
   if(R.requests&&t===R.stop)return R.readout?"Readout released after drain":"Final frame after drain";
@@ -229,6 +231,7 @@ function splitGuard(step){
 }
 
 function band(){
+  if(R.pipeline)return pipeline.drawBand();
   const [c,w,h]=canvas("band");
   const {start,stop:end}=blocks[instruction];
   const stop=end===start?(start===R.terminal?R.stop+1:blocks[instruction+1]?.stop||start+1):end;

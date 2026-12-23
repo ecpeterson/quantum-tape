@@ -38,7 +38,7 @@ endmodule
 `endif
 module walk_lake_device #(
     parameter integer D=7, PHASE=0, DEPTH=2, READER_DEPTH=64,
-    parameter integer NF=8,NW=7,ND=9,NV=10,
+    parameter integer NF=8,NW=7,ND=9,NV=10,DATA_PHASE=0,
     parameter ROM_FILE="walk_lake_layers.hex", STATION_ROM="walk_lake_station.hex",
 `ifdef WALK_LAKE_CULTIVATION
     parameter CULT_GATES="cultivation_gates.hex", CULT_TAPS="cultivation_taps.hex",
@@ -215,12 +215,14 @@ module walk_lake_device #(
         .buffer_inhibit(seam_ready || fault || rst),.in_ready(space),
         .in_count(10'd1),.*
     );
-    walk_lake_system #(.NF(NF),.ND(ND),.D(D),.PHASE(PHASE),.DEPTH(DEPTH),.ALIGN_ROWS(ALIGN_ROWS),.ROM_FILE(ROM_FILE)) core(
+    walk_lake_system #(.NF(NF),.ND(ND),.D(D),.PHASE(PHASE),.DEPTH(DEPTH),.ALIGN_ROWS(ALIGN_ROWS),
+                       .DATA_PHASE(DATA_PHASE),.ROM_FILE(ROM_FILE)) core(
         .raw(meter),.meter_valid(available),
         .meter_ready(core_meter_ready),.fault(core_fault),.now(),.*
     );
 `ifdef WALK_LAKE_FLYBY
-    walk_lake_flyby_emitter #(.D(D),.NF(NF),.ND(ND),.STATION_ROM(STATION_ROM)) emitter(
+    walk_lake_flyby_emitter #(.D(D),.NF(NF),.ND(ND),.DATA_PHASE(DATA_PHASE),
+                              .STATION_ROM(STATION_ROM)) emitter(
 `elsif WALK_LAKE_TURNOUT
     walk_lake_turnout_emitter #(.D(D),.NF(NF),.ND(ND),.STATION_ROM(STATION_ROM)) emitter(
 `elsif WALK_LAKE_STRIPS

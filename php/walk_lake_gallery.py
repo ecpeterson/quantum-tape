@@ -1,6 +1,7 @@
 """Programs in the walking processor gallery. No simulation packages required."""
 
 from pathlib import Path
+from zlib import crc32
 
 from .walk_lake_program import (
     Clifford, Image, Readout, compile_auto_t, compile_h, compile_parity_t,
@@ -49,6 +50,25 @@ def compile_examples(*, optimized=False):
     }
 
 
+def fixed_programs():
+    t = compile_parity_t(supply="cultivated", direct=True, limit=3)
+    inverse = compile_parity_t(supply="cultivated", direct=True, inverse=True, limit=3)
+    return {"tht": (*t, compile_h(2), *inverse), "train": t * 4}
+
+
+def pack_fixed(ops):
+    """Offline encoding for the two B examples. Checked against Schedule.pack."""
+    body = bytes((0xB0 | (len(ops) - 1), 0xF5)) + b"".join(op.to_bytes() for op in ops)
+    return body + crc32(body).to_bytes(4, "big")
+
+
+def public_examples():
+    return {
+        **compile_examples(),
+        **{"fixed-y-" + name: pack_fixed(ops) for name, ops in fixed_programs().items()},
+    }
+
+
 # Order, display names and the simulation controls are independent of the
 # program. In particular the five handoff experiments load identical bytes.
 REFERENCE = (
@@ -83,7 +103,18 @@ def gallery(saved=None):
     from .walk_lake_flyby_view import recordings, validate
     from .walk_lake_view import CHUNK
 
-    runs = recordings() if saved is None else saved["runs"]
+    from .walk_lake_flyby_archive import attach_pipeline
+    from .walk_lake_pipeline_view import recordings as b_recordings, validate as validate_b
+
+    if saved is None:
+        runs, fixed = recordings(), b_recordings()
+    else:
+        runs = [r for r in saved["runs"] if "pipeline" not in r]
+        fixed = [r for r in saved["runs"] if "pipeline" in r]
+        if [r["id"] for r in fixed] != list(fixed_programs()):
+            raise ValueError("unexpected fixed-Y gallery entries")
+        for r in fixed:
+            validate_b(r)
     selected = []
     for (key, program, title), r in zip(FORWARD_GALLERY, runs, strict=True):
         if key != r["id"] or program != r["example"]:
@@ -91,12 +122,15 @@ def gallery(saved=None):
         validate(r)
         selected.append(dict(r, title=title))
     attach(selected)
+    attach_pipeline(fixed)
+    selected.extend(fixed)
     return dict(chunk=CHUNK, runs=selected, handoffListing=list(programs()["handoff"][0].listing()))
 
 
 def write_examples(folder, *, optimized=False):
     folder.mkdir(exist_ok=True, parents=True)
-    for name, wire in compile_examples(optimized=optimized).items():
+    images = compile_examples(optimized=True) if optimized else public_examples()
+    for name, wire in images.items():
         (folder / f"{name}.lake").write_bytes(wire)
 
 
@@ -111,7 +145,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     folder = Path("build/programs-optimized" if args.optimized else "build/programs")
     write_examples(folder, optimized=args.optimized)
-    for name, ops in programs(optimized=args.optimized).items():
+    listing = programs(optimized=args.optimized)
+    if not args.optimized:
+        listing.update({"fixed-y-" + key: ops for key, ops in fixed_programs().items()})
+    for name, ops in listing.items():
         print(f"{name}.lake")
         for op in ops:
             print(*op.listing(), sep="\n")

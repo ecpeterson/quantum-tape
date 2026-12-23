@@ -1,6 +1,6 @@
 // One replay clock. Program counters point at the issued request. Local memory
 // changes at retirement, even when the next request issues at that same tick.
-const feedback=(()=>{
+const legacyFeedback=(()=>{
   let reads, a, b, take, when, basis, parity, story, packetButtons, lastKey;
   const enabled=()=>!!R.requests;
   const pairs=hex=>hex.match(/../g).join(" ").toUpperCase();
@@ -501,3 +501,8 @@ const feedback=(()=>{
   }
   return {configure,blockName,short,phase,focus,render,decision,band,annotate,landmarks,jump,advance};
 })();
+
+// A programs use individual requests. The B controller fuses multiple
+// requests and can begin the next TAKE while H is still in flight.
+const feedback=Object.fromEntries(Object.keys(legacyFeedback).map(key=>
+  [key,(...args)=>(R?.pipeline?pipeline:legacyFeedback)[key](...args)]));

@@ -44,11 +44,9 @@ for (const [url, name] of files) {
 
     await page.click('#machines a[href="walking-lake.html"]');
     const ready = at => page.waitForFunction(id => document.body.dataset.ready?.startsWith(id), at);
-    await ready("carry/201383/");
-    assert(await page.isVisible("#portBoard"));
-    await page.click("#portExample");
-    await ready("retry/422560/");
-    assert.match(await page.innerText("#portRoutes"),/W5 @ W\[0\]/);
+    await ready("tht/6328/");
+    assert.equal(await page.getAttribute("#download", "download"), "fixed-y-tht.lake");
+    assert.match(await page.innerText("#heading"), /V2 at V\[7\]/);
     const bridge = readme.match(/\[Step through two faults\]\(([^)]+)\)/)[1];
     await page.goto(bridge);
     await page.reload();
@@ -57,6 +55,10 @@ for (const [url, name] of files) {
     assert.equal(await active(), "Walking surface code");
     assert.match(await page.title(), /Quantum Tape Machine/);
     assert.equal(page.url().split("#")[0], walking);
+    assert(await page.isVisible("#portBoard"));
+    await page.click("#portExample");
+    await ready("retry/422560/");
+    assert.match(await page.innerText("#portRoutes"),/W5 @ W\[0\]/);
     const cue = readme.match(/\[Open the walking viewer at the fault\]\(([^)]+)\)/)[1];
     assert.equal(cue.split("#")[0], walking);
     await page.goto(cue);
@@ -71,7 +73,7 @@ for (const [url, name] of files) {
     assert.equal(await active(), "Paper companion");
     assert.equal(page.url().split("#")[0], root);
     assert.deepEqual(errors, []);
-    console.log("Verified the Pages URLs, live Python, fault cue, retry and cross-navigation");
+    console.log("Verified the Pages URLs, live Python, fixed Y, fault cue, retry and cross-navigation");
   } finally {
     await browser.close();
   }

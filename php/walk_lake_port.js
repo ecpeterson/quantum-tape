@@ -1,12 +1,18 @@
 // One physical chart for the tape, comparison pins and dated decoder events.
 const bellPort=(()=>{
   const on=()=>document.body.dataset.view==="port";
-  const bg="#0a1e30",grid="#395a72",soft="#aac6db",tone=[purple,mint],names=["W5","D5"];
+  const bg="#0a1e30",grid="#395a72",soft="#aac6db",tone=[purple,mint];
   const focus=()=>R.requests?R.flyby.apertures[0].join:R.focus;
   let scene=null,plan=false;
   $("portPlan").onclick=()=>{plan=!plan;if(plan)active=-1;redraw()};
   for(const [id,lake] of [["tryPort","pass"],["portLive","carry"],["portExample","retry"],["portNoise","busy"]]){
-    $(id).onclick=()=>load(new URLSearchParams({lake,view:"port"}));
+    $(id).onclick=()=>{
+      if(id==="tryPort"&&R.pipeline){
+        const p=R.flyby.apertures.find(a=>t<a.split)||R.flyby.apertures[0];
+        return load(new URLSearchParams({lake:R.id,view:"port",t:p.join}));
+      }
+      load(new URLSearchParams({lake,view:"port"}));
+    };
   }
   function configure(link){
     plan=link.get("plan")==="1";
@@ -60,12 +66,14 @@ const bellPort=(()=>{
 
   function geometry(time){
     const n=clamp(time,0,R.terminal),P=2*(R.d+1),{apertures,lengths}=R.flyby;
-    const p=apertures.findLast(a=>a.birth<=n)||apertures[0];
-    const shifts=lengths.map(N=>n%(N*P));
+    const p=apertures.find(a=>n<R.life[a.ids[0]].end+2*(deadline()+1))||apertures.at(-1);
+    const shifts=lengths.map((N,r)=>stripPosition(r,n)%(N*P));
     const origin=(r,j)=>mod(homePanel(r,j)*P+shifts[r],lengths[r]*P);
     function address(i,x,y){
       const r=stripRow(i)+Math.floor((y+n%2)/P);
-      return [r,mod(origin(r,+siteName(i)[1])+x,lengths[r]*P),mod(y+n%2,P)];
+      // Map the lower half to the actual receiving patch.
+      const slot=r===2 && siteName(i)==="W5" ? R.receiver||"D5" : siteName(i);
+      return [r,mod(origin(r,+slot[1])+x,lengths[r]*P),mod(y+n%2,P)];
     }
     return {n,p,P,shifts,lengths,origin,address};
   }
@@ -85,7 +93,7 @@ const bellPort=(()=>{
     const routes=p.ids.map((id,i)=>{
       const r=i+1;
       const last=R.flyby.hops.findLast(([k,j])=>j===i&&k>p.join&&k<=n&&k<p.guard);
-      const col=n>=p.split&&n<p.guard?last[3]-panelBase(r):Math.floor(origin(r,5)/P);
+      const col=n>=p.split&&n<p.guard?last[3]-panelBase(r):Math.floor(origin(r,+siteName(id)[1])/P);
       return {side:i,id,last,owner:panels[panelBase(r)+col],pins:[],charges:[],messages:[],markers:[]};
     });
     // Route the two pin sheets independently. A patch straddling a
@@ -95,7 +103,7 @@ const bellPort=(()=>{
       const {r,col,label}=panels[index%panels.length],route=routes[r-1];
       if(!route)continue;
       const x=col*P+2*Math.floor((pin%B)/(P/2))+(n+half)%2;
-      if(mod(x-origin(r,5)-half,P*lengths[r])<P)route.pins.push({pin,half,label});
+      if(mod(x-origin(r,+siteName(route.id)[1])-half,P*lengths[r])<P)route.pins.push({pin,half,label});
     }
     const frame=R.flyby.gates.links.find(a=>a[0]===n);
     return {...g,tracks,panels,routes,joined:!!frame,frame,faults:[]};
@@ -121,6 +129,16 @@ const bellPort=(()=>{
         }
       }
     }
+    if(R.pipeline){
+      const at=(x,y)=>[px(x),py(y-.5)];
+      cultivation.overlay(c,at,size,true);
+      for(const site of drawFixedY(c,at,size,s)){
+        if(site.mode==="idle")continue;
+        const read=site.mode==="read",ink=read?rose:fixedYInk;
+        box(c,px(7.04),py(site.row)-B*.43,size*.92,.86*B,3,read?"#653652":"#2d503b",ink,2);
+        tag((size>=48?site.slot+" ":"")+(read?"MY":"Y+"),px(7.5),py(site.row),ink);
+      }
+    }
     const y=(py(1)+py(2))/2;
     s.bridges=drawBridges(c,(x,v)=>[px(x),y+(v-2)*size],size);
     for(const a of R.contacts)if(a.start<=t&&t<a.stop){
@@ -129,7 +147,7 @@ const bellPort=(()=>{
       else for(const x of [X,X-s.lengths[r]])if(x+1>0)
         line(c,px(Math.max(x,0)),(py(r)+py(r+1))/2,px(Math.min(s.lengths[r],x+1)),(py(r)+py(r+1))/2,base[1],5);
     }
-    for(const {owner:{r,col}} of s.routes){
+    if(!R.pipeline||(s.n>=s.p.birth&&s.n<R.life[s.p.ids[0]].end))for(const {owner:{r,col}} of s.routes){
       const y=py(r)+(r===1?-1:1)*B*.48;
       line(c,px(col+.04),y,px(col+.96),y,tone[r-1],3);
     }
@@ -209,11 +227,12 @@ const bellPort=(()=>{
     const {n,p,P,shifts,routes}=s;
     $("portClocks").replaceChildren(...[0,2].map(r=>{
       const el=document.createElement("span"),lap=P*s.lengths[r];
-      el.textContent=(r?"D/V":"F/W")+"  "+word(Math.floor(n/lap))+" laps + "+shifts[r]+"/"+lap;
+      el.textContent=(r?"D/V":"F/W")+"  "+word(Math.floor(n/lap))+" laps + "+(n%lap)+"/"+lap+(r&&R.data_phase?"  ·  reset +"+R.data_phase:"");
       return el;
     }));
     const commit=R.flyby.residents.find(([k])=>k===n);
-    $("portPair").textContent=n<p.birth?"Awaiting preparation":n<p.join?"Independent memories":
+    const waiting=R.pipeline?"Next W5–D4 opening · "+word(p.join):"Awaiting preparation";
+    $("portPair").textContent=n<p.birth?waiting:n<p.join?"Independent memories":
       n<p.split?"XX joint open":commit?"L1 committed the XX sign":n<p.split+deadline()?"Split · classical links draining":
       n<p.guard?"Split · quiet guard":"Bell guard complete";
     const host=$("portRoutes");
@@ -226,7 +245,7 @@ const bellPort=(()=>{
         host.append(row);
       }
       const [address,count,input,hop]=host.children[i].children;
-      address.textContent=names[i]+" @ "+owner.label;
+      address.textContent=siteName(p.ids[i])+" @ "+owner.label;
       const levels=unique([...charges,...messages].map(v=>v.k)).map(planeName);
       const promotion=markers.find(m=>m.kind==="up");
       const summary=promotion?planeName(promotion.k)+" → "+planeName(promotion.k+1):levels.join(" + ");
@@ -245,17 +264,24 @@ const bellPort=(()=>{
     }
   }
   function caption({n,p}){
-    const {join:j,split:b,guard:g,wait}=p;
+    const {join:j,split:b,guard:g,wait}=p,receiver=siteName(p.ids[1]);
     const commit=R.flyby.residents.find(([k])=>k===b+7);
     if(n<p.birth)return "The factory and computer keep walking. The next Bell pair starts at "+word(p.birth)+".";
-    if(n<j-wait)return "Prepare W5 and D5 in Z+. Complete the local joints before the two strips align.";
-    if(n<j)return "Alignment takes "+tickCount(wait)+". Both rings keep walking. W5 and D5 reach panel 0 together in "+tickCount(j-n)+".";
+    if(n<j-wait&&R.pipeline)return "W5 and D4 are fresh Z+ patches. Their preparation overlaps the W6–W0 split guard.";
+    if(n<j-wait)return "Prepare W5 and "+receiver+" in Z+. Complete the local joints before the two strips align.";
+    if(n<j)return "Alignment takes "+tickCount(wait)+". Both rings keep walking. W5 and "+receiver+" reach panel 0 together in "+tickCount(j-n)+".";
     if(n<b){
       if(R.directed&&n===j+7)return "Second Z fault on a W5 reset. The seam stays open for nine more rounds, then the decoder carries the charge into panel 1.";
-      return "XX round "+(n-j+1)+" of "+(b-j)+". W5 and D5 cross the fixed two-panel port together. The quantum link closes at "+word(b)+".";
+      return "XX round "+(n-j+1)+" of "+(b-j)+". W5 and "+receiver+" cross the fixed two-panel port together. The quantum link closes at "+word(b)+".";
     }
     if(commit&&n===commit[0])return "L1 closes the old seam. A charge already there for "+commit[4]+" ticks toggles the XX sign. A new arrival would use the split boundary.";
     if(n<g)return "The patches walk independently. "+(n<b+deadline()?"Classical messages can still cross until "+word(b+deadline())+".":"All transverse links have closed.")+" The guard ends at "+word(g)+".";
+    if(R.pipeline){
+      const stage=R.pipeline.stages.find(a=>a.start<=n&&n<a.stop);
+      if(stage?.stage==="D23")return "The port is closed. The two Bell projections run alongside the D2–D3 parity.";
+      if(stage?.stage==="D34")return "D3–D4 measures ZZ while F0, W0, W5 and W6 are read.";
+      return "The W5–D4 port is closed. The strips continue independently until the terminal probe.";
+    }
     return "The guard is complete. Local measurements consume the Bell pair and deliver the factory state to the computer.";
   }
   function render(edges,states){

@@ -50,6 +50,7 @@ def compile_rtl(
     strips=None,
     turnout=None,
     flyby=False,
+    data_phase=0,
     timing=None,
 ):
     if d not in range(7, 18, 2):
@@ -69,7 +70,14 @@ def compile_rtl(
         f"protected-{depth}" if protected else f"spatial-{depth}" if spatial else "lake"
     )
     reader_params = []
+    if data_phase and not flyby:
+        raise ValueError("data_phase requires the forward port")
     if flyby:
+        from .walk_lake_aperture import check_phase
+        check_phase(data_phase)
+        if data_phase:
+            reader_params.append(f"-Pwalk_lake_cosim.DATA_PHASE={data_phase}")
+            target += f"-phase{data_phase}"
         if not protected or strips is not None or turnout is not None:
             raise ValueError("forward port needs the protected 8/9-panel device")
         reader_params.append("-DWALK_LAKE_FLYBY")
@@ -164,11 +172,13 @@ def simulator(
     delay_meters=False,
     reader_extra=0,
     source_extra=0,
+    data_phase=0,
 ):
     extra = [f"+snapshots={snapshots.name}"] if snapshots else []
     if type(period) is not int or period < 1:
         raise ValueError("positive period required")
     extra.append(f"+period={period}")
+    extra.append(f"+data_phase={data_phase}")
     if exact:
         extra.append("+exact")
     if comparisons:
@@ -276,6 +286,7 @@ class RTLRun(Run):
         gate_log=None,
         turnout=None,
         flyby=False,
+        data_phase=0,
         timing=None,
         spatial=False,
         protected=False,
@@ -290,6 +301,10 @@ class RTLRun(Run):
     ):
         super().__init__(*args, timing=installed_timing(timing, flyby=flyby), **kwargs)
         self.flyby = flyby
+        if data_phase and not flyby:
+            raise ValueError("data_phase requires the forward port")
+        from .walk_lake_aperture import check_phase
+        self.data_phase = check_phase(data_phase)
         if flyby:
             if not protected or turnout is not None or self.ch.motion:
                 raise ValueError("forward port requires protected continuous RTL")
@@ -367,6 +382,7 @@ class RTLRun(Run):
             protected=self.protected,
             turnout=self.turnout,
             flyby=self.flyby,
+            data_phase=self.data_phase,
             timing=self.timing,
             strips=self.ch.motion.layout if self.ch.motion else None,
         )
@@ -374,7 +390,7 @@ class RTLRun(Run):
         if self.protected:
             if self.flyby:
                 from .walk_lake_aperture import LENGTHS
-                self.pins = PinStream(self.ch, flyby=LENGTHS)
+                self.pins = PinStream(self.ch, flyby=LENGTHS, data_phase=self.data_phase)
             else:
                 self.pins = PinStream(self.ch, turnout=self.turnout)
         with (
@@ -395,6 +411,7 @@ class RTLRun(Run):
                 service_log=self.service_log,
                 gate_log=self.gate_log,
                 period=self.period,
+                data_phase=self.data_phase,
                 exact=self.exact,
             ) as self.process,
         ):
@@ -549,7 +566,7 @@ class RTLRun(Run):
             if PAIR in ops:
                 self.check("standalone port", ops, [PAIR])
                 self.acquired = None
-                _, value = forward_contact(self.ch)
+                _, value = forward_contact(self.ch, data_phase=self.data_phase)
                 return [value]
         return super().layer(ops)
 

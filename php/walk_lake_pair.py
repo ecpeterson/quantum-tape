@@ -84,6 +84,15 @@ def installed_timing(timing, *, flyby):
 
 
 class Run:
+    channel_class = Channel
+
+    def _block_slots(self):
+        return self.ch.active.keys()
+
+    def _acquire(self, terminal):
+        from .walk_lake_cultivation_live import acquire
+        return acquire(self, terminal)
+
     def __init__(
         self, d=7, p=2e-6, seed=1, *, phase=0, trace=None, strike=False, input_label=0, strips=None,
         timing="standard",
@@ -99,7 +108,7 @@ class Run:
         self.read_raw = None
         self.d, self.p, self.seed = d, p, seed
         self.rng = Random(seed)
-        self.ch = Channel(d, p, self.rng.getrandbits(62), phase=phase, trace=trace, strips=strips)
+        self.ch = self.channel_class(d, p, self.rng.getrandbits(62), phase=phase, trace=trace, strips=strips)
         self.strike = strike
         self.steps = []
         self.issues = []
@@ -231,7 +240,7 @@ class Run:
     def block(self, left, right, *, choose=None, finish=False):
         c = self.ch
         start = c.t
-        if set(inputs(left) + inputs(right)) != c.active.keys():
+        if set(inputs(left) + inputs(right)) != self._block_slots():
             raise ValueError(f"invalid inputs to {left}/{right}")
         signs = [[], []]
         layers = [steps(left, packed=self.packed), physical_steps(right)]
@@ -248,8 +257,20 @@ class Run:
             # Begin the next independent factory as the dock consumes D5.
             # Its first route overlaps the data return, on the other ring.
             layers[0] += [[], []] + steps("NARROW")
-        index = 0
-        while index < max(map(len, layers)):
+        # A fused acquisition can already have measured one or both
+        # direct ZZs. Preserve their ordering in the signed packet and
+        # make the same basis decision immediately after the second.
+        if right in DIRECT and self.parity_signs:
+            if not choose or layers[0] or len(self.parity_signs) > deadline:
+                raise ValueError("invalid direct parity prefix")
+            signs[1] = self.parity_signs.copy()
+        index = len(signs[1])
+        while True:
+            if choose and index == deadline:
+                right = right[:-1] + str(choose(signs[1][0]))
+                layers[1] = physical_steps(right)
+            if index >= max(map(len, layers)):
+                break
             pair = [seq[index] if index < len(seq) else [] for seq in layers]
             for kind in ("prep", "join", "read"):
                 queue = [
@@ -271,16 +292,13 @@ class Run:
                         for (lane, _), bits in zip(queue, records, strict=True):
                             signs[lane].append(bits)
             index += 1
-            if choose and index == deadline:
-                right = right[:-1] + str(choose(signs[1][0]))
-                layers[1] = physical_steps(right)
         if c.t == start and not isinstance(self.image, When):
             c.span(c.h)
         pad = 0 if c.motion else (-c.t) % c.cal.revolution
         if pad:
             c.span(pad)
         stop = c.t
-        if set(outputs(left) + outputs(right)) != c.active.keys():
+        if set(outputs(left) + outputs(right)) != self._block_slots():
             raise ValueError("wrong surviving slots")
         if finish:
             c.finish()
@@ -458,7 +476,11 @@ class Run:
         ):
             raise ValueError("no T seed in this request")
         c = self.ch
+        through = -1
         for i, (image, coin) in enumerate(zip(images, coins, strict=True)):
+            if i <= through:
+                continue
+            self.request_index = i
             self.image = image
             self.machine = (
                 image.program.machine() if isinstance(image, (Image, TakeT)) else None
@@ -484,8 +506,9 @@ class Run:
                 elif isinstance(image, Clifford):
                     result = self._clifford(image, terminal)
                 elif isinstance(image, TakeT) and image.supply == "cultivated":
-                    from .walk_lake_cultivation_live import acquire
-                    result = acquire(self, terminal)
+                    result = self._acquire(terminal)
+                    if "through" in result:
+                        through = record["through"] = result["through"]
                 else:
                     result = self._program(coin, terminal=terminal, legacy=legacy)
             except ReceiverTimeout:
@@ -498,6 +521,8 @@ class Run:
                 status="abort" if c.ca.rejected else status,
                 target=asdict(self.target) if self.target else None,
             )
+            if "through" in record:
+                record["mid"] = self.mid
             if record["status"] == "done" and isinstance(image, Readout):
                 record["readout"] = result["readout"]
             elif record["status"] == "done":
@@ -659,7 +684,7 @@ class Run:
             )
         return {"exhausted": False, "actual": None, "installed": None}
 
-    def _parity(self, image, terminal):
+    def _parity(self, image, terminal, *, prefix=()):
         from .walk_lake_parity import (
             parity,
             project,
@@ -670,7 +695,7 @@ class Run:
 
         ev = self.evolution
         self.issues.append({"t": self.ch.t, "block": 46, "inverse": image.inverse})
-        self.parity_signs = []
+        self.parity_signs = list(prefix)
         actual = ev.known ^ self.data[0]
         estimate = ev.known ^ self.data[1]
         e, f = sample_prefix(ev, self.input_label, self.rng)
@@ -904,6 +929,7 @@ class Run:
             "life": list(map(asdict, c.geo.life)),
             "contacts": list(map(asdict, c.links)),
             **({"strips": c.motion.record()} if c.motion else {}),
+            **({"data_phase": self.data_phase} if getattr(self, "data_phase", 0) else {}),
             "sources": c.sources,
             **({"readers": c.readers} if c.readers else {}),
             "hits": c.hits,
@@ -961,10 +987,14 @@ if __name__ == "__main__":
                         default=Strips().lengths, help="physical panel counts, at least seven per strip")
     layout.add_argument("--continuous", action="store_true",
                         help="legacy seven-panel rings with fully coupled rows")
+    parser.add_argument("--data-phase", type=int, choices=range(9), default=0,
+                        help="advance both computer lanes this many panels at reset (--flyby)")
     parser.add_argument("--timing", choices=TIMINGS,
                         help="defaults to fast with --flyby and standard elsewhere. "
                              "Use standard for gallery recordings, short for shorter split waits.")
     args = parser.parse_args()
+    if args.data_phase and not args.flyby:
+        parser.error("--data-phase requires --flyby")
     try:
         args.timing = installed_timing(args.timing, flyby=args.flyby)
     except ValueError as exc:
@@ -978,7 +1008,7 @@ if __name__ == "__main__":
         from .walk_lake_rtl import RTLRun
 
         backend = partial(RTLRun, spatial=args.spatial, protected=args.protected, flyby=args.flyby,
-                          turnout=tuple(args.turnout) if args.turnout else None)
+                          data_phase=args.data_phase, turnout=tuple(args.turnout) if args.turnout else None)
     simulation = backend(
         p=args.p, seed=args.seed, strike=args.strike, input_label=args.input_label, timing=args.timing,
         strips=None if args.continuous or args.turnout or args.flyby else Strips(tuple(args.lengths))
@@ -1010,6 +1040,8 @@ if __name__ == "__main__":
             local_guard = c.h // 2 if args.timing == "short" else c.h
             port["wait"] = port["join"] - port["birth"] - 2*c.h - local_guard
         summary["timing"] = args.timing
+        if args.data_phase:
+            summary["data_phase"] = args.data_phase
         summary["flyby"] = dict(lengths=[n for n in LENGTHS for _ in range(2)], apertures=ports)
     if args.turnout:
         from .walk_lake_turnout import schedule

@@ -42,7 +42,101 @@ const portCircuit=(()=>{
     const stop=Math.min(start+4*H,t>=R.terminal?R.stop+1:Math.max(t+1,block.stop));
     return {start,stop,H};
   }
+  // Display the actual B controller intervals. Each column gets enough
+  // room for a 16-round station visit, even beside a long alignment wait.
+  function fixedCircuit(){
+    const [c,w,h]=canvas("portCircuit");
+    const a=pipeline.current(),spans=a.spans;
+    const near=Math.max(0,spans.findLastIndex(s=>s.start<=t));
+    const left=34,right=w-6,top=41;
+    const count=Math.min(spans.length,Math.max(5,Math.floor((right-left)/32)));
+    const first=clamp(near-Math.floor(count/2),0,spans.length-count);
+    const panel=spans.slice(first,first+count);
+    const tick=[...panel.map(s=>s.start),panel.at(-1).stop],start=tick[0],stop=tick.at(-1);
+    const dx=(right-left)/count;
+    function x(n){
+      const k=clamp(find(tick,n+1)-1,0,count-1);
+      return left+dx*(k+clamp((n-tick[k])/(tick[k+1]-tick[k]),0,1));
+    }
+    const wires=a.h?["F0","D4","D3","D2","V2"]:["F0","W0","W6","W5","D4","D3","D2"];
+    const dy=(h-top-4)/wires.length,y=q=>top+(wires.indexOf(q)+.5)*dy;
+    const now=x(t+(pass-1)/3),marks=[],notes=[];
+    const caption=a.h?"Local H · D2":"F0 → D4 · "+a.op;
+    const s=spans[near];
+    const tag=t>=R.terminal?"Drain":s.stage.replace("H_","").replace("_"," ");
+    box(c,0,0,w,h,0,"#0c2133");
+    text(c,caption,9,14,fg,12,"left",650);
+    text(c,tag+" · "+word(t),w-9,14,mint,12,"right",600);
+    text(c,"Δt",16,31,dim,10);
+    for(const [j,v] of panel.entries()){
+      const hot=running(v),col=v.stage==="BELL"?base[1]:v.stage==="H_LAUNCH"?"#aadc72":hot?fg:dim;
+      const pos=left+j*dx;
+      if(hot)box(c,pos,top,dx,h-top-4,2,"#21465a");
+      line(c,pos,top,pos,h-4,"#365368");
+      text(c,String(v.stop-v.start),pos+dx/2,31,col,11,"center",hot?700:500);
+    }
+    line(c,right,top,right,h-4,"#365368");
+    function running(v){return v.start<=t&&t<v.stop}
+    for(const q of wires)text(c,q,15,y(q),groupColor(q),12,"center",670);
+    function groupColor(q){return "FW".includes(q[0])?purple:mint}
+    function chip(u,v,label,col,n,on){
+      const half=Math.min(12,dx*.4),r=Math.min(9,dy*.38);
+      box(c,u-half,v-r,2*half,2*r,3,on?col:"#10283c",col,1);
+      text(c,label,u,v,on?"#0c2133":col,11,"center",700);
+      marks.push({u,v,tick:n});
+    }
+    for(const q of R.life){
+      if(!wires.includes(q.slot)||q.birth>=stop||q.end!=null&&q.end<=start)continue;
+      const v=y(q.slot),lo=x(q.birth),hi=x(q.end??stop),col=groupColor(q.slot);
+      line(c,lo,v,hi,v,col+"8a",1.6);
+      if(now>lo)line(c,lo,v,Math.min(hi,now),v,col,2);
+    }
+    for(const l of R.attempts){
+      if(l.start>=stop||l.stop<=start)continue;
+      const u=x(l.start),width=x(l.stop)-u;
+      const col=t<l.stop?purple:l.accepted?tState:rose;
+      box(c,u,y("F0")-6,width,12,2,col+"77",col);
+      if(width>=28)text(c,"T?",u+width/2,y("F0"),fg,10);
+      notes.push("Cultivation at "+word(l.start));
+    }
+    // Put each event inside the column that issues it. Old reads
+    // and new preparations can be separated by just one clock edge.
+    for(const [j,v] of panel.entries()){
+      const u=left+(j+.5)*dx;
+      for(const q of R.life){
+        if(!wires.includes(q.slot))continue;
+        if(v.start===q.birth&&q.prep)chip(u,y(q.slot),q.prep==="Z"?"0":"+",groupColor(q.slot),v.start,t>=v.start);
+        if(v.stop===q.end&&q.read&&q.read!=="Y"){
+          const hide=!a.h&&q.slot==="D4"&&v.stage==="READ"&&t<a.basis.t;
+          chip(u,y(q.slot),"M"+(hide?"?":q.read),rose,v.stop-1,t>=v.stop-1);
+        }
+      }
+      if(v.stage==="H_LAUNCH"){
+        const q=v.leg===1?"V2":"D3";
+        chip(u,y(q),"Y+","#aadc72",v.start,running(v));
+        notes.push(q+" launch at "+word(v.start));
+      }
+      if(v.stage==="MY")chip(u,y("D4"),t<a.basis.t?"M?":"MY",rose,v.start,running(v));
+      for(const joint of R.contacts.filter(item=>item.start===v.start)){
+        const lo=y(siteName(joint.a)),hi=y(siteName(joint.b)),col=base[joint.axis];
+        line(c,u,lo,u,hi,col,running(v)?3:1.5);
+        for(const z of [lo,hi])dot(c,u,z,3,col);
+        chip(u,(lo+hi)/2,joint.axis?"XX":"ZZ",col,v.start,running(v));
+        notes.push(jointName(joint)+" at "+word(v.start));
+      }
+    }
+    line(c,now,top,now,h-5,"#ffffff95",1.1);
+    dot(c,now,top,3,fg);
+    face.setAttribute("aria-label",[caption,tag,"Tick "+word(t),...notes].join(". "));
+    stops=unique([...R.pipeline.stages.map(v=>v.start),R.terminal,R.stop,...R.attempts.flatMap(v=>[v.start,v.stop])]);
+    seek=(u,v)=>{
+      const mark=marks.find(m=>Math.abs(u-m.u)<13&&Math.abs(v-m.v)<9);
+      const k=clamp((u-left)/dx,0,count-.00001),entry=panel[Math.floor(k)];
+      return mark?.tick??entry.start+Math.floor((k%1)*(entry.stop-entry.start));
+    };
+  }
   function render({p}){
+    if(R.pipeline)return fixedCircuit();
     const {start,stop,H,end,stages}=interval(p);
     const bell=!!stages;
     const contacts=R.contacts.filter(a=>a.start<stop&&a.stop>start);

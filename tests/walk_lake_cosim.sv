@@ -1,7 +1,7 @@
 // Interactive Icarus bench. Only the stimuli crossing the device boundary
 // travel towards the DUT. The return path includes internal scoreboarding
 // signals. One line per layer rather than one round trip per comparison.
-module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DEPTH=2, READER_DEPTH=2*(2*D+2), parameter ROM_FILE="walk_lake_layers.hex");
+module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DATA_PHASE=0, DEPTH=2, READER_DEPTH=2*(2*D+2), parameter ROM_FILE="walk_lake_layers.hex");
 `ifdef WALK_LAKE_STRIPS
     localparam integer LONGEST=(NF>NW ? NF : NW)>(ND>NV ? ND : NV) ?
         (NF>NW ? NF : NW) : (ND>NV ? ND : NV);
@@ -10,6 +10,9 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
     localparam integer ALIGN_ROWS=0;
 `endif
     localparam integer N=D*((D+1)/2), STDIN=32'h80000000;
+    integer expected_phase;
+    initial if($value$plusargs("data_phase=%d",expected_phase) && expected_phase!=DATA_PHASE)
+        $fatal(1,"simulator and physical pin stimulus disagree on DATA_PHASE");
     reg clk=0,rst=1,load=0,din=0;
     reg row_valid=0,source_valid=0,meter_valid=0;
     reg [9:0] row_count=1;
@@ -74,7 +77,7 @@ module walk_lake_cosim #(parameter integer NF=8,NW=7,ND=9,NV=10,D=7, PHASE=0, DE
         .in_pins(mapped),.in_count(row_count),.row_valid(delivering),.row_ready(row_ready),
         .pins(delivered),.row_count(delivery_count),.fill(reader_fill)
     );
-    walk_lake_system #(.NF(NF),.ND(ND),.D(D),.ALIGN_ROWS(ALIGN_ROWS),.PHASE(PHASE),.DEPTH(DEPTH),.ROM_FILE(ROM_FILE)) dut(
+    walk_lake_system #(.NF(NF),.ND(ND),.D(D),.ALIGN_ROWS(ALIGN_ROWS),.DATA_PHASE(DATA_PHASE),.PHASE(PHASE),.DEPTH(DEPTH),.ROM_FILE(ROM_FILE)) dut(
         .row_valid(delivering),.row_count(delivery_count),.pins(delivered),.*
     );
 `else

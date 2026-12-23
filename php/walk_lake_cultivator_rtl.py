@@ -172,12 +172,13 @@ class Cultivator:
             raise RuntimeError(f"expected station {token}, got {line}")
         return line[1:]
 
-    def start(self, limit):
+    def start(self, limit, *, rearm=False):
+        """Start a request. Rearm preserves the live rails and isolation state."""
         if self._open:
             raise RuntimeError("active station request")
         if type(limit) is not int or not 1 <= limit <= 255:
             raise ValueError("station attempt limit must be 1..255")
-        print(1, limit, file=self._proc.stdin, flush=True)
+        print(4 if rearm else 1, limit, file=self._proc.stdin, flush=True)
         self._read("READY")
         self._open = True
 

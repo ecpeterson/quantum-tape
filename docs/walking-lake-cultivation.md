@@ -40,6 +40,12 @@ the last physical action. It excludes the 657 diagnostic rounds at the
 end. The three resources have different error mechanisms. The ratio
 of their times says nothing about relative fidelity.
 
+The [repeated-supply experiment](walking-lake-pipeline.md) keeps this
+station on F, overlaps the next request with data readout, and uses D4
+as the Bell receiver. Its experimental B-format schedule reduces a
+single direct T to 3,808 rounds. The timings and instruction limits
+below describe the installed A-format controller.
+
 ## Where the station goes
 
 ~~~text
@@ -86,7 +92,8 @@ horizontal, Z is vertical and the new data are at odd, odd sites. The
 * Reserve F and W exclusively during this experiment. There is no
   arbitrary stream of factory patches passing through a stationary
   state. The receiver D and work lane V continue normal memory cycles.
-  A future pipeline needs a real collision schedule before sharing F.
+  The [one-slot pipeline](walking-lake-pipeline.md#repeated-supply)
+  retains this exclusivity until the previous F and W retirements clear.
 
 ## From a physical seed to a moving patch
 

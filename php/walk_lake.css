@@ -418,3 +418,19 @@ body.adaptive.stationOpen #space{height:230px}
  header .gallery{gap:6px}
  header .gallery button{padding-inline:7px}
 }
+
+/* Buffered readout belongs to the selected logical T, even during a retry. */
+body:not(.pipeline) #control #readBuffer{display:none}
+#control #readBuffer:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:6px;
+  text-align:left;color:var(--ice);background:#122d42;margin:0 0 10px;padding:8px 10px}
+#readBuffer i,#readBuffer small{grid-column:1/-1}
+#readBuffer small{color:#d3e7f7;font-size:11px;white-space:normal}
+#readBuffer i{display:flex;gap:3px}
+#readBuffer i>*{flex:1;border-radius:2px;height:5px;background:#395368}
+#readBuffer i b{background:var(--ice)}
+#readBuffer[data-state=replayed] i b{background:var(--good)}
+@media(min-width:961px){body[data-view=tracks] #readBuffer{grid-column:2}}
+@media(max-width:550px){
+  body.pipeline #packets:has(button:nth-child(4)) button{flex-basis:42%}
+  body.pipeline #cultRoute button{padding-inline:4px;font-size:11px}
+}

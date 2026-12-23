@@ -58,9 +58,9 @@ const cultivation=(()=>{
     if(!data)return;
     const button=(name,n,k,cut)=>{
       const b=document.createElement("button");
-      b.textContent=name;
+      b.textContent=name;b.dataset.tick=n;b.title="Jump to tick "+word(n);
       b.onclick=()=>{
-        if(n===R.flyby.apertures[0].join)space.configure(new URLSearchParams({view:"port",scale:"log"}));
+        if(R.flyby.apertures.some(p=>p.join===n))space.configure(new URLSearchParams({view:"port",scale:"log"}));
         else if(!space.on()||bellPort.on())space.configure(new URLSearchParams({view:"trail",scale:"log"}));
         activeCamera(n);
         go(n,1,false,-1,k==null?null:subAt(k));
@@ -68,21 +68,41 @@ const cultivation=(()=>{
       bar.append(b);
       route.push({b,n,k,cut});
     };
-    for(const [i,a] of data.attempts.entries()){
-      const tag=document.createElement("b");
-      tag.textContent="Try "+(i+1);
-      bar.append(tag);
-      for(const [k,label] of [[8,"Seed"],[23,"T check"],[35,"ZZ"],[53,"Grow"],[75,"Surface"]]){
-        button(label,tickAt(a,k),k);
+    if(R.pipeline){
+      // A later attempt can run underneath the current computation. Keep
+      // jumps in physical time order and expose the outcome only at its cut.
+      const jumps=[];
+      for(const a of data.attempts){
+        if(!a.attempt)jumps.push([a.request?"Fetch P"+(a.request+1):"Seed",tickAt(a,8),8]);
+        if(a.request)jumps.push(["Decision",a.stop,null,a]);
       }
-      button("Decision",a.stop,null,a);
+      R.flyby.apertures.forEach((p,i)=>jumps.push(["Bell "+(i+1),p.join]));
+      for(const a of R.sources)if(a.kind==="Y")
+        jumps.push([siteName(a.i)+" Y+",a.t-a.rounds/2]);
+      for(const s of R.pipeline.stages){
+        if(s.stage==="H_JOIN"&&s.leg===1)jumps.push(["XX · V2",s.start]);
+        if(s.stage==="MY")jumps.push(["MY₄",s.start]);
+        if(s.stage==="H_RESET")jumps.push(["H done",s.stop]);
+      }
+      jumps.push(["Out",R.terminal]);
+      for(const jump of jumps.sort((a,b)=>a[1]-b[1]))button(...jump);
+    }else{
+      for(const [i,a] of data.attempts.entries()){
+        const tag=document.createElement("b");
+        tag.textContent="Try "+(i+1);
+        bar.append(tag);
+        for(const [k,label] of [[8,"Seed"],[23,"T check"],[35,"ZZ"],[53,"Grow"],[75,"Surface"]]){
+          button(label,tickAt(a,k),k);
+        }
+        button("Decision",a.stop,null,a);
+      }
+      const final=data.attempts.at(-1);
+      if(final.residual.length)button("F0 pairs",final.stop+1);
+      button("Bell XX",R.flyby.apertures[0].join);
+      button("D4",R.decisions.find(d=>d.kind==="TAKE").t);
+      button("X / Y",R.decisions.find(d=>d.kind==="BASIS").t);
+      button("Z₂",R.terminal);
     }
-    const final=data.attempts.at(-1);
-    if(final.residual.length)button("F0 pairs",final.stop+1);
-    button("Bell XX",R.flyby.apertures[0].join);
-    button("D4",R.decisions.find(d=>d.kind==="TAKE").t);
-    button("X / Y",R.decisions.find(d=>d.kind==="BASIS").t);
-    button("Z₂",R.terminal);
     const phases=$("stationPhases");
     phases.replaceChildren();
     for(const [k,name] of [[0,"Encode"],[23,"Check"],[35,"ZZ"],[53,"Grow"],[59,"Surface"]]){
@@ -96,7 +116,7 @@ const cultivation=(()=>{
   }
   function activeCamera(n){
     track=pin="";timeOrigin=null;space.reset();active=-1;
-    if(n<=data.attempts.at(-1).stop||bellPort.on())lab=true;
+    if(R.pipeline||n<=data.attempts.at(-1).stop||bellPort.on())lab=true;
     if(n===data.attempts.at(-1).stop+1){lab=false;pin="F0";$("span").value="40"}
   }
   function sync(n,sub){
@@ -168,7 +188,8 @@ const cultivation=(()=>{
     const k=layer(), decided=t===shot.stop, end=data.gates.length;
     inset.dataset.layer=k;
     $("stationClock").textContent=decided?"tick "+t:"tick "+t+" · gate "+gateDisplay.layer;
-    $("stationPhase").textContent="Try "+(index+1)+" · "+(decided?"Decision":current()||"Waiting");
+    const trial=R.pipeline?"P"+(shot.request+1)+" · try "+(shot.attempt+1):"Try "+(index+1);
+    $("stationPhase").textContent=trial+" · "+(decided?"Decision":current()||"Waiting");
     $("stationIndex").textContent=decided?"Latched":k<0?"Before layer 0":"Layer "+k+" / "+(end-1);
     $("stationPrev").disabled=k<=0;
     $("stationNext").disabled=decided;

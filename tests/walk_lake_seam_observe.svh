@@ -60,7 +60,7 @@ initial if($value$plusargs("gate_log=%s",gate_path)) begin
     if(!gate_log) $fatal(1,"gate stream cannot open");
 end
 `ifdef WALK_LAKE_FLYBY
-walk_lake_flyby_emitter #(.D(D),.SLOT(SH),.NF(NF),.ND(ND)) seams(
+walk_lake_flyby_emitter #(.D(D),.SLOT(SH),.NF(NF),.ND(ND),.DATA_PHASE(DATA_PHASE)) seams(
     .position(position),.contact(contact),
 `elsif WALK_LAKE_TURNOUT
 walk_lake_turnout_emitter #(.D(D),.SLOT(SH),.NF(NF),.ND(ND)) seams(
@@ -105,7 +105,8 @@ task automatic check_seams;
             seam_bank!==tape_t/PITCH%7 || seam_phase!==tape_t%PITCH)
             $fatal(1,"physical surgery calendar mismatch at %0d",tape_t);
 `ifdef WALK_LAKE_FLYBY
-        if(position[15:0]!==tape_t%(NF*PITCH) || position[31:16]!==tape_t%(ND*PITCH))
+        if(position[15:0]!==tape_t%(NF*PITCH) ||
+                position[31:16]!==(tape_t+DATA_PHASE*PITCH)%(ND*PITCH))
             $fatal(1,"bad position at %0d",tape_t);
         if(contact!==(hold_ticks==PITCH && age<PITCH)) $fatal(1,"wrong port at %0d",tape_t);
 `elsif WALK_LAKE_TURNOUT
@@ -165,7 +166,8 @@ task automatic seam_edge;
 `endif
                     if(hold_ticks==PITCH && guard_ticks!=SH) $fatal(1,"short Bell guard");
 `endif
-                    if(hold_ticks==PITCH && (count!=1 || tape_t%(72*PITCH)!=58*PITCH))
+                    if(hold_ticks==PITCH && (count!=1 || (tape_t+6*PITCH)%(NF*PITCH)!=0 ||
+                            (tape_t+(5+DATA_PHASE)*PITCH)%(ND*PITCH)!=0))
                         $fatal(1,"misaligned W5/D5 acquisition %0d",tape_t);
 `endif
                 end

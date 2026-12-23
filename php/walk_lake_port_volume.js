@@ -112,7 +112,7 @@ function portVolume(s,{c,info,project,nx,ny,unit,extent,poly,badge,note,seg,dash
       for(let j=0;j<tr.len;j++){
         const edge=(r===1||r===2)&&j<2;
         poly(quad([r,j,j+1],0,.025),edge?"#245071":"#17334ad9",edge?"#6293b0":"#52758d",edge?1.6:.8);
-        if(!r||r===3){
+        if(!r||r===3&&!(R.pipeline&&j===7)){
           const q=point(r,j+.5,r===3?1.28:-.28,0);
           text(c,j,...q,"#b5cddb",font);
         }
@@ -150,28 +150,43 @@ function portVolume(s,{c,info,project,nx,ny,unit,extent,poly,badge,note,seg,dash
       }
       const [r,a,b]=big;
       const value=labelAt(id,t);
-      const label=value==="T"&&unit>64&&b-a>.72?slot+"·T":slot;
+      const yState=R.pipeline&&value==="Y+";
+      const label=(value==="T"||yState)&&unit>58&&b-a>.72?slot+"·"+value:slot;
       const q=point(r,(a+b)/2,.5,0);
-      if(unit>=30)badge(q,label,isTState(value)?tState:bell?fg:col(r),font);
+      if(unit>=30)badge(q,label,isTState(value)?tState:yState?fixedYInk:bell?fg:col(r),font);
       else text(c,slot,...q,fg,Math.min(9,unit*.47),"center",650);
     }
-    info.bridges=drawBridges(c,(x,y)=>project(x-nx/2,y-ny/2,0),unit,true);
-    // Station operations stay at their capture or departure cut.
-    for(const {i,t:n,kind} of [...R.sources.filter(a=>a.t-a.rounds<=t&&t<a.t),...parkedReaders()]){
-      const parts=slice(i,t-n),[r,a,b]=largest(parts);
-      for(const p of parts)poly(quad(p,0),kind?"#493962":"#532d46",kind?purple:rose,2);
-      badge(point(r,(a+b)/2,.5,0),kind==="Y"?"Y+":kind||"MY",isTState(kind)?tState:fg,font);
+    const at=(x,y)=>project(x-nx/2,y-ny/2,0);
+    info.bridges=drawBridges(c,at,unit,true);
+    if(R.pipeline) cultivation.overlay(c,at,unit);
+    drawFixedY(c,at,unit,info);
+    // A reader may have kind "Y" too. Determine direction by the cut,
+    // then keep its physical footprint still until the result arrives.
+    const stations=[...R.sources.filter(a=>a.t-a.rounds<=t&&t<a.t),...parkedReaders()];
+    for(const {i,t:n,kind,rounds} of stations){
+      const parts=slice(i,t-n),[r,a,b]=largest(parts),q=point(r,(a+b)/2,.5,0);
+      const read=t>=n, fixed=R.pipeline&&kind==="Y";
+      const ink=read?rose:fixed?fixedYInk:purple,leftTicks=n+(read?rounds:0)-t;
+      const name=read?"MY":kind==="Y"?"Y+":kind;
+      for(const p of parts)poly(quad(p,0),read?"#532d46":fixed?"#2d503b":"#493962",ink,2);
+      (read?info.readers:info.launches).push({i,n,leftTicks,q});
+      if(R.pipeline){
+        const fraction=read?leftTicks/rounds:1-leftTicks/rounds;
+        seg(point(r,a+.06,.84,0),point(r,a+.06+.88*fraction,.84,0),ink,3);
+        note(q,siteName(i)+(read?" · MY":" launch"),tickCount(leftTicks),ink,read?n:n-rounds,105);
+      }
+      badge(q,R.pipeline&&unit>=58?siteName(i)+"·"+name:name,isTState(kind)?tState:ink,font);
     }
   }
   function banks(){
-    info.banks=s.routes.filter(route=>R.life[route.id].birth<=t&&t<endOf(R.life[route.id])+deadline()).map(({owner})=>{
+    info.banks=s.routes.filter(route=>R.life[route.id].birth<=t&&t<endOf(R.life[route.id])+deadline()).map(({owner,id})=>{
       const {r,col:x,label}=owner,ink=col(r);
       const upper=r===1;
       const y=upper ? .04 : .96,j=upper ? .15 : -.15;
       const ps=[[.08,y+j],[.08,y],[.92,y],[.92,y+j]].map(([u,v])=>point(r,x+u,v,0));
       for(const [color,width] of [["#091e30",5],[ink,2.6]])
         for(let k=1;k<4;k++)seg(ps[k-1],ps[k],color,width);
-      return {r,x,label};
+      return {r,x,label,slot:siteName(id)};
     });
   }
   function draw(lives){
@@ -192,10 +207,11 @@ function portVolume(s,{c,info,project,nx,ny,unit,extent,poly,badge,note,seg,dash
       return;
     }
     const left=tiny?57:90,width=Math.min(36,(w-left-(tiny?49:146))/10);
-    for(const {owner,side:i,last} of s.routes){
-      const name=i?"D":"W",ink=i?mint:purple,y=top+h*(.28+.44*i);
+    for(const {owner,side:i,last,id} of s.routes){
+      const name=siteName(id),ink=i?mint:purple,y=top+h*(.28+.44*i);
+      if(!info.banks.some(a=>a.slot===name))continue;
       const labels=Array.from({length:s.lengths[i+1]},(_,j)=>j);
-      text(c,name+"5 bank",8,y,ink,f,"left",700);
+      text(c,name+" bank",8,y,ink,f,"left",700);
       const k=owner.col;
       labels.forEach((label,j)=>{
         const x=left+width*j,on=k===j;

@@ -32,10 +32,12 @@ def apertures(run, lengths=LENGTHS):
         a, b = (run["life"][i] for i in ids)
         if local_join(a["slot"], b["slot"], c["axis"], lengths):
             continue
-        if (a["slot"], b["slot"], c["axis"]) != ("W5", "D5", 1):
+        if (a["slot"], b["slot"], c["axis"]) != ("W5", run.get("receiver", "D5"), 1):
             raise ValueError("uninstalled cross-module contact")
         birth, join, split = a["birth"], c["start"], c["stop"]
-        if split - join != pitch or rendezvous(join, pitch, lengths) != join:
+        at = rendezvous(join, pitch, lengths, data_phase=run.get("data_phase", 0),
+                        receiver=b["slot"])
+        if split - join != pitch or at != join:
             raise ValueError("Bell walk misses the physical aperture")
         for q in (a, b):
             if q["prep"] != "Z" or q["birth"] != birth or birth + guard > join:
@@ -71,9 +73,12 @@ class Request:
     # Kind, logical slot, time of stationary cut, tick.
     appliance: tuple | None = None
     faults: tuple = ()
+    data_phase: int = 0
+    receiver: str = "D5"
 
     def descriptor(self, p, lengths):
-        position = sum((self.t % (n * p)) << (16 * i) for i, n in enumerate(lengths))
+        nf, nd = lengths
+        position = self.t % (nf*p) | ((self.t + self.data_phase*p) % (nd*p)) << 16
         bank = self.t // p % 7
         st = (0, 0, 0, 0, 0)
         if self.appliance:
@@ -95,18 +100,21 @@ def expected(d, lengths, req):
 
     def locate(slot, at):
         r, j = panel("FWDV"[slot // 7] + str(slot % 7), lengths)
+        if r >= 2:
+            j += req.data_phase
         return r, (at + p * j) % (p * size[r])
 
+    target = 18 if req.receiver == "D4" else 19
     if req.xx & PORT:
-        # W5,D5 must start each walking round at the same local x.
-        if locate(12, req.t)[1] != req.t % p or locate(19, req.t)[1] != req.t % p:
+        # Both halves must start each walking round at the same local x.
+        if any(locate(i, req.t)[1] != req.t % p for i in (12, target)):
             raise ValueError("Bell command outside the aperture")
 
     for i in range(28):
         if req.zz >> i & 1:
             hidden |= 1 << (i // 7 * 7 + (i + 1) % 7)
         if req.xx >> i & 1:
-            hidden |= 1 << (i + 7)
+            hidden |= 1 << (target if i == 12 else i + 7)
     for i in range(28):
         bit = 1 << i
         if not (bit & req.live & ~hidden):
@@ -117,7 +125,7 @@ def expected(d, lengths, req):
                 "X" if req.mx & bit else "Z" if req.mz & bit else None,
                 req.opening and shape != "single", req.split and shape != "single")
         result |= _packed(d, size, *locate(i, req.t), *args)
-        if faults and i in (12, 19):
+        if faults and i in (12, target):
             from .walk_lake_rect import _plan
             for k, op, sites in _plan(d, *args).locations:
                 faults.discard((i, k, op, sites))
@@ -175,6 +183,10 @@ def check(d, lengths, samples, *, links=None, capture=None):
         ))
         top = "walk_lake_flyby_grid_tb"
         params = dict(zip(("D", "NF", "ND"), (d, *lengths)))
+        receivers = {req.receiver for group in groups.values() for req in group}
+        if len(receivers) != 1 or not receivers <= {"D4", "D5"}:
+            raise ValueError("one fixed receiver per grid")
+        params["PORT_D4"] = int("D4" in receivers)
         subprocess.run([
             "iverilog", "-g2012", "-Wall", "-s", top,
             *(f"-P{top}.{k}={v}" for k, v in params.items()), "-o", "grid",
@@ -207,12 +219,12 @@ def check(d, lengths, samples, *, links=None, capture=None):
     return len(groups)
 
 
-def select(run, lengths):
+def select(run, lengths, *, full=False):
     """Cover every joined extraction, seal and guard cut, and instruments."""
     p = 2 * (run["d"] + 1)
     lives = run["life"]
     slots = [7 * "FWDV".index(q["slot"][0]) + int(q["slot"][1]) for q in lives]
-    at = set()
+    at = set(range(run["terminal"])) if full else set()
     ports = apertures(run, lengths)
     faults = {}
     for port in ports:
@@ -222,7 +234,7 @@ def select(run, lengths):
         for i in port["ids"]:
             if lives[i]["end"] is not None:
                 at.add(lives[i]["end"] - 1)
-        for t, i, k, op, sites, _ in run["physical"]:
+        for t, i, k, op, sites, _ in run.get("physical", ()):
             if i in port["ids"] and birth <= t < end:
                 at.add(t)
                 faults.setdefault(t, []).append((slots[i], k, op, tuple(map(tuple, sites))))
@@ -236,6 +248,8 @@ def select(run, lengths):
             slot, cut, n = slots[visit["i"]], visit["t"], visit["rounds"]
             for tick in range(n):
                 t = cut + tick - (0 if kind == 2 else n)
+                if t in appliances:
+                    raise ValueError("overlapping stationary instruments")
                 appliances[t] = (kind, slot, cut, tick)
                 if (kind, slot) not in seen:
                     at.add(t)
@@ -260,8 +274,66 @@ def select(run, lengths):
                 opening |= t == join["start"]
                 split |= t + 1 == join["stop"]
         requests[t] = Request(t, *masks, opening, split, appliances.get(t),
-                              tuple(faults.get(t, ())))
+                              tuple(faults.get(t, ())), run.get("data_phase", 0),
+                              run.get("receiver", "D5"))
     return requests, len(ports)
+
+
+def audit_schedule(run):
+    """Drive the combinational walking grid from a simulated schedule.
+
+    The controller and separate F7/F0 appliance are outside this audit.
+    Compare a representative from Icarus
+    for each distinct co-moving descriptor, then rotate whole panels to
+    check every placement against the absolute-coordinate circuit oracle.
+    """
+    d, lengths = run["d"], LENGTHS
+    p = 2 * (d + 1)
+    requests, joints = select(run, lengths, full=True)
+    width = 5 * p * (d + 1)
+
+    def rotate(word, panels):
+        # Each layer has four independently wrapping physical rows.
+        shift = out = 0
+        for _ in range(6):
+            for n in (lengths[0], lengths[0], lengths[1], lengths[1]):
+                bits, step = width*n, width*(panels % n)
+                mask = (1 << bits) - 1
+                row = word & mask
+                out |= (((row << step) & mask) | (row >> (bits-step))) << shift
+                word >>= bits
+                shift += bits
+        return out
+
+    def key(q):
+        # All masks are logical slots. The physical aperture and stationary
+        # cuts keep their absolute commands and are checked individually.
+        if q.xx & PORT or q.appliance:
+            return q.t
+        return (q.t % p, q.live, q.zz, q.xx, q.px, q.pz, q.mx, q.mz, q.opening, q.split)
+
+    first = {}
+    for q in requests.values():
+        first.setdefault(key(q), q)
+    captured = {}
+    samples = [(q.descriptor(p, lengths), q) for q in first.values()]
+    expanded = check(d, lengths, samples, capture=captured.__setitem__)
+    crossings = set()
+    for q in requests.values():
+        original = first[key(q)]
+        gates = captured[original]
+        if original is not q:
+            gates = rotate(gates, (q.t-original.t)//p)
+            if gates != expected(d, lengths, q):
+                raise ValueError(f"wrong physical placement at {q.t}")
+        if q.xx & PORT:
+            for layer in _edges(d, lengths, q, gates)[2]:
+                crossings.update(layer)
+    if joints and crossings != set(range(1, 4*d + 1)):
+        raise ValueError("wrong inter-module coupler footprint")
+    return dict(rounds=len(requests), expanded=expanded, joints=joints,
+                couplers=len(crossings),
+                appliances=sum(q.appliance is not None for q in requests.values()))
 
 
 def read_selected(path, requests, p, lengths, terminal):
